@@ -12,7 +12,7 @@ import csv
 import json
 from pathlib import Path
 
-from fetch_and_build import get_supabase
+from fetch_and_build import RSS_FEEDS, get_supabase
 
 EXPORT_DIR = Path(__file__).resolve().parent.parent / "data" / "export"
 
@@ -72,7 +72,14 @@ def main():
     dump_json(EXPORT_DIR / "daily_scores.json", daily, DAILY_COLUMNS)
     print(f"Exported {len(daily)} daily scores")
 
-    headlines = fetch_all(sb, "headlines", "id")
+    # Retired outlets are out of the index and are not rescored when the
+    # scorer changes, so their rows would sit in the public file on an older
+    # model's scores. They stay in the database; the export leaves them out.
+    all_headlines = fetch_all(sb, "headlines", "id")
+    headlines = [h for h in all_headlines if h["source"] in RSS_FEEDS]
+    skipped = len(all_headlines) - len(headlines)
+    if skipped:
+        print(f"Left out {skipped} headlines from retired outlets")
     dump_json(EXPORT_DIR / "headlines.json", headlines, HEADLINE_COLUMNS)
     dump_csv(EXPORT_DIR / "headlines.csv", headlines, HEADLINE_COLUMNS)
     print(f"Exported {len(headlines)} headlines")

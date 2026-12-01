@@ -46,10 +46,11 @@ Order Pausing Ban" is positive. Title and summary are scored together.
 
 - **Headline-weighted.** Every headline counts once, so outlets that publish more
   move the daily mean more. Use `by_source` for a volume-neutral view.
-- **Retired outlets.** VentureBeat AI rows (through 2026-09-03) are in `headlines.*`
-  but are not part of `daily_scores` — its feed froze and the outlet was removed
-  from the index. To reproduce the index, drop that source and rows with
-  `about_ai = false`.
+- **Retired outlets.** VentureBeat AI (through 2026-09-03) is not in these files or in
+  `daily_scores` — its feed froze and the outlet was removed from the index. Its rows
+  were dropped from `headlines.*` in December 2026; earlier commits of this folder
+  still have them, on an older model's scores. To reproduce the index, drop rows
+  with `about_ai = false`.
 - **One model's judgment.** Each score is a single LLM reading. Aggregates are more
   trustworthy than any individual row.
 - **No backfill.** RSS feeds keep about a week of history; a missed ingestion window
