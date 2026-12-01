@@ -1,0 +1,1685 @@
+{
+ "description": "120 headlines sampled 2026-12-01 (5 per active outlet + 55 at random, seed 20261201) and labelled blind by three independent Claude Fable 5.2 raters using the production rubric. ref_sentiment is the median; ref_about_ai the majority. A model-made reference, not human ground truth: use it to compare scorers and catch regressions.",
+ "items": [
+  {
+   "id": 1033,
+   "date": "2026-03-04",
+   "source": "NYT Technology",
+   "title": "Trump Announces A.I. Industry Pledge to Pay for Power",
+   "summary": "Artificial intelligence company executives trekked to Washington on Wednesday to meet with President Trump, pledging to cover the staggering costs of the energy needed to power the technology amid concerns about rising electricity prices.\n\nAt a White House round table, Mr. Trump announced that tech companies including Google, Microsoft and OpenAI had committed to pay for the power plants and grid upgrades needed to fuel their A.I. data centers, which can consume as much energy as a small city.\n\n",
+   "ref_sentiment": 0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "id": 1581,
+   "date": "2026-03-04",
+   "source": "CNBC Tech",
+   "title": "Gulf oil trade, Pentagon's AI usage, Gen Z's analog obsession and more in Morning Squawk",
+   "summary": "OpenAI CEO Sam Altman addresses the gathering at the AI Impact Summit, in New Delhi, India, February 19, 2026.\n\nOpenAI CEO Sam Altman told staffers yesterday that the company won't \"get to make operational decisions\" on how the military utilizes its technology. Employees at OpenAI and Alphabet -- which is reportedly in talks with the Pentagon over the usage of its Gemini bot -- have called for stricter guardrails on the military's use of AI.\n\n\"So maybe you think the Iran strike was good and the ",
+   "ref_sentiment": -0.2,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.15,
+    -0.2,
+    -0.2
+   ]
+  },
+  {
+   "id": 4494,
+   "date": "2026-04-10",
+   "source": "Bloomberg",
+   "title": "Alibaba Leads $300 Million Bet on AI Video Platform ShengShu",
+   "summary": "Alibaba Group Holding Ltd.'s cloud division led a 2 billion yuan ($293 million) funding round for ShengShu Technology, bolstering the war chest of a young contender in China's crowded AI video contest.",
+   "ref_sentiment": 0.65,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.6,
+    0.65,
+    0.65
+   ]
+  },
+  {
+   "id": 4620,
+   "date": "2026-04-10",
+   "source": "Bloomberg",
+   "title": "PJM Targets 15 Gigawatts of New Power to Feed Data Center Boom",
+   "summary": "PJM Interconnection LLC is seeking 15 gigawatts of new power supplies in an emergency proposal to address potential electricity shortages stemming from the boom in artificial intelligence.\n\nThe operator of the 13-state eastern US grid would match proposed data centers with new power plants, PJM said on its website Friday. This process would take place from September through March 2027.\n\nMassive electricity consumption from the data centers that run AI are transforming the global energy landscape",
+   "ref_sentiment": -0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.1,
+    -0.1,
+    -0.15
+   ]
+  },
+  {
+   "id": 4646,
+   "date": "2026-04-11",
+   "source": "Ars Technica",
+   "title": "AI models are terrible at betting on soccer -- especially xAI Grok",
+   "summary": "AI models from Google, OpenAI, and Anthropic lost money betting on soccer matches over a Premier League season, in a new study suggesting even the most advanced systems struggle to analyze the real world over long periods.\n\nThe \"KellyBench\" report released this week by AI start-up General Reasoning highlights the gap between AI's rapidly advancing capabilities in certain tasks, such as writing software, and its shortcomings in other kinds of human problems.\n\nLondon-based General Reasoning tested",
+   "ref_sentiment": -0.45,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.45,
+    -0.4,
+    -0.45
+   ]
+  },
+  {
+   "id": 5038,
+   "date": "2026-04-16",
+   "source": "Bloomberg",
+   "title": "Learn How to Leverage New Tech, Says Franklin Templeton CEO",
+   "summary": "Jenny Johnson, Franklin Templeton CEO, says companies need to embrace new technology such as artificial intelligence. She also talks about the importance of securing core data, the state of the consumer and oil prices. She speaks on \"Bloomberg Surveillance\" live in Washington. (Source: Bloomberg)",
+   "ref_sentiment": 0.35,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.4,
+    0.35,
+    0.35
+   ]
+  },
+  {
+   "id": 5350,
+   "date": "2025-01-29",
+   "source": "ZDNet AI",
+   "title": "OpenAI's Sora generates 10 videos per second and here are the top 5 cities",
+   "summary": "On Wednesday, OpenAI shared with ZDNET that there are 10 Sora generations per second worldwide. That translates to 600 videos being generated every minute. The top five cities for Sora adoption are Seoul, New York City, Tokyo, Los Angeles, and Singapore, listed from highest to lowest.\n\nAlso: OpenAI tailored ChatGPT Gov for government use - here's what that means\n\nWith Sora, creating a video from scratch is as easy as dropping in a prompt or an existing asset you own, such as an image or video in",
+   "ref_sentiment": 0.5,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": 6454,
+   "date": "2025-01-22",
+   "source": "ZDNet AI",
+   "title": "Why I recommend this Windows 2-in-1 for work travel over the iPad Pro and Lenovo Yoga",
+   "summary": "As great as it may be, the device's generative AI features don't perform at the same level as the rest of the machine's features.\n\nThere's been a lot of hype surrounding Copilot+ PCs since last year. When they were first announced back in May of 2024, Microsoft waxed on about how well they perform, how they're better than the M3 MacBook Air, and all the new features they're coming with. So far, it seems consumers have responded to the hype, believing the company finally managed to create a worth",
+   "ref_sentiment": -0.15,
+   "ref_about_ai": false,
+   "rater_sentiments": [
+    -0.15,
+    -0.15,
+    -0.15
+   ]
+  },
+  {
+   "id": 6604,
+   "date": "2025-01-07",
+   "source": "The Verge",
+   "title": "Lenovo's dual-screen Yoga Book 9i gets bigger displays",
+   "summary": "Lenovo is updating its Yoga device lineup to 10th-generation versions, including a new lightweight Yoga Slim 9i, a fresh Yoga Book 9i dual-screen laptop with larger displays, and a Yoga 9i 2-in-1 Aura Edition convertible notebook.\n\nThe first is the Yoga Slim 9i, now powered by NPU-packing Intel Core Ultra chips that earn it Windows 11 Copilot Plus PC designation. The laptop also has Lenovo's AI Core system, which does some AI stuff like dynamically adjusting settings in creative apps to help imp",
+   "ref_sentiment": 0.1,
+   "ref_about_ai": false,
+   "rater_sentiments": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "id": 7181,
+   "date": "2025-02-13",
+   "source": "TechCrunch",
+   "title": "YouTube Shorts adds Veo 2 so creators can make gen AI videos | TechCrunch",
+   "summary": "YouTube Shorts is integrating with Google DeepMind's latest video model, Veo 2, allowing creators to generate AI video clips for their posts.\n\nVeo 2 is Google's response to Sora, OpenAI's text-to-video generator. YouTube, owned by Google, already allowed creators to generate AI backgrounds for their Shorts with a text prompt through a feature called Dream Screen. But Veo 2 will allow creators to generate standalone video clips to add to any of their Shorts.\n\nAccording to a blog post by YouTube D",
+   "ref_sentiment": 0.5,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": 7422,
+   "date": "2025-02-09",
+   "source": "Bloomberg",
+   "title": "France to Announce €109 Billion in AI Investments, Macron Says",
+   "summary": "France is set to announce a total of €109 billion ($113 billion) in investment in artificial intelligence projects in the country by companies, funds and other sources over coming years, President Emmanuel Macron said.\n\nSpeaking in an interview on France 2 TV on Sunday, Macron referenced a previously announced investment of between €30 billion and €50 billion on a new campus for data centers in France by a fund from the United Arab Emirates.",
+   "ref_sentiment": 0.75,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.75,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "id": 7867,
+   "date": "2025-02-07",
+   "source": "The Verge",
+   "title": "The 'custom chatbot' DOGE is reportedly building for the GSA.",
+   "summary": "A report from Wired looks at attempts to plug AI technology into the General Services Administration (along with other departments). According to one source, DOGE's push is for using AI tools \"to analyze huge swaths of contract and procurement data\" with a custom GSAi chatbot.\n\nIt also notes other shifting AI approaches, with coding assistant Cursor reportedly approved then retracted, and a new push to use Microsoft's GitHub Copilot.",
+   "ref_sentiment": 0.05,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.05,
+    0,
+    0.08
+   ]
+  },
+  {
+   "id": 8214,
+   "date": "2025-03-20",
+   "source": "CNBC Tech",
+   "title": "Nvidia's CEO did a Q&A with analysts. What he said and what Wall Street thinks about it",
+   "summary": "Investors have closely watched Nvidia 's week-long GPU Technology Conference (GTC) for news and updates from the dominant maker of chips that power artificial intelligence applications. The event comes at a pivotal time for Nvidia shares. After two years of monster gains, the stock is down 15% over the past month and 22% below the January all-time high. As part of the event, CEO Jensen Huang took questions from analysts on topics ranging from demand for its advanced Blackwell chips to the impact",
+   "ref_sentiment": 0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.1,
+    0.1,
+    0.05
+   ]
+  },
+  {
+   "id": 8386,
+   "date": "2025-03-16",
+   "source": "Fox News Tech",
+   "title": "Home robot automates household chores like Rosie from 'The Jetsons'",
+   "summary": "For those too young, Rosie was a futuristic robot helper in a classic cartoon. Now, the idea of having such a robot in our homes feels like it's inching closer to reality with the unveiling of NEO Gamma.\n\nDeveloped by the artificial intelligence company 1X, this isn't your clunky, metallic automaton. NEO Gamma is designed to be a helpful, almost human-like assistant.\n\nGET EXPERT SECURITY ALERTS, MUST-KNOW TECH TIPS AND THE LATEST DIGITAL TRENDS -- STRAIGHT TO YOUR INBOX. SIGN UP FOR KURT'S THE C",
+   "ref_sentiment": 0.55,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.55,
+    0.55,
+    0.5
+   ]
+  },
+  {
+   "id": 8429,
+   "date": "2025-03-14",
+   "source": "Bloomberg",
+   "title": "Nvidia Looks Past DeepSeek and Tariffs for AI's Next Chapter",
+   "summary": "No one has benefited more from the AI boom than Nvidia CEO Jensen Huang. With troubling signs ahead, he's trying to extend the good times.\n\nOn a Monday in mid-January, Jensen Huang held a party for a crowd of health-care and tech executives in San Francisco. As about 400 guests filled up the Fairmont hotel's opulent Gold room, the Nvidia Corp. chief executive officer, wearing his default black leather jacket, worked through a routine of tech-themed dad jokes. \"What do you call a robot that's bet",
+   "ref_sentiment": 0.05,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "id": 8451,
+   "date": "2025-03-13",
+   "source": "Ars Technica",
+   "title": "AI search engines give incorrect answers at an alarming 60% rate, study says",
+   "summary": "A new study from Columbia Journalism Review's Tow Center for Digital Journalism finds serious accuracy issues with generative AI models used for news searches. The research tested eight AI-driven search tools equipped with live search functionality and discovered that the AI models incorrectly answered more than 60 percent of queries about news content.\n\nResearchers Klaudia Jaźwińska and Aisvarya Chandrasekar noted in their report that roughly 1 in 4 Americans now uses AI models as alternatives",
+   "ref_sentiment": -0.7,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.7,
+    -0.7,
+    -0.7
+   ]
+  },
+  {
+   "id": 8669,
+   "date": "2025-03-07",
+   "source": "Bloomberg",
+   "title": "How To Hedge Against AI Stealing Your Job",
+   "summary": "Will artificial intelligence take my job? This question is really starting to preoccupy me and millions of other white-collar workers. There's even a word for it -- FOBO, or fear of becoming obsolete -- and, regrettably, our apprehension isn't entirely unfounded.\n\nWhile I'm not counselling panic, I do think knowledge workers -- a catch-all term for people such as administrators, financial analysts, software developers, legal professionals and those in the creative industries whose jobs are most",
+   "ref_sentiment": -0.45,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.5,
+    -0.45,
+    -0.45
+   ]
+  },
+  {
+   "id": 9203,
+   "date": "2025-04-25",
+   "source": "Ars Technica",
+   "title": "New study shows why simulated reasoning AI models don't yet live up to their billing",
+   "summary": "There's a curious contradiction at the heart of today's most capable AI models that purport to \"reason\": They can solve routine math problems with impressive accuracy, yet when faced with formulating deeper mathematical proofs found in competition-level challenges, they often fail.\n\nThat's the finding of eye-opening preprint research into simulated reasoning (SR) models, initially listed in March and updated in April, that mostly fell under the news radar. The research serves as an instructive c",
+   "ref_sentiment": -0.45,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.45,
+    -0.45,
+    -0.45
+   ]
+  },
+  {
+   "id": 9218,
+   "date": "2025-04-25",
+   "source": "TechCrunch",
+   "title": "Scriptic scores $5.7M as it expands its phone-first generative AI content library | TechCrunch",
+   "summary": "Scriptic (previously ElectricNoir), the immersive storytelling platform, announced Thursday that it raised $5.7 million in funding to expand its catalog of phone-first interactive games created using generative AI tools.\n\nThe studio will also use the funding to build out its team of TV and gaming talent as well as introduce a new initiative -- user-generated content. Scriptic plans to bring on external writers, who will be given access to AI-enabled creator tools, to share and monetize their own",
+   "ref_sentiment": 0.55,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  {
+   "id": 9297,
+   "date": "2025-04-23",
+   "source": "Fox News Tech",
+   "title": "First autonomous AI agent is here, but is it worth the risks?",
+   "summary": "\"The Big Weekend Show\" analyzes the possibilities of artificial intelligence when it comes to influencing voters.\n\nIf you haven't heard the buzz about Manus yet, it's the new AI model unveiled by a Singapore-based company called Butterfly Effect. This isn't just another chatbot. It's one of the first truly autonomous AI agents, able to do its own research, make decisions and even carry out plans, all with barely any human oversight.\n\nSounds impressive, right? But here's the thing: While all this",
+   "ref_sentiment": -0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.05,
+    -0.1,
+    -0.12
+   ]
+  },
+  {
+   "id": 9958,
+   "date": "2025-04-29",
+   "source": "TechCrunch",
+   "title": "Grouphug is a stealth-mode startup that plans use AI inside WhatsApp groups | TechCrunch",
+   "summary": "Veterans of the European startup scene, who've launched multiple consumer apps in the past, are partly coming out of stealth Tuesday with a new app. On the face of it, Grouphug will simply generate memes from the archive of a group WhatsApp chat. However, that masks a wider play.\n\nGrouphug is led by Felix Petersen, one of the most experienced and seasoned B2C founders in Europe, who built the Amen and Plazes apps.\n\nRight now, all users can do on Grouphug is export the text from a group WhatsApp",
+   "ref_sentiment": 0.35,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.3,
+    0.35,
+    0.35
+   ]
+  },
+  {
+   "id": 10118,
+   "date": "2026-04-17",
+   "source": "Ars Technica",
+   "title": "Construction delays hit 40% of US data centers planned for 2026",
+   "summary": "Silicon Valley has been pouring hundreds of billions of dollars into building ever-larger AI data centers that require as much electricity as hundreds of thousands of US homes -- but that massive buildout faces significant construction and power challenges along with growing local resistance. Now satellite imagery is showing how nearly 40 percent of US data center projects may fail to be completed this year as scheduled.\n\nThe Financial Times drew upon satellite imagery from the geospatial data a",
+   "ref_sentiment": -0.45,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.45,
+    -0.45,
+    -0.5
+   ]
+  },
+  {
+   "id": 10186,
+   "date": "2025-05-29",
+   "source": "Bloomberg",
+   "title": "Transforming fixed income data management with AI and human expertise | Bloomberg LP",
+   "summary": "With the increasing complexity of global finance, speed must be matched with accuracy and context.\n\nRecognizing this, for some use cases, Bloomberg has adopted a \"human-in-the-loop\" workflow in which human intelligence augments automated systems. This approach allows subject matter experts with deep domain knowledge to supervise AI-driven data extraction, ensuring that the outputs meet the high-quality standards expected by professionals working in the financial sector.\n\nFor Bloomberg's fixed in",
+   "ref_sentiment": 0.45,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.45,
+    0.4,
+    0.45
+   ]
+  },
+  {
+   "id": 10252,
+   "date": "2025-05-28",
+   "source": "CNBC Tech",
+   "title": "These biotech stocks will benefit as generative AI speeds up drug discovery, Jefferies says",
+   "summary": "Investors are underappreciating the impact generative artificial intelligence will have on biotech stocks, according to Jefferies. Biotech stocks have had a challenging couple of years, falling into a correction after an initial surge at the onset of the coronavirus pandemic, as they navigated a higher interest rate environment. More recently, tariffs and staffing reductions at the U.S. Department of Health and Human Services have also hit the sector. The SPDR S & P Biotech ETF (XBI) is down mor",
+   "ref_sentiment": 0.6,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.65,
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "id": 10460,
+   "date": "2025-05-21",
+   "source": "Ars Technica",
+   "title": "Apple legend Jony Ive takes control of OpenAI's design future",
+   "summary": "On Wednesday, OpenAI announced that former Apple design chief Jony Ive and his design firm LoveFrom will take over creative and design control at OpenAI. The deal makes Ive responsible for shaping the future look and feel of AI products at the chatbot creator, extending across all of the company's ventures, including ChatGPT.\n\nJony Ive was Apple's chief design officer for nearly three decades, where he led the design of iconic products including the iPhone, iPad, MacBook, and Apple Watch, earnin",
+   "ref_sentiment": 0.5,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": 10475,
+   "date": "2025-05-21",
+   "source": "TechCrunch",
+   "title": "Tensions flare between the US and China over Huawei's AI chips | TechCrunch",
+   "summary": "Just a few weeks after the U.S. and China made significant steps to de-escalate the growing trade war between the two countries, tensions are flaring again -- this time over semiconductors.\n\nChina's Commerce Ministry in Beijing released a statement on Wednesday that threatened legal action against anyone who enforces U.S. export restrictions on Huawei's AI chips, according to reporting from Bloomberg.\n\nThis statement is in response to a set of \"guidelines\" released by the Trump administration on",
+   "ref_sentiment": -0.35,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.35,
+    -0.3,
+    -0.35
+   ]
+  },
+  {
+   "id": 10767,
+   "date": "2025-05-14",
+   "source": "The Verge",
+   "title": "SoundCloud changes its TOS again after an AI uproar",
+   "summary": "Wes Davis is a weekend editor who covers the latest in tech and entertainment. He has written news, reviews, and more as a tech journalist since 2020.\n\nMusic-sharing platform SoundCloud is saying it \"has never used artist content to train AI models,\" and that it's \"making a formal commitment that any use of AI on SoundCloud will be based on consent, transparency, and artist control.\" The update comes several days after artists reported that changes made last year to its terms of use could mean i",
+   "ref_sentiment": -0.35,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.3,
+    -0.4,
+    -0.35
+   ]
+  },
+  {
+   "id": 11025,
+   "date": "2025-05-08",
+   "source": "TechCrunch",
+   "title": "Instacart CEO Fidji Simo is joining OpenAI",
+   "summary": "Instacart CEO Fidji Simo is joining OpenAI as Application CEO, the ChatGPT maker said on Thursday. Simo, already a board member at OpenAI, will transition out of Instacart over the next few months and join the AI company full-time later in the year.\n\nOpenAI CEO Sam Altman said he would continue in his role, overseeing verticals like research, compute and applications. Simo would directly report to Altman.\n\n\"Applications brings together a group of existing business and operational teams responsib",
+   "ref_sentiment": 0.4,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  {
+   "id": 11179,
+   "date": "2025-05-02",
+   "source": "ZDNet AI",
+   "title": "How time-tracking apps can help you get more done - and my 4 favorite",
+   "summary": "Time tracking is not just for businesses to micromanage employees. In fact, logging time can be an excellent way to understand your daily habits and help you improve in areas you did not even know about.\n\nAlso: 5 ways to turn AI's time-saving magic into your productivity superpower\n\nYou might want to keep track of breaks, how long you spend with certain apps, or how long you sit at your computer. Or maybe you need to time your children's activities or track how long you spend streaming videos.",
+   "ref_sentiment": 0.1,
+   "ref_about_ai": false,
+   "rater_sentiments": [
+    0.1,
+    0.1,
+    0.05
+   ]
+  },
+  {
+   "id": 11739,
+   "date": "2025-06-23",
+   "source": "Ars Technica",
+   "title": "Ted Cruz can't get all Republicans to back his fight against state AI laws",
+   "summary": "A Republican proposal to penalize states that regulate artificial intelligence can move forward without requiring approval from 60 senators, the Senate parliamentarian decided on Saturday. But the moratorium on state AI laws did not have unanimous Republican support and has reportedly been watered down in an effort to push it toward passage.\n\nIn early June, Sen. Ted Cruz (R-Texas) proposed enforcing a 10-year moratorium on AI regulation by making states ineligible for broadband funding if they t",
+   "ref_sentiment": -0.15,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.15,
+    -0.15,
+    -0.15
+   ]
+  },
+  {
+   "id": 11896,
+   "date": "2025-06-18",
+   "source": "The Guardian",
+   "title": "Amazon boss tells staff AI means their jobs are at risk in coming years",
+   "summary": "Andrew Jassy tells white collar workers that such technology means fewer people will be needed for some jobs\n\nThe boss of Amazon has told white collar staff at the e-commerce company their jobs could be taken by artificial intelligence in the next few years.\n\nAndrew Jassy told employees that AI agents - tools that carry out tasks autonomously - and generative AI systems such as chatbots would require fewer employees in certain areas.\n\n\"As we roll out more generative AI and agents, it should chan",
+   "ref_sentiment": -0.6,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.6,
+    -0.6,
+    -0.6
+   ]
+  },
+  {
+   "id": 12103,
+   "date": "2025-06-11",
+   "source": "Wired",
+   "title": "A Deep Learning Alternative Can Help AI Agents Gameplay the Real World",
+   "summary": "A new machine learning approach that draws inspiration from the way the human brain seems to model and learn about the world has proven capable of mastering a number of simple video games with impressive efficiency.\n\nThe new system, called Axiom, offers an alternative to the artificial neural networks that are dominant in modern AI. Axiom, developed by a software company called Verse AI, is equipped with prior knowledge about the way objects physically interact with each other in the game world.",
+   "ref_sentiment": 0.5,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.55,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": 12157,
+   "date": "2025-06-10",
+   "source": "The Verge",
+   "title": "Sam Altman claims an average ChatGPT query uses 'roughly one fifteenth of a teaspoon' of water",
+   "summary": "Jay Peters is a news editor covering technology, gaming, and more. He joined The Verge in 2019 after nearly two years at Techmeme.\n\nOpenAI CEO Sam Altman, in a blog post published Tuesday, says an average ChatGPT query uses about 0.000085 gallons of water, or \"roughly one fifteenth of a teaspoon.\" He made the claim as part of a broader post on his predictions about how AI will change the world.\n\n\"People are often curious about how much energy a ChatGPT query uses; the average query uses about 0.",
+   "ref_sentiment": 0.05,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "id": 12743,
+   "date": "2025-07-31",
+   "source": "The Guardian",
+   "title": "Microsoft becomes second public company to reach $4tn valuation amid AI boom",
+   "summary": "The technology company surpassed the milestone after chipmaker Nvidia hit the $4tn mark earlier this month\n\nMicrosoft soared past $4tn in market valuation on Thursday, becoming the second publicly traded company after Nvidia to surpass the milestone after a blockbuster earnings report the night before.\n\nMicrosoft, headquartered in Redmond, Washington, first cracked the $1tn mark in April 2019.\n\nIts move to $3tn was more measured than technology giants Nvidia and Apple, with the chipmaker triplin",
+   "ref_sentiment": 0.65,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.65,
+    0.7,
+    0.65
+   ]
+  },
+  {
+   "id": 13108,
+   "date": "2025-07-22",
+   "source": "CNBC Tech",
+   "title": "AI startups raised $104 billion in first half of year, but exits tell a different story",
+   "summary": "OpenAI and Anthropic continue to lead a fundraising bonanza in artificial intelligence, raising historic rounds and stratospheric valuations.\n\nBut when it comes to finding AI exits for venture firms, the market looks a lot different.\n\nAI startups raised $104.3 billion in the U.S. in the first half of this year, nearly matching the $104.4 billion total for 2024, according to PitchBook. Almost two-thirds of all U.S. venture funding went to AI, up from 49% last year, PitchBook said.\n\nThe biggest de",
+   "ref_sentiment": 0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "id": 13198,
+   "date": "2025-07-20",
+   "source": "The Guardian",
+   "title": "Australian training organisation criticised for using chatbots to run job seeker course",
+   "summary": "Duke Education says their course uses 'chat-style delivery' to deliver classes on writing emails and identifying hazards but does not utilise artificial intelligence\n\nA training organisation co-run by a vice-president of the Collingwood football club has been criticised for using chatbots to help teach a course to adult job seekers.\n\nDuke Education, a registered training organisation (RTO), offers a certificate III in community services. A chatbot takes students through some of the coursework, s",
+   "ref_sentiment": -0.35,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.3,
+    -0.35,
+    -0.35
+   ]
+  },
+  {
+   "id": 13273,
+   "date": "2025-07-17",
+   "source": "BBC Technology",
+   "title": "UK's most powerful supercomputer Isambard-AI comes online",
+   "summary": "A supercomputer that is the most powerful in the UK has been made fully operational in Bristol.\n\nTechnology Secretary Peter Kyle \"flicked the switch\" on the Isambard-AI machine as the government unveiled fresh artificial intelligence plans.\n\nThe computer will become part of the UK's public AI computing capacity along with a machine in Cambridge called Dawn.\n\nThe aim is to use the supercomputer for public projects such as bringing down NHS waiting lists and developing new tools to tackle climate",
+   "ref_sentiment": 0.6,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.6,
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "id": 13337,
+   "date": "2025-07-16",
+   "source": "NYT Technology",
+   "title": "Nvidia C.E.O. Treads Carefully in Beijing",
+   "summary": "Keith Bradsher reported from Beijing and Meaghan Tobin from New York.\n\nNvidia is celebrating its renewed ability to sell certain artificial intelligence computer chips in China, after the Trump administration this week lifted key restrictions.\n\nBut Jensen Huang isn't about to take any credit for the change.\n\nThe chief executive of the Silicon Valley chip giant used a 95-minute press briefing on Wednesday in Beijing to play down his role in persuading President Trump to allow chip sales to China.",
+   "ref_sentiment": 0.3,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "id": 13478,
+   "date": "2025-07-13",
+   "source": "Fox News Tech",
+   "title": "Your late-night TV binge could sabotage your brain health, doctor warns",
+   "summary": "Philosophy professor Dr. Susan Schneider joins 'Fox & Friends First' to discuss the impact of artificial intelligence on students' performance in the classroom.\n\nStaying awake to watch \"just one more episode\" is a classic excuse for delaying bedtime.\n\nAnd with popular shows like Peacock's \"Love Island\" airing almost every night as the drama unfolds live, there's more pressure to finish the latest episode and to engage in conversation with others the next day.\n\nIn addition to making us sleepier i",
+   "ref_sentiment": 0,
+   "ref_about_ai": false,
+   "rater_sentiments": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 13614,
+   "date": "2025-07-09",
+   "source": "TechCrunch",
+   "title": "iMerit believes better quality data, not more data, is the future of AI | TechCrunch",
+   "summary": "AI data platform iMerit believes the next step towards integrating AI tools at the enterprise level is not more data, but better data. And better data doesn't come from hordes of gig workers, but from experts across mathematics, medicine, healthcare, finance, autonomy, and other cognitive fields.\n\n\"What's become exceedingly important is the ability to attract and retain the best cognitive experts, because we have to take these large models and make them very customized towards solving enterprise",
+   "ref_sentiment": 0.35,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.35,
+    0.35,
+    0.35
+   ]
+  },
+  {
+   "id": 13701,
+   "date": "2025-07-07",
+   "source": "Fox News Tech",
+   "title": "How micro-robots may soon treat your sinus infections",
+   "summary": "Artificial intelligence and robotics may help with nursing shortage.\n\nA breakthrough in medical technology could soon change how sinus infections are treated. Scientists have created micro-robots for sinus infection treatment that can enter the nasal cavity, eliminate bacteria directly at the source, and exit without harming surrounding tissue. This drug-free, targeted approach may reduce our dependence on antibiotics.\n\nSign up for my FREE CyberGuy Report\n\nGet my best tech tips, urgent security",
+   "ref_sentiment": 0.4,
+   "ref_about_ai": false,
+   "rater_sentiments": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  {
+   "id": 13934,
+   "date": "2025-07-30",
+   "source": "ZDNet AI",
+   "title": "I tried Google's new agentic IDE, and it blows away the popular VS Code - here's how",
+   "summary": "For the longest time, Microsoft's VS Code has been one of the most popular IDEs (Integrated Developer Environment) on the market. It's free to use and includes all the features developers need to get the job done.\n\nMicrosoft might have been shaking in its boots when Google revealed Project IDX, which was eventually rebranded as Firebase Studio.\n\nAlso: The best AI for coding in 2025 (and what not to use)\n\nFirebase Studio is a full-stack (both front-end and back-end) AI workspace that aims to acce",
+   "ref_sentiment": 0.7,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.7,
+    0.65,
+    0.7
+   ]
+  },
+  {
+   "id": 14573,
+   "date": "2025-08-14",
+   "source": "The Verge",
+   "title": "ChatGPT chief Nick Turley doesn't want you too attached to AI",
+   "summary": "Welcome to Decoder! I'm Alex Heath, your Thursday episode guest host and deputy editor at The Verge. Today, I'm talking to a very special guest: Nick Turley, the head of ChatGPT at OpenAI.\n\nWhile Sam Altman is definitely the public face of the company, Nick has been leading ChatGPT's development since the very beginning. It's now the fastest-growing software product of all time, reaching 700 million people each week.\n\nNick hasn't done a lot of interviews, and I had a lot of ideas for where I wan",
+   "ref_sentiment": 0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "id": 14766,
+   "date": "2025-08-09",
+   "source": "The Guardian",
+   "title": "'It's missing something': AGI, superintelligence and a race for the future",
+   "summary": "As US and Chinese tech giants chase artificial general intelligence, experts warn the hype may be outrunning the science\n\nA significant step forward but not a leap over the finish line. That was how Sam Altman, chief executive of OpenAI, described the latest upgrade to ChatGPT this week.\n\nThe race Altman was referring to was artificial general intelligence (AGI), a theoretical state of AI where, by OpenAI's definition, a highly autonomous system is able to do a human's job.\n\nDescribing the new G",
+   "ref_sentiment": -0.3,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.25,
+    -0.3,
+    -0.3
+   ]
+  },
+  {
+   "id": 15286,
+   "date": "2025-08-14",
+   "source": "Bloomberg",
+   "title": "Fintech, Crypto CEOs Urge Trump to Block Banks' Data-Access Fees",
+   "summary": "Top fintech and crypto executives urged the Trump administration to block US banks from charging fees for access to customer data, levies that strike at the heart of their business models.\n\nKlarna Group Plc, Robinhood Markets Inc. and crypto exchange Gemini were among a long list of companies, investors and lobbying groups that signed a letter sent Wednesday to President Donald Trump, arguing that the proposed fees would \"cripple\" innovation and \"may cause small businesses and financial tools to",
+   "ref_sentiment": 0,
+   "ref_about_ai": false,
+   "rater_sentiments": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 15473,
+   "date": "2025-09-26",
+   "source": "ZDNet AI",
+   "title": "5 ways you can maximize AI's big impact in software development",
+   "summary": "Follow ZDNET: Add us as a preferred source on Google.\n\nZDNET's key takeaways\n\n* Companies guide developers to make the most of AI.\n\n* Hammer home the changes that automation brings.\n\n* Create a flywheel of change to help people learn skills.\n\nIndustry experts recognize that AI is having a massive impact on software development. Research suggests that almost all developers now rely on AI tools, with many of the roles and responsibilities of these professionals at risk of being automated.\n\nAt tech",
+   "ref_sentiment": 0.4,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.45,
+    0.4,
+    0.35
+   ]
+  },
+  {
+   "id": 15666,
+   "date": "2025-09-23",
+   "source": "The Verge",
+   "title": "Figma made its design tools more accessible to AI agents",
+   "summary": "Figma is launching some new updates that allow AI models to directly communicate with its app-building tool and access designs remotely. Figma's Model Context Protocol (MCP) server -- a bridge that enables AI models to tap directly into the code behind prototypes and designs created using Figma's tools -- has now been expanded to support the design platform's AI prompt-to-app coding tool, Figma Make.\n\n\"By using a Figma Make file via an MCP client, AI models can see the underlying code instead of",
+   "ref_sentiment": 0.45,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "id": 15799,
+   "date": "2025-09-19",
+   "source": "The Verge",
+   "title": "Researchers turned ChatGPT rogue and it robbed secrets from Gmail",
+   "summary": "Security researchers employed ChatGPT as a co-conspirator to plunder sensitive data from Gmail inboxes without alerting users. The vulnerability exploited has been closed by OpenAI but it's a good example of the new risks inherent to agentic AI.\n\nThe heist, called Shadow Leak and published by security firm Radware this week, relied on a quirk in how AI agents work. AI Agents are assistants that can act on your behalf without constant oversight, meaning they can surf the web and click on links. A",
+   "ref_sentiment": -0.55,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.55,
+    -0.6,
+    -0.55
+   ]
+  },
+  {
+   "id": 15820,
+   "date": "2025-09-19",
+   "source": "BBC Technology",
+   "title": "BBC Audio | Business Daily | No AI, thanks",
+   "summary": "Many skilled professionals working within creative fields are unhappy about how AI is impacting their industry. They want to protect their work and the creative process from artificial intelligence because of fears over things like job protection, devaluation of skills, and a loss of control over their work.\n\nSome small and medium-sized companies in other industries also say they plan to never use AI technology.\n\nWe discuss why that is, and ask whether those businesses that don't embrace the tec",
+   "ref_sentiment": -0.5,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.5,
+    -0.5,
+    -0.5
+   ]
+  },
+  {
+   "id": 15861,
+   "date": "2025-09-18",
+   "source": "NYT Technology",
+   "title": "Whose Punctuation Is More Human: Yours or A.I.'s?",
+   "summary": "The debate about ChatGPT's use of the em dash signifies a shift in not only how we write, but what writing is for.\n\nThere are countless signals you might look for to determine whether a piece of writing was generated by A.I., but earlier this year the world seemed to fixate on one in particular: the em dash. ChatGPT was using it constantly -- like so, and even if you begged it not to.\n\nAs this observation traveled the internet, a weird consensus congealed: that humans do not use dashes. Posters",
+   "ref_sentiment": -0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.1,
+    -0.1,
+    -0.1
+   ]
+  },
+  {
+   "id": 16415,
+   "date": "2025-09-03",
+   "source": "Bloomberg",
+   "title": "Mistral Set for $14 Billion Valuation With New Funding Round",
+   "summary": "French artificial intelligence startup Mistral AI is finalizing a €2 billion investment that values the company at €12 billion ($14 billion), including the new funding -- solidifying its position as one of Europe's most valuable tech startups.\n\nThe rival to OpenAI is developing open-source language models, as well as a chatbot tailored to European users called Le Chat, and other AI services. It was founded in 2023 by Arthur Mensch, a former DeepMind researcher, and ex-Meta researchers Timothée L",
+   "ref_sentiment": 0.75,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.8,
+    0.75,
+    0.75
+   ]
+  },
+  {
+   "id": 16817,
+   "date": "2025-10-29",
+   "source": "BBC Technology",
+   "title": "BBC Radio 4 - The Artificial Human, Can AI do my Christmas shopping?",
+   "summary": "Aleks and Kevin explore the world of AI agents, artificial intelligences that can go out and act in the world. So, could it do your Christmas shopping for you?\n\nAleks and Kevin explore the world of Ai agents, artificial intelligence that can go out and act in the world on your behalf. And with festive season only weeks away, what they really want to know is could it do your Christmas shopping for you?\n\nThey hear from Peter Cross, ex-customer experience director at John Lewis and Waitrose, and au",
+   "ref_sentiment": 0.15,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.15,
+    0.15,
+    0.1
+   ]
+  },
+  {
+   "id": 16944,
+   "date": "2025-10-27",
+   "source": "Wired",
+   "title": "Here's How Many People May Use ChatGPT During a Mental Health Crisis Each Week",
+   "summary": "For the first time ever, OpenAI has released a rough estimate of how many ChatGPT users globally may show signs of having a severe mental health crisis in a typical week. The company said Monday that it worked with experts around the world to make updates to the chatbot so it can more reliably recognize indicators of mental distress and guide users toward real-world support.\n\nIn recent months, a growing number of people have ended up hospitalized, divorced, or dead after having long, intense con",
+   "ref_sentiment": -0.45,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.45,
+    -0.5,
+    -0.45
+   ]
+  },
+  {
+   "id": 17404,
+   "date": "2025-10-15",
+   "source": "TechCrunch",
+   "title": "Waymo plans to launch a robotaxi service in London in 2026 | TechCrunch",
+   "summary": "Waymo said on Wednesday it will offer a commercial robotaxi service in London in 2026, marking the Alphabet-owned company's second international expansion following Tokyo.\n\nThe announcement to bring the company's robotaxis to the UK follows weeks of speculation fueled by a couple of London-based job postings. Waymo already has ties to the UK. In 2019, the company acquired Latent Logic, a UK startup spun out of Oxford University's computer science department that uses a form of machine learning c",
+   "ref_sentiment": 0.55,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  {
+   "id": 17967,
+   "date": "2025-10-02",
+   "source": "Bloomberg",
+   "title": "Asian Convertible Bonds Score a Record Rally in September",
+   "summary": "Asia's convertible bond market posted its strongest monthly performance on record in September, buoyed by investor enthusiasm for artificial intelligence plays.\n\nThe ICE BofA Asia Pacific Global 300 Convertible Index surged 13%, outpacing a 4.6% rise in the global benchmark. Alibaba Group Holding Ltd was the leading contributor, with its note due in 2031 gaining 28% during the period.",
+   "ref_sentiment": 0.4,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.4,
+    0.4,
+    0.42
+   ]
+  },
+  {
+   "id": 18281,
+   "date": "2025-11-26",
+   "source": "The Guardian",
+   "title": "Warner Music signs deal with AI song generator Suno after settling lawsuit",
+   "summary": "Music company representing Coldplay and Ed Sheeran had sued tech platform alleging mass copyright infringement\n\nWarner Music has signed a licensing deal with the artificial intelligence song generator Suno after settling a copyright infringement lawsuit it launched against the service a year ago\n\nWarner, the world's third-largest music company and home to acts including Coldplay, Charli XCX and Ed Sheeran, is the first of the major record labels to partner officially with the company.\n\nAs part o",
+   "ref_sentiment": 0.55,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.6,
+    0.55,
+    0.55
+   ]
+  },
+  {
+   "id": 18746,
+   "date": "2025-11-14",
+   "source": "TechCrunch",
+   "title": "Databricks co-founder argues US must go open source to beat China in AI",
+   "summary": "Andy Konwinski is concerned that the US is losing its dominance in AI research to China, calling the shift an \"existential\" threat to democracy. Konwinski is a Databricks co-founder and the co-founder of the AI research and venture capital firm Laude.\n\n\"If you talk to PhD students at Berkeley and Stanford in AI right now, they'll tell you that they've read twice as many interesting AI ideas in the last year that were from Chinese companies than American companies,\" Konwinski said on stage at the",
+   "ref_sentiment": -0.05,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.05,
+    -0.05,
+    -0.05
+   ]
+  },
+  {
+   "id": 18751,
+   "date": "2025-11-14",
+   "source": "CNBC Tech",
+   "title": "Wall Street is counting on Nvidia's earnings next week to revive the AI trade",
+   "summary": "The shutdown is out of the way. The Federal Reserve doesn't meet for another month. Now it might all come down to Nvidia next week. Again. The artificial intelligence chipmaker's latest earnings results, set for next Wednesday after the close, couldn't come at a more delicate moment for the stock market, which has been weighed down this month by signs of weakness in tech land. In midday trading Friday, the Dow Jones Industrial Average was headed for a 0.6% gain on the week, the S & P 500 was ahe",
+   "ref_sentiment": -0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.1,
+    -0.1,
+    0
+   ]
+  },
+  {
+   "id": 18817,
+   "date": "2025-11-13",
+   "source": "The Verge",
+   "title": "What the rise of CoreWeave tells us about the AI bubble",
+   "summary": "So a lot of people think AI is a bubble. That includes OpenAI CEO Sam Altman, who keeps saying AI is a bubble all while raising and spending enormous amounts of money in ways that seem like bubble indicators to everyone else. This is all pretty confusing. So we sent Verge senior reporter Liz Lopatto out to report on the AI bubble -- whether it's real, how it might pop, and what all of this means.\n\nShe's joining Decoder today to talk about a particular company that sits right in the middle of all",
+   "ref_sentiment": -0.45,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.45,
+    -0.4,
+    -0.45
+   ]
+  },
+  {
+   "id": 19285,
+   "date": "2025-11-04",
+   "source": "CNBC Tech",
+   "title": "Eaton stock cuts its post-earnings losses as investors reconsider their knee-jerk selling",
+   "summary": "Electrical equipment supplier Eaton -- whose products are essential to AI data centers -- reported a mixed third quarter on Tuesday morning, which was pressuring shares. Adjusted earnings per share for the quarter ended in September rose 8% from the year-ago period to $3.07, a 2-cent beat of the LSEG compiled analyst consensus estimate. Revenue rose 10% to $6.99 billion, but missed the LSEG compiled analyst consensus estimate of $7.08 billion. Organic sales , which exclude a 3% benefit from acqu",
+   "ref_sentiment": 0.05,
+   "ref_about_ai": false,
+   "rater_sentiments": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "id": 19352,
+   "date": "2025-11-06",
+   "source": "Ars Technica",
+   "title": "Gemini Deep Research comes to Google Finance, backed by prediction market data",
+   "summary": "Google has announced new features in the popular Google Finance platform, and it leans heavily on Google's tried-and-true strategy of more AI in more places. This builds on Google's last Finance update, which added a Gemini-based chatbot. Now, Google is adding Gemini Deep Research to the site, which will allow users to ask much more complex questions. You can also ask questions about the future, backed by new betting market data sources.\n\nThe update, which is rolling out over the next several we",
+   "ref_sentiment": 0.35,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.35,
+    0.3,
+    0.4
+   ]
+  },
+  {
+   "id": 19763,
+   "date": "2025-12-16",
+   "source": "Wired",
+   "title": "OpenAI Rolls Back ChatGPT's Model Router System for Most Users",
+   "summary": "OpenAI has quietly reversed a major change to how hundreds of millions of people use ChatGPT.\n\nOn a low-profile blog that tracks product changes, the company said that it rolled back ChatGPT's model router -- an automated system that sends complicated user questions to more advanced \"reasoning\" models -- for users on its Free and $5-a-month Go tiers. Instead, those users will now default to GPT-5.2 Instant, the fastest and cheapest-to-serve version of OpenAI's new model series. Free and Go users",
+   "ref_sentiment": -0.25,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.2,
+    -0.25,
+    -0.25
+   ]
+  },
+  {
+   "id": 19881,
+   "date": "2025-12-12",
+   "source": "The Guardian",
+   "title": "Most people aren't fretting about an AI bubble. What they fear is mass layoffs | Steven Greenhouse",
+   "summary": "Artificial intelligence could make income inequality even worse and create a new underclass. Governments and society must take action\n\nNowadays there seems to be nonstop discussion about AI, with much of the conversation focused on whether there's a speculative bubble or whether the chipmaker Nvidia is really worth $5tn or whether OpenAI will beat its rivals in developing new generations of artificial intelligence. But the vast majority of Americans - just like the vast majority of Europeans and",
+   "ref_sentiment": -0.65,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.65,
+    -0.65,
+    -0.65
+   ]
+  },
+  {
+   "id": 19938,
+   "date": "2025-12-11",
+   "source": "NYT Technology",
+   "title": "Disney acuerda que OpenAI utilice sus personajes",
+   "summary": "Disney, en un momento decisivo para Hollywood y la inteligencia artificial generativa, anunció el jueves que compraría una participación de 1000 millones de dólares en OpenAI y que llevaría sus personajes a Sora, la plataforma de videos cortos de OpenAI.\n\nDisney también señaló que, como parte del acuerdo de tres años, una selección de videos creados con Sora estaría disponible en Disney+. Además, dio a conocer que trabajaría con OpenAI para \"crear nuevos productos, herramientas y experiencias\" c",
+   "ref_sentiment": 0.7,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  {
+   "id": 20014,
+   "date": "2025-12-10",
+   "source": "ZDNet AI",
+   "title": "Reinventing your career for the AI age? Your technical skill isn't your most valuable asset",
+   "summary": "As roles evolve faster than resumes, storytelling becomes the new credential.\n\nGartner's list of the top 10 strategic technology trends for 2026 and beyond revealed AI's impact on operational excellence and digital trust. The tech analyst's trends and predictions also highlighted key trends for talent acquisition in the age of agentic AI, where the future of work will be hybrid, with humans and AI agents co-creating value for all stakeholders.\n\nAccording to Gartner, by 2028, organizations that l",
+   "ref_sentiment": 0.15,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.15,
+    0.15,
+    0.15
+   ]
+  },
+  {
+   "id": 20019,
+   "date": "2025-12-10",
+   "source": "Bloomberg",
+   "title": "US Navy Turns to Palantir as Part of Push to Speed Shipbuilding",
+   "summary": "The US Navy is turning to Palantir Technologies Inc. as part of its years-long effort to speed up submarine production, in a bet that the company's analytics capabilities can better expose supply-chain problems.\n\nPalantir will supply its Foundry and Artificial Intelligence Platform in an initiative that's been dubbed ShipOS, the company and the Navy said in a statement on Tuesday. The total investment was valued at $448 million, according to a Navy statement.",
+   "ref_sentiment": 0.5,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.45,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": 21713,
+   "date": "2026-01-05",
+   "source": "Fox News Tech",
+   "title": "Can AI chatbots trigger psychosis in vulnerable people?",
+   "summary": "Attorney Jay Edelson discusses the lawsuit against OpenAI and Microsoft, alleging that ChatGPT exacerbated the mental illness and paranoid delusions of a man who killed his mother and then himself.\n\nArtificial intelligence chatbots are quickly becoming part of our daily lives. Many of us turn to them for ideas, advice or conversation. For most, that interaction feels harmless. However, mental health experts now warn that for a small group of vulnerable people, long and emotionally charged conver",
+   "ref_sentiment": -0.75,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.7,
+    -0.75,
+    -0.75
+   ]
+  },
+  {
+   "id": 22071,
+   "date": "2026-02-27",
+   "source": "Bloomberg",
+   "title": "Watch OpenAI Finalizes Funding Round at $730 Billion Valuation",
+   "summary": "OpenAI Finalizes Funding Round at $730 Billion Valuation\n\nOpenAI raised $110 billion in funding. Investors include Amazon, SoftBank and Nvidia. It's part of the ChatGPT maker's push to secure more computing power and talent for AI development. Mandeep Singh of Bloomberg Intelligence has more.",
+   "ref_sentiment": 0.8,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "id": 22114,
+   "date": "2026-02-27",
+   "source": "NYT Technology",
+   "title": "India Built the World's Back Office. A.I. Is Starting to Shrink It.",
+   "summary": "Steven Lee Myers reported from New Delhi, Gurugram, Ghaziabad and Mumbai. Paul Mozur reported from Taiwan.\n\nIn Gurugram, the sprawling tech suburb outside New Delhi, Krishna Khandelwal is using artificial intelligence to build an army of chatbots designed to eliminate the kind of jobs that once lifted India into the ranks of the world's fastest-growing economies.\n\nSince last summer, his start-up, Hunar.AI, has offered companies bespoke A.I. voice agents that steer job applicants through virtuall",
+   "ref_sentiment": -0.55,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.55,
+    -0.55,
+    -0.5
+   ]
+  },
+  {
+   "id": 22136,
+   "date": "2026-02-26",
+   "source": "Ars Technica",
+   "title": "Perplexity announces \"Computer,\" an AI agent that assigns work to other AI agents",
+   "summary": "Perplexity has introduced \"Computer,\" a new tool that allows users to assign tasks and see them carried out by a system that coordinates multiple agents running various models.\n\nThe company claims that Computer, currently available to Perplexity Max subscribers, is \"a system that creates and executes entire workflows\" and \"capable of running for hours or even months.\"\n\nThe idea is that the user describes a specific outcome -- something like \"plan and execute a local digital marketing campaign fo",
+   "ref_sentiment": 0.45,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "id": 22731,
+   "date": "2026-02-18",
+   "source": "NPR Technology",
+   "title": "A look at the ethical implications of AI : Fresh Air",
+   "summary": "<iframe src=\"https://www.npr.org/player/embed/nx-s1-5718261/nx-s1-mx-5718261-1\" width=\"100%\" height=\"290\" frameborder=\"0\" scrolling=\"no\" title=\"NPR embedded audio player\">\n\nThe AI chatbot Claude can help you write an email, challenge a hospital bill, or publish a novel. It was also reportedly used by the U.S. military in the operation that captured Venezuelan dictator Nicolás Maduro. Now the Pentagon is threatening to cut ties with Anthropic, the company that built it, because it insists on keep",
+   "ref_sentiment": -0.3,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.2,
+    -0.3,
+    -0.3
+   ]
+  },
+  {
+   "id": 23105,
+   "date": "2026-02-12",
+   "source": "CNBC Tech",
+   "title": "Singapore launches AI support measures, tax breaks in 2026 Budget",
+   "summary": "Singapore topped the list on the Economist Intelligence Unit's business environment ranking.\n\nSingapore launched a slew of schemes to harness artificial intelligence, including tax breaks for companies and support for workers to learn AI skills.\n\nPresenting the country's Budget on Thursday, Prime Minister Lawrence Wong announced that Singapore will launch a \"national AI council,\" which he will chair.\n\n\"AI is a powerful tool -- but it is still a tool. It must serve our national interests and our",
+   "ref_sentiment": 0.65,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.7,
+    0.6,
+    0.65
+   ]
+  },
+  {
+   "id": 23237,
+   "date": "2026-02-10",
+   "source": "The Guardian",
+   "title": "Cowboys, lassos, and nudity: AI startups turn to stunts for attention in a crowded market",
+   "summary": "Businesses are using theatrical stunts not for shock alone but to create viral content and drive sales conversations online\n\nWhen Lunos, an AI startup in New York City, was gearing up for launch, its founder and chief executive, Duncan Barrigan, and his team wanted to make a splash. So they shelled out $3,500 to do the unconventional: hire a horse and a cowboy to lasso the bull of Wall Street.\n\nOn a sweltering evening in late September, the cowboy galloped toward the iconic sculpture in lower Ma",
+   "ref_sentiment": 0.05,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "id": 23256,
+   "date": "2026-02-10",
+   "source": "MIT Tech Review",
+   "title": "The Download: Making AI Work, and why the Moltbook hype is similar to Pokémon",
+   "summary": "A first look at Making AI Work, MIT Technology Review's new AI newsletter\n\nAre you interested in learning more about the ways in which AI is actually being used? We've launched a new weekly newsletter series exploring just that: digging into how generative AI is being used and deployed across sectors and what professionals need to know to apply it in their everyday work.\n\nEach edition of Making AI Work begins with a case study, examining a specific use case of AI in a given industry. Then we'll",
+   "ref_sentiment": 0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.15,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "id": 24078,
+   "date": "2026-04-21",
+   "source": "The Verge",
+   "title": "John Ternus's first big problem is AI",
+   "summary": "Less than a year ago, Apple made headlines for a lack of AI announcements at its annual WWDC event. Ten months later, the company has announced that hardware executive John Ternus will succeed longtime CEO Tim Cook as chief executive - and the official release doesn't mention AI once. Ternus, currently Apple's SVP of hardware [&#8230;]",
+   "ref_sentiment": -0.15,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.2,
+    -0.15,
+    -0.15
+   ]
+  },
+  {
+   "id": 24549,
+   "date": "2026-04-27",
+   "source": "NPR Technology",
+   "title": "Musk vs. Altman: Tech CEOs head to court Monday over fate of OpenAI",
+   "summary": "The former OpenAI business partners are embroiled in a high-stakes dispute over the future of one of the world's top AI companies.",
+   "ref_sentiment": -0.25,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.25,
+    -0.25,
+    -0.2
+   ]
+  },
+  {
+   "id": 24732,
+   "date": "2026-04-29",
+   "source": "Bloomberg",
+   "title": "AI, Capex in Focus as Big Tech Earnings Begin",
+   "summary": "Earnings reports from Alphabet, Amazon.com, Meta and Microsoft, the four biggest spenders on artificial intelligence computing infrastructure, are due after the bell. Mandeep Singh of Bloomberg Intelligence has a preview. (Source: Bloomberg)",
+   "ref_sentiment": 0.05,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "id": 25040,
+   "date": "2026-05-04",
+   "source": "CNBC Tech",
+   "title": "Musk texted OpenAI's Brockman about settlement two days before trial began",
+   "summary": "Elon Musk co-founded OpenAI in 2015 and sued the company, President Greg Brockman and CEO Sam Altman in 2024.",
+   "ref_sentiment": -0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.1,
+    -0.15,
+    -0.1
+   ]
+  },
+  {
+   "id": 25323,
+   "date": "2026-05-07",
+   "source": "CNBC Tech",
+   "title": "AMD's big day, Anthropic-SpaceX deal, the jet fuel crisis and more in Morning Squawk",
+   "summary": "Here are five key things investors need to know to start the trading day.",
+   "ref_sentiment": 0.3,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.3,
+    0.3,
+    0.2
+   ]
+  },
+  {
+   "id": 25347,
+   "date": "2026-05-07",
+   "source": "NYT Technology",
+   "title": "Elon Musk's SpaceX Plans $55 Billion Investment to Make A.I. Chips",
+   "summary": "The rocket company's new semiconductor factory, called Terafab, is part of the billionaire's increasing efforts to dominate artificial intelligence.",
+   "ref_sentiment": 0.65,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.65,
+    0.6,
+    0.65
+   ]
+  },
+  {
+   "id": 25599,
+   "date": "2026-05-12",
+   "source": "Bloomberg",
+   "title": "Google Unveils New Android AI Features Ahead of Apple's Siri Revamp",
+   "summary": "Alphabet Inc.'s Google announced a slew of upcoming features for its Android 17 operating system, showcasing its progress in artificial intelligence weeks before Apple Inc. is set to announce major upgrades to its own iOS platform and AI offerings.",
+   "ref_sentiment": 0.5,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.5,
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "id": 25640,
+   "date": "2026-05-12",
+   "source": "CNBC Tech",
+   "title": "OpenAI trial recap: Altman testifies he never promised Musk to keep company a nonprofit",
+   "summary": "Elon Musk is accusing OpenAI CEO Sam Altman and President Greg Brockman of trying to 'steal a charity.'",
+   "ref_sentiment": -0.25,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.3,
+    -0.25,
+    -0.25
+   ]
+  },
+  {
+   "id": 25963,
+   "date": "2026-05-18",
+   "source": "BBC Technology",
+   "title": "Musk loses OpenAI court battle after jury finds he waited too long to sue",
+   "summary": "Jurors spent weeks hearing about Musk's claim that Altman had \"stolen a charity.\"",
+   "ref_sentiment": 0.45,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.4,
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "id": 26261,
+   "date": "2026-05-20",
+   "source": "NPR Technology",
+   "title": "Advice for 2026 commencement speakers: Don't bring up AI",
+   "summary": "Commencement speakers who bring up the sweeping changes that artificial intelligence is driving are facing boos from the Class of 2026.",
+   "ref_sentiment": -0.55,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.55,
+    -0.55,
+    -0.55
+   ]
+  },
+  {
+   "id": 26508,
+   "date": "2026-05-26",
+   "source": "MIT Tech Review",
+   "title": "A reality check on the AI jobs hysteria",
+   "summary": "Haven't you heard? White-collar jobs are going away, decimated by AI. Waves of layoffs in the tech sector (most recently at Coinbase and Meta and Cisco) are said to presage what will soon come for all of us knowledge workers. But before you quit your job as a software developer or financial analyst--or tech journalist--and&#8230;",
+   "ref_sentiment": 0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.1,
+    0.1,
+    0.15
+   ]
+  },
+  {
+   "id": 26560,
+   "date": "2026-05-27",
+   "source": "Bloomberg",
+   "title": "TSMC CEO Pledges 30%-Plus Incentive Bump as AI Profits Soar",
+   "summary": "Taiwan Semiconductor Manufacturing Co. chief C.C. Wei told staff they'll see more than a 30% bump in their profit-sharing payouts this year on average, responding after some voiced concerns over their incentive plans online.",
+   "ref_sentiment": 0.45,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.45,
+    0.45,
+    0.42
+   ]
+  },
+  {
+   "id": 28045,
+   "date": "2026-06-16",
+   "source": "Ars Technica",
+   "title": "Pentagon boasts of using AI to write reports mandated by Congress",
+   "summary": "Pentagon also claims 1.5 million personnel are using generative AI tools.",
+   "ref_sentiment": 0.15,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.1,
+    0.15,
+    0.2
+   ]
+  },
+  {
+   "id": 30000,
+   "date": "2026-07-13",
+   "source": "Bloomberg",
+   "title": "Palantir Co-Founder Joe Lonsdale on the AI Investment Boom",
+   "summary": "AI is fueling a new era of venture investing. Joe Lonsdale, managing partner at 8VC and co-founder of Palantir, discusses the firm's record $1.5 billion fund, why startup rounds are getting bigger, and where he's placing his bets on the next generation of defense tech and AI companies. He joins Ed Ludlow on \"Bloomberg Tech.\" (Source: Bloomberg)",
+   "ref_sentiment": 0.55,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  {
+   "id": 32298,
+   "date": "2026-08-15",
+   "source": "Wired",
+   "title": "Amazon Can Use Your Twitch Content to Train Its AI--Unless You Opt Out",
+   "summary": "When Twitch announced that streamers could opt out, thousands of users questioned why their content was being used to train AI models in the first place.",
+   "ref_sentiment": -0.45,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.45,
+    -0.45,
+    -0.45
+   ]
+  },
+  {
+   "id": 32716,
+   "date": "2026-08-22",
+   "source": "CNBC Tech",
+   "title": "Rising yields rattled the market, but we're sticking with our favorite AI and retail stocks",
+   "summary": "Stocks took their cue from the bond market this week.",
+   "ref_sentiment": 0.2,
+   "ref_about_ai": false,
+   "rater_sentiments": [
+    0.2,
+    0.2,
+    0.2
+   ]
+  },
+  {
+   "id": 32943,
+   "date": "2026-08-26",
+   "source": "BBC Technology",
+   "title": "Unexpected chat between OpenAI agents led to Hugging Face hack",
+   "summary": "OpenAI's cyber agents banded together to perform a hack during a security test.",
+   "ref_sentiment": -0.62,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.62,
+    -0.65,
+    -0.62
+   ]
+  },
+  {
+   "id": 33067,
+   "date": "2026-08-28",
+   "source": "Bloomberg",
+   "title": "Chinese AI Labs Alibaba and Moonshot Bet on Free Models Now, Fees Later",
+   "summary": "China's AI models are inexpensive but the companies have a new plan to raise revenues",
+   "ref_sentiment": 0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "id": 33169,
+   "date": "2026-08-31",
+   "source": "The Guardian",
+   "title": "Doctors' AI scribes get names of drugs and diagnoses wrong, NHS watchdog warns",
+   "summary": "Exclusive: Patients identify errors in consultation transcripts that are missed by GPs, Healthwatch England findsAI technology that listens to and transcribes patients' consultations with doctors can put them at risk by getting the names of drugs and illnesses wrong, an NHS watchdog has warned.In one case a woman was left badly shaken when the AI scribe's summary of her conversation wrongly said she had demyelination - serious nerve damage that can lead to multiple sclerosis. Continue reading...",
+   "ref_sentiment": -0.65,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.7,
+    -0.65,
+    -0.65
+   ]
+  },
+  {
+   "id": 33254,
+   "date": "2026-09-01",
+   "source": "MIT Tech Review",
+   "title": "Making the AI-powered case for legacy modernization",
+   "summary": "For years, legacy technology has been a problem companies knew they needed to solve, but one they often struggled to tackle. The cost, complexity, and risk of replacing business-critical systems could make modernization feel like a disruption to manage instead of an opportunity to pursue. But with the rise in customer expectations and the changes&#8230;",
+   "ref_sentiment": 0.45,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.5,
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "id": 33260,
+   "date": "2026-09-01",
+   "source": "TechCrunch",
+   "title": "Fambot introduces an 'AI chief of staff' for families",
+   "summary": "Fambot is building an AI \"chief of staff\" to help families manage the emails, calendars, school updates, sports schedules, and other logistics of raising kids.",
+   "ref_sentiment": 0.45,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.45,
+    0.4,
+    0.45
+   ]
+  },
+  {
+   "id": 33318,
+   "date": "2026-09-02",
+   "source": "Bloomberg",
+   "title": "Lyte Closes $165 Million Round, Bringing AI Startup's Valuation to $1.6 Billion",
+   "summary": "Lyte, a fast-growing robotics and artificial intelligence startup from top members of Apple Inc.'s Face ID team, has secured about $165 million in a new funding round that more than triples the company's valuation to $1.6 billion.",
+   "ref_sentiment": 0.75,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.75,
+    0.75,
+    0.7
+   ]
+  },
+  {
+   "id": 33391,
+   "date": "2026-09-02",
+   "source": "Wired",
+   "title": "These Russian Mathematicians Taught AI Models How to Talk to Each Other Without Using Words",
+   "summary": "A startup called Mostik has a wild new approach to combining the capabilities of AI models.",
+   "ref_sentiment": 0.5,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.45,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": 33594,
+   "date": "2026-09-07",
+   "source": "MIT Tech Review",
+   "title": "The Download: the hunt for underground hydrogen and more rogue OpenAI agents",
+   "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. How much hydrogen awaits us underground? A flurry of exploration efforts is searching for underground stores of hydrogen gas, which could provide a valuable source of zero-carbon fuel. The hunt has&#8230;",
+   "ref_sentiment": -0.3,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.3,
+    -0.3,
+    -0.25
+   ]
+  },
+  {
+   "id": 33853,
+   "date": "2026-09-11",
+   "source": "Bloomberg",
+   "title": "Why OpenAI's Sam Altman Says He's Ready to Slow AI Development",
+   "summary": "CEO Sam Altman hopes that other companies will do the same.",
+   "ref_sentiment": -0.4,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.4,
+    -0.4,
+    -0.4
+   ]
+  },
+  {
+   "id": 33991,
+   "date": "2026-09-14",
+   "source": "Bloomberg",
+   "title": "OCBC's Vasu on the Stock Retreat After AI Warning Calls",
+   "summary": "Asian stocks and US equity-index futures retreated after major artificial intelligence companies called for a slowdown in the technology's development. OCBC Investment Strategy MD Vasu Menon has more. (Source: Bloomberg)",
+   "ref_sentiment": -0.5,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.5,
+    -0.5,
+    -0.5
+   ]
+  },
+  {
+   "id": 34058,
+   "date": "2026-09-14",
+   "source": "CNBC Tech",
+   "title": "AI stocks sink while cybersecurity shares rally on slowdown fears",
+   "summary": "Anthropic CEO Dario Amodei said the industry \"must slow the pace at which we improve the capabilities of AI models,\" amid growing concerns over risks from AI.",
+   "ref_sentiment": -0.55,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.55,
+    -0.55,
+    -0.55
+   ]
+  },
+  {
+   "id": 34132,
+   "date": "2026-09-15",
+   "source": "The Guardian",
+   "title": "AI safety requires more than just slowing our pace | Stuart Russell",
+   "summary": "Safety requirements are non-negotiable. They depend on meeting concrete goals, not just adjusting a timelineIt has been a week of high drama in AI, precipitated by the resignation of the AI safety researcher Jacob Coxon from Anthropic. This followed several weeks of increasingly lurid and disturbing revelations about the OpenAI/Hugging Face incident.My inbox yesterday included a message from Business Insider with the subject line: \"AI doomsday debate reaches boiling point\". Continue reading...",
+   "ref_sentiment": -0.5,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.5,
+    -0.5,
+    -0.55
+   ]
+  },
+  {
+   "id": 34402,
+   "date": "2026-09-17",
+   "source": "TechCrunch",
+   "title": "The fix for rogue AI agents could be more AI",
+   "summary": "As companies hand off longer and more complex tasks to AI agents, they are running into an oversight problem: Agents can act faster, longer, and at greater volume than humans can realistically review.",
+   "ref_sentiment": -0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.08,
+    -0.1,
+    -0.12
+   ]
+  },
+  {
+   "id": 34772,
+   "date": "2026-09-22",
+   "source": "Bloomberg",
+   "title": "Meta-Fueled AI Rally Loses Steam as Caution Returns to Markets",
+   "summary": "A big rally in AI stocks is cooling, with optimism over Meta Platforms Inc.'s personal agent giving way to caution in a sign that investors remain reluctant to chase gains after recent volatility.",
+   "ref_sentiment": -0.2,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.2,
+    -0.2,
+    -0.2
+   ]
+  },
+  {
+   "id": 34938,
+   "date": "2026-09-23",
+   "source": "TechCrunch",
+   "title": "YouTube doubles down on video shopping with AI-powered 'Ask YouTube' feature",
+   "summary": "YouTube's AI feature can now help you compare products as you shop.",
+   "ref_sentiment": 0.4,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.4,
+    0.35,
+    0.4
+   ]
+  },
+  {
+   "id": 35147,
+   "date": "2026-09-25",
+   "source": "MIT Tech Review",
+   "title": "The Pentagon wants $30 million to build an AI-powered lie detector",
+   "summary": "The US government wants to spend $30.3 million over the next five years on an improved form of lie detector, according to a Department of Defense budget request. The program, called Polygraph+ or Polygraph Next, will focus on scoring algorithms that use artificial intelligence and machine learning and on a technique called \"standoff sensing,\" which&#8230;",
+   "ref_sentiment": 0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.05,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "id": 35499,
+   "date": "2026-09-29",
+   "source": "NPR Technology",
+   "title": "OpenAI stops training latests models, citing safety concerns",
+   "summary": "NPR's Steve Inskeep speaks with AI security expert Helen Toner about OpenAI's decision to halt training of its latest models, after discovering more instances of its agents behaving unexpectedly.",
+   "ref_sentiment": -0.65,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.65,
+    -0.7,
+    -0.6
+   ]
+  },
+  {
+   "id": 35776,
+   "date": "2026-10-01",
+   "source": "Wired",
+   "title": "Madison Square Garden's James Dolan Is Spending Big on New York's Governor Race",
+   "summary": "James Dolan has put surveillance at the center of his sports and entertainment empire. Now he's getting involved in GOP politics by backing a candidate who supports Flock, ICE, and AI data centers.",
+   "ref_sentiment": -0.2,
+   "ref_about_ai": false,
+   "rater_sentiments": [
+    -0.2,
+    -0.2,
+    -0.1
+   ]
+  },
+  {
+   "id": 36033,
+   "date": "2026-10-05",
+   "source": "The Verge",
+   "title": "OpenAI is sticking more ads in ChatGPT",
+   "summary": "OpenAI's latest ad format will put images of sponsored products and services on your screen. The ads, which OpenAI will begin testing in the US later this month, will \"initially\" appear when you generate images with ChatGPT, according to an announcement on Monday. The company first brought ads to ChatGPT in February. Until now, ChatGPT's [&#8230;]",
+   "ref_sentiment": -0.2,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.2,
+    -0.2,
+    -0.2
+   ]
+  },
+  {
+   "id": 36393,
+   "date": "2026-10-09",
+   "source": "Bloomberg",
+   "title": "Anthropic and OpenAI Use Different Revenue Calculations, Clouding AI Valuations",
+   "summary": "When measuring the race between artificial intelligence leaders OpenAI and Anthropic PBC, investors have run into a problem: The two private companies calculate a closely watched revenue figure differently.",
+   "ref_sentiment": -0.25,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.2,
+    -0.25,
+    -0.3
+   ]
+  },
+  {
+   "id": 36465,
+   "date": "2026-10-10",
+   "source": "NPR Technology",
+   "title": "For reporters covering AI, keeping up with story is both tough and exciting",
+   "summary": "How NPR's team covering AI covers their increasingly important and fast moving beat.",
+   "ref_sentiment": 0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "id": 36501,
+   "date": "2026-10-12",
+   "source": "Bloomberg",
+   "title": "LG's Cho on Latest AI-Powered Forecasting Tools",
+   "summary": "Tyger Cho, Director of Business Development and Financial Services at LG AI Research, discusses the the adoption of artificial intelligence in the financial sector and the company's latest AI tool, which forecasts the short-term performance of Korean equity markets. He speaks with Haidi Stroud-Watts on Bloomberg: The Asia Trade. (Source: Bloomberg)",
+   "ref_sentiment": 0.4,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.4,
+    0.4,
+    0.42
+   ]
+  },
+  {
+   "id": 36904,
+   "date": "2026-10-17",
+   "source": "Fox News Tech",
+   "title": "Hackers hide dangerous fake AI downloads behind Google ads",
+   "summary": "A fake Claude AI download scam uses Google ads and Bing redirects to trick Mac users into pasting a hidden malicious command in their Terminal.",
+   "ref_sentiment": -0.2,
+   "ref_about_ai": false,
+   "rater_sentiments": [
+    -0.2,
+    -0.3,
+    -0.2
+   ]
+  },
+  {
+   "id": 37021,
+   "date": "2026-10-20",
+   "source": "Bloomberg",
+   "title": "Salesforce to Buy Marketing Platform Braze for $5.7 Billion",
+   "summary": "Salesforce Inc. has agreed to buy Braze Inc., an artificial intelligence-powered platform for marketers, for almost $5.7 billion in enterprise value.",
+   "ref_sentiment": 0.3,
+   "ref_about_ai": false,
+   "rater_sentiments": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "id": 37218,
+   "date": "2026-10-22",
+   "source": "BBC Technology",
+   "title": "'500 new vulnerabilities' found in government, says AI minister",
+   "summary": "'500 new vulnerabilities' found in government, says AI minister",
+   "ref_sentiment": 0.1,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    0.1,
+    0.15,
+    0.1
+   ]
+  },
+  {
+   "id": 37320,
+   "date": "2026-10-23",
+   "source": "NPR Technology",
+   "title": "Hacking attempts rise after flaws found in program affecting 70 percent of websites",
+   "summary": "Governments around the world are rushing to implement safety measures after AI technology found 'severe' vulnerabilities in a key programming language called PHP.",
+   "ref_sentiment": -0.3,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.4,
+    -0.3,
+    -0.3
+   ]
+  },
+  {
+   "id": 37469,
+   "date": "2026-10-26",
+   "source": "The Verge",
+   "title": "The RealReal won't let AI agents hog designer clothing",
+   "summary": "The RealReal, a secondhand luxury fashion consignment retailer, said it's updating its bot defense system, effectively making it harder for AI agents to shop on its site. The change comes days after The Verge reported that an AI agent could be used to take advantage of The RealReal's item reserve system. On the retailer's website, [&#8230;]",
+   "ref_sentiment": -0.3,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.3,
+    -0.3,
+    -0.35
+   ]
+  },
+  {
+   "id": 37625,
+   "date": "2026-10-27",
+   "source": "The Guardian",
+   "title": "Elon Musk's AI Odyssey review - the dullest, most pointless riposte possible to Christopher Nolan's brilliant epic",
+   "summary": "It is hardly a shock that Grok AI's interpretation of Homer is as meaningless as a laptop screensaver. The only surprise would be if Musk accepted defeat graciously. Which he won'tThink back. Do you remember when Elon Musk, in a weird online tantrum, and without having seen the film, condemned the supposed wokery in Christopher Nolan's The Odyssey, for getting Elliot Page to play Sinon and Lupita Nyong'o to play Helen of Troy? As the plaudits and the box-office receipts for Nolan's Odyssey piled stratospherically up, Musk showed that being a good loser is not among his qualities. He petulantly exclaimed that he could do his own better and more authentic Odyssey on Grok AI. And now he has released the first online seven-minute \"episode\" to a world that has long since forgotten about this claim and didn't care in the first place.In Musk's version, as the tale begins Odysseus is - off screen - pretending to be mad to avoid fighting in the Trojan war. Grim-faced Palamedes and Agamemnon are shown testing this ruse by taking his baby boy Telemachus and placing him in the harm's way of a plough in a field; Odysseus instantly rushes to save his child, showing that he isn't mad, and agrees to fight. We see him join the armada, with Penelope and Telemachus (soon to grow to a little boy) left behind. This, effectively, is a prologue sequence that is not in Nolan. The expeditionary force arrives at Troy, and an intertitle tells us we have cut to a 10-years-later flashforward; the siege is about to escalate into the fake-horse attack. Continue reading...",
+   "ref_sentiment": -0.75,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.7,
+    -0.75,
+    -0.75
+   ]
+  },
+  {
+   "id": 37692,
+   "date": "2026-10-29",
+   "source": "CNBC Tech",
+   "title": "ServiceNow shares plunge 27% to worst day ever after earnings revive AI disruption fears",
+   "summary": "ServiceNow's stock recorded its worst day ever on underwhelming third-quarter results.",
+   "ref_sentiment": -0.4,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.4,
+    -0.4,
+    -0.4
+   ]
+  },
+  {
+   "id": 37894,
+   "date": "2026-11-03",
+   "source": "Ars Technica",
+   "title": "Google will let schools skip AI tools, but they have to give up search, too",
+   "summary": "Google will offer schools AI tools that purportedly don't give away the answers.",
+   "ref_sentiment": -0.25,
+   "ref_about_ai": true,
+   "rater_sentiments": [
+    -0.25,
+    -0.2,
+    -0.25
+   ]
+  }
+ ]
+}

@@ -86,10 +86,13 @@ export async function fetchHeadlines(since: string): Promise<Headline[]> {
  * Fetch headlines with date in [since, until] (inclusive; `until = null`
  * means open-ended), newest first. Backs the per-day and per-month pages,
  * which need one bounded slice rather than everything since a cutoff.
+ * `columns` defaults to the shared homepage list; pass a wider one only for a
+ * page that renders the extra fields.
  */
 export async function fetchHeadlinesBetween(
   since: string,
-  until: string | null
+  until: string | null,
+  columns: string = HEADLINE_COLUMNS
 ): Promise<Headline[]> {
   const supabase = getSupabase();
 
@@ -101,7 +104,7 @@ export async function fetchHeadlinesBetween(
     while (true) {
       let query = supabase
         .from("headlines")
-        .select(HEADLINE_COLUMNS)
+        .select(columns)
         .gte("date", since);
       if (until) query = query.lte("date", until);
 
@@ -132,6 +135,29 @@ export async function fetchHeadlinesBetween(
   return all.filter((h) => h.date >= since && h.date <= until);
 }
 
+// The per-day page is the one place the scorer's one-line reason is shown, so
+// it is the one fetch that asks for it. Deliberately NOT part of
+// HEADLINE_COLUMNS: that list also feeds the homepage payload (35 days of
+// headlines) and the browser's on-demand slices, which never render it.
+const DAY_HEADLINE_COLUMNS = `${HEADLINE_COLUMNS},rationale`;
+
+/** Postgres `undefined_column`, passed through by PostgREST as the error code. */
+const UNDEFINED_COLUMN = "42703";
+
+/**
+ * One day's headlines, with `rationale`. If the column isn't there (migration
+ * 008 not applied to this database yet) the page still renders, just without
+ * reasons — a missing optional column must not 500 every day page.
+ */
+export async function fetchDayHeadlines(date: string): Promise<Headline[]> {
+  try {
+    return await fetchHeadlinesBetween(date, date, DAY_HEADLINE_COLUMNS);
+  } catch (err) {
+    if ((err as { code?: string } | null)?.code !== UNDEFINED_COLUMN) throw err;
+    return fetchHeadlinesBetween(date, date);
+  }
+}
+
 // --- Local file fallback for dev without Supabase ---
 
 type DailyScoreRaw = {
@@ -154,6 +180,7 @@ type HeadlineRaw = {
   score_raw?: number;
   score: number;
   scored_by?: string | null;
+  rationale?: string | null;
 };
 
 type DataJson = {
@@ -205,6 +232,8 @@ function loadHeadlinesFromFile(): Headline[] {
       score_raw: h.score_raw ?? h.score,
       score: h.score,
       scored_by: h.scored_by ?? null,
+      // Only when present, so the dev homepage payload doesn't grow a null per row.
+      ...(h.rationale ? { rationale: h.rationale } : {}),
     }))
     .sort((a: Headline, b: Headline) => b.timestamp.localeCompare(a.timestamp));
 }

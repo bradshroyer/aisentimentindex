@@ -2,7 +2,7 @@ import { fetchDailyScores, fetchHeadlines, headlinesSince } from "@/lib/data";
 import { Dashboard } from "@/components/Dashboard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { DataFreshness } from "@/components/DataFreshness";
-import { SITE_URL } from "@/lib/site";
+import { SCORER_NAME, SITE_URL } from "@/lib/site";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
 
 // Dataset markup gets the index into Google Dataset Search; WebSite ties the
@@ -29,7 +29,7 @@ function buildJsonLd(firstDate: string | null, lastDate: string | null) {
         "@type": "Dataset",
         name: "AI Sentiment Index — daily media sentiment toward AI",
         description:
-          `Daily mean sentiment scores (−1.0 anti-AI to +1.0 pro-AI) for AI news coverage across ${ACTIVE_SOURCE_COUNT} major outlets including NYT, TechCrunch, The Verge, Wired, Bloomberg and BBC. Each headline is scored for its stance toward AI by Claude Haiku; updated every 6 hours.`,
+          `Daily mean sentiment scores (−1.0 anti-AI to +1.0 pro-AI) for AI news coverage across ${ACTIVE_SOURCE_COUNT} major outlets including NYT, TechCrunch, The Verge, Wired, Bloomberg and BBC. Each headline is scored for its stance toward AI by ${SCORER_NAME}; updated every 6 hours.`,
         url: SITE_URL,
         sameAs: "https://github.com/bradshroyer/aisentimentindex",
         creator: {
@@ -86,7 +86,7 @@ function buildJsonLd(firstDate: string | null, lastDate: string | null) {
           "news sentiment index",
         ],
         measurementTechnique:
-          "LLM-based stance classification (Claude Haiku) with lexicon fallback",
+          `LLM-based stance classification (${SCORER_NAME}) with lexicon fallback`,
         variableMeasured: {
           "@type": "PropertyValue",
           name: "Mean daily sentiment toward AI",

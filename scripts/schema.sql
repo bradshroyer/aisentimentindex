@@ -32,6 +32,8 @@ CREATE TABLE headlines (
   score_raw FLOAT NOT NULL,
   score FLOAT NOT NULL,
   scored_by TEXT,  -- 'vader' | CLAUDE_MODEL id; NULL = unknown (pre-migration)
+  about_ai BOOLEAN,  -- false = AI incidental, left out of the index; NULL = not judged
+  rationale TEXT,  -- the scorer's one-line reason for `score`; NULL for VADER/older rows
   created_at TIMESTAMPTZ DEFAULT NOW(),
   UNIQUE(title_normalized, source, date)
 );

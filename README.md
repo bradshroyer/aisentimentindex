@@ -10,7 +10,7 @@ So I built this. The AI Sentiment Index tracks daily media sentiment about AI ac
 
 ## How It Works
 
-Python scripts run every 6 hours via GitHub Actions. They pull RSS feeds from 13 outlets — TechCrunch, NYT, BBC, Wired, The Verge, MIT Tech Review, Bloomberg, and more. Each headline and summary is scored using Claude Haiku for context-aware sentiment analysis. Claude scores the *stance toward AI* (not just word sentiment), so "Anthropic Wins Court Order Pausing Ban" correctly scores positive even though words like "ban" sound negative. VADER serves as a fallback when the API key isn't available. Results are stored in Supabase (Postgres).
+Python scripts run every 6 hours via GitHub Actions. They pull RSS feeds from 13 outlets — TechCrunch, NYT, BBC, Wired, The Verge, MIT Tech Review, Bloomberg, and more. Each headline and summary is scored using Claude Opus for context-aware sentiment analysis. Claude scores the *stance toward AI* (not just word sentiment), so "Anthropic Wins Court Order Pausing Ban" correctly scores positive even though words like "ban" sound negative. VADER serves as a fallback when the API key isn't available. Results are stored in Supabase (Postgres).
 
 The frontend is a Next.js app deployed on Vercel. The chart is interactive — click any data point to drill into that day's headlines.
 
@@ -20,7 +20,7 @@ Full details on the scoring approach — including how Claude compares to VADER 
 
 - **Frontend:** Next.js 16, Tailwind CSS, Chart.js (react-chartjs-2)
 - **Database:** Supabase (Postgres)
-- **Data pipeline:** Python (Claude Haiku scoring, VADER fallback), GitHub Actions (6h cron)
+- **Data pipeline:** Python (Claude Opus scoring, VADER fallback), GitHub Actions (6h cron)
 - **Hosting:** Vercel
 
 ## What You See
@@ -59,7 +59,7 @@ df = pd.read_csv("https://sentimentindex.ai/api/v1/daily.csv", parse_dates=["dat
 The full dataset — every scored headline and daily aggregate since January 2025 — is exported weekly to [`data/export/`](data/export):
 
 - `daily_scores.json` — the index: one row per day with mean, counts, and per-source breakdowns
-- `headlines.json` / `headlines.csv` — every scored headline (title, summary, source, date, score, which scorer produced it)
+- `headlines.json` / `headlines.csv` — every scored headline (title, summary, source, date, score, the one-line reason for it, which scorer produced it)
 
 Field-by-field documentation is in [`data/export/README.md`](data/export/README.md). Free to use with attribution (MIT); see [`CITATION.cff`](CITATION.cff). The export doubles as the project's backup: RSS feeds have no backfill, so the database is otherwise the only copy.
 

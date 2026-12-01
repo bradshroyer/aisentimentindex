@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDailyScores, fetchHeadlinesBetween } from "@/lib/data";
+import { getDailyScores, fetchDayHeadlines } from "@/lib/data";
 import { SPIKE_ANNOTATIONS } from "@/lib/annotations";
 import {
   formatScore,
@@ -19,7 +19,7 @@ import {
   metaDescription,
   type DayContext,
 } from "@/lib/recaps";
-import { SITE_URL } from "@/lib/site";
+import { SCORER_NAME, SITE_URL } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MethodologyFooter } from "@/components/MethodologyFooter";
 import {
@@ -105,7 +105,7 @@ export default async function DayPage({ params }: Props) {
   const { day, prev, next, trailing } = ctx;
   const [dailyScores, headlines] = await Promise.all([
     getDailyScores(),
-    fetchHeadlinesBetween(date, date),
+    fetchDayHeadlines(date),
   ]);
 
   const month = date.slice(0, 7);
@@ -121,6 +121,9 @@ export default async function DayPage({ params }: Props) {
   const spikes = SPIKE_ANNOTATIONS.filter((a) => a.date === date);
 
   const byScore = [...headlines].sort((a, b) => b.score - a.score);
+  // Rows scored before the rationale column existed (or by VADER) have none,
+  // so the copy only points at the reasons when this day actually shows some.
+  const hasReasons = headlines.some((h) => !!h.rationale?.trim());
   const totalHeadlines = dailyScores.reduce((sum, d) => sum + d.count, 0);
 
   return (
@@ -197,12 +200,16 @@ export default async function DayPage({ params }: Props) {
           ))}
           <p>{summary.join(" ")}</p>
           <p>
-            Each headline is scored by Claude Haiku for its stance toward AI,
-            not the tone of its words &mdash; see the{" "}
+            Each headline is scored by {SCORER_NAME}{" "}
+            for its stance toward AI, not the tone of its words &mdash; see
+            the{" "}
             <Link href="/methodology" className={LINK_CLASS}>
               methodology
             </Link>
-            . To see this day in context,{" "}
+            .{" "}
+            {hasReasons &&
+              "Where the model gave one, its one-line reason for the score sits under the headline. "}
+            To see this day in context,{" "}
             <Link href={`/?date=${date}`} className={LINK_CLASS}>
               open it on the interactive chart
             </Link>
