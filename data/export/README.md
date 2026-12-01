@@ -24,8 +24,9 @@ series use the [API](https://sentimentindex.ai/data).
 | `url` | string / null | Link to the article |
 | `score` | float, −1.0 … +1.0 | Stance toward AI: −1 anti-AI, +1 pro-AI. **This is the index input.** |
 | `score_raw` | float, −1.0 … +1.0 | VADER compound score for the same text, kept for comparison |
-| `scored_by` | string / null | Model that produced `score` (e.g. `claude-haiku-5-5`); `vader` for lexicon fallback rows |
+| `scored_by` | string / null | Model that produced `score` (e.g. `claude-opus-5-5`; `claude-haiku-5-5` for a headline the primary model's safety filter declines); `vader` for lexicon fallback rows |
 | `about_ai` | bool / null | `false` = the scorer judged AI incidental to the story; these rows are **excluded from the index**. `null` = not judged, counted as relevant |
+| `rationale` | string / null | One-line reason for the score from the scoring model; `null` for rows scored before December 2026's rescore reaches them and for `vader` fallback rows |
 
 `score` measures *stance toward AI*, not the tone of the words: "Anthropic Wins Court
 Order Pausing Ban" is positive. Title and summary are scored together.

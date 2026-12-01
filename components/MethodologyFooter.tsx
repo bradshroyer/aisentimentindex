@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
+import { SCORER_MODEL_ID, SCORER_NAME } from "@/lib/site";
 
 interface MethodologyFooterProps {
   totalHeadlines: number;
@@ -26,7 +27,7 @@ export function MethodologyFooter({
 }: MethodologyFooterProps) {
   const spansYears = firstDate.slice(0, 4) !== lastDate.slice(0, 4);
   const META = [
-    { label: "Model", value: "claude-haiku-5-5" },
+    { label: "Model", value: SCORER_MODEL_ID },
     { label: "Scale", value: "−1.0 to +1.0" },
     { label: "Updates", value: "every 6h" },
     { label: "Fallback", value: "lexical scorer" },
@@ -56,7 +57,7 @@ export function MethodologyFooter({
       </p>
 
       <p className="font-serif italic text-lg sm:text-xl md:text-2xl text-text-secondary text-center leading-snug mb-10">
-        Each headline is scored by Claude Haiku for its{" "}
+        Each headline is scored by {SCORER_NAME} for its{" "}
         <span className="text-text-primary">stance toward AI</span>&mdash;not
         word sentiment.
       </p>

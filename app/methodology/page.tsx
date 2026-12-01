@@ -4,12 +4,13 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { MethodologyToc } from "@/components/MethodologyToc";
 import sources from "@/data/sources.json";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
+import { SCORER_MODEL_ID, SCORER_NAME } from "@/lib/site";
 
 const activeSources = sources.filter((s) => (s as { active?: boolean }).active !== false);
 
 export const revalidate = 21600;
 
-const DESCRIPTION = `How the AI Sentiment Index works: Claude Haiku scores every AI headline from ${ACTIVE_SOURCE_COUNT} outlets for its stance toward AI on a −1.0 to +1.0 scale, with a lexicon fallback, a 6-hour pipeline, and honest limitations.`;
+const DESCRIPTION = `How the AI Sentiment Index works: ${SCORER_NAME} scores every AI headline from ${ACTIVE_SOURCE_COUNT} outlets for its stance toward AI on a −1.0 to +1.0 scale, with a lexicon fallback, a 6-hour pipeline, and honest limitations.`;
 
 export const metadata: Metadata = {
   title: "Methodology",
@@ -111,9 +112,9 @@ const LIMITATIONS = [
     title: "It costs money",
     body: (
       <>
-        A few cents a day in API calls at current volume. If the key is
-        absent or the API errors, the index degrades to lexicon scoring
-        rather than stopping.
+        Roughly $5 a month in API calls at about 1,800 new headlines a
+        month. If the key is absent or the API errors, the index degrades to
+        lexicon scoring rather than stopping.
       </>
     ),
   },
@@ -181,14 +182,21 @@ export default function MethodologyPage() {
           </h2>
           <div className="space-y-4 text-sm text-text-secondary leading-relaxed">
             <p>
-              Claude Haiku (<Mono>claude-haiku-5-5</Mono>) reads each
+              {SCORER_NAME} (<Mono>{SCORER_MODEL_ID}</Mono>) reads each
               headline and scores its stance toward AI on a scale from{" "}
               <span className="text-negative">−1.0 (anti-AI)</span> to{" "}
               <span className="text-positive">+1.0 (pro-AI)</span>. It scores
               the title and summary together &mdash; summaries carry context
               that titles drop &mdash; and also judges whether AI is actually
               the subject. A phone review or market wrap that mentions AI in
-              passing is kept on record but left out of the index. A
+              passing is kept on record but left out of the index. The
+              same call also gives a one-line reason for the score, shown
+              under each headline on the day pages and included in the
+              dataset; the few headlines scored by the lexicon fallback
+              have none. The reason is the model&rsquo;s own wording, not
+              the outlet&rsquo;s: in an audit of 180 published reasons,
+              about one in ten added a small detail the headline and summary
+              did not state, none of them misleading about the story. A
               day&rsquo;s index value is the mean across that day&rsquo;s
               headlines; scores within ±0.05 of zero count as neutral in the
               daily tallies.
@@ -286,10 +294,10 @@ export default function MethodologyPage() {
           </ul>
 
           <p className="text-sm text-text-secondary leading-relaxed">
-            So Claude Haiku became the primary scorer. At the current volume
-            of 100-odd headlines a day, that costs{" "}
-            <span className="text-text-primary">under a cent per day</span>
-            . VADER never left, though: its compound score is still computed
+            So Claude became the primary scorer. At about 1,800 new headlines
+            a month, that costs{" "}
+            <span className="text-text-primary">roughly $5 a month</span> in
+            API calls. VADER never left, though: its compound score is still computed
             for every headline and stored as <Mono>score_raw</Mono>, and it
             remains the fallback &mdash; now with word-boundary regexes for
             terms like &ldquo;ban&rdquo; &mdash; whenever the API key is
@@ -300,6 +308,44 @@ export default function MethodologyPage() {
             model so the series has no seam; on a 300-headline check against
             Claude Opus 5.5 as a reference, Haiku 5.5 tracked it more closely
             than the old scores did.
+          </p>
+
+          <p className="text-sm text-text-secondary leading-relaxed mt-4">
+            In December 2026 the scorer moved from Haiku 5.5 to Opus 5.5, and
+            the entire history was rescored again. The choice was made on a
+            120-headline sample scored against a blind reference from three
+            independent Claude Fable 5.2 raters: Opus 5.5&rsquo;s mean
+            absolute error was{" "}
+            <span className="text-text-primary">0.05 versus 0.10</span> for
+            Haiku 5.5, and Opus dropped none of the real AI stories as
+            off-topic, where Haiku dropped 3 of 109. The reference set is
+            published in the repository at{" "}
+            <a
+              href="https://github.com/bradshroyer/aisentimentindex/blob/main/data/eval/gold-2026-12.json"
+              className="text-text-primary hover:text-accent transition-colors underline decoration-border underline-offset-2"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              data/eval/gold-2026-12.json
+            </a>
+            . A headline the model&rsquo;s safety filter declines is scored
+            by Claude Haiku 5.5 instead; <Mono>scored_by</Mono> records which
+            model scored each row.
+          </p>
+          <p className="text-sm text-text-secondary leading-relaxed mt-4">
+            The December rescore covered 33,590 headlines. The average daily
+            reading rose by about 0.04, from +0.03 to +0.07; the old and new
+            daily series correlate at 0.97, and 1.8% of headlines changed
+            sign. Every outlet moved up by between 0.03 and 0.06, and their
+            order held apart from Wired and the BBC trading ninth and tenth.
+            856 stories that had been set aside as off-topic came back into
+            the index and 328 were newly set aside. In a blind check of 90
+            of the largest score changes, two raters preferred the new score
+            163 times and the old one 8 times. The relevance changes are
+            less clear-cut: raters agreed with 43 of 50 sampled removals but
+            only about half of 50 sampled additions, nearly all of which
+            they called borderline, so the index now leans toward including
+            stories where AI is one subject among several.
           </p>
         </section>
 

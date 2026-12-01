@@ -95,7 +95,10 @@ the run.
   `.github/workflows/export.yml`, which commits the output. This is the backup for
   `headlines` (RSS has no backfill) and the public dataset linked from /methodology.
 - `rescore.py` — re-run Claude over `scored_by='vader'` fallback rows (default) or every
-  row not on the current model (`--all`), then re-aggregate. Dry run by default; `--apply` to write.
+  row not on the current model (`--all`), then re-aggregate. Dry run by default; `--apply` to
+  write (saves the overwritten scores to a git-ignored `rescore-backup-*.csv` first). `--batch`
+  uses the Message Batches API at half price; if interrupted, rerun the *same* command — it
+  resumes from `.rescore_batches.json` instead of paying for new batches.
 - `reaggregate.py` — rebuild `daily_scores` from `headlines` (e.g. after retiring a
   source). Dry run by default; `--apply` to write, `--since` to limit.
 - `schema.sql` — Supabase table definitions + RLS policies
@@ -112,14 +115,24 @@ the run.
   `FEED_STALE_HOURS` (96; 48 false-alarmed on quiet holiday weekends) — a frozen mirror serving HTTP 200. Staleness works from
   in-memory data; the table (migrations 005/006) only adds the run counter and
   `last_entry_at`. Degrades to a warning if the table is missing.
-- Claude scoring uses structured outputs (no prefill/temperature — Haiku 5.5 rejects both);
-  the SDK retries 429/529/5xx (`max_retries=5`); other failures fall back to VADER for that
-  headline (tracked via `scored_by`).
+- Ingest is insert-only (`ignore_duplicates`): a headline already in the table is never
+  rescored or overwritten by a later run. Only `rescore.py` rewrites scores.
+- Claude scoring uses structured outputs (no prefill/temperature — current models reject both);
+  the SDK retries 429/529/5xx (`max_retries=5`); a safety refusal is retried once on
+  `CLAUDE_FALLBACK_MODEL`; other failures fall back to VADER for that headline. `scored_by`
+  records whichever actually scored it.
+- The API credit is finite. If Claude fails for most of a run (spent balance, revoked key,
+  spend cap) the headlines are still saved with VADER scores, but the run exits nonzero so the
+  ingestion-failure issue fires; after 3 consecutive failures it stops calling Claude for that
+  run. Fix the account, then `python3 scripts/rescore.py --apply` re-scores the VADER rows.
+- `claude_request()` is the one request body shared by ingest and rescore. The system prompt +
+  schema (~960 of ~1,120 input tokens per headline) carries `cache_control`, so every call after
+  the first in a run reads it at 5% of the input price — don't move per-headline text into it.
 
 ## Key Design Decisions
 
-### Sentiment: Claude Haiku (primary) + VADER fallback
-Headlines are scored using Claude Haiku (`claude-haiku-5-5`, effort `medium`, structured JSON output) for context-aware sentiment classification on a -1.0 to +1.0 scale (anti-AI to pro-AI). Claude scores the *stance toward AI*, not just word valence — e.g., "Anthropic Wins Court Order Pausing Ban" scores positive because it's a win for an AI company, even though words like "ban" and "court" sound negative.
+### Sentiment: Claude Opus (primary) + VADER fallback
+Headlines are scored using Claude Opus (`claude-opus-5-5`, effort `medium`, structured JSON output) for context-aware sentiment classification on a -1.0 to +1.0 scale (anti-AI to pro-AI). Claude scores the *stance toward AI*, not just word valence — e.g., "Anthropic Wins Court Order Pausing Ban" scores positive because it's a win for an AI company, even though words like "ban" and "court" sound negative.
 
 If `ANTHROPIC_API_KEY` is not set, scoring falls back to VADER + domain-specific adjustments (`POSITIVE_BOOSTS`, `NEGATIVE_BOOSTS`, `CONTEXT_OVERRIDES` dicts with word-boundary regex matching). VADER compound score is always stored as `score_raw` regardless of which scorer is used.
 
@@ -130,13 +143,33 @@ through stories where AI is incidental (phone reviews, buying guides); rows with
 `about_ai = false` stay in `headlines` for audit but `aggregate_daily()` skips them and
 `lib/data.ts` / `lib/clientData.ts` filter them out. NULL (VADER fallback, unjudged) counts as relevant.
 
+**Rationale:** the same call also returns `rationale` (migration 008), one short sentence giving
+the reason for the score; NULL on VADER rows. It is shown under each headline on the day pages
+only: `fetchDayHeadlines()` in `lib/data.ts` selects it, and the shared `HEADLINE_COLUMNS` must
+not (it would add ~200KB to the homepage payload). It is in the public export. Wording was
+picked on the gold set by blind judging; rerun `python3 scripts/eval_scorer.py` after any
+prompt change — adding the rationale left sentiment error unchanged (0.06 vs 0.05).
+
 **Model changes:** Haiku 4.5 → 5.5 happened 2026-10 after a 300-headline comparison against
 Opus 5.5 as reference (5.5 sentiment MAE 0.08 vs 0.14; caught all off-topic rows). Haiku 5.5
-rejects `temperature` and assistant prefill — use `output_config.format`. After changing the
-model or prompt, run `python3 scripts/rescore.py --all` (dry run) then `--all --apply` to
-rescore history (resumable; skips rows already on the current model) so the chart has no seam.
+rejects `temperature` and assistant prefill — use `output_config.format`. Haiku 5.5 → Opus 5.5
+happened 2026-12 after a 120-headline sample was scored against a blind three-rater Fable 5.2
+reference: Opus 5.5 sentiment MAE 0.05 vs 0.10 for Haiku 5.5 and it dropped no real AI stories
+as off-topic (Haiku dropped 3 of 109); Sonnet 5.5 was no better than Haiku (0.09, with a +0.05
+positive bias), and effort level made no measurable difference on Opus. The rescore (33,590
+rows, $43.72 via `--batch`, no refusals) raised the average daily reading from +0.03 to +0.07
+with the daily series correlating 0.97 old-to-new; 856 stories came back on-topic and 328 went
+off. A blind audit preferred the new score on 163 of 180 votes over the largest changes, but
+found Opus inclusive on borderline relevance (raters agreed with only about half of the
+restored stories) — the place to look if the relevance wording is revisited. After changing the
+model, run `python3 scripts/rescore.py --all` (dry run) then `--all --apply --batch` to rescore
+history (resumable; skips rows already on the current model) so the chart has no seam. After
+changing only the prompt, use `--force --apply --batch` instead: `--all` selects by model id and
+would find nothing to do. Rollout order for either: apply any migration, rescore, merge to main,
+then after the first ingest on the new code run `--all --apply` once more to catch rows the old
+code ingested in between, and trigger the export workflow so the public dataset matches.
 
-**Why Claude over VADER:** VADER is lexicon-based and had a 62% direction agreement with Claude in testing. Key failures: substring matching ("ban" matched "bank", "banking"), context blindness (couldn't tell "wins court order pausing ban" is positive), and poor handling of news/legal language. Claude costs under a cent/day on Haiku 5.5 (volume has grown from ~60 to ~100+ headlines/day since launch).
+**Why Claude over VADER:** VADER is lexicon-based and had a 62% direction agreement with Claude in testing. Key failures: substring matching ("ban" matched "bank", "banking"), context blindness (couldn't tell "wins court order pausing ban" is positive), and poor handling of news/legal language. Opus 5.5 with the cached prompt and the rationale costs about $0.0023 per headline — roughly $4–5/month at ~1,800 new headlines a month (Haiku 5.5 was ~$0.20/month). A full-history rescore through `--batch` is about $0.0012 per headline (~$40 for 33,600 rows in 2026-12).
 
 ### Data sources
 13 active RSS feeds — TechCrunch, NYT, The Verge, Ars Technica, Wired, BBC, Guardian, MIT Tech Review, Bloomberg, ZDNet AI, CNBC Tech, NPR Technology, Fox News Tech
@@ -147,7 +180,7 @@ Ingestion is RSS-only. A NewsAPI.ai (Event Registry) backfill script existed ear
 
 ### Database (Supabase)
 Three tables:
-- `headlines` — id, title, summary, url, source, date, timestamp, score_raw, score, scored_by, about_ai (UNIQUE on title_normalized+source+date)
+- `headlines` — id, title, summary, url, source, date, timestamp, score_raw, score, scored_by, about_ai, rationale (UNIQUE on title_normalized+source+date)
 - `daily_scores` — date (PK), mean, count, pos, neg, neu, sources (JSONB), by_source (JSONB)
 - `feed_health` — source (PK), last_ok, last_entry_at, consecutive_failures (per-feed dark/stale detection; migrations 005, 006)
 
@@ -181,12 +214,12 @@ python scripts/fetch_and_build.py
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase publishable key (safe for browser)
 - `SUPABASE_SERVICE_ROLE_KEY` — Supabase secret key (Python writes only)
 - `REVALIDATE_SECRET` — optional; shared secret for `/api/revalidate` (Vercel env + GitHub secret)
-- `ANTHROPIC_API_KEY` — Anthropic API key for Claude Haiku scoring (falls back to VADER if not set)
+- `ANTHROPIC_API_KEY` — Anthropic API key for Claude scoring (falls back to VADER if not set)
 
 ## Known Limitations
 
 - RSS feeds only retain ~1 week of history, and there is no backfill source, so headlines are permanently lost if the 6h ingestion misses a window for longer than that. The weekly `data/export/` commit backs up what's already in the DB, but can't recover never-ingested headlines.
-- Claude Haiku scoring adds a few cents/day in API cost; falls back to VADER if API key not set or API errors
+- Claude Opus scoring costs about $4–5/month in API credit; falls back to VADER if API key not set or API errors (and alerts when most of a run fell back)
 - VADER fallback uses word-boundary regex for domain adjustments but still lacks context awareness
 
 ## Future Directions (planned)

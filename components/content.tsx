@@ -188,7 +188,12 @@ export function SourceTable({
   );
 }
 
-/** Scored headlines as a list: score, linked title, outlet (and date). */
+/**
+ * Scored headlines as a list: score, linked title, outlet (and date). When a
+ * headline carries a `rationale` (only the per-day fetch asks for it), the
+ * scorer's one-line reason sits between the title and the outlet; rows
+ * without one render exactly as before.
+ */
 export function HeadlineList({
   headlines,
   showDate = false,
@@ -221,6 +226,7 @@ export function HeadlineList({
             ) : (
               <span className="text-sm text-text-primary leading-snug">{h.title}</span>
             )}
+            <Rationale text={h.rationale} />
             <span className="block text-[11px] font-mono text-text-tertiary mt-0.5">
               {h.source}
               {showDate && (
@@ -236,6 +242,15 @@ export function HeadlineList({
         </li>
       ))}
     </ul>
+  );
+}
+
+/** The scorer's one-line reason; renders nothing unless it is a non-empty string. */
+function Rationale({ text }: { text?: string | null }) {
+  const reason = typeof text === "string" ? text.trim() : "";
+  if (!reason) return null;
+  return (
+    <span className="block text-xs text-text-secondary leading-snug mt-1">{reason}</span>
   );
 }
 

@@ -9,6 +9,12 @@ export interface Headline {
   score_raw: number;
   score: number;
   scored_by: string | null;
+  /**
+   * The scorer's one-line reason for `score`. Only the per-day pages fetch it
+   * (see `fetchDayHeadlines` in lib/data.ts) — everywhere else it is
+   * undefined. NULL for rows scored before the column existed or by VADER.
+   */
+  rationale?: string | null;
 }
 
 export interface SourceStats {

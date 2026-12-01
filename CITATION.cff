@@ -10,7 +10,7 @@ repository-code: "https://github.com/bradshroyer/aisentimentindex"
 license: MIT
 abstract: >-
   A daily index of how positively or negatively major news outlets cover AI.
-  Headlines about AI from 13 outlets are scored by an LLM (Claude Haiku) for
+  Headlines about AI from 13 outlets are scored by an LLM (Claude Opus) for
   their stance toward AI on a scale from -1.0 to +1.0; the index is the daily
   mean. Includes every scored headline since January 2025.
 keywords:

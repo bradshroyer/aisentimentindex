@@ -1,4 +1,4 @@
-import { SITE_URL } from "./site";
+import { SCORER_NAME, SITE_URL } from "./site";
 import { ACTIVE_SOURCE_COUNT } from "./types";
 
 // Shared envelope + headers for the public, read-only JSON API (/api/v1/*).
@@ -23,7 +23,7 @@ export const API_HEADERS: Record<string, string> = {
 export function apiMeta() {
   return {
     name: "AI Sentiment Index",
-    description: `Daily mean sentiment toward AI in news coverage from ${ACTIVE_SOURCE_COUNT} major outlets, scored per headline by Claude Haiku.`,
+    description: `Daily mean sentiment toward AI in news coverage from ${ACTIVE_SOURCE_COUNT} major outlets, scored per headline by ${SCORER_NAME}.`,
     scale: "-1.0 (anti-AI) to +1.0 (pro-AI); scores within ±0.05 count as neutral",
     update_frequency: "every 6 hours",
     license: "MIT",
