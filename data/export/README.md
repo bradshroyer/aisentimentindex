@@ -48,8 +48,9 @@ Order Pausing Ban" is positive. Title and summary are scored together.
   move the daily mean more. Use `by_source` for a volume-neutral view.
 - **Retired outlets.** VentureBeat AI (through 2026-09-03) is not in these files or in
   `daily_scores` — its feed froze and the outlet was removed from the index. Its rows
-  were dropped from `headlines.*` in December 2026; earlier commits of this folder
-  still have them, on an older model's scores. To reproduce the index, drop rows
+  were dropped from `headlines.*` and deleted from the database in December 2026;
+  commit `3a6db42` of this folder is the last one that has them, on an older
+  model's scores. To reproduce the index, drop rows
   with `about_ai = false`.
 - **One model's judgment.** Each score is a single LLM reading. Aggregates are more
   trustworthy than any individual row.
