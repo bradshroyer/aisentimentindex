@@ -2,6 +2,7 @@
 """AI Sentiment Index — fetch RSS headlines, score sentiment, write to Supabase."""
 
 import calendar
+import html
 import json
 import os
 import re
@@ -109,13 +110,22 @@ SUPABASE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY")
 
 # Claude scoring
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
-# Haiku 5.5 at medium effort: on a 300-headline comparison it tracked an
-# Opus 5.5 reference most closely (sentiment MAE 0.08 vs 0.14 for Haiku 4.5)
-# and caught every off-topic headline Opus flagged, at ~1/10th the price.
+# Opus 5.5 at medium effort. On a 120-headline sample scored against a blind
+# three-rater Fable 5.2 reference (2026-12), Opus 5.5 had about half the
+# sentiment error of Haiku 5.5 (MAE 0.05 vs 0.10) and dropped no real AI
+# stories as off-topic. Sonnet 5.5 was no better than Haiku (0.09), and
+# effort made no measurable difference on Opus (low/medium/high:
+# 0.054/0.052/0.049).
 # Changing the model or prompt shifts scores — rescore history after
 # (scripts/rescore.py --all) so the series stays internally consistent.
-CLAUDE_MODEL = "claude-haiku-5-5"
+CLAUDE_MODEL = "claude-opus-5-5"
 CLAUDE_EFFORT = "medium"
+# Tried only when CLAUDE_MODEL's safety classifier declines a headline
+# (stories about bioweapons, malware and the like). Each model declines
+# different ones, so the previous scorer covers most of the gap.
+CLAUDE_FALLBACK_MODEL = "claude-haiku-5-5"
+# Thinking counts toward this. Observed per-headline maximum is ~250 tokens.
+CLAUDE_MAX_TOKENS = 2048
 CLAUDE_SCORING_PROMPT = """You score news headlines for the AI Sentiment Index, a daily measure of how major outlets cover AI.
 
 For each headline (with optional summary) return:
@@ -128,17 +138,26 @@ sentiment — the story's stance toward AI, from -1.0 (strongly negative for AI)
 - Funding, launches, partnerships, adoption and breakthroughs lean positive.
 - Bans, lawsuits, safety failures, job losses, bubble warnings and backlash lean negative.
 - Straight reporting or genuinely mixed signals sit near 0.0.
-When about_ai is false, give your best stance score anyway; it is not used."""
+When about_ai is false, give your best stance score anyway; it is not used.
 
+rationale — one plain sentence, 20 words at most, giving the reason for the sentiment score: the concrete development in the story and why it is good or bad for AI, or why it is neutral. Use only what the title and summary say: no outside knowledge, and no names, figures, causes or reactions they don't state. Keep the story's own level of certainty (a claim stays a claim, "could" stays "could"), and when they say little, say little. When about_ai is false, say instead why AI is incidental. Write for a reader skimming a list of headlines: don't repeat the headline. State what happened and what it means for AI rather than labelling it: no verdict words ("positive", "negative", "mixed", "neutral", "mildly"), and nothing about how the story frames or presents things."""
+
+# Property order is the order the model writes them in. The rationale comes
+# last on purpose: the score is written before the reason, so the reason's
+# wording cannot anchor it, and in blind judging the reason-after-score order
+# explained the "why" most reliably (2026-12, data/eval gold set). Asking for
+# the rationale at all moved gold-set MAE from 0.05 to 0.06.
 CLAUDE_OUTPUT_SCHEMA = {
     "type": "object",
     "properties": {
         "about_ai": {"type": "boolean"},
         "sentiment": {"type": "number"},
+        "rationale": {"type": "string"},
     },
-    "required": ["about_ai", "sentiment"],
+    "required": ["about_ai", "sentiment", "rationale"],
     "additionalProperties": False,
 }
+RATIONALE_MAX_CHARS = 300  # the prompt asks for one short sentence; this is a backstop
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -281,27 +300,70 @@ def _get_claude_client():
     return Anthropic(api_key=ANTHROPIC_API_KEY, max_retries=5)
 
 
-def _score_one_claude(client, text: str) -> Optional[tuple[float, bool]]:
-    """Score one headline with Claude. Returns (sentiment, about_ai), or None
-    on failure so the caller can fall back to VADER."""
+def claude_request(text: str, model: str = CLAUDE_MODEL, cache_ttl: Optional[str] = None) -> dict:
+    """Request body for scoring one headline; shared by ingest and the batch
+    rescore so both paths score identically.
+
+    The system prompt and output schema are ~960 of the ~1,120 input tokens and
+    identical on every call, so they are marked cacheable: after the first
+    call in a run the rest read them at 5% of the input price. Editing the
+    prompt or schema simply starts a new cache entry."""
+    cache = {"type": "ephemeral"}
+    if cache_ttl:
+        cache["ttl"] = cache_ttl
+    return {
+        "model": model,
+        "max_tokens": CLAUDE_MAX_TOKENS,
+        "system": [{"type": "text", "text": CLAUDE_SCORING_PROMPT, "cache_control": cache}],
+        # Some feeds leave HTML entities in titles ("Anthropic&#8217;s"); the
+        # model should read, and quote in its rationale, the real characters.
+        "messages": [{"role": "user", "content": html.unescape(text)}],
+        "output_config": {
+            "effort": CLAUDE_EFFORT,
+            "format": {"type": "json_schema", "schema": CLAUDE_OUTPUT_SCHEMA},
+        },
+    }
+
+
+def parse_claude_message(msg) -> Optional[dict]:
+    """{sentiment, about_ai, rationale} from a finished response, or None if
+    the model stopped early (a safety refusal or max_tokens)."""
+    if msg.stop_reason != "end_turn":
+        return None
+    parsed = json.loads(next(b.text for b in msg.content if b.type == "text"))
+    rationale = " ".join(html.unescape(str(parsed.get("rationale") or "")).split())
+    rationale = rationale[:RATIONALE_MAX_CHARS]
+    return {
+        "sentiment": max(-1.0, min(1.0, float(parsed["sentiment"]))),
+        "about_ai": bool(parsed["about_ai"]),
+        "rationale": rationale or None,
+    }
+
+
+def _score_one_claude(client, text: str, on_response=None, on_error=None) -> Optional[dict]:
+    """Score one headline with Claude. Returns {sentiment, about_ai,
+    rationale, model} — model being whichever actually scored it — or None on
+    failure so the caller can fall back to VADER.
+    A safety refusal from CLAUDE_MODEL is retried once on CLAUDE_FALLBACK_MODEL.
+    on_response, if given, sees every response (rescore.py totals token usage);
+    on_error sees an exception, which is how a caller tells a failed call (API
+    down, no credit) from a headline both models declined."""
     try:
-        resp = client.messages.create(
-            model=CLAUDE_MODEL,
-            max_tokens=1024,  # room for adaptive thinking ahead of the JSON
-            system=CLAUDE_SCORING_PROMPT,
-            messages=[{"role": "user", "content": text}],
-            output_config={
-                "effort": CLAUDE_EFFORT,
-                "format": {"type": "json_schema", "schema": CLAUDE_OUTPUT_SCHEMA},
-            },
-        )
-        if resp.stop_reason != "end_turn":
-            print(f"  Claude stopped early ({resp.stop_reason})")
-            return None
-        parsed = json.loads(next(b.text for b in resp.content if b.type == "text"))
-        return max(-1.0, min(1.0, float(parsed["sentiment"]))), bool(parsed["about_ai"])
+        for model in (CLAUDE_MODEL, CLAUDE_FALLBACK_MODEL):
+            resp = client.messages.create(**claude_request(text, model))
+            if on_response:
+                on_response(resp)
+            result = parse_claude_message(resp)
+            if result is not None:
+                return {**result, "model": model}
+            print(f"  {model} stopped early ({resp.stop_reason})")
+            if resp.stop_reason != "refusal":
+                break
+        return None
     except Exception as e:
         print(f"  Claude scoring error: {e}")
+        if on_error:
+            on_error(e)
         return None
 
 
@@ -313,6 +375,13 @@ def score_headlines(headlines: list[dict]) -> list[dict]:
         print(f"Scoring {len(headlines)} headlines with Claude ({CLAUDE_MODEL})...")
     else:
         print(f"Scoring {len(headlines)} headlines with VADER (no ANTHROPIC_API_KEY)...")
+
+    # Consecutive failed Claude calls (errors, not refusals). Each has already been retried
+    # by the SDK with backoff (~15s on a 429), so when the account is out of
+    # credit or over its spend cap a whole run of them would outlast the
+    # workflow's timeout before anything is saved. After three in a row, stop
+    # asking and let VADER finish the run; main() raises the alert.
+    claude_failures = 0
 
     for i, h in enumerate(headlines):
         text = h["title"]
@@ -328,12 +397,22 @@ def score_headlines(headlines: list[dict]) -> list[dict]:
         # signal origins after model swaps.
         # about_ai stays None for VADER rows: unknown, so they're kept.
         h["about_ai"] = None
-        if claude:
-            result = _score_one_claude(claude, text)
+        h["rationale"] = None
+        if claude and claude_failures >= 3:
+            if claude_failures == 3:
+                print("  Claude failed 3 times in a row; using VADER for the rest of this run")
+                claude_failures += 1
+            h["score"] = round(domain_adjust(text, base), 4)
+            h["scored_by"] = "vader"
+        elif claude:
+            errors: list = []
+            result = _score_one_claude(claude, text, on_error=errors.append)
+            claude_failures = claude_failures + 1 if errors else 0
             if result is not None:
-                h["score"] = round(result[0], 4)
-                h["about_ai"] = result[1]
-                h["scored_by"] = CLAUDE_MODEL
+                h["score"] = round(result["sentiment"], 4)
+                h["about_ai"] = result["about_ai"]
+                h["rationale"] = result["rationale"]
+                h["scored_by"] = result["model"]
             else:
                 h["score"] = round(domain_adjust(text, base), 4)
                 h["scored_by"] = "vader"
@@ -415,11 +494,15 @@ def upsert_headlines(sb, headlines: list[dict]) -> int:
                 "score": h["score"],
                 "scored_by": h.get("scored_by"),
                 "about_ai": h.get("about_ai"),
+                "rationale": h.get("rationale"),
             }
             for h in batch
         ]
+        # Insert-only. Feeds re-surface items older than the dedup window, and
+        # an existing row's score, about_ai and rationale must not be replaced
+        # by a later run (least of all one that fell back to VADER).
         result = sb.table("headlines").upsert(
-            rows, on_conflict="title_normalized,source,date"
+            rows, on_conflict="title_normalized,source,date", ignore_duplicates=True
         ).execute()
         total += len(result.data) if result.data else 0
 
@@ -606,8 +689,11 @@ def main():
 
     dates_touched: set[str] = {h["date"] for h in new_headlines}
 
+    vader_fallbacks = 0
     if new_headlines:
         scored = score_headlines(new_headlines)
+        if _get_claude_client() is not None:
+            vader_fallbacks = sum(h["scored_by"] == "vader" for h in scored)
         count = upsert_headlines(sb, scored)
         print(f"Added {count} new headlines to Supabase")
     else:
@@ -623,9 +709,9 @@ def main():
     # Last, after all writes: a dark feed fails the run so the workflow's
     # ingestion-failure issue fires, but never blocks the data itself.
     dark_feeds = record_feed_health(sb, entry_counts, newest, stale)
-    problems = []
+    feed_problems = []
     if dark_feeds:
-        problems.append(
+        feed_problems.append(
             f"dark (zero entries) for >= {FEED_DARK_THRESHOLD} consecutive runs "
             f"(~2 days): {', '.join(dark_feeds)}"
         )
@@ -633,14 +719,27 @@ def main():
     # window, so there's no point also waiting on the run counter.
     stale_only = [s for s in stale if s not in dark_feeds]
     if stale_only:
-        problems.append(
+        feed_problems.append(
             f"stale (newest entry > {FEED_STALE_HOURS}h old): {', '.join(stale_only)}"
         )
-    if problems:
-        raise SystemExit(
-            "ALERT: feed health — " + "; ".join(problems)
-            + ". Check their RSS URLs in data/sources.json."
+    problems = []
+    if feed_problems:
+        problems.append(
+            "feed health — " + "; ".join(feed_problems)
+            + ". Check their RSS URLs in data/sources.json"
         )
+    # Claude failing for most of a run means a spent credit balance, a revoked
+    # key or a rejected request, not a flaky call (the SDK already retries
+    # those). The headlines were saved with VADER scores; say so loudly
+    # instead of letting the index drift onto the fallback scorer.
+    if vader_fallbacks >= 3 and vader_fallbacks * 2 > len(new_headlines):
+        problems.append(
+            f"scoring — Claude failed for {vader_fallbacks} of {len(new_headlines)} "
+            "headlines, which were saved with VADER scores. Check the API key and "
+            "credit balance, then run scripts/rescore.py --apply"
+        )
+    if problems:
+        raise SystemExit("ALERT: " + "; ".join(problems) + ".")
 
 
 if __name__ == "__main__":
