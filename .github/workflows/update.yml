@@ -2,7 +2,9 @@ name: Update AI Sentiment Index
 
 on:
   schedule:
-    - cron: '0 2,8,14,20 * * *'  # Every 6 hours at 2am, 8am, 2pm, 8pm UTC
+    # Every 6 hours, at :17 rather than :00. GitHub delays and drops scheduled
+    # runs queued on the hour; at :00 this was firing about twice a day.
+    - cron: '17 2,8,14,20 * * *'  # 02:17, 08:17, 14:17, 20:17 UTC
   workflow_dispatch:          # Manual trigger
 
 permissions:

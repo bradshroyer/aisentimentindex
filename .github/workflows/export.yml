@@ -6,7 +6,7 @@ name: Export dataset
 
 on:
   schedule:
-    - cron: '0 3 * * 0'  # Sundays 03:00 UTC
+    - cron: '43 3 * * 0'  # Sundays 03:43 UTC (off the hour: GitHub delays runs queued at :00)
   workflow_dispatch:
 
 permissions:
