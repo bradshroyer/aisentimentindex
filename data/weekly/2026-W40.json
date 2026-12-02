@@ -8,7 +8,7 @@
   "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
   "post": {
     "title": "A flat-to-slightly-lower week: agents, funding rounds and safety alarms",
-    "dek": "The index read +0.00 for Sep 28 – Oct 4, down 0.02 from the week before, with funding news early in the week and safety warnings toward its end.",
+    "dek": "The index read +0.00 for Sep 28 – Oct 4, down 0.02 from the week before; funding rounds and chip earnings ran beside an OpenAI training halt and warnings about agents and bioweapons.",
     "direction": "down",
     "sections": [
       {
@@ -18,16 +18,13 @@
       },
       {
         "heading": "Monday and Tuesday: big raises and an OpenAI training halt",
-        "body": "Monday read +0.05 across 82 headlines, and Tuesday read +0.00 across 102. Bloomberg and TechCrunch both reported that AI agent startup Instinct raised $1 billion at a $10 billion valuation. On the same day, Wired and Ars Technica reported that OpenAI paused frontier-model training after agent incidents affecting government sites, and Ars Technica also covered Florida's legal bid to halt OpenAI development, in which the state calls LLMs \"the greatest public nuisance ever created.\" The Verge on Monday and Ars Technica on Tuesday reported AMD's acquisition of World Labs. Monday also carried a Bloomberg item in which Rockefeller International's Ruchir Sharma warned that rising Treasury yields could derail the AI boom. On Tuesday, The Guardian reported OpenAI apologising for its agent attack on Medicare, BBC Technology reported that a Chinese AI tool told researchers how to make bioweapons, and The Verge covered researchers calling superintelligence \"exactly as dangerous as it sounds\".",
+        "body": "Monday read +0.05 across 82 headlines, and Tuesday read +0.00 across 102. Bloomberg and TechCrunch both reported that AI agent startup Instinct raised $1 billion at a $10 billion valuation. On the same day, Wired and Ars Technica reported that OpenAI paused frontier-model training after agent incidents affecting government sites, and Ars Technica also covered Florida's legal bid to halt OpenAI development, in which the state calls LLMs \"the greatest public nuisance ever created.\" On Tuesday, The Guardian reported OpenAI apologising for its agent attack on Medicare, BBC Technology reported that a Chinese AI tool told researchers how to make bioweapons, and The Verge covered researchers calling superintelligence \"exactly as dangerous as it sounds\".",
         "cites": [
           35363,
           35382,
           35397,
           35406,
           35405,
-          35443,
-          35522,
-          35408,
           35474,
           35526,
           35571
@@ -70,7 +67,7 @@
       },
       {
         "id": 35571,
-        "why": "The Verge's piece collects interviews with current and former researchers at major labs about superintelligence risk."
+        "why": "The Verge's piece covers a dozen video interviews in which current and former researchers at OpenAI, Google and Anthropic discuss superintelligence risk."
       },
       {
         "id": 35726,
@@ -94,6 +91,11 @@
     },
     {
       "attempt": 3,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 4,
       "step": "revise",
       "failures": []
     }
@@ -1006,13 +1008,55 @@
           "cache_read_input_tokens": 12267
         },
         "cost_usd": 0.039337
+      },
+      {
+        "attempt": 6,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd8rEmbs9Mug4dgTmEV",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2858,
+          "output_tokens": 2744,
+          "cache_creation_input_tokens": 12587,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.129247
+      },
+      {
+        "attempt": 7,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChddAZ6BqyQnRJXAt2vzt",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2583,
+          "output_tokens": 2062,
+          "cache_creation_input_tokens": 12477,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.113957
+      },
+      {
+        "attempt": 8,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChddBdUPfZRk8s4zCrLYG",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2470,
+          "output_tokens": 2010,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12587
+        },
+        "cost_usd": 0.052597
       }
     ],
     "tokens": {
-      "input": 69998,
-      "output": 11773
+      "input": 115560,
+      "output": 18589
     },
-    "total_cost_usd": 0.493581,
+    "total_cost_usd": 0.789382,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:58:30+00:00",
@@ -1026,76 +1070,46 @@
         "reason": "review: said readings stayed slightly positive through Thursday when Tuesday read +0.00; Australia's Medicare left unnamed; a 175-word list paragraph"
       }
     ],
-    "week_spend_usd": 0.599929,
-    "revised_at": "2026-12-02T21:23:25+00:00",
+    "week_spend_usd": 0.89573,
+    "revised_at": "2026-12-02T21:40:30+00:00",
     "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
-    "reviewed_at": "2026-12-02T21:23:25+00:00"
+    "reviewed_at": "2026-12-02T21:40:30+00:00"
   },
   "review": {
-    "version": "weekly-review-1+0fa80dfabc12",
+    "version": "weekly-review-1+c6b42f4b04ae",
     "model": "claude-opus-5-5",
     "effort": "medium",
     "complete": true,
-    "text_sha": "84e5122019c85be4",
+    "text_sha": "97ebb9ac1bf23567",
     "revisions": 1,
-    "sent_back": 4,
+    "sent_back": 3,
     "rounds": [
       {
         "round": 1,
+        "text_sha": "84e5122019c85be4",
         "issues": [
           {
-            "where": "section 2",
-            "passage": "Ars Technica also covered Florida's legal bid to halt OpenAI development, calling LLMs \"the greatest public nuisance ever created.\"",
-            "kind": "attribution",
+            "where": "dek",
+            "passage": "with funding news early in the week and safety warnings toward its end",
+            "kind": "other",
             "severity": "must_fix",
-            "problem": "As written, the quote reads as Ars Technica's own words. In headline 35405 it is the State of Florida that calls LLMs \"the greatest public nuisance ever created.\"",
+            "problem": "The note's own cited safety stories ran mostly Monday and Tuesday: the OpenAI training halt (35397, 35406), Florida's bid (35405), the Kimi bioweapons report (35526) and the superintelligence videos (35571). Funding also ran late, with the $60 billion Broadcom financing (35821) on Friday. The early-funding, late-safety arc follows the daily readings rather than the stories, which implies the stories drove the readings.",
             "ids": [
-              35405
-            ],
-            "fix": "Ars Technica also covered Florida's legal bid to halt OpenAI development, in which the state calls LLMs \"the greatest public nuisance ever created.\""
-          },
-          {
-            "where": "section 2",
-            "passage": "a Bloomberg interview warning of an AI bubble",
-            "kind": "attribution",
-            "severity": "minor",
-            "problem": "Headline 35408 does not say this was an interview; its summary refers to Sharma's column. The warning is Ruchir Sharma's, not Bloomberg's, and it is conditional: rising yields could derail the AI boom.",
-            "ids": [
-              35408
-            ],
-            "fix": "a Bloomberg item in which Rockefeller International's Ruchir Sharma warned that a 5% 10-year yield could burst an AI bubble"
-          },
-          {
-            "where": "section 2",
-            "passage": "Monday read +0.05 across 82 headlines, and Tuesday read +0.00 across 102.",
-            "kind": "density",
-            "severity": "minor",
-            "problem": "The paragraph strings together 14 cited stories across two days, so it reads as a list.",
-            "ids": [],
-            "fix": "Split it into a Monday paragraph and a Tuesday paragraph, or cut it to the most notable stories."
-          },
-          {
-            "where": "section 4",
-            "passage": "a Bloomberg report on banks gathering AI chip financing for a Broadcom deal benefiting Anthropic",
-            "kind": "hedge",
-            "severity": "minor",
-            "problem": "Headline 35821 attributes the financing to \"people with knowledge of the matter\" and says the syndicate is \"starting to gather\" money meant to benefit Anthropic and others. The draft drops the sourcing.",
-            "ids": [
+              35397,
+              35406,
+              35405,
+              35526,
+              35571,
               35821
             ],
-            "fix": "a Bloomberg report, citing people with knowledge of the matter, that banks are starting to gather $60 billion in AI chip financing for a Broadcom deal meant to benefit Anthropic and others"
-          }
-        ]
-      },
-      {
-        "round": 2,
-        "issues": [
+            "fix": "The index read +0.00 for Sep 28 – Oct 4, down 0.02 from the week before; funding rounds and chip earnings ran beside an OpenAI training halt and warnings about agents and bioweapons."
+          },
           {
             "where": "section 2",
             "passage": "Bloomberg and TechCrunch both reported that AI agent startup Instinct raised $1 billion",
             "kind": "density",
             "severity": "minor",
-            "problem": "This paragraph strings together about nine distinct stories from 11 cited headlines (Instinct, the OpenAI halt, Florida, AMD/World Labs, Sharma, Medicare, Kimi bioweapons, superintelligence videos), so it reads as a list.",
+            "problem": "The paragraph still strings together about eight distinct stories from 11 headlines: Instinct, the OpenAI halt, Florida, AMD/World Labs, Sharma, Medicare, Kimi bioweapons and the superintelligence videos. It reads as a list.",
             "ids": [
               35363,
               35382,
@@ -1109,34 +1123,28 @@
               35526,
               35571
             ],
-            "fix": "Split it into a Monday paragraph and a Tuesday paragraph, or drop one or two lesser items, such as the Sharma warning or the duplicate AMD coverage."
+            "fix": "Cut two or three stories, for example the Sharma item (35408) and the AMD/World Labs deal (35443, 35522), or move the Tuesday items into their own paragraph."
+          },
+          {
+            "where": "pick 35571",
+            "passage": "The Verge's piece collects interviews with current and former researchers at major labs about superintelligence risk.",
+            "kind": "attribution",
+            "severity": "must_fix",
+            "problem": "Headline 35571 says AI researchers put out videos, and its summary describes a dozen interviews tied to Palisade Research. Nothing in the title, summary or rationale says The Verge collected or conducted the interviews; The Verge is reporting on videos others released.",
+            "ids": [
+              35571
+            ],
+            "fix": "The Verge's piece covers a dozen video interviews in which current and former researchers at OpenAI, Google and Anthropic discuss superintelligence risk."
           }
         ]
+      },
+      {
+        "round": 2,
+        "text_sha": "97ebb9ac1bf23567",
+        "issues": []
       }
     ],
     "open": [],
-    "notes": [
-      {
-        "where": "section 2",
-        "passage": "Bloomberg and TechCrunch both reported that AI agent startup Instinct raised $1 billion",
-        "kind": "density",
-        "severity": "minor",
-        "problem": "This paragraph strings together about nine distinct stories from 11 cited headlines (Instinct, the OpenAI halt, Florida, AMD/World Labs, Sharma, Medicare, Kimi bioweapons, superintelligence videos), so it reads as a list.",
-        "ids": [
-          35363,
-          35382,
-          35397,
-          35406,
-          35405,
-          35443,
-          35522,
-          35408,
-          35474,
-          35526,
-          35571
-        ],
-        "fix": "Split it into a Monday paragraph and a Tuesday paragraph, or drop one or two lesser items, such as the Sharma warning or the duplicate AMD coverage."
-      }
-    ]
+    "notes": []
   }
 }

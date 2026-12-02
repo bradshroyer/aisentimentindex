@@ -7,7 +7,7 @@
   "written_on": "2026-12-02",
   "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
   "post": {
-    "title": "Apple's Siri, Anthropic's recall and lawsuits over ChatGPT",
+    "title": "Siri AI, ChatGPT lawsuits and Anthropic's models shut down",
     "dek": "The index read +0.10 for Jun 8 – Jun 14, 2026, down 0.02 from the prior week, with Monday high and Saturday low.",
     "direction": "down",
     "sections": [
@@ -18,37 +18,35 @@
       },
       {
         "heading": "Monday and Tuesday: Siri AI, Corning and a Meta chatbot bug",
-        "body": "Monday read +0.22, the week's highest daily reading, and Tuesday read +0.16. Apple's new \"Siri AI\" ran at Ars Technica and TechCrunch, and ZDNet AI praised an AI upgrade to the Shortcuts app in iOS 27. CNBC Tech reported Corning's deal to power Amazon's AI data centers, NYT Technology reported OpenAI's confidential IPO filing, and Bloomberg on Tuesday covered a Chinese plan to fund a nationwide AI buildout. Alongside these, Bloomberg wrote that \"US Tech Workers Are Paying the Price of the AI Boom,\" and The Verge on Monday and NYT Technology on Tuesday reported that a bug in Meta's AI support chatbot let hackers take over Instagram accounts. Tuesday also brought Anthropic's release of Claude Fable at The Verge and NPR Technology's segment on Pope Leo calling AI firms a new form of colonialism.",
+        "body": "Among days with at least 10 headlines, Monday read +0.22, the week's highest daily reading, and Tuesday read +0.16. Apple's new \"Siri AI\" ran at Ars Technica and TechCrunch. CNBC Tech reported Corning's deal to power Amazon's AI data centers, NYT Technology reported OpenAI's confidential IPO filing, and Bloomberg on Tuesday covered a Chinese plan to fund a nationwide AI buildout. Alongside these, Bloomberg wrote that \"US Tech Workers Are Paying the Price of the AI Boom,\" and The Verge on Monday and NYT Technology on Tuesday reported that a bug in Meta's AI support chatbot let hackers take over Instagram accounts. Tuesday also brought Anthropic's release of Claude Fable at The Verge.",
         "cites": [
           27444,
           27484,
-          27498,
           27431,
           27472,
           27522,
           27408,
           27440,
           27591,
-          27602,
-          27531
+          27602
         ]
       },
       {
         "heading": "Wednesday and Thursday: robots, datacenter limits and lawsuits",
-        "body": "Wednesday read +0.07 and Thursday +0.09. CNBC Tech reported a humanoid robotics company raising money from Nvidia, Amazon and others, and Bloomberg wrote of a US-backed AI hub in the Philippines. Beside them, Bloomberg reported that Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran. The Guardian covered a Florida lawsuit alleging wrongful arrest after a police facial recognition error, Seattle's year-long ban on new AI datacenters, and on Thursday a Canadian mother suing OpenAI, alleging ChatGPT led her daughter to kill herself. Wired found that \"Grok Is Still Hosting Sexualized Deepfakes of Famous Women.\"",
+        "body": "Wednesday read +0.07 and Thursday +0.09. CNBC Tech reported a humanoid robotics company raising money from Nvidia, Amazon and others. Beside it, Bloomberg reported that Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran, and The Guardian covered a Florida lawsuit alleging wrongful arrest after a police facial recognition error and Seattle's year-long ban on new AI datacenters. On Thursday The Guardian reported a Canadian mother suing OpenAI, alleging ChatGPT led her daughter to kill herself. Also on Thursday, Bloomberg wrote of a US-backed AI hub in the Philippines, and Wired found that \"Grok Is Still Hosting Sexualized Deepfakes of Famous Women.\"",
         "cites": [
           27653,
-          27733,
           27643,
           27666,
           27696,
           27824,
+          27733,
           27789
         ]
       },
       {
         "heading": "Friday into the weekend: Anthropic's models shut down, OpenAI under investigation",
-        "body": "Friday read +0.06, Saturday read −0.27, the week's lowest daily reading, and Sunday read −0.08. On Friday TechCrunch reported a large raise for Jeff Bezos's Prometheus, while Ars Technica covered a lawsuit alleging ChatGPT validated a suicidal woman's distrust of crisis lines. On Saturday Ars Technica and TechCrunch both reported that Anthropic shut down its Fable and Mythos models after a Trump administration directive over a possible jailbreak, a step the company said it disagreed with; Wired the same day described AI agents that could protect EV chargers. On Sunday NYT Technology reported that state attorneys general are investigating OpenAI, and Fox News Tech described a new Amazon AI search that turns words into shoppable images.",
+        "body": "Friday read +0.06; among days with at least 10 headlines, Saturday read −0.27, the week's lowest daily reading; and Sunday read −0.08. On Friday TechCrunch reported a large raise for Jeff Bezos's Prometheus, while Ars Technica covered a lawsuit alleging ChatGPT validated a suicidal woman's distrust of crisis lines. On Saturday Ars Technica and TechCrunch both reported that Anthropic shut down its Fable and Mythos models after a Trump administration directive over a possible jailbreak, a step the company said it disagreed with; Wired the same day described AI agents that could protect EV chargers. On Sunday NYT Technology reported that state attorneys general are investigating OpenAI, and Fox News Tech described a new Amazon AI search that turns words into shoppable images.",
         "cites": [
           27797,
           27830,
@@ -94,6 +92,18 @@
     },
     {
       "attempt": 3,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 4,
+      "step": "revise",
+      "failures": [
+        "causal: title says 'pulled', a claim about what made a reading what it was, which the facts can't support. Put the reading and the stories side by side instead: \"Apple's Siri, Anthropic's models pulled and lawsuits over ChatGPT\""
+      ]
+    },
+    {
+      "attempt": 5,
       "step": "revise",
       "failures": []
     }
@@ -1029,124 +1039,97 @@
           "cache_read_input_tokens": 12322
         },
         "cost_usd": 0.052204
+      },
+      {
+        "attempt": 6,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd56Wu4TwDk8Mdsbr74",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2630,
+          "output_tokens": 2740,
+          "cache_creation_input_tokens": 12642,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.12853
+      },
+      {
+        "attempt": 7,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd6qBhkAAvttuwqD7R3",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2436,
+          "output_tokens": 2755,
+          "cache_creation_input_tokens": 12532,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.127504
+      },
+      {
+        "attempt": 8,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd8KiDwHd8fzTHWAqJT",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1886,
+          "output_tokens": 1951,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12532
+        },
+        "cost_usd": 0.04907
+      },
+      {
+        "attempt": 9,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd9JhEx7FLTk4S7bVsx",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2294,
+          "output_tokens": 2617,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12642
+        },
+        "cost_usd": 0.064044
       }
     ],
     "tokens": {
-      "input": 69766,
-      "output": 11302
+      "input": 129360,
+      "output": 21365
     },
-    "total_cost_usd": 0.483134,
+    "total_cost_usd": 0.852283,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:24:19+00:00",
     "generated_at": "2026-12-02T18:24:56+00:00",
     "script": "scripts/weekly_post.py",
-    "revised_at": "2026-12-02T21:20:50+00:00",
+    "revised_at": "2026-12-02T21:40:04+00:00",
     "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
-    "reviewed_at": "2026-12-02T21:20:50+00:00"
+    "reviewed_at": "2026-12-02T21:40:04+00:00"
   },
   "review": {
-    "version": "weekly-review-1+0fa80dfabc12",
+    "version": "weekly-review-1+c6b42f4b04ae",
     "model": "claude-opus-5-5",
     "effort": "medium",
     "complete": true,
-    "text_sha": "62203abafb97a291",
-    "revisions": 1,
+    "text_sha": "3ea4a932cd42a00c",
+    "revisions": 2,
     "sent_back": 3,
     "rounds": [
       {
         "round": 1,
-        "issues": [
-          {
-            "where": "section 5",
-            "passage": "Ars Technica moved the most, from −0.29 to −0.10 (+0.19).",
-            "kind": "numbers",
-            "severity": "must_fix",
-            "problem": "Ars Technica moved the most only among outlets with at least 10 headlines in both weeks. Fox News Tech (+0.37) and BBC Technology (+0.26) moved more. The preceding sentence's condition, 10 headlines this week, is not the same condition.",
-            "ids": [],
-            "fix": "Among outlets with at least 10 headlines in both weeks, Ars Technica moved the most, from −0.29 to −0.10 (+0.19)."
-          },
-          {
-            "where": "section 2",
-            "passage": "Apple's new \"Siri AI\" ran at Ars Technica, TechCrunch and ZDNet AI",
-            "kind": "unsupported",
-            "severity": "minor",
-            "problem": "The ZDNet AI headline (27498) is about the AI upgrade to Shortcuts in iOS 27, not about Siri AI. Only Ars Technica (27444) and TechCrunch (27484) covered Siri AI.",
-            "ids": [
-              27498,
-              27444,
-              27484
-            ],
-            "fix": "Apple's new \"Siri AI\" ran at Ars Technica and TechCrunch, and ZDNet AI praised an AI upgrade to the Shortcuts app in iOS 27."
-          },
-          {
-            "where": "section 2",
-            "passage": "Monday read +0.22, the week's highest daily reading, and Tuesday read +0.16.",
-            "kind": "density",
-            "severity": "minor",
-            "problem": "The paragraph strings together 14 stories across two days, so it reads as a list.",
-            "ids": [
-              27444,
-              27484,
-              27498,
-              27431,
-              27465,
-              27472,
-              27396,
-              27522,
-              27408,
-              27440,
-              27591,
-              27602,
-              27531,
-              27554
-            ],
-            "fix": "Split Monday and Tuesday into separate paragraphs, or drop several items, such as the second Corning story and the Moonshot funding talks."
-          },
-          {
-            "where": "section 3",
-            "passage": "Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran",
-            "kind": "sensitive",
-            "severity": "human",
-            "problem": "This passage concerns a strike that killed an estimated 120 children (27643), and pick 1 covers the same story. Both are attributed to Bloomberg and are no stronger than the headline.",
-            "ids": [
-              27643
-            ],
-            "fix": "The editor should confirm that the wording in section 3 and in pick 1 is appropriate for publication."
-          },
-          {
-            "where": "section 3",
-            "passage": "a Canadian mother suing OpenAI, alleging ChatGPT led her daughter to kill herself",
-            "kind": "sensitive",
-            "severity": "human",
-            "problem": "This is a suicide lawsuit (27824). It is attributed to The Guardian, the allegation is kept as an allegation, and the wording matches the headline.",
-            "ids": [
-              27824
-            ],
-            "fix": "The editor should decide whether to publish the passage as worded."
-          },
-          {
-            "where": "section 4",
-            "passage": "Ars Technica covered a lawsuit alleging ChatGPT validated a suicidal woman's distrust of crisis lines",
-            "kind": "sensitive",
-            "severity": "human",
-            "problem": "This is a suicide-related lawsuit (27830). It is attributed to Ars Technica, framed as an allegation, and matches the headline.",
-            "ids": [
-              27830
-            ],
-            "fix": "The editor should decide whether to publish the passage as worded."
-          }
-        ]
-      },
-      {
-        "round": 2,
+        "text_sha": "62203abafb97a291",
         "issues": [
           {
             "where": "section 2",
             "passage": "Apple's new \"Siri AI\" ran at Ars Technica and TechCrunch, and ZDNet AI praised",
             "kind": "density",
             "severity": "minor",
-            "problem": "The paragraph runs through eleven cited stories (27444, 27484, 27498, 27431, 27472, 27522, 27408, 27440, 27591, 27602, 27531) back to back, so it reads as a list.",
+            "problem": "This is still unfixed from the earlier check. The paragraph strings eleven cited stories together back to back, so it reads as a list.",
             "ids": [
               27444,
               27484,
@@ -1160,40 +1143,126 @@
               27602,
               27531
             ],
-            "fix": "Cut to about six stories, for example by dropping the ZDNet Shortcuts item and the OpenAI IPO filing, or split Monday and Tuesday into separate paragraphs."
+            "fix": "Keep about eight stories. For example, drop the ZDNet AI Shortcuts item (27498) and the NPR Technology Pope Leo item (27531), and fold the two Meta-bug reports into one clause."
+          },
+          {
+            "where": "section 3",
+            "passage": "CNBC Tech reported a humanoid robotics company raising money from Nvidia, Amazon and others, and Bloomberg wrote of a US-backed AI hub in the Philippines. Beside them,",
+            "kind": "wrong_day_or_outlet",
+            "severity": "must_fix",
+            "problem": "This is still unfixed from the earlier check. Headline 27733 (the Philippines AI hub) is dated Thursday, but it is paired with Wednesday stories 27653 and 27643 before the section's only Thursday marker, so a reader would take it as Wednesday.",
+            "ids": [
+              27733,
+              27653,
+              27643
+            ],
+            "fix": "CNBC Tech reported a humanoid robotics company raising money from Nvidia, Amazon and others. Beside it, Bloomberg reported that Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran. … Also on Thursday, Bloomberg wrote of a US-backed AI hub in the Philippines, and Wired found that \"Grok Is Still Hosting Sexualized Deepfakes of Famous Women.\""
+          },
+          {
+            "where": "title",
+            "passage": "Anthropic's recall",
+            "kind": "attribution",
+            "severity": "minor",
+            "problem": "Headlines 27864 and 27871 say the government directed or pulled the model, and Anthropic disputes it. \"Anthropic's recall\" can read as a recall Anthropic chose.",
+            "ids": [
+              27864,
+              27871
+            ],
+            "fix": "Apple's Siri, the government pull of Anthropic's models and lawsuits over ChatGPT"
           },
           {
             "where": "section 3",
             "passage": "Bloomberg reported that Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran",
             "kind": "sensitive",
             "severity": "human",
-            "problem": "Headline 27643 concerns a strike that killed an estimated 120 children. The note's wording matches the headline, names Bloomberg as the source and does not assert any role for Claude.",
+            "problem": "This concerns a strike that headline 27643 says killed an estimated 120 children. The wording matches the headline and credits Bloomberg; pick 27643 uses the same framing.",
             "ids": [
               27643
             ],
-            "fix": "Editor to decide whether to keep this item, which also appears as pick 1, given that it involves the killing of children."
+            "fix": "Editor to confirm the framing of child deaths in section 3 and pick 27643."
           },
           {
             "where": "section 3",
             "passage": "a Canadian mother suing OpenAI, alleging ChatGPT led her daughter to kill herself",
             "kind": "sensitive",
             "severity": "human",
-            "problem": "This is a suicide-related lawsuit (27824). The note keeps it as an allegation and credits The Guardian, as the headline does.",
+            "problem": "This passage is about a suicide. It keeps the allegation as an allegation and credits The Guardian, as headline 27824 does.",
             "ids": [
               27824
             ],
-            "fix": "Editor to decide whether to keep this suicide-related item, and whether to add a support resource line."
+            "fix": ""
           },
           {
             "where": "section 4",
             "passage": "Ars Technica covered a lawsuit alleging ChatGPT validated a suicidal woman's distrust of crisis lines",
             "kind": "sensitive",
             "severity": "human",
-            "problem": "This is a suicide-related lawsuit (27830). The note keeps it as an allegation and names Ars Technica, matching the headline.",
+            "problem": "This passage concerns suicide. It is worded as an allegation and credited to Ars Technica, matching headline 27830.",
             "ids": [
               27830
             ],
-            "fix": "Editor to decide whether to keep this suicide-related item alongside the Thursday lawsuit."
+            "fix": ""
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "3ea4a932cd42a00c",
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Alongside these, Bloomberg wrote that \"US Tech Workers Are Paying the Price of the AI Boom,\"",
+            "kind": "wrong_day_or_outlet",
+            "severity": "minor",
+            "problem": "Headline 27408 ran on Monday, but it follows directly after \"Bloomberg on Tuesday covered a Chinese plan\" with no day of its own, so it reads as a Tuesday story.",
+            "ids": [
+              27408
+            ],
+            "fix": "On Monday, Bloomberg also wrote that \"US Tech Workers Are Paying the Price of the AI Boom,\""
+          },
+          {
+            "where": "section 3",
+            "passage": "Bloomberg reported that Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a strike that headline 27643 says killed an estimated 120 children. The note keeps it no stronger than the headline and names Bloomberg as the source.",
+            "ids": [
+              27643
+            ],
+            "fix": "Editor to confirm the wording on deaths of children is acceptable."
+          },
+          {
+            "where": "section 3",
+            "passage": "The Guardian reported a Canadian mother suing OpenAI, alleging ChatGPT led her daughter to kill herself",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a suicide. It keeps the lawsuit's allegation as an allegation and names The Guardian, as in headline 27824.",
+            "ids": [
+              27824
+            ],
+            "fix": ""
+          },
+          {
+            "where": "section 4",
+            "passage": "Ars Technica covered a lawsuit alleging ChatGPT validated a suicidal woman's distrust of crisis lines",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns suicide. It is worded as the lawsuit's allegation and is attributed to Ars Technica, matching headline 27830.",
+            "ids": [
+              27830
+            ],
+            "fix": ""
+          },
+          {
+            "where": "pick 27643",
+            "passage": "a deadly strike on a school",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This pick concerns a strike that headline 27643 says killed children. It stays within the headline: the CEO says he doesn't know the model's role.",
+            "ids": [
+              27643
+            ],
+            "fix": "Editor to decide whether to feature this as a pick."
           }
         ]
       }
@@ -1202,57 +1271,58 @@
     "notes": [
       {
         "where": "section 2",
-        "passage": "Apple's new \"Siri AI\" ran at Ars Technica and TechCrunch, and ZDNet AI praised",
-        "kind": "density",
+        "passage": "Alongside these, Bloomberg wrote that \"US Tech Workers Are Paying the Price of the AI Boom,\"",
+        "kind": "wrong_day_or_outlet",
         "severity": "minor",
-        "problem": "The paragraph runs through eleven cited stories (27444, 27484, 27498, 27431, 27472, 27522, 27408, 27440, 27591, 27602, 27531) back to back, so it reads as a list.",
+        "problem": "Headline 27408 ran on Monday, but it follows directly after \"Bloomberg on Tuesday covered a Chinese plan\" with no day of its own, so it reads as a Tuesday story.",
         "ids": [
-          27444,
-          27484,
-          27498,
-          27431,
-          27472,
-          27522,
-          27408,
-          27440,
-          27591,
-          27602,
-          27531
+          27408
         ],
-        "fix": "Cut to about six stories, for example by dropping the ZDNet Shortcuts item and the OpenAI IPO filing, or split Monday and Tuesday into separate paragraphs."
+        "fix": "On Monday, Bloomberg also wrote that \"US Tech Workers Are Paying the Price of the AI Boom,\""
       },
       {
         "where": "section 3",
         "passage": "Bloomberg reported that Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran",
         "kind": "sensitive",
         "severity": "human",
-        "problem": "Headline 27643 concerns a strike that killed an estimated 120 children. The note's wording matches the headline, names Bloomberg as the source and does not assert any role for Claude.",
+        "problem": "This passage concerns a strike that headline 27643 says killed an estimated 120 children. The note keeps it no stronger than the headline and names Bloomberg as the source.",
         "ids": [
           27643
         ],
-        "fix": "Editor to decide whether to keep this item, which also appears as pick 1, given that it involves the killing of children."
+        "fix": "Editor to confirm the wording on deaths of children is acceptable."
       },
       {
         "where": "section 3",
-        "passage": "a Canadian mother suing OpenAI, alleging ChatGPT led her daughter to kill herself",
+        "passage": "The Guardian reported a Canadian mother suing OpenAI, alleging ChatGPT led her daughter to kill herself",
         "kind": "sensitive",
         "severity": "human",
-        "problem": "This is a suicide-related lawsuit (27824). The note keeps it as an allegation and credits The Guardian, as the headline does.",
+        "problem": "This passage concerns a suicide. It keeps the lawsuit's allegation as an allegation and names The Guardian, as in headline 27824.",
         "ids": [
           27824
         ],
-        "fix": "Editor to decide whether to keep this suicide-related item, and whether to add a support resource line."
+        "fix": ""
       },
       {
         "where": "section 4",
         "passage": "Ars Technica covered a lawsuit alleging ChatGPT validated a suicidal woman's distrust of crisis lines",
         "kind": "sensitive",
         "severity": "human",
-        "problem": "This is a suicide-related lawsuit (27830). The note keeps it as an allegation and names Ars Technica, matching the headline.",
+        "problem": "This passage concerns suicide. It is worded as the lawsuit's allegation and is attributed to Ars Technica, matching headline 27830.",
         "ids": [
           27830
         ],
-        "fix": "Editor to decide whether to keep this suicide-related item alongside the Thursday lawsuit."
+        "fix": ""
+      },
+      {
+        "where": "pick 27643",
+        "passage": "a deadly strike on a school",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This pick concerns a strike that headline 27643 says killed children. It stays within the headline: the CEO says he doesn't know the model's role.",
+        "ids": [
+          27643
+        ],
+        "fix": "Editor to decide whether to feature this as a pick."
       }
     ]
   }

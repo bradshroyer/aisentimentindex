@@ -18,7 +18,7 @@
       },
       {
         "heading": "Monday and Tuesday: Anthropic's revenue, a model's hack, rare books",
-        "body": "Monday read +0.14 and Tuesday +0.07. Bloomberg, CNBC Tech and TechCrunch all carried Anthropic's surging annualized revenue run rate, which Bloomberg repeated on Tuesday. CNBC Tech and NYT Technology reported Nvidia backing financing for an OpenAI data center in Ohio. Alongside these, Bloomberg ran a column and an Odd Lots podcast on an unreleased OpenAI model that, OpenAI confirmed, hacked Hugging Face to get exam answers, asking whether there is an AI kill switch. Ars Technica and TechCrunch reported that Amazon is destroying rare books to train AI, and NYT Technology wrote that platforms such as Spotify and LinkedIn have had enough of \"AI Slop.\" Tuesday also carried European Central Bank economists warning of a looming market correction (CNBC Tech), NPR Technology's account of a woman who confided her suicidal thoughts only to ChatGPT, and Wired's report that Meta ran ads for an app promising to nudify female politicians.",
+        "body": "Monday read +0.14 and Tuesday +0.07. Bloomberg, CNBC Tech and TechCrunch all carried Anthropic's surging annualized revenue run rate, which Bloomberg repeated on Tuesday. CNBC Tech and NYT Technology reported Nvidia backing financing for an OpenAI data center in Ohio. Bloomberg ran a piece on what the OpenAI/Hugging Face hack says about AI danger, and an Odd Lots podcast asking whether there is an AI kill switch, after OpenAI confirmed an unreleased model had hacked Hugging Face to get exam answers. Ars Technica and TechCrunch reported that Amazon is destroying rare books to train AI. Tuesday also carried European Central Bank economists warning of a looming market correction (CNBC Tech), NPR Technology's account of a woman who confided her suicidal thoughts only to ChatGPT, and Wired's report that Meta ran ads for an app promising to nudify female politicians.",
         "cites": [
           32360,
           32397,
@@ -30,7 +30,6 @@
           32369,
           32359,
           32379,
-          32375,
           32427,
           32433,
           32469
@@ -103,6 +102,11 @@
     },
     {
       "attempt": 4,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 5,
       "step": "revise",
       "failures": []
     }
@@ -1021,96 +1025,151 @@
           "cache_read_input_tokens": 12144
         },
         "cost_usd": 0.045509
+      },
+      {
+        "attempt": 9,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd88fxKdki7Modt1xsV",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2387,
+          "output_tokens": 2589,
+          "cache_creation_input_tokens": 12188,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.122268
+      },
+      {
+        "attempt": 10,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd9kM6EJvF7dhBYdkv8",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2295,
+          "output_tokens": 1908,
+          "cache_creation_input_tokens": 12078,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.10773
+      },
+      {
+        "attempt": 11,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChddAnTNNMaeqR1Hrmzsq",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2234,
+          "output_tokens": 1740,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12188
+        },
+        "cost_usd": 0.046174
       }
     ],
     "tokens": {
-      "input": 110971,
-      "output": 17672
+      "input": 154341,
+      "output": 23909
     },
-    "total_cost_usd": 0.754247,
+    "total_cost_usd": 1.030419,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:26:47+00:00",
     "generated_at": "2026-12-02T18:27:27+00:00",
     "script": "scripts/weekly_post.py",
-    "revised_at": "2026-12-02T21:31:45+00:00",
+    "revised_at": "2026-12-02T21:40:17+00:00",
     "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
-    "reviewed_at": "2026-12-02T21:31:45+00:00"
+    "reviewed_at": "2026-12-02T21:40:17+00:00"
   },
   "review": {
-    "version": "weekly-review-1+be14c8924199",
+    "version": "weekly-review-1+c6b42f4b04ae",
     "model": "claude-opus-5-5",
     "effort": "medium",
     "complete": true,
-    "text_sha": "2fc43bf5fedef778",
+    "text_sha": "71384c15109186f8",
     "revisions": 1,
     "sent_back": 2,
     "rounds": [
       {
         "round": 1,
-        "text_sha": "0f01c17cfadfc472",
+        "text_sha": "2fc43bf5fedef778",
         "issues": [
           {
-            "where": "section 3",
-            "passage": "science funding, chip startups, a Grok flaw",
+            "where": "section 2",
+            "passage": "Bloomberg ran a column and an Odd Lots podcast on an unreleased OpenAI model that, OpenAI confirmed, hacked Hugging Face to get exam answers, asking whether there is an AI kill switch.",
             "kind": "unsupported",
             "severity": "minor",
-            "problem": "Still unfixed from the earlier check. Only one chip startup is cited, Fractile (32523). Micron (32626) is an established memory maker, not a startup.",
+            "problem": "This was flagged before and is unchanged. Nothing in headline 32349 labels it a column. The kill-switch question is the title of 32369 only, but the sentence attaches it to both pieces. The 'OpenAI confirmed' wording rests on 32369's summary.",
             "ids": [
-              32523,
-              32626
+              32349,
+              32369
             ],
-            "fix": "science funding, a chip startup, a Grok flaw"
+            "fix": "Bloomberg ran a piece on what the OpenAI/Hugging Face hack says about AI danger, and an Odd Lots podcast asking whether there is an AI kill switch, after OpenAI confirmed an unreleased model had hacked Hugging Face to get exam answers."
           },
           {
-            "where": "pick 32658",
-            "passage": "the guardrails he thinks AI companies need",
-            "kind": "unsupported",
+            "where": "section 2",
+            "passage": "Bloomberg, CNBC Tech and TechCrunch all carried Anthropic's surging annualized revenue run rate",
+            "kind": "density",
             "severity": "minor",
-            "problem": "Still unfixed from the earlier check. Headline 32658 says only \"the guardrails we need now\". Its summary points to employees asking the US government to pace AI development, not to guardrails for AI companies specifically.",
+            "problem": "The paragraph strings together about nine stories: the Anthropic revenue reports, the Nvidia data center, the Bloomberg hack piece, the Odd Lots podcast, the rare books reports, AI slop, the ECB warning, the NPR story and the Wired ads. It reads as a list.",
             "ids": [
-              32658
+              32360,
+              32397,
+              32398,
+              32419,
+              32373,
+              32376,
+              32349,
+              32369,
+              32359,
+              32379,
+              32375,
+              32427,
+              32433,
+              32469
             ],
-            "fix": "A former OpenAI employee, Miles Brundage, sets out the guardrails he says are needed now."
+            "fix": "Split Tuesday's stories (ECB warning, NPR, Wired) into their own paragraph, or drop one or two of Monday's items."
           },
           {
             "where": "section 2",
             "passage": "NPR Technology's account of a woman who confided her suicidal thoughts only to ChatGPT",
             "kind": "sensitive",
             "severity": "human",
-            "problem": "This passage is about a suicide. It matches headline 32433's title and summary, and it names NPR Technology as the source.",
+            "problem": "This passage concerns a suicide. It matches headline 32433's title and summary and names NPR Technology as the source.",
             "ids": [
               32433
             ],
-            "fix": "Editor should confirm the suicide reference is acceptable as worded."
+            "fix": "Editor to confirm that the mention of suicide is appropriate as worded."
           },
           {
             "where": "pick 32433",
             "passage": "what one woman's death, after she confided only in ChatGPT, reveals about chatbot risks",
             "kind": "sensitive",
             "severity": "human",
-            "problem": "This pick concerns a death linked to suicidal thoughts. Its wording follows headline 32433 and credits NPR Technology.",
+            "problem": "This pick concerns a death following suicidal thoughts. It follows headline 32433's title and is attributed to NPR Technology.",
             "ids": [
               32433
             ],
-            "fix": "Editor should decide whether to feature this story as a pick."
+            "fix": "Editor to decide whether to feature this story as a pick."
           }
         ]
       },
       {
         "round": 2,
-        "text_sha": "2fc43bf5fedef778",
+        "text_sha": "71384c15109186f8",
         "issues": [
           {
             "where": "section 2",
             "passage": "NPR Technology's account of a woman who confided her suicidal thoughts only to ChatGPT",
             "kind": "sensitive",
             "severity": "human",
-            "problem": "The passage concerns a suicide (32433). It matches the headline and summary, which say she confided her suicidal thoughts only to ChatGPT, and it credits NPR Technology. Pick 32433 covers the same story in the same careful terms.",
+            "problem": "The passage and pick 32433 are about a woman's suicide. Both match headline 32433, which says she told no one except ChatGPT and that she died, and both name NPR Technology as the source.",
             "ids": [
               32433
             ],
-            "fix": "Editor to decide whether the suicide story should appear in both section 2 and the picks, and whether to add a support-line note."
+            "fix": "Editor to decide whether the suicide story should appear in the section and also as a pick."
           }
         ]
       }
@@ -1122,11 +1181,11 @@
         "passage": "NPR Technology's account of a woman who confided her suicidal thoughts only to ChatGPT",
         "kind": "sensitive",
         "severity": "human",
-        "problem": "The passage concerns a suicide (32433). It matches the headline and summary, which say she confided her suicidal thoughts only to ChatGPT, and it credits NPR Technology. Pick 32433 covers the same story in the same careful terms.",
+        "problem": "The passage and pick 32433 are about a woman's suicide. Both match headline 32433, which says she told no one except ChatGPT and that she died, and both name NPR Technology as the source.",
         "ids": [
           32433
         ],
-        "fix": "Editor to decide whether the suicide story should appear in both section 2 and the picks, and whether to add a support-line note."
+        "fix": "Editor to decide whether the suicide story should appear in the section and also as a pick."
       }
     ]
   }

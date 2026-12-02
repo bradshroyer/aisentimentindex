@@ -18,14 +18,12 @@
       },
       {
         "heading": "Monday and Tuesday: Anthropic's venture, a Meta suit",
-        "body": "Monday read +0.13 and Tuesday +0.08. CNBC Tech and NYT Technology both carried Anthropic joining Goldman Sachs, Blackstone and others in a new venture to bring Claude into companies, while TechCrunch had Sierra's raise as \"the race to own enterprise AI gets serious\" and ZDNet AI offered a travel company's AI rollout as a playbook. Beside these, The Guardian ran an investigation finding that the algorithm behind Kenya's AI-driven health reforms favours the rich, with higher costs for the poorest. Tuesday's mix included TechCrunch on ElevenLabs naming BlackRock, Jamie Foxx and Longoria as investors, alongside two pieces from The Verge: researchers who say they manipulated Claude into giving instructions to build explosives, and book publishers suing Meta over training its Llama models. The Guardian also argued an AI film of Paradise Lost is \"fundamentally unworthy\" of the poem.",
+        "body": "Monday read +0.13 and Tuesday +0.08. CNBC Tech and NYT Technology both carried Anthropic joining Goldman Sachs, Blackstone and others in a new venture to bring Claude into companies, while TechCrunch had Sierra's raise as \"the race to own enterprise AI gets serious\". Beside these, The Guardian reported an investigation's finding that the algorithm behind Kenya's AI-driven health reforms favours the rich, with higher costs for the poorest. Tuesday's mix included two pieces from The Verge: researchers who say they manipulated Claude into giving instructions to build explosives, and book publishers suing Meta over training its Llama models. The Guardian also argued an AI film of Paradise Lost is \"fundamentally unworthy\" of the poem.",
         "cites": [
           25066,
           25069,
           25072,
-          25048,
           25025,
-          25120,
           25126,
           25168,
           25101
@@ -46,7 +44,7 @@
         ]
       },
       {
-        "heading": "Friday and Saturday: Cloudflare cuts, cloud deals, AI toys",
+        "heading": "Friday and Saturday: Cloudflare cuts, a cloud deal, AI toys",
         "body": "Friday read +0.08 and Saturday +0.07, the week's lowest daily reading among days with at least 10 headlines. CNBC Tech on Thursday and TechCrunch on Friday both carried Cloudflare cutting 1,100 jobs it tied to AI. Friday also had NYT Technology on Meta's AI push making its employees miserable, beside Bloomberg on Akamai shares jumping on an AI cloud deal. Saturday's included Bloomberg, citing the South China Morning Post, on ByteDance raising its planned AI infrastructure spending, alongside Ars Technica on AI companion toys for children and lawmakers who want them banned.",
         "cites": [
           25369,
@@ -96,6 +94,16 @@
     },
     {
       "attempt": 3,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 4,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 5,
       "step": "revise",
       "failures": []
     }
@@ -1011,130 +1019,111 @@
           "cache_read_input_tokens": 12363
         },
         "cost_usd": 0.050297
+      },
+      {
+        "attempt": 6,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd56o1ZFWMHmhoVXTQ7",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2217,
+          "output_tokens": 2431,
+          "cache_creation_input_tokens": 12683,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.120903
+      },
+      {
+        "attempt": 7,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd6gcH9SKuXn5EUEbkQ",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2099,
+          "output_tokens": 1813,
+          "cache_creation_input_tokens": 12573,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.107521
+      },
+      {
+        "attempt": 8,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd7e1n3epqF3FRsUhDa",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2014,
+          "output_tokens": 1839,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12683
+        },
+        "cost_usd": 0.047373
+      },
+      {
+        "attempt": 9,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd8qeYU1CuBVEi6ZGQv",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1767,
+          "output_tokens": 1530,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12573
+        },
+        "cost_usd": 0.040183
+      },
+      {
+        "attempt": 10,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd9dpRwKGyqaDiD4b6g",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1834,
+          "output_tokens": 1717,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12683
+        },
+        "cost_usd": 0.044213
       }
     ],
     "tokens": {
-      "input": 70044,
-      "output": 11906
+      "input": 143170,
+      "output": 21236
     },
-    "total_cost_usd": 0.43691,
+    "total_cost_usd": 0.797102,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:22:31+00:00",
     "generated_at": "2026-12-02T18:23:10+00:00",
     "script": "scripts/weekly_post.py",
-    "revised_at": "2026-12-02T21:20:03+00:00",
+    "revised_at": "2026-12-02T21:40:02+00:00",
     "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
-    "reviewed_at": "2026-12-02T21:20:03+00:00"
+    "reviewed_at": "2026-12-02T21:40:02+00:00"
   },
   "review": {
-    "version": "weekly-review-1+0fa80dfabc12",
+    "version": "weekly-review-1+c6b42f4b04ae",
     "model": "claude-opus-5-5",
     "effort": "medium",
     "complete": true,
-    "text_sha": "c8d113b254ff50a9",
-    "revisions": 1,
-    "sent_back": 4,
+    "text_sha": "4ad7cd7abce420db",
+    "revisions": 2,
+    "sent_back": 3,
     "rounds": [
       {
         "round": 1,
-        "issues": [
-          {
-            "where": "section 2",
-            "passage": "researchers who said they \"gaslit Claude into giving instructions to build explosives,\"",
-            "kind": "attribution",
-            "severity": "must_fix",
-            "problem": "\"Gaslit Claude into giving instructions to build explosives\" is The Verge's headline wording (25126), not a quotation from the researchers. The summary only says the Mindgard researchers say they got Claude to produce such content.",
-            "ids": [
-              25126
-            ],
-            "fix": "The Verge on researchers who say they manipulated Claude into giving instructions to build explosives"
-          },
-          {
-            "where": "section 3",
-            "passage": "The Verge on Mira Murati testifying that she couldn't trust Sam Altman's words",
-            "kind": "sensitive",
-            "severity": "human",
-            "problem": "This is an accusation against a named person: OpenAI's former CTO testified that Altman lied to her about safety standards (25269). The wording matches the headline, keeps it as testimony and names The Verge as the source. The same testimony appears in pick 2.",
-            "ids": [
-              25269
-            ],
-            "fix": "Editor to confirm that the testimony framing, here and in pick 2, is acceptable as worded."
-          },
-          {
-            "where": "section 3",
-            "passage": "CNBC Tech on French prosecutors escalating a probe of Elon Musk and X over AI deepfakes",
-            "kind": "sensitive",
-            "severity": "human",
-            "problem": "This is a criminal investigation of a named person (25372). The note keeps it as a probe, not a finding, and names CNBC Tech, which matches the headline.",
-            "ids": [
-              25372
-            ],
-            "fix": "Editor to confirm the wording; optionally add that France is investigating 'whether' X was complicit."
-          },
-          {
-            "where": "section 3",
-            "passage": "Wednesday's coverage included CNBC Tech on Samsung crossing a trillion-dollar valuation",
-            "kind": "density",
-            "severity": "minor",
-            "problem": "The paragraph strings 11 stories together across two days (25178, 25242, 25260, 25269, 25273, 25310, 25319, 25325, 25334, 25335, 25372), so it reads as a list.",
-            "ids": [
-              25178,
-              25242,
-              25260,
-              25269,
-              25273,
-              25310,
-              25319,
-              25325,
-              25334,
-              25335,
-              25372
-            ],
-            "fix": "Split Wednesday and Thursday into separate paragraphs, or drop a few items."
-          },
-          {
-            "where": "section 4",
-            "passage": "Bloomberg on ByteDance raising its planned AI infrastructure spending",
-            "kind": "attribution",
-            "severity": "must_fix",
-            "problem": "Bloomberg's headline (25459) attributes the spending rise to a South China Morning Post report (': SCMP'). The note presents it as Bloomberg's own reporting of a fact.",
-            "ids": [
-              25459
-            ],
-            "fix": "Bloomberg, citing the South China Morning Post, on ByteDance raising its planned AI infrastructure spending"
-          },
-          {
-            "where": "section 4",
-            "passage": "Ars Technica on AI companion toys for children and lawmakers who want them banned",
-            "kind": "sensitive",
-            "severity": "human",
-            "problem": "The passage concerns children. Headline 25460 says 'some lawmakers' want the toys banned. The note's wording is close to that and names Ars Technica as the source.",
-            "ids": [
-              25460
-            ],
-            "fix": "Editor to review; consider 'some lawmakers' to match the headline."
-          },
-          {
-            "where": "section 5",
-            "passage": "Ars Technica moved the most, from −0.19 to +0.04 (+0.23).",
-            "kind": "numbers",
-            "severity": "must_fix",
-            "problem": "Fox News Tech (+0.25) and NPR Technology (−0.26) moved more than Ars Technica. The comparison holds only among outlets with at least 10 headlines in both weeks, and this sentence does not carry that condition.",
-            "ids": [],
-            "fix": "Among outlets with at least 10 headlines in both weeks, Ars Technica moved the most, from −0.19 to +0.04 (+0.23)."
-          }
-        ]
-      },
-      {
-        "round": 2,
+        "text_sha": "c8d113b254ff50a9",
         "issues": [
           {
             "where": "section 2",
             "passage": "Monday read +0.13 and Tuesday +0.08. CNBC Tech and NYT Technology both carried Anthropic",
             "kind": "density",
             "severity": "minor",
-            "problem": "The paragraph strings nine headlines (25066, 25069, 25072, 25048, 25025, 25120, 25126, 25168, 25101) together, so it reads as a list.",
+            "problem": "The paragraph still strings nine headlines together (25066, 25069, 25072, 25048, 25025, 25120, 25126, 25168, 25101), so it reads as a list.",
             "ids": [
               25066,
               25069,
@@ -1146,40 +1135,118 @@
               25168,
               25101
             ],
-            "fix": "Drop one or two of the Monday items, for example ZDNet AI's playbook (25048) or the Paradise Lost column (25101), or split Monday and Tuesday into separate paragraphs."
+            "fix": "Cut to about five stories, for example by dropping the ZDNet AI playbook (25048) and the ElevenLabs investors item (25120), or by splitting Monday and Tuesday into separate paragraphs."
+          },
+          {
+            "where": "section 2",
+            "passage": "The Guardian ran an investigation finding that the algorithm behind Kenya's AI-driven health reforms favours the rich",
+            "kind": "attribution",
+            "severity": "minor",
+            "problem": "Headline 25025 says only that \"an investigation has found\" the algorithm favours the rich. It does not say whose investigation it was, so \"ran an investigation\" credits The Guardian with work its headline doesn't clearly claim.",
+            "ids": [
+              25025
+            ],
+            "fix": "The Guardian reported an investigation's finding that the algorithm behind Kenya's AI-driven health reforms favours the rich, with higher costs for the poorest."
           },
           {
             "where": "section 3",
             "passage": "The Verge on Mira Murati testifying that she couldn't trust Sam Altman's words",
             "kind": "sensitive",
             "severity": "human",
-            "problem": "This is an accusation against a named person. Headline 25269 reports Murati's sworn testimony that Altman lied to her about safety standards. The draft keeps it as her testimony, credits The Verge, and is no stronger than the headline.",
+            "problem": "This is an accusation against a named person. Headline 25269 supports the wording: it is Murati's testimony, attributed to her and to The Verge. Pick 25269 likewise describes it as testimony.",
             "ids": [
               25269
             ],
-            "fix": "Editor should confirm the wording is acceptable as it stands."
+            "fix": "Editor to confirm the treatment of Murati's testimony about Altman, here and in the pick."
           },
           {
             "where": "section 3",
             "passage": "CNBC Tech on French prosecutors escalating a probe of Elon Musk and X over AI deepfakes",
             "kind": "sensitive",
             "severity": "human",
-            "problem": "This is a criminal investigation of a named person. Headline 25372 says France is investigating whether Musk and X were complicit in spreading AI deepfakes. The draft keeps it as a probe and credits CNBC Tech.",
+            "problem": "This is a criminal investigation of a named person. Headline 25372 supports it as a probe into whether Musk and X were complicit, and the draft keeps it a probe rather than a finding.",
             "ids": [
               25372
             ],
-            "fix": "Editor should confirm the wording is acceptable; it might say 'investigating whether' to mirror the headline exactly."
+            "fix": "Editor to confirm the wording on the Musk probe."
           },
           {
             "where": "section 4",
             "passage": "Ars Technica on AI companion toys for children and lawmakers who want them banned",
             "kind": "sensitive",
             "severity": "human",
-            "problem": "This passage concerns children. Headline 25460 says 'some lawmakers' want AI kids' toys banned. The draft is no stronger than the headline and names Ars Technica.",
+            "problem": "The passage concerns children. Headline 25460 supports it (\"some lawmakers want them banned\"), and it is attributed to Ars Technica.",
             "ids": [
               25460
             ],
-            "fix": "Editor should confirm the wording; consider 'some lawmakers' to match the headline."
+            "fix": ""
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "b1627da92c0bf55e",
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "The Verge on Mira Murati testifying that she couldn't trust Sam Altman's words",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage carries an accusation against a named person. Headline 25269 reports Murati's sworn testimony that Altman lied to her about safety standards. The note keeps it as her testimony and names The Verge as the source, so the wording is accurate.",
+            "ids": [
+              25269
+            ],
+            "fix": "Editor to confirm the testimony framing is acceptable for an accusation against a named person."
+          },
+          {
+            "where": "section 3",
+            "passage": "CNBC Tech on French prosecutors escalating a probe of Elon Musk and X over AI deepfakes",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a criminal investigation of a named person. Headline 25372 says France is investigating whether Musk and X were complicit in spreading harmful AI deepfakes. The note keeps it as a probe and names CNBC Tech as the source.",
+            "ids": [
+              25372
+            ],
+            "fix": "Editor to confirm the probe wording is acceptable for a named person."
+          },
+          {
+            "where": "section 4",
+            "passage": "Cloudflare cuts, cloud deals, AI toys",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "The heading says \"cloud deals\" in the plural, but the section cites only one deal: headline 25437, Akamai's $1.8 billion AI cloud deal.",
+            "ids": [
+              25437
+            ],
+            "fix": "Cloudflare cuts, a cloud deal, AI toys"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "text_sha": "4ad7cd7abce420db",
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "The Verge on Mira Murati testifying that she couldn't trust Sam Altman's words",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "Headline 25269 reports Murati's sworn testimony that Altman lied to her about safety standards, an accusation against a named person. The note matches the headline, keeps it as her testimony and names The Verge.",
+            "ids": [
+              25269
+            ],
+            "fix": "Editor to confirm the wording of Murati's accusation against Altman, which also appears in pick 25269."
+          },
+          {
+            "where": "section 3",
+            "passage": "CNBC Tech on French prosecutors escalating a probe of Elon Musk and X over AI deepfakes",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "Headline 25372 reports a criminal investigation into whether Musk and X were complicit in spreading harmful deepfakes, which bears on a named person. The note keeps it a probe and names CNBC Tech.",
+            "ids": [
+              25372
+            ],
+            "fix": "Editor to confirm the passage stays framed as an investigation, not a finding."
           }
         ]
       }
@@ -1187,56 +1254,26 @@
     "open": [],
     "notes": [
       {
-        "where": "section 2",
-        "passage": "Monday read +0.13 and Tuesday +0.08. CNBC Tech and NYT Technology both carried Anthropic",
-        "kind": "density",
-        "severity": "minor",
-        "problem": "The paragraph strings nine headlines (25066, 25069, 25072, 25048, 25025, 25120, 25126, 25168, 25101) together, so it reads as a list.",
-        "ids": [
-          25066,
-          25069,
-          25072,
-          25048,
-          25025,
-          25120,
-          25126,
-          25168,
-          25101
-        ],
-        "fix": "Drop one or two of the Monday items, for example ZDNet AI's playbook (25048) or the Paradise Lost column (25101), or split Monday and Tuesday into separate paragraphs."
-      },
-      {
         "where": "section 3",
         "passage": "The Verge on Mira Murati testifying that she couldn't trust Sam Altman's words",
         "kind": "sensitive",
         "severity": "human",
-        "problem": "This is an accusation against a named person. Headline 25269 reports Murati's sworn testimony that Altman lied to her about safety standards. The draft keeps it as her testimony, credits The Verge, and is no stronger than the headline.",
+        "problem": "Headline 25269 reports Murati's sworn testimony that Altman lied to her about safety standards, an accusation against a named person. The note matches the headline, keeps it as her testimony and names The Verge.",
         "ids": [
           25269
         ],
-        "fix": "Editor should confirm the wording is acceptable as it stands."
+        "fix": "Editor to confirm the wording of Murati's accusation against Altman, which also appears in pick 25269."
       },
       {
         "where": "section 3",
         "passage": "CNBC Tech on French prosecutors escalating a probe of Elon Musk and X over AI deepfakes",
         "kind": "sensitive",
         "severity": "human",
-        "problem": "This is a criminal investigation of a named person. Headline 25372 says France is investigating whether Musk and X were complicit in spreading AI deepfakes. The draft keeps it as a probe and credits CNBC Tech.",
+        "problem": "Headline 25372 reports a criminal investigation into whether Musk and X were complicit in spreading harmful deepfakes, which bears on a named person. The note keeps it a probe and names CNBC Tech.",
         "ids": [
           25372
         ],
-        "fix": "Editor should confirm the wording is acceptable; it might say 'investigating whether' to mirror the headline exactly."
-      },
-      {
-        "where": "section 4",
-        "passage": "Ars Technica on AI companion toys for children and lawmakers who want them banned",
-        "kind": "sensitive",
-        "severity": "human",
-        "problem": "This passage concerns children. Headline 25460 says 'some lawmakers' want AI kids' toys banned. The draft is no stronger than the headline and names Ars Technica.",
-        "ids": [
-          25460
-        ],
-        "fix": "Editor should confirm the wording; consider 'some lawmakers' to match the headline."
+        "fix": "Editor to confirm the passage stays framed as an investigation, not a finding."
       }
     ]
   }

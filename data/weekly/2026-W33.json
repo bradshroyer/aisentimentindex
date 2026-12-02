@@ -18,7 +18,7 @@
       },
       {
         "heading": "Monday and Tuesday: Nvidia's funding, breaches and billion-user chatbots",
-        "body": "Monday and Tuesday both read +0.16. Monday's coverage included Nvidia teaming with Wall Street investment firms on a funding package for AI infrastructure, which ran in Bloomberg and BBC Technology. Alongside it, Bloomberg described AI safety fears growing after multiple breaches, CNBC Tech reported House Democrats calling on AI company leaders to testify about recent hacks, and The Guardian reported Bernie Sanders urging labs to \"pause AI development\". On Tuesday, TechCrunch and The Verge reported Gemini reaching a billion users, and Bloomberg reported CoreWeave's revenue surging, while The Guardian reported a study finding AI's climate benefits \"outweighed by role in boosting fossil fuels\".",
+        "body": "Monday and Tuesday both read +0.16. Monday's coverage included Nvidia teaming with Wall Street investment firms on a funding package for AI infrastructure, which ran in Bloomberg and BBC Technology. Alongside it, Bloomberg described AI safety fears growing after multiple breaches, CNBC Tech reported House Democrats calling on AI company leaders to testify about recent hacks, and The Guardian reported Bernie Sanders urging labs to \"pause AI development\". On Tuesday, TechCrunch and The Verge reported Gemini reaching a billion users, and Bloomberg reported CoreWeave's revenue surging, while The Guardian reported a study finding that AI-driven productivity gains in coal, oil and gas enable more emissions than its applications in renewables avoid.",
         "cites": [
           31899,
           31932,
@@ -33,17 +33,15 @@
       },
       {
         "heading": "Wednesday and Thursday: AI cloud sales, leaks and an OpenAI safety reckoning",
-        "body": "Wednesday, August 12, 2026 had the week's highest daily reading (+0.17); Thursday read +0.11. Wednesday's coverage included Bloomberg on a jump in Nebius's AI cloud sales and CNBC Tech on CoreWeave shares rising after a \"cleaner quarter\", beside a Bloomberg Opinion column headlined \"Google's AI Is Killing the Internet\", Ars Technica on credentials leaked through a compromised AI package, and The Guardian on Roku's AI slop channel. Thursday's coverage included CNBC Tech on a Databricks funding round and Ars Technica on Anthropic's possible worth when it goes public, alongside Wired's \"The Safety Reckoning Inside OpenAI\" and BBC Technology on Twitch users outraged that Amazon uses their content to train AI by default.",
+        "body": "Wednesday, August 12, 2026 had the week's highest daily reading (+0.17); Thursday read +0.11. Wednesday's coverage included Bloomberg on a jump in Nebius's AI cloud sales and CNBC Tech on CoreWeave shares rising after a \"cleaner quarter\", beside a Bloomberg Opinion column headlined \"Google's AI Is Killing the Internet\" and Ars Technica on credentials leaked through a compromised AI package. Thursday's coverage included CNBC Tech on a Databricks funding round and Ars Technica on Anthropic's possible worth when it goes public, alongside Wired's \"The Safety Reckoning Inside OpenAI\".",
         "cites": [
           32075,
           32084,
           32113,
           32134,
-          32159,
           32174,
           32188,
-          32236,
-          32164
+          32236
         ]
       },
       {
@@ -93,6 +91,18 @@
     },
     {
       "attempt": 3,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 4,
+      "step": "revise",
+      "failures": [
+        "causal: section 2 (\"Monday and Tuesday: Nvidia's funding, breaches and billion-user chatbots\") says 'outweighed', a claim about what made a reading what it was, which the facts can't support. Put the reading and the stories side by side instead: \"On Tuesday, TechCrunch and The Verge reported Gemini reaching a billion users, and Bloomberg reported CoreWeave's revenue surging, while The Guardian reported a study finding that AI's potential climate benefits are outweighed by its role in boosting fossil fuels.\""
+      ]
+    },
+    {
+      "attempt": 5,
       "step": "revise",
       "failures": []
     }
@@ -1028,101 +1038,97 @@
           "cache_read_input_tokens": 12210
         },
         "cost_usd": 0.039542
+      },
+      {
+        "attempt": 6,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd6QBoUizUKD7cB59iR",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2363,
+          "output_tokens": 1751,
+          "cache_creation_input_tokens": 12530,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.107122
+      },
+      {
+        "attempt": 7,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd7X5KDo7FKWdGizsCX",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2168,
+          "output_tokens": 2012,
+          "cache_creation_input_tokens": 12420,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.111012
+      },
+      {
+        "attempt": 8,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd8b2ivnFVyG6L7Zkkg",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1994,
+          "output_tokens": 1751,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12420
+        },
+        "cost_usd": 0.04548
+      },
+      {
+        "attempt": 9,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd9UdXtabQvcdWcYrgv",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2139,
+          "output_tokens": 1422,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12530
+        },
+        "cost_usd": 0.039502
       }
     ],
     "tokens": {
-      "input": 69357,
-      "output": 10581
+      "input": 127921,
+      "output": 17517
     },
-    "total_cost_usd": 0.46728,
+    "total_cost_usd": 0.770396,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:26:13+00:00",
     "generated_at": "2026-12-02T18:26:58+00:00",
     "script": "scripts/weekly_post.py",
-    "revised_at": "2026-12-02T21:22:23+00:00",
+    "revised_at": "2026-12-02T21:39:56+00:00",
     "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
-    "reviewed_at": "2026-12-02T21:22:23+00:00"
+    "reviewed_at": "2026-12-02T21:39:56+00:00"
   },
   "review": {
-    "version": "weekly-review-1+0fa80dfabc12",
+    "version": "weekly-review-1+c6b42f4b04ae",
     "model": "claude-opus-5-5",
     "effort": "medium",
     "complete": true,
-    "text_sha": "901a692c5aa0d7a4",
-    "revisions": 1,
-    "sent_back": 3,
+    "text_sha": "f87d38a62ea22fa8",
+    "revisions": 2,
+    "sent_back": 2,
     "rounds": [
       {
         "round": 1,
-        "issues": [
-          {
-            "where": "section 2",
-            "passage": "Monday's coverage included Nvidia teaming with Wall Street investment firms",
-            "kind": "density",
-            "severity": "minor",
-            "problem": "This one paragraph strings together 13 stories across two days (31899, 31932, 31858, 31880, 31961, 31896, 31931, 32015, 32024, 31999, 32017, 31996, 31979), so it reads as a list.",
-            "ids": [
-              31899,
-              31932,
-              31858,
-              31880,
-              31961,
-              31896,
-              31931,
-              32015,
-              32024,
-              31999,
-              32017,
-              31996,
-              31979
-            ],
-            "fix": "Split Monday and Tuesday into separate paragraphs, or keep the strongest few stories from each day."
-          },
-          {
-            "where": "section 4",
-            "passage": "CNBC Tech's report of a jump in Anthropic's second-quarter revenue",
-            "kind": "hedge",
-            "severity": "minor",
-            "problem": "Headline 32299 says Anthropic revenue \"reportedly\" jumps to more than $11.5 billion. The note drops the hedge, so the figure reads as confirmed.",
-            "ids": [
-              32299
-            ],
-            "fix": "CNBC Tech's report that Anthropic's second-quarter revenue reportedly jumped to more than $11.5 billion"
-          },
-          {
-            "where": "section 4",
-            "passage": "TechCrunch reported Stripe will reportedly acquire",
-            "kind": "other",
-            "severity": "minor",
-            "problem": "\"Reported\" and \"reportedly\" are doubled. The hedge from 32329 is kept, but the phrasing is awkward.",
-            "ids": [
-              32329
-            ],
-            "fix": "TechCrunch reported that Stripe will reportedly acquire AI gateway startup OpenRouter"
-          },
-          {
-            "where": "section 4",
-            "passage": "TechCrunch's story of a woman claiming her stepfather used Grok to turn a childhood photo into explicit imagery",
-            "kind": "sensitive",
-            "severity": "human",
-            "problem": "This passage covers child sexual abuse imagery and an accusation against a family member, from headline 32307. It keeps the claim as the woman's claim, names TechCrunch as the source and is no stronger than the headline.",
-            "ids": [
-              32307
-            ],
-            "fix": "Editor should decide whether to keep this mention as worded, soften it further, or leave it out of the weekly note."
-          }
-        ]
-      },
-      {
-        "round": 2,
+        "text_sha": "901a692c5aa0d7a4",
         "issues": [
           {
             "where": "section 3",
             "passage": "Wednesday's coverage included Bloomberg on a jump in Nebius's AI cloud sales",
             "kind": "density",
             "severity": "minor",
-            "problem": "The paragraph strings nine stories together across two days (32075, 32084, 32113, 32134, 32159, 32174, 32188, 32236, 32164), so it reads as a list.",
+            "problem": "The paragraph still strings nine stories across two days together (32075, 32084, 32113, 32134, 32159, 32174, 32188, 32236, 32164), so it reads as a list.",
             "ids": [
               32075,
               32084,
@@ -1134,18 +1140,46 @@
               32236,
               32164
             ],
-            "fix": "Trim to the most telling stories per day, for example Nebius and CoreWeave against the Ars Technica leak on Wednesday, and Databricks against Wired's OpenAI piece on Thursday. Drop the rest or move them to a separate sentence."
+            "fix": "Cut it to about six stories, for example by dropping the Roku channel (32159) and the Twitch story (32164) or the Databricks round (32174), and remove those ids from cites."
+          },
+          {
+            "where": "section 2",
+            "passage": "a study finding AI's climate benefits \"outweighed by role in boosting fossil fuels\"",
+            "kind": "other",
+            "severity": "minor",
+            "problem": "Headline 31979 speaks of AI's potential climate benefits, and its summary says the researchers modelled technical potential. Dropping 'potential' makes the benefits read as realised ones.",
+            "ids": [
+              31979
+            ],
+            "fix": "a study finding that AI's potential climate benefits are outweighed by its role in boosting fossil fuels"
           },
           {
             "where": "section 4",
             "passage": "TechCrunch's story of a woman claiming her stepfather used Grok to turn a childhood photo into explicit imagery",
             "kind": "sensitive",
             "severity": "human",
-            "problem": "The passage concerns an allegation of child sexual abuse imagery against a person. It matches headline 32307: it keeps the claim as the woman's claim and names TechCrunch as the source.",
+            "problem": "The passage concerns child sexual abuse imagery and an accusation against a family member (32307). It keeps the allegation as the woman's claim, names TechCrunch as the source and is no stronger than the headline.",
             "ids": [
               32307
             ],
-            "fix": "The editor should decide whether to keep this allegation in the weekly note as worded, or to describe it more generally (e.g. 'a TechCrunch report of an alleged misuse of Grok's image tools')."
+            "fix": "Editor to decide whether to keep this allegation in the weekly note."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "f87d38a62ea22fa8",
+        "issues": [
+          {
+            "where": "section 4",
+            "passage": "TechCrunch's story of a woman claiming her stepfather used Grok to turn a childhood photo into explicit imagery",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns child sexual abuse imagery and an accusation against a family member. It keeps the claim as the woman's ('claiming'), names TechCrunch, and is no stronger than headline 32307.",
+            "ids": [
+              32307
+            ],
+            "fix": "Editor should decide whether this allegation belongs in the weekly note as worded."
           }
         ]
       }
@@ -1153,34 +1187,15 @@
     "open": [],
     "notes": [
       {
-        "where": "section 3",
-        "passage": "Wednesday's coverage included Bloomberg on a jump in Nebius's AI cloud sales",
-        "kind": "density",
-        "severity": "minor",
-        "problem": "The paragraph strings nine stories together across two days (32075, 32084, 32113, 32134, 32159, 32174, 32188, 32236, 32164), so it reads as a list.",
-        "ids": [
-          32075,
-          32084,
-          32113,
-          32134,
-          32159,
-          32174,
-          32188,
-          32236,
-          32164
-        ],
-        "fix": "Trim to the most telling stories per day, for example Nebius and CoreWeave against the Ars Technica leak on Wednesday, and Databricks against Wired's OpenAI piece on Thursday. Drop the rest or move them to a separate sentence."
-      },
-      {
         "where": "section 4",
         "passage": "TechCrunch's story of a woman claiming her stepfather used Grok to turn a childhood photo into explicit imagery",
         "kind": "sensitive",
         "severity": "human",
-        "problem": "The passage concerns an allegation of child sexual abuse imagery against a person. It matches headline 32307: it keeps the claim as the woman's claim and names TechCrunch as the source.",
+        "problem": "This passage concerns child sexual abuse imagery and an accusation against a family member. It keeps the claim as the woman's ('claiming'), names TechCrunch, and is no stronger than headline 32307.",
         "ids": [
           32307
         ],
-        "fix": "The editor should decide whether to keep this allegation in the weekly note as worded, or to describe it more generally (e.g. 'a TechCrunch report of an alleged misuse of Grok's image tools')."
+        "fix": "Editor should decide whether this allegation belongs in the weekly note as worded."
       }
     ]
   }

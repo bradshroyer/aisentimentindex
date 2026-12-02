@@ -554,6 +554,9 @@ class Validate(unittest.TestCase):
         self.assertEqual(wp.validate(ok, self.f), [])
         self.assertEqual(wp.validate(self.edit(1, "The Guardian carried", "Moved most of the week, The Guardian carried"),
                                      self.f), [])
+        curly = self.edit(2, "among days with at least 10 headlines Friday had the lowest", "Friday read the week’s low")
+        self.assertFails(curly, "superlatives", "condition")
+        self.assertFalse(wp.SUPERLATIVE_RE.search("Sunday was the week's low-volume day"))
 
     def test_a_week_superlative_beside_the_extreme_days_reading_is_not_a_day_claim(self):
         f = copy.deepcopy(self.f)

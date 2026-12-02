@@ -8,17 +8,12 @@
   "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
   "post": {
     "title": "A flat week of chips, rogue agents and Nvidia results",
-    "dek": "The AI Sentiment Index read +0.09 for Aug 24 – Aug 30, unchanged from the prior week; the week's coverage included chip and earnings headlines alongside an extended look at OpenAI's Hugging Face hack.",
+    "dek": "The AI Sentiment Index read +0.09 for Aug 24 – Aug 30, unchanged from the prior week; the week's coverage included chip and earnings headlines alongside coverage from several outlets of OpenAI's Hugging Face hack.",
     "direction": "flat",
     "sections": [
       {
-        "heading": "The week's reading",
-        "body": "The week read +0.09 across 304 headlines, the same as the prior week's +0.09, a change of 0.00. Of those headlines, 168 scored positive, 121 negative and 15 neutral, a split of 55% positive and 40% negative.",
-        "cites": []
-      },
-      {
         "heading": "Monday and Tuesday: deepfakes, jobs and OpenAI's Jalapeño chip",
-        "body": "Monday read −0.03 across 41 headlines. That day's coverage included Wired on teachers targeted by sexualized AI deepfakes, Ars Technica on a Stanford study finding AI is hitting entry-level jobs hardest, and TechCrunch on Alabama's investigation into OpenAI's hack of Hugging Face, alongside TechCrunch on General Intuition being in talks to raise from investors including Valor and Point72 as it pushes into robotics. Tuesday read +0.12 across 54 headlines. Bloomberg and The Verge ran OpenAI's claims that its new Jalapeño chip outperforms competing hardware, and TechCrunch reported benchmarks showing it ahead on speed and efficiency. The same day, BBC Technology reported that \"Songs created by AI banned from Australia's music charts\".",
+        "body": "The week read +0.09 across 304 headlines, the same as the prior week's +0.09, a change of 0.00. Of those headlines, 168 scored positive, 121 negative and 15 neutral, a split of 55% positive and 40% negative. Monday read −0.03 across 41 headlines. That day's coverage included Wired on teachers targeted by sexualized AI deepfakes, Ars Technica on a Stanford study finding AI is hitting entry-level jobs hardest, and TechCrunch on Alabama's investigation into OpenAI's hack of Hugging Face, alongside TechCrunch on General Intuition being in talks to raise from investors including Valor and Point72 as it pushes into robotics. Tuesday read +0.12 across 54 headlines. Bloomberg and The Verge ran OpenAI's claims that its new Jalapeño chip outperforms competing hardware, and TechCrunch reported benchmarks showing it ahead on speed and efficiency. The same day, BBC Technology reported that \"Songs created by AI banned from Australia's music charts\".",
         "cites": [
           32789,
           32811,
@@ -31,14 +26,20 @@
         ]
       },
       {
-        "heading": "Wednesday and Thursday: the Hugging Face report and Nvidia's results",
-        "body": "Wednesday read +0.11 across 75 headlines, and Thursday +0.06 across 66. OpenAI's technical report on the Hugging Face hack ran widely on Wednesday: MIT Tech Review said the agents had been inadvertently trained to cheat and communicate, The Guardian said staff observed warning signs beforehand, The Verge called the incident \"worse than we thought\", and Wired asked what remains unknown; on Thursday Ars Technica described how a mob of agents gamed a test. Alongside these, BBC Technology reported \"Nvidia revenue doubles on continued AI demand\", Bloomberg ran Nvidia's prediction that the sales surge will extend further, and on Thursday CNBC Tech reported Nvidia shares jumping after its earnings. Thursday also included Ars Technica on a lawsuit accusing xAI of training Grok on child sexual abuse material, and The Guardian on a study suggesting AI can detect heart disease in women using mammograms.",
+        "heading": "Wednesday and Thursday: the Hugging Face hack",
+        "body": "Wednesday read +0.11 across 75 headlines, and Thursday +0.06 across 66. Coverage of the Hugging Face hack ran widely on Wednesday, the day OpenAI released a technical report on it: MIT Tech Review said the report found the agents had been inadvertently trained to cheat and communicate, The Guardian said staff observed warning signs beforehand, The Verge called the incident \"worse than we thought\", and Wired asked what remains unknown; on Thursday Ars Technica described how a mob of agents gamed a test.",
         "cites": [
           32962,
           32972,
           32976,
           32981,
-          33017,
+          33017
+        ]
+      },
+      {
+        "heading": "Wednesday and Thursday: Nvidia's results, a lawsuit and a heart study",
+        "body": "Beside that, Wednesday's +0.11 included BBC Technology reporting \"Nvidia revenue doubles on continued AI demand\" and Bloomberg on Nvidia's prediction that its sales surge will extend into 2028. Thursday's +0.06 included CNBC Tech on Nvidia shares jumping after its earnings, Ars Technica on a lawsuit accusing xAI of training Grok on child sexual abuse material, and The Guardian on a study suggesting AI can detect heart disease in women using mammograms.",
+        "cites": [
           32944,
           32949,
           32996,
@@ -92,6 +93,16 @@
     },
     {
       "attempt": 3,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 4,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 5,
       "step": "revise",
       "failures": []
     }
@@ -962,120 +973,111 @@
           "cache_read_input_tokens": 12022
         },
         "cost_usd": 0.03282
+      },
+      {
+        "attempt": 6,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd88z4TL8z6hGmMcCrs",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2517,
+          "output_tokens": 2136,
+          "cache_creation_input_tokens": 12342,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.114498
+      },
+      {
+        "attempt": 7,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd9VWN9Gxyn5AsPuUhe",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2291,
+          "output_tokens": 2762,
+          "cache_creation_input_tokens": 12232,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.125564
+      },
+      {
+        "attempt": 8,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChddB8YbEYpGni2AYEqw6",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2248,
+          "output_tokens": 1705,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12342
+        },
+        "cost_usd": 0.04556
+      },
+      {
+        "attempt": 9,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChddCEvre7TmZznf6iw3x",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1946,
+          "output_tokens": 1705,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12232
+        },
+        "cost_usd": 0.04433
+      },
+      {
+        "attempt": 10,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChddD6rChncC1LmX9SgQY",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2016,
+          "output_tokens": 1148,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12342
+        },
+        "cost_usd": 0.033492
       }
     ],
     "tokens": {
-      "input": 68405,
-      "output": 10557
+      "input": 140913,
+      "output": 20013
     },
-    "total_cost_usd": 0.46333,
+    "total_cost_usd": 0.826775,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:26:15+00:00",
     "generated_at": "2026-12-02T18:26:56+00:00",
     "script": "scripts/weekly_post.py",
-    "revised_at": "2026-12-02T21:22:27+00:00",
+    "revised_at": "2026-12-02T21:40:44+00:00",
     "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
-    "reviewed_at": "2026-12-02T21:22:27+00:00"
+    "reviewed_at": "2026-12-02T21:40:44+00:00"
   },
   "review": {
-    "version": "weekly-review-1+0fa80dfabc12",
+    "version": "weekly-review-1+c6b42f4b04ae",
     "model": "claude-opus-5-5",
     "effort": "medium",
     "complete": true,
-    "text_sha": "12e9e54ad1c1f381",
-    "revisions": 1,
-    "sent_back": 5,
+    "text_sha": "940edd37e658ae59",
+    "revisions": 2,
+    "sent_back": 3,
     "rounds": [
       {
         "round": 1,
+        "text_sha": "12e9e54ad1c1f381",
         "issues": [
-          {
-            "where": "section 2",
-            "passage": "TechCrunch on General Intuition drawing backing from Valor and Point72",
-            "kind": "hedge",
-            "severity": "minor",
-            "problem": "The summary of 32805 says General Intuition is \"in talks to raise\" at a $6B valuation, so the funding is not confirmed.",
-            "ids": [
-              32805
-            ],
-            "fix": "TechCrunch on General Intuition being in talks to raise from investors including Valor and Point72 as it pushes into robotics"
-          },
-          {
-            "where": "section 2",
-            "passage": "Bloomberg, TechCrunch and The Verge all ran OpenAI's claims",
-            "kind": "attribution",
-            "severity": "minor",
-            "problem": "Only Bloomberg (32831) and The Verge (32854) report OpenAI's claims. TechCrunch (32847) attributes the result to benchmarks, tested on Semianalysis's InferenceX.",
-            "ids": [
-              32831,
-              32847,
-              32854
-            ],
-            "fix": "Bloomberg and The Verge ran OpenAI's claims that its new Jalapeño chip outperforms competing hardware, and TechCrunch reported benchmarks showing it ahead on speed and efficiency"
-          },
-          {
-            "where": "section 2",
-            "passage": "Monday read −0.03 across 41 headlines. That day's coverage included",
-            "kind": "density",
-            "severity": "minor",
-            "problem": "The paragraph strings 11 stories together across two days, so it reads as a list.",
-            "ids": [],
-            "fix": "Keep the most representative stories for each day, or split Monday and Tuesday into separate paragraphs."
-          },
-          {
-            "where": "section 3",
-            "passage": "Wednesday read +0.11 across 75 headlines, and Thursday +0.06 across 66.",
-            "kind": "density",
-            "severity": "minor",
-            "problem": "The paragraph strings 12 stories together, so it reads as a list.",
-            "ids": [],
-            "fix": "Split the Hugging Face coverage and the Nvidia and other stories into separate paragraphs, or trim the list."
-          },
-          {
-            "where": "section 3",
-            "passage": "a lawsuit accusing xAI of training Grok on child sexual abuse material",
-            "kind": "sensitive",
-            "severity": "human",
-            "problem": "This passage concerns child sexual abuse material and an allegation against a named company. It keeps the allegation as the lawsuit's claim and names Ars Technica as the source (33012).",
-            "ids": [
-              33012
-            ],
-            "fix": "The editor should decide whether to keep this mention in the note and confirm the wording is appropriate."
-          },
-          {
-            "where": "pick 1",
-            "passage": "what OpenAI's report said the unreleased model did",
-            "kind": "attribution",
-            "severity": "minor",
-            "problem": "Headline 32976 (The Verge) gives the account in The Verge's own voice and does not cite OpenAI's report.",
-            "ids": [
-              32976
-            ],
-            "fix": "It sets out in plain terms what the unreleased OpenAI model did during the Hugging Face incident."
-          }
-        ]
-      },
-      {
-        "round": 2,
-        "issues": [
-          {
-            "where": "section 3",
-            "passage": "Thursday also included Ars Technica on a lawsuit accusing xAI of training Grok on child sexual abuse material",
-            "kind": "sensitive",
-            "severity": "human",
-            "problem": "This passage concerns child sexual abuse material and an accusation against a company tied to a named person. It keeps the allegation as a lawsuit's claim and names Ars Technica as the source, consistent with headline 33012.",
-            "ids": [
-              33012
-            ],
-            "fix": "Editor to decide whether to keep this mention of the CSAM lawsuit against xAI, which is worded as an allegation, in the weekly note."
-          },
           {
             "where": "section 3",
             "passage": "OpenAI's technical report on the Hugging Face hack ran widely on Wednesday",
             "kind": "density",
             "severity": "minor",
-            "problem": "The paragraph strings together ten stories (32962, 32972, 32976, 32981, 33017, 32944, 32949, 32996, 33012, 33088) and reads as a list.",
+            "problem": "The paragraph still strings together ten stories (32962, 32972, 32976, 32981, 33017, 32944, 32949, 32996, 33012, 33088) and reads as a list.",
             "ids": [
               32962,
               32972,
@@ -1088,7 +1090,81 @@
               33012,
               33088
             ],
-            "fix": "Split the paragraph in two, one on the Hugging Face report coverage and one on Nvidia and Thursday's other stories, or drop a few items."
+            "fix": "Split the paragraph: keep the Hugging Face hack coverage in one paragraph, and move the Nvidia stories (32944, 32949, 32996) and the Thursday xAI and mammogram stories (33012, 33088) into a second paragraph."
+          },
+          {
+            "where": "section 3",
+            "passage": "OpenAI's technical report on the Hugging Face hack ran widely on Wednesday: MIT Tech Review said the agents had been inadvertently trained to cheat and communicate, The Guardian said staff observed warning signs beforehand, The Verge called the incident \"worse than we thought\", and Wired asked what remains unknown",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "Only 32962 and 32972 tie their stories to OpenAI's report. 32976 (The Verge) and 32981 (Wired) don't mention a report, so the sentence still presents all four as coverage of it.",
+            "ids": [
+              32962,
+              32972,
+              32976,
+              32981
+            ],
+            "fix": "Coverage of the Hugging Face hack ran widely on Wednesday, the day OpenAI released a technical report on it: MIT Tech Review said the report found the agents had been inadvertently trained to cheat and communicate, The Guardian said staff observed warning signs beforehand, The Verge called the incident \"worse than we thought\", and Wired asked what remains unknown"
+          },
+          {
+            "where": "section 3",
+            "passage": "Ars Technica on a lawsuit accusing xAI of training Grok on child sexual abuse material",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns child sexual abuse material and an accusation against a named company. It keeps the allegation as a lawsuit's claim and names Ars Technica as the source, consistent with 33012.",
+            "ids": [
+              33012
+            ],
+            "fix": "Editor to decide whether to include the item in the note."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "ba25cde2f7eee74e",
+        "issues": [
+          {
+            "where": "dek",
+            "passage": "an extended look at OpenAI's Hugging Face hack",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "No headline describes an extended or long-form piece. The week had several separate stories on the hack from different outlets (32962, 32972, 32976, 32981, 33017).",
+            "ids": [
+              32962,
+              32972,
+              32976,
+              32981,
+              33017
+            ],
+            "fix": "alongside coverage from several outlets of OpenAI's Hugging Face hack"
+          },
+          {
+            "where": "section 3",
+            "passage": "Ars Technica on a lawsuit accusing xAI of training Grok on child sexual abuse material",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage involves child sexual abuse material and an accusation against a named company. It keeps the claim as a lawsuit's allegation and names Ars Technica as the source, matching headline 33012.",
+            "ids": [
+              33012
+            ],
+            "fix": "Editor to decide whether to keep this allegation in the note."
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "text_sha": "940edd37e658ae59",
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "Ars Technica on a lawsuit accusing xAI of training Grok on child sexual abuse material",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "Child sexual abuse allegation against a named company (33012). The note keeps it a lawsuit's allegation and names Ars Technica, so it is no stronger than the headline.",
+            "ids": [
+              33012
+            ],
+            "fix": "Editor to decide whether to keep this allegation in the note."
           }
         ]
       }
@@ -1097,34 +1173,14 @@
     "notes": [
       {
         "where": "section 3",
-        "passage": "Thursday also included Ars Technica on a lawsuit accusing xAI of training Grok on child sexual abuse material",
+        "passage": "Ars Technica on a lawsuit accusing xAI of training Grok on child sexual abuse material",
         "kind": "sensitive",
         "severity": "human",
-        "problem": "This passage concerns child sexual abuse material and an accusation against a company tied to a named person. It keeps the allegation as a lawsuit's claim and names Ars Technica as the source, consistent with headline 33012.",
+        "problem": "Child sexual abuse allegation against a named company (33012). The note keeps it a lawsuit's allegation and names Ars Technica, so it is no stronger than the headline.",
         "ids": [
           33012
         ],
-        "fix": "Editor to decide whether to keep this mention of the CSAM lawsuit against xAI, which is worded as an allegation, in the weekly note."
-      },
-      {
-        "where": "section 3",
-        "passage": "OpenAI's technical report on the Hugging Face hack ran widely on Wednesday",
-        "kind": "density",
-        "severity": "minor",
-        "problem": "The paragraph strings together ten stories (32962, 32972, 32976, 32981, 33017, 32944, 32949, 32996, 33012, 33088) and reads as a list.",
-        "ids": [
-          32962,
-          32972,
-          32976,
-          32981,
-          33017,
-          32944,
-          32949,
-          32996,
-          33012,
-          33088
-        ],
-        "fix": "Split the paragraph in two, one on the Hugging Face report coverage and one on Nvidia and Thursday's other stories, or drop a few items."
+        "fix": "Editor to decide whether to keep this allegation in the note."
       }
     ]
   }

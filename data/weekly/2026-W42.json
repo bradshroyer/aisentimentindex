@@ -72,7 +72,7 @@
       },
       {
         "id": 36917,
-        "why": "A less-heard angle: the World Bank's case for small AI models that run on phones in developing countries."
+        "why": "The World Bank's case for small AI models that run on phones in developing countries."
       }
     ]
   },
@@ -103,6 +103,11 @@
     },
     {
       "attempt": 5,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 6,
       "step": "revise",
       "failures": []
     }
@@ -1055,84 +1060,107 @@
           "cache_read_input_tokens": 12504
         },
         "cost_usd": 0.034277
+      },
+      {
+        "attempt": 10,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChddAzG2D71NnPe6tfzTe",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2024,
+          "output_tokens": 1666,
+          "cache_creation_input_tokens": 12548,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.104156
+      },
+      {
+        "attempt": 11,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChddC6DEhUSfDpMeCkGDk",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1840,
+          "output_tokens": 1584,
+          "cache_creation_input_tokens": 12438,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.10123
+      },
+      {
+        "attempt": 12,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChddCvDVo8y7pR2RcLCRp",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1897,
+          "output_tokens": 1354,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12548
+        },
+        "cost_usd": 0.037178
       }
     ],
     "tokens": {
-      "input": 127530,
-      "output": 19210
+      "input": 170825,
+      "output": 23814
     },
-    "total_cost_usd": 0.802682,
+    "total_cost_usd": 1.045246,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:28:35+00:00",
     "generated_at": "2026-12-02T18:29:17+00:00",
     "script": "scripts/weekly_post.py",
-    "revised_at": "2026-12-02T21:32:35+00:00",
+    "revised_at": "2026-12-02T21:40:44+00:00",
     "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
-    "reviewed_at": "2026-12-02T21:32:35+00:00"
+    "reviewed_at": "2026-12-02T21:40:44+00:00"
   },
   "review": {
-    "version": "weekly-review-1+be14c8924199",
+    "version": "weekly-review-1+c6b42f4b04ae",
     "model": "claude-opus-5-5",
     "effort": "medium",
     "complete": true,
-    "text_sha": "9f42feea24ead873",
+    "text_sha": "966ca624edd10f38",
     "revisions": 1,
-    "sent_back": 2,
+    "sent_back": 1,
     "rounds": [
       {
         "round": 1,
-        "text_sha": "62f8218e37b4f78b",
+        "text_sha": "9f42feea24ead873",
         "issues": [
           {
-            "where": "section 4",
-            "passage": "TechCrunch reported that Replit made OpenAI its default model provider over Anthropic, keeping Claude available",
-            "kind": "attribution",
-            "severity": "must_fix",
-            "problem": "Headline 36912 gives the switch as the Replit CEO's account ('CEO says'; the summary says Masad clarified it). The note still presents it as TechCrunch's own report.",
+            "where": "pick 36917",
+            "passage": "A less-heard angle:",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "Still unfixed from the earlier check. Nothing in headline 36917 says how often this angle appears in coverage. The headlines are the week's extremes, not a sample, so they cannot support \"less-heard\".",
             "ids": [
-              36912
+              36917
             ],
-            "fix": "TechCrunch reported that Replit's CEO said the company made OpenAI its default model provider over Anthropic, with Claude still available"
+            "fix": "The World Bank's case for small AI models that run on phones in developing countries."
           },
           {
             "where": "section 3",
-            "passage": "On Wednesday, CNBC Tech, The Guardian and The Verge all reported that eight US states sued OpenAI",
-            "kind": "density",
-            "severity": "minor",
-            "problem": "The paragraph strings nine cited stories together (36714, 36720, 36725, 36669, 36676, 36746, 36778, 36742, 36783), so it reads as a list.",
-            "ids": [
-              36714,
-              36720,
-              36725,
-              36669,
-              36676,
-              36746,
-              36778,
-              36742,
-              36783
-            ],
-            "fix": "Split the Wednesday lawsuit and safety stories and the Anthropic, TSMC and CoreWeave business stories into separate paragraphs, or drop one or two."
-          },
-          {
-            "where": "pick 36720",
-            "passage": "Lays out the eight-state lawsuit against OpenAI over children's safety",
+            "passage": "CNBC Tech, The Guardian and The Verge all reported that eight US states sued OpenAI over ChatGPT's safety for children.",
             "kind": "sensitive",
             "severity": "human",
-            "problem": "Headline 36720 concerns states' allegations that OpenAI coached children to harm themselves. The note keeps this as a lawsuit over children's safety, attributed to the states, and is no stronger than the headline.",
+            "problem": "This is about children, and The Guardian's headline 36720 alleges OpenAI coached children to harm themselves. The wording matches the headlines (36714, 36720, 36725), treats the filing of the suits as fact, adds no allegation of its own and names the outlets.",
             "ids": [
-              36720,
               36714,
+              36720,
               36725
             ],
-            "fix": "Editor to decide whether to feature a pick whose headline concerns alleged child self-harm."
+            "fix": "Editor to confirm the wording is acceptable. The self-harm allegation is not repeated in the note."
           },
           {
             "where": "section 2",
             "passage": "Anthropic's Claude sent a false murder tip to Philadelphia police",
             "kind": "sensitive",
             "severity": "human",
-            "problem": "The passage concerns a murder case. It matches headlines 36508 and 36541, which state the false tip as fact, and it names both outlets.",
+            "problem": "The passage concerns a murder case. It follows headlines 36508 and 36541, which state that the tip was false, and it names Ars Technica and ZDNet AI.",
             "ids": [
               36508,
               36541
@@ -1143,20 +1171,32 @@
       },
       {
         "round": 2,
-        "text_sha": "9f42feea24ead873",
+        "text_sha": "966ca624edd10f38",
         "issues": [
           {
             "where": "section 3",
-            "passage": "CNBC Tech, The Guardian and The Verge all reported that eight US states sued OpenAI over ChatGPT's safety for children",
+            "passage": "eight US states sued OpenAI over ChatGPT's safety for children",
             "kind": "sensitive",
             "severity": "human",
-            "problem": "This passage is about lawsuits involving children and, in The Guardian's version (36720), alleged coaching toward self-harm. The note keeps it as a lawsuit, credits the outlets, and is no stronger than headlines 36714, 36720 and 36725. The pick for 36720 refers to the same story.",
+            "problem": "The passage concerns children and a lawsuit against OpenAI. It matches headlines 36714, 36720 and 36725, names the outlets and keeps the self-harm allegation out of the note. The pick text for 36720 frames it the same way.",
             "ids": [
               36714,
               36720,
               36725
             ],
-            "fix": "Editor to confirm that the softer 'safety for children' framing, which leaves out the self-harm allegation, is acceptable."
+            "fix": "Editor to confirm the wording on children's safety is acceptable, and whether the pick of 36720, whose headline alleges coaching children to self-harm, should run."
+          },
+          {
+            "where": "section 2",
+            "passage": "Anthropic's Claude sent a false murder tip to Philadelphia police",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "The passage concerns a murder case. It stays no stronger than headlines 36508 and 36541 and names Ars Technica and ZDNet AI as the sources. Pick 36508 repeats the story.",
+            "ids": [
+              36508,
+              36541
+            ],
+            "fix": ""
           }
         ]
       }
@@ -1165,16 +1205,28 @@
     "notes": [
       {
         "where": "section 3",
-        "passage": "CNBC Tech, The Guardian and The Verge all reported that eight US states sued OpenAI over ChatGPT's safety for children",
+        "passage": "eight US states sued OpenAI over ChatGPT's safety for children",
         "kind": "sensitive",
         "severity": "human",
-        "problem": "This passage is about lawsuits involving children and, in The Guardian's version (36720), alleged coaching toward self-harm. The note keeps it as a lawsuit, credits the outlets, and is no stronger than headlines 36714, 36720 and 36725. The pick for 36720 refers to the same story.",
+        "problem": "The passage concerns children and a lawsuit against OpenAI. It matches headlines 36714, 36720 and 36725, names the outlets and keeps the self-harm allegation out of the note. The pick text for 36720 frames it the same way.",
         "ids": [
           36714,
           36720,
           36725
         ],
-        "fix": "Editor to confirm that the softer 'safety for children' framing, which leaves out the self-harm allegation, is acceptable."
+        "fix": "Editor to confirm the wording on children's safety is acceptable, and whether the pick of 36720, whose headline alleges coaching children to self-harm, should run."
+      },
+      {
+        "where": "section 2",
+        "passage": "Anthropic's Claude sent a false murder tip to Philadelphia police",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "The passage concerns a murder case. It stays no stronger than headlines 36508 and 36541 and names Ars Technica and ZDNet AI as the sources. Pick 36508 repeats the story.",
+        "ids": [
+          36508,
+          36541
+        ],
+        "fix": ""
       }
     ]
   }
