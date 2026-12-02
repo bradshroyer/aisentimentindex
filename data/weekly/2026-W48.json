@@ -4,73 +4,79 @@
   "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
   "published": false,
   "post": {
-    "title": "AI headlines tilt negative in the week of Nov 23",
-    "dek": "The index read −0.06 for Nov 23 – Nov 29, down 0.06 from the prior week, with negative headlines outnumbering positive ones.",
+    "title": "Grok lawsuits, Tidal's AI music ban and Dell's AI demand",
+    "dek": "The index read −0.06 for Nov 23 – Nov 29, 2026, down 0.06 from the prior week's +0.00, with headlines split between AI deals and AI restrictions.",
     "direction": "down",
     "sections": [
       {
         "heading": "The week's reading",
-        "body": "The index read −0.06 this week, down 0.06 from +0.00 the week before. Of 236 on-topic headlines, 92 scored positive, 132 negative and 12 neutral, a split of 39% positive to 56% negative. The prior week had 379 headlines. This week's reading of −0.06 is the lowest since 2026-W31 (week of July 27), which read the same −0.06; the 16 weeks in between all read higher.",
+        "body": "Across 236 on-topic headlines, the index read −0.06 for the week, down 0.06 from +0.00 the week before. Of those headlines, 39% scored positive and 56% scored negative, with 12 neutral.",
         "cites": []
       },
       {
-        "heading": "The negative side",
-        "body": "Several outlets carried the suit by Oregon and Virginia against SpaceX over Grok-generated sexualized images: CNBC Tech, NYT Technology and Wired, whose summary said the states alleged weak safeguards against sexualized imagery of real people, including children. Tidal's ban on fully AI-generated music appeared in Ars Technica, TechCrunch and The Guardian, with TechCrunch noting songs made with AI assistance will still be accepted. TechCrunch also had New York banning AI chatbot toys for five years, and \"Anthropic shares fall below IPO price, a worrying sign for AI startups.\" The Guardian found court cases in England and Wales affected by undisclosed AI use, including fictitious case law. Bloomberg had emerging-market stocks set to erase their gains on an AI selloff, Fox News Tech relayed an FBI warning about an AI hacking tool, and ZDNet AI described US tests of whether chatbots could help plan terrorist attacks.",
+        "heading": "Monday and Tuesday: Grok suits, Anthropic, Dell and Tidal",
+        "body": "Monday read −0.05 and Tuesday −0.04. On Monday, CNBC Tech, NYT Technology and Wired all reported that Oregon and Virginia sued SpaceX over sexualized images made with Grok. Fox News Tech carried an FBI warning that the ARTEX AI hacking tool can give criminals privileged access in under three hours, ZDNet AI described a US test of whether chatbots could help plan terrorist attacks, and Bloomberg said emerging-market stocks were set to erase their 2026 gains on an AI selloff. The same day, TechCrunch covered Sierra doubling its valuation, Anthropic's Claude Ship code-review agents and the investors who bet on Anthropic before its IPO, while CNBC Tech reported Amazon buying Decart's chip software. On Tuesday, Bloomberg and CNBC Tech both carried Dell lifting its outlook on AI server demand, and Wired wrote about an AI-produced Riemann hypothesis solution that mathematicians are struggling to understand. Alongside those, TechCrunch reported Anthropic shares falling below their IPO price, and Ars Technica and TechCrunch both covered Tidal's ban on fully AI-generated music.",
         "cites": [
           39036,
           39042,
           39057,
-          39079,
-          39106,
-          39134,
-          39165,
-          39103,
-          39204,
-          39014,
           39038,
-          39059
-        ]
-      },
-      {
-        "heading": "The positive side",
-        "body": "On the positive side, TechCrunch had Sierra doubling its valuation, investors explaining their bets on Anthropic before its IPO, and Anthropic launching Claude Ship for AI agents that review and approve code. Bloomberg and CNBC Tech had Dell raising its forecast on AI server demand. Wired wrote that an AI-produced solution to the Riemann hypothesis will take mathematicians months to understand. The Verge and BBC Technology had the FCC approving SpaceX's plan for AI data center satellites. Bloomberg covered the US Genesis Mission using AI in science, Fox News Tech an AI bionic eye that could help restore sight, and The Guardian an AI agent making a cardless pizza purchase in the UK.",
-        "cites": [
+          39059,
+          39014,
           39048,
-          39018,
           39043,
+          39018,
+          39034,
           39083,
           39093,
           39078,
-          39172,
-          39179,
-          39150,
-          39235,
-          39218
+          39103,
+          39079,
+          39106,
+          39116
         ]
       },
       {
-        "heading": "Day by day",
-        "body": "Every counted day read below zero. Monday read −0.05 on 51 headlines, Tuesday −0.04 on 57 and Wednesday −0.09 on 57. Thursday, November 26 had the week's highest daily reading (−0.01) among days with at least 10 headlines. Friday read −0.04 on 30 headlines. Saturday, November 28 had the week's lowest daily reading (−0.12) among days with at least 10 headlines.",
-        "cites": []
+        "heading": "Wednesday and Thursday: toy bans, Starmind and the courts",
+        "body": "Wednesday read −0.09, and Thursday read −0.01, the week's highest daily reading. Wednesday's headlines included The Guardian's account of Tidal's ban, saying AI music \"diverts streams and royalties away\" from artists, and TechCrunch's report that New York has banned AI chatbot toys for five years. Beside them, Bloomberg described the US Genesis Mission using AI to accelerate science. The Verge on Wednesday and BBC Technology on Thursday both reported regulatory approval for SpaceX's plan for up to a million AI data satellites. Thursday also brought an investigation by The Guardian finding at least 25 court cases in England and Wales affected by undisclosed AI use, including fictitious case law.",
+        "cites": [
+          39134,
+          39165,
+          39150,
+          39172,
+          39179,
+          39204
+        ]
+      },
+      {
+        "heading": "Friday and Saturday: shopping agents and booking bots",
+        "body": "Friday read −0.04 and Saturday −0.12, the week's lowest daily reading. Friday's headlines included The Guardian on a cardless Papa John's order placed by an AI agent and Fox News Tech on an AI bionic eye that could help restore sight, next to a Fox News Tech report that Google Gemini may expose private emails to reviewers. On Saturday, The Guardian reported restaurant owners saying AI booking bots \"wreak havoc\" with UK reservations, while Bloomberg carried Walmart's use of its Sparky AI assistant for holiday shoppers.",
+        "cites": [
+          39218,
+          39235,
+          39236,
+          39242,
+          39245
+        ]
       },
       {
         "heading": "Where the outlets stood",
-        "body": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive (+0.07). Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.30). Among outlets with at least 10 headlines in both weeks, CNBC Tech moved the most: +0.16 to −0.11. Bloomberg, with 88 headlines, read +0.03. Wired and ZDNet AI also read +0.07 on smaller counts, while BBC Technology read −0.09, MIT Tech Review −0.14, Fox News Tech −0.19 and NYT Technology −0.40 on 5 headlines.",
+        "body": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive at +0.07 across 28 headlines, and The Guardian was the most critical at −0.30 across 31. Bloomberg, with 88 headlines, read +0.03. Among outlets with at least 10 headlines in both weeks, CNBC Tech moved the most: +0.16 to −0.11 (−0.27). BBC Technology read −0.09, down 0.21 from +0.12. NYT Technology read −0.40 on 5 headlines.",
         "cites": []
       }
     ],
     "picks": [
       {
         "id": 39204,
-        "why": "An investigation into how undisclosed AI use affected court cases in England and Wales."
+        "why": "An investigation tallying court cases in England and Wales affected by undisclosed AI use, with concrete examples of fictitious case law."
       },
       {
         "id": 39078,
-        "why": "A look at an AI-produced solution to a famous math problem that humans are still working to understand."
+        "why": "A look at an AI-produced Riemann hypothesis solution that mathematicians say will take months to understand."
       },
       {
         "id": 39165,
-        "why": "Explains New York's five-year ban on AI chatbot toys and the safety research cited alongside it."
+        "why": "Explains New York's five-year ban on AI chatbot toys and the safety research behind it."
       }
     ]
   },
@@ -78,6 +84,12 @@
   "attempts": [
     {
       "attempt": 1,
+      "failures": [
+        "outlets: section 3 ('Wednesday and Thursday: toy bans, Starmind and the courts') writes 'Guardian'; use the site's name 'The Guardian'"
+      ]
+    },
+    {
+      "attempt": 2,
       "failures": []
     }
   ],
@@ -932,7 +944,7 @@
     "requested_model": "claude-opus-5-5",
     "effort": "medium",
     "max_tokens": 8000,
-    "prompt_version": "weekly-pilot-2+befc660b9231",
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
     "prices_per_mtok_usd": {
       "input": 4.0,
       "output": 20.0,
@@ -944,26 +956,39 @@
       {
         "attempt": 1,
         "model": "claude-opus-5-5",
-        "request_id": "req_011ChdGhMoDZ7ggC9BpXg1pv",
+        "request_id": "req_011ChdHpBQhV8L4F3MiLUw7i",
         "stop_reason": "end_turn",
         "usage": {
-          "input_tokens": 11867,
-          "output_tokens": 3058,
+          "input_tokens": 12106,
+          "output_tokens": 2623,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 0
         },
-        "cost_usd": 0.108628
+        "cost_usd": 0.100884
+      },
+      {
+        "attempt": 2,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdHqs7ursBCVxAeaUBwp",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 13829,
+          "output_tokens": 1842,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.092156
       }
     ],
     "tokens": {
-      "input": 11867,
-      "output": 3058
+      "input": 25935,
+      "output": 4465
     },
-    "total_cost_usd": 0.108628,
+    "total_cost_usd": 0.19304,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
-    "data_fetched_at": "2026-12-02T17:11:32+00:00",
-    "generated_at": "2026-12-02T17:12:00+00:00",
+    "data_fetched_at": "2026-12-02T17:26:10+00:00",
+    "generated_at": "2026-12-02T17:26:50+00:00",
     "script": "scripts/weekly_post.py"
   }
 }

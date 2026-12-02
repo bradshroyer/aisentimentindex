@@ -53,7 +53,7 @@ OUT_DIR = ROOT / "data" / "weekly"
 
 MODEL = "claude-opus-5-5"
 EFFORT = "medium"
-PROMPT_VERSION = "weekly-pilot-2"
+PROMPT_VERSION = "weekly-pilot-3"
 # Output tokens include adaptive thinking. 8,000 keeps one worst-case call
 # near $0.20, so a run with its retry stays under the spend cap.
 MAX_TOKENS = 8000
@@ -558,7 +558,9 @@ def prompt_view(facts: dict) -> dict:
 
 SYSTEM_PROMPT = """You write a short weekly note for the AI Sentiment Index (sentimentindex.ai). The index scores headlines from major news outlets' RSS feeds for their stance toward AI, from −1 (anti-AI) to +1 (pro-AI). The scores are a model's reading of each headline's stance, not public opinion and not a judgement of the stories' accuracy.
 
-You get a frozen facts JSON for one ISO week inside <week_facts>. Write a 250–600-word note on what the week's coverage contained: the week's reading and its change from the prior week, the stories that ran on the positive and the negative side, how the days compared, and where the outlets stood. Write plainly for a general reader. No hype, no predictions, no advice, and no claims about why the world changed: describe what the coverage contained.
+You get a frozen facts JSON for one ISO week inside <week_facts>. Write a 250–600-word note on what the week's coverage contained: the week's reading and its change from the prior week, what ran as the week went on, and where the outlets stood. Write plainly for a general reader.
+
+Shape: tell the week in date order. After a short opening on the week's reading, give 2–3 story sections, each covering a stretch of days (for example "Monday and Tuesday", "Thursday", "Friday into the weekend") under a heading that names what ran then, not its sign. Open each with that stretch's daily readings, then describe its stories beside them, positive and negative together, so a reader sees what each day read and what ran that day: "Thursday read +0.17, the week's high; its coverage included Anthropic's debut, alongside a lawsuit over an AI gun alert." Group a story that several outlets ran into one sentence that names them. Then a short outlets section. Don't sort the stories into a positive list and a negative list, and don't write a separate day-by-day section of numbers. No hype, no predictions, no advice, and no claims about why the world changed: describe what the coverage contained.
 
 Rules. A draft that breaks any of them is rejected by an automatic checker:
 1. Numbers: write only numbers listed in allowed_numbers or shown in the facts' *_display and count fields, copied exactly, including the leading + or the − sign (U+2212, never a hyphen). For a change described in words ("down 0.03"), use a magnitude_display value. Never compute a number of your own: no new averages, sums, differences or percentages. Dates may be written as "November 25" or "Nov 25".
