@@ -1033,8 +1033,12 @@ def render_markdown(record: dict) -> str:
         lines += [f"> - {f}" for f in record["failures"]] + [""]
 
     idx, ch, pw = facts["index"], facts["change"], facts["prior_week"]
-    change_txt = ("no prior-week data" if "delta_display" not in ch else
-                  f"{ch['direction']} {ch['magnitude_display']} from {pw['mean_display']} in {pw['week']}")
+    if "delta_display" not in ch:
+        change_txt = "no prior-week data"
+    elif ch["direction"] == "flat":
+        change_txt = f"flat: {ch['delta_display']} from {pw['mean_display']} in {pw['week']}"
+    else:
+        change_txt = f"{ch['direction']} {ch['magnitude_display']} from {pw['mean_display']} in {pw['week']}"
     if post:
         by_id = {h["id"]: h for h in facts["headlines"]}
         order: list = []
