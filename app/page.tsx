@@ -2,6 +2,7 @@ import { fetchDailyScores, fetchHeadlines, headlinesSince } from "@/lib/data";
 import { Dashboard } from "@/components/Dashboard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { DataFreshness } from "@/components/DataFreshness";
+import { ThisWeek } from "@/components/ThisWeek";
 import type { Metadata } from "next";
 import { utcToday } from "@/lib/api";
 import {
@@ -176,6 +177,7 @@ export default async function Home() {
         initialHeadlines={headlines}
         initialSince={since}
         todayUtc={todayUtc}
+        summary={<ThisWeek dailyScores={dailyScores} todayUtc={todayUtc} />}
       />
     </main>
   );

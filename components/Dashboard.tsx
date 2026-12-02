@@ -34,9 +34,11 @@ interface DashboardProps {
    * server HTML. Rows dated on or after it are still being collected.
    */
   todayUtc: string;
+  /** Server-rendered block shown above the headlines (components/ThisWeek). */
+  summary?: React.ReactNode;
 }
 
-export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUtc }: DashboardProps) {
+export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUtc, summary }: DashboardProps) {
   const router = useRouter();
 
   // Deep-link params (?source/?range/?date) are applied in an effect below
@@ -507,6 +509,8 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUt
           onClose={() => setSelectedDate(null)}
         />
       )}
+
+      {summary}
 
       <div className="animate-in delay-4">
         <HeadlinesTable
