@@ -160,11 +160,12 @@ export function HeadlinesTable({
       {hasMore && (
         <button
           onClick={() => setPage((p) => p + 1)}
-          className="block mx-auto mt-4 px-6 py-2 bg-accent text-white rounded-lg
+          type="button"
+          className="block mx-auto mt-4 px-6 py-2 bg-accent text-on-accent rounded-lg
                      text-sm font-medium hover:bg-accent-hover transition-colors cursor-pointer btn-glow"
         >
           Show more
-          <span className="ml-1.5 opacity-70 font-normal">
+          <span className="ml-1.5 font-normal">
             ({(headlines.length - visible.length).toLocaleString()} remaining)
           </span>
         </button>

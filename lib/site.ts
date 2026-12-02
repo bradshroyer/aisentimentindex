@@ -47,12 +47,22 @@ export const PERSON = {
 /** A JSON-LD reference to PERSON, for creator/publisher/author fields. */
 export const PERSON_REF = { "@id": PERSON["@id"] } as const;
 
-/** Outbound links to Veteran Design, tagged so its analytics can attribute them. */
-const VD_UTM = "utm_source=sentimentindex&utm_medium=referral&utm_campaign=ai-sentiment-index";
-export const VD_URLS = {
-  home: `${VD_SITE}/?${VD_UTM}`,
-  aiIntegration: `${VD_SITE}/ai-integration?${VD_UTM}`,
-} as const;
+/**
+ * An outbound link to Veteran Design, tagged so VD's analytics (GA4) can
+ * attribute the visit: utm_source=sentimentindex, utm_medium=referral, and
+ * utm_campaign naming the page the link sits on (about, footer, methodology,
+ * data). Render these with rel="noopener" but not "noreferrer", which would
+ * strip the referrer VD's analytics also uses. VD links stay off the
+ * dashboard and the day and month pages, the index's neutral data surfaces.
+ */
+export function vdUrl(path: "/" | "/ai-integration" | `/notes/${string}`, campaign: string): string {
+  const q = new URLSearchParams({
+    utm_source: "sentimentindex",
+    utm_medium: "referral",
+    utm_campaign: campaign,
+  });
+  return `${VD_SITE}${path}?${q}`;
+}
 
 // ── Page metadata ──
 

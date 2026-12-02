@@ -80,6 +80,13 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-bg text-text-primary font-sans transition-colors">
+        {/* Every page's <main> carries id="content". */}
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-accent focus:text-on-accent focus:px-3 focus:py-2 focus:text-xs focus:font-mono"
+        >
+          Skip to content
+        </a>
         {children}
         <Analytics />
       </body>

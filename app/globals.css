@@ -4,11 +4,17 @@
 
 @theme {
   /* Semantic color tokens — light mode defaults */
-  --color-positive: #10B981;
-  --color-negative: #F43F5E;
+  /* Text-strength light tokens (WCAG AA on white, the page and the tints):
+     positive 5.5:1, negative 6.3:1, accent 5.0:1. The chart keeps its own
+     brighter --color-chart-* tokens. */
+  --color-positive: #047857;
+  --color-negative: #BE123C;
   --color-neutral: #78716C;
-  --color-accent: #D97706;
-  --color-accent-hover: #B45309;
+  --color-accent: #B45309;
+  --color-accent-hover: #92400E;
+  /* Text on an accent fill: white on the light accent (5.0:1), near-black
+     on the dark one (8.1:1; white was 2.1:1). */
+  --color-on-accent: #FFFFFF;
   --color-surface: #FFFFFF;
   --color-surface-alt: #F5F0EB;
   --color-border: rgba(120, 100, 80, 0.10);
@@ -58,6 +64,7 @@
   --color-neutral: #A8A29E;
   --color-accent: #F59E0B;
   --color-accent-hover: #FBBF24;
+  --color-on-accent: #1C1917;
   --color-surface: rgba(255, 245, 235, 0.04);
   --color-surface-alt: rgba(255, 245, 235, 0.06);
   --color-border: rgba(255, 245, 235, 0.07);

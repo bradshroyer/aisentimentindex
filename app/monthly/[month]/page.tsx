@@ -127,7 +127,7 @@ function MonthCalendar({ month, days }: { month: string; days: DailyScore[] }) {
         className="group aspect-square sm:aspect-[4/3] rounded-md border border-border flex flex-col justify-between p-1.5 transition-colors hover:border-accent"
         style={{ background: scoreTint(d.mean) }}
       >
-        <span className="text-[10px] font-mono text-text-secondary group-hover:text-accent">
+        <span className="text-[10px] font-mono text-text-primary group-hover:text-accent">
           {n}
         </span>
         <span className="text-[10px] sm:text-xs font-mono tabular-nums text-text-primary text-right">
@@ -184,7 +184,7 @@ export default async function MonthPage({ params }: Props) {
   const totalHeadlines = dailyScores.reduce((sum, d) => sum + d.count, 0);
 
   return (
-    <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main id="content" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <JsonLd data={breadcrumbJsonLd(SITE_URL, crumbs, `/monthly/${month}`)} />
       <SiteHeader
         className="mb-10"

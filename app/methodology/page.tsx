@@ -4,7 +4,12 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { MethodologyToc } from "@/components/MethodologyToc";
 import sources from "@/data/sources.json";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
-import { SCORER_MODEL_ID, SCORER_NAME } from "@/lib/site";
+import { SCORER_MODEL_ID, SCORER_NAME, vdUrl } from "@/lib/site";
+import { MethodologyFooter } from "@/components/MethodologyFooter";
+import { getDailyScores } from "@/lib/data";
+import { lastCompleteDay, utcToday } from "@/lib/api";
+import { formatScore, longDate } from "@/lib/format";
+import { EQUAL_WEIGHT_MIN_HEADLINES, yearStats, type PeriodStats } from "@/lib/stats";
 
 const activeSources = sources.filter((s) => (s as { active?: boolean }).active !== false);
 
@@ -31,8 +36,9 @@ const TOC_SECTIONS = [
   { n: "03", id: "pipeline", label: "Pipeline" },
   { n: "04", id: "sources", label: "Sources" },
   { n: "05", id: "collection-eras", label: "Collection eras" },
-  { n: "06", id: "data", label: "Data" },
-  { n: "07", id: "limitations", label: "Limitations" },
+  { n: "06", id: "weighting", label: "Weighting" },
+  { n: "07", id: "data", label: "Data" },
+  { n: "08", id: "limitations", label: "Limitations" },
 ];
 
 const PIPELINE = [
@@ -132,7 +138,18 @@ const LIMITATIONS = [
       <>
         Sentiment is subjective, and every score here is a single model reading
         a single prompt. The aggregate trend is more trustworthy than any
-        individual score.
+        individual score. The same problem, that one run is one draw from a
+        distribution, comes up whenever a model-backed feature is tested; there
+        is a note on it at Veteran Design:{" "}
+        <a
+          href={vdUrl("/notes/how-to-usability-test-an-ai-feature", "methodology")}
+          className="text-text-primary hover:text-accent transition-colors underline decoration-border underline-offset-2"
+          target="_blank"
+          rel="noopener"
+        >
+          How to usability test an AI feature
+        </a>
+        .
       </>
     ),
   },
@@ -185,9 +202,69 @@ function Mono({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function MethodologyPage() {
+/** One row per year with data, through the last complete day. */
+function weightingRows(): Promise<{ rows: { year: number; partial: boolean; stats: PeriodStats }[]; through: string | null; days: number; total: number; first: string; last: string }> {
+  return getDailyScores().then((dailyScores) => {
+    const last = lastCompleteDay(dailyScores, utcToday());
+    const through = last?.date ?? null;
+    const years = [...new Set(dailyScores.map((d) => parseInt(d.date.slice(0, 4), 10)))];
+    const rows = through
+      ? years
+          .filter((y) => `${y}-01-01` <= through)
+          .map((y) => ({ year: y, partial: through < `${y}-12-31`, stats: yearStats(dailyScores, y, through) }))
+      : [];
+    return {
+      rows,
+      through,
+      days: dailyScores.length,
+      total: dailyScores.reduce((sum, d) => sum + d.count, 0),
+      first: dailyScores[0]?.date ?? "",
+      last: dailyScores[dailyScores.length - 1]?.date ?? "",
+    };
+  });
+}
+
+function WeightingTable({ rows }: { rows: { year: number; partial: boolean; stats: PeriodStats }[] }) {
+  const th = "px-2 py-3 font-normal text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary";
+  const v = (x: number | null) => (x === null ? "—" : formatScore(x, 3));
   return (
-    <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="rounded-xl border border-border bg-card card-glow overflow-x-auto my-5">
+      <table className="w-full text-xs font-mono tabular-nums">
+        <caption className="sr-only">The yearly mean under three weightings.</caption>
+        <thead className="border-b border-border">
+          <tr>
+            <th scope="col" className={`${th} pl-4 text-left`}>Year</th>
+            <th scope="col" className={`${th} text-right`}>Headline</th>
+            <th scope="col" className={`${th} text-right`}>Day</th>
+            <th scope="col" className={`${th} pr-4 text-right`}>Outlet</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.year} className="border-b border-border/60 last:border-b-0">
+              <th scope="row" className="px-2 pl-4 py-2.5 text-left font-normal text-text-primary">
+                {r.year}
+                {r.partial && <span className="text-text-tertiary"> so far</span>}
+              </th>
+              <td className="px-2 py-2.5 text-right text-text-primary">{v(r.stats.headlineWeighted)}</td>
+              <td className="px-2 py-2.5 text-right text-text-primary">{v(r.stats.dayAveraged)}</td>
+              <td className="px-2 pr-4 py-2.5 text-right text-text-primary">{v(r.stats.equalWeight)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export default async function MethodologyPage() {
+  const w = await weightingRows();
+  const [y0, y1] = [w.rows[w.rows.length - 2], w.rows[w.rows.length - 1]];
+  const lower = (k: "headlineWeighted" | "dayAveraged" | "equalWeight") =>
+    y0 && y1 && y0.stats[k] !== null && y1.stats[k] !== null && y1.stats[k]! < y0.stats[k]!;
+  const allLower = lower("headlineWeighted") && lower("dayAveraged") && lower("equalWeight");
+  return (
+    <main id="content" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <SiteHeader
         className="mb-12"
         pageTitle="Methodology"
@@ -395,7 +472,7 @@ export default function MethodologyPage() {
           </h2>
           <p className="text-sm text-text-secondary leading-relaxed">
             A GitHub Actions cron runs several times a day. It pulls{" "}
-            {ACTIVE_SOURCE_COUNT} RSS feeds, keeps headlines that match an AI
+            {ACTIVE_SOURCE_COUNT}{" "}RSS feeds, keeps headlines that match an AI
             keyword filter, dedupes against everything already stored, and
             scores only what is new &mdash; dropping any the scorer judges
             not really about AI. Headlines and daily aggregates &mdash;
@@ -574,9 +651,44 @@ export default function MethodologyPage() {
           </div>
         </section>
 
-        {/* 06 — Data */}
+        {/* 06 — Weighting */}
+        <section id="weighting" className="animate-in delay-5 scroll-mt-10">
+          <SectionLabel>06 &middot; Weighting</SectionLabel>
+          <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
+            Every headline counts once
+          </h2>
+          <p className="text-sm text-text-secondary leading-relaxed">
+            The index is headline-weighted: a day&rsquo;s reading is the average
+            of its headlines, so an outlet that publishes more about AI moves
+            it more. Bloomberg, which reads more positive than most, supplies
+            a large share of the headlines. To check that volume is not what
+            drives a trend, the long-range pages also give two other
+            weightings: <span className="text-text-primary">day-averaged</span>,
+            where every day counts once, and{" "}
+            <span className="text-text-primary">equal weight by outlet</span>,
+            where every outlet with at least {EQUAL_WEIGHT_MIN_HEADLINES}{" "}
+            headlines in the period counts once.
+          </p>
+          {w.rows.length > 0 && <WeightingTable rows={w.rows} />}
+          {w.through && (
+            <p className="text-sm text-text-secondary leading-relaxed">
+              Through {longDate(w.through)}, the last complete day.
+              {y0 && y1 && allLower && (
+                <>
+                  {" "}All three weightings are lower in {y1.year} than in{" "}
+                  {y0.year}, so the drop is not an artifact of one outlet&rsquo;s
+                  volume (it does cross the change in collection method described
+                  above).
+                </>
+              )}{" "}
+              Copy that quotes a number names its weighting.
+            </p>
+          )}
+        </section>
+
+        {/* 07 — Data */}
         <section id="data" className="animate-in delay-5 scroll-mt-10">
-          <SectionLabel>06 &middot; Data</SectionLabel>
+          <SectionLabel>07 &middot; Data</SectionLabel>
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
             Take the data
           </h2>
@@ -607,9 +719,9 @@ export default function MethodologyPage() {
           </p>
         </section>
 
-        {/* 07 — Limitations */}
+        {/* 08 — Limitations */}
         <section id="limitations" className="animate-in delay-5 scroll-mt-10">
-          <SectionLabel>07 &middot; Limitations</SectionLabel>
+          <SectionLabel>08 &middot; Limitations</SectionLabel>
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
             Honest limitations
           </h2>
@@ -627,29 +739,20 @@ export default function MethodologyPage() {
           </ul>
         </section>
 
-        {/* Back to dashboard */}
-        <div className="animate-in delay-5 pb-12">
-          <div
-            className="flex items-center justify-center gap-5 mb-8"
-            aria-hidden="true"
-          >
-            <span className="h-px flex-1 bg-border" />
-            <span className="font-serif text-accent/70 text-lg leading-none select-none">
-              ✦
-            </span>
-            <span className="h-px flex-1 bg-border" />
-          </div>
-          <p className="text-center">
-            <Link
-              href="/"
-              className="text-[11px] font-mono uppercase tracking-[0.18em] text-text-secondary hover:text-accent transition-colors"
-            >
-              &larr; Back to the dashboard
-            </Link>
-          </p>
-        </div>
+        <p className="animate-in delay-5 text-xs text-text-tertiary leading-relaxed">
+          The AI Sentiment Index is not affiliated with other indexes, surveys
+          or products that use a similar name.
+        </p>
         </div>
       </div>
+
+      <MethodologyFooter
+        totalHeadlines={w.total}
+        daysTracked={w.days}
+        firstDate={w.first}
+        lastDate={w.last}
+        credit
+      />
     </main>
   );
 }

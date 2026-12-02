@@ -495,6 +495,7 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUt
           granularity={granularity}
           selectedDate={selectedDate}
           onDateSelect={handleDateSelect}
+          latestInProgress={(dailyScores[dailyScores.length - 1]?.date ?? "") >= todayUtc}
         />
       </div>
 
