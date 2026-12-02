@@ -10,7 +10,7 @@ Live: https://sentimentindex.ai (redirects from labs.bradshroyer.com)
 Next.js 16 (App Router) → Vercel
 Supabase (Postgres)     → headlines + daily_scores + feed_health tables
 Python scripts          → fetch/score/export → write to Supabase
-GitHub Actions          → ingest several times a day (cron) + weekly dataset export to data/export/
+GitHub Actions          → ingest + topic tagging several times a day (cron) + weekly dataset export to data/export/
                           + daily audit of the published weekly notes
 ```
 
@@ -225,10 +225,14 @@ the run.
   `--batch` (~$0.001/headline; the prompt was read from cache on every batch request),
   99.6% with a real topic, 32% with two. A three-grader check of 40 random rows found no
   wrong topic and one wrong company tag (a background mention); background company mentions
-  are the known weak spot. **Ingest does not tag yet**: rows ingested since stay
-  `topics = NULL` until the next run. Before adding a workflow step for it, give the step `--since`, `--limit` or
-  `--budget` — a plain `--apply` tags every untagged row with direct calls (~$0.002 each) and
-  cannot see a local `.tag_batches.json`. The site still uses `lib/themes.ts`.
+  are the known weak spot. **New rows are tagged after each ingest**: `update.yml` runs
+  `tag_topics.py --apply --since <7 days ago> --limit 300 --budget 1.00` (direct calls) between the
+  ingest and the revalidate call (also after an ingest that exits nonzero), with `continue-on-error`, so a failed tag step never fails the
+  run and the next run catches up whatever it missed. Keep all three bounds on that step: a plain
+  `--apply` tags every untagged row with direct calls (~$0.002 each) and cannot see a local
+  `.tag_batches.json`. Ongoing cost about $5/month: ~$3.40 in calls (~1,800 on-topic headlines a
+  month) plus ~$1.80 in prompt-cache writes (one 3,009-token write per run that has rows to tag).
+  The site still uses `lib/themes.ts`.
   Tests: `python3 -m unittest scripts/test_tag_topics.py`.
 - `schema.sql` — Supabase table definitions + RLS policies
 - `migrations/` — incremental SQL migrations applied via Supabase SQL editor
@@ -352,7 +356,7 @@ python scripts/fetch_and_build.py
 ## Known Limitations
 
 - RSS feeds only retain ~1 week of history, and there is no backfill source, so headlines are permanently lost if the scheduled ingest misses a window for longer than that. The weekly `data/export/` commit backs up what's already in the DB, but can't recover never-ingested headlines.
-- Claude Opus scoring costs about $4–5/month in API credit; falls back to VADER if API key not set or API errors (and alerts when most of a run fell back)
+- Claude Opus scoring costs about $4–5/month in API credit (topic tagging adds about $5/month); falls back to VADER if API key not set or API errors (and alerts when most of a run fell back)
 - VADER fallback uses word-boundary regex for domain adjustments but still lacks context awareness
 
 ## Future Directions (planned)
@@ -361,8 +365,7 @@ python scripts/fetch_and_build.py
 - Per-source pos/neg/neu in `daily_scores.by_source` (would remove the dashboard's
   need for raw headlines when computing source-filtered stacked bars)
 
-- Tag new headlines after each ingest (`tag_topics.py` with a bound, see above), then replace
-  the keyword themes in `lib/themes.ts` with the model tags on the monthly pages
+- Replace the keyword themes in `lib/themes.ts` with the model tags on the monthly pages
 - `/topic/<slug>` and `/company/<slug>` pages from the tags (history is tagged)
 
 Shipped from earlier versions of this list: per-day pages, monthly recaps, public
