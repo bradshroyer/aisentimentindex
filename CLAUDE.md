@@ -10,12 +10,16 @@ Live: https://sentimentindex.ai (redirects from labs.bradshroyer.com)
 Next.js 16 (App Router) → Vercel
 Supabase (Postgres)     → headlines + daily_scores + feed_health tables
 Python scripts          → fetch/score/export → write to Supabase
-GitHub Actions          → ingest every 6h + weekly dataset export to data/export/
+GitHub Actions          → ingest several times a day (cron) + weekly dataset export to data/export/
 ```
 
 ### Frontend
-- `app/page.tsx` — Server component, fetches data from Supabase, emits JSON-LD (WebSite + Dataset)
-- `app/methodology/page.tsx` — Static methodology page (scoring approach, Claude-vs-VADER, pipeline)
+- `app/page.tsx` — Server component, fetches data from Supabase, emits JSON-LD (WebSite + Dataset).
+  Passes `components/ThisWeek.tsx` (server-rendered "week to <last complete day>" block:
+  7 days vs the 7 before, outlet extremes, links to the 10 latest day pages) into the
+  client Dashboard as its `summary` slot, so it adds HTML and links but no JS.
+- `app/methodology/page.tsx` — Methodology (scoring, model choice, pipeline, collection
+  eras, weighting table computed at render time, limitations)
 - `app/opengraph-image.tsx` — Edge OG image rendering the live index value + 30-day sparkline (static fallback on fetch failure)
 - `components/Dashboard.tsx` — Client component, manages state (selectedDate, selectedSource, selectedRange)
 - `components/SentimentChart.tsx` — Chart.js mixed line+bar chart with click-to-filter + 7-day moving average
@@ -25,7 +29,10 @@ GitHub Actions          → ingest every 6h + weekly dataset export to data/expo
   server-side (`lib/leaderboard.ts`) so the page doesn't ship full per-source history
 - `components/DayDetail.tsx` — Click a day → score, source breakdown, top movers
 - `components/content.tsx` — Server-only presentational pieces (breadcrumbs, source
-  table, headline list, JSON-LD) shared by the content pages below
+  table, headline list, month bars, collection-era note, JSON-LD) shared by the
+  content pages below
+- `components/SiteNav.tsx` — at most six items (Dashboard, Leaderboard, Findings,
+  Monthly, Data, Methodology); About is linked from the footer
 
 ### Content pages (crawlable, zero client JS of their own)
 - `app/day/[date]/page.tsx` — One page per day: reading, generated summary, outlet
@@ -34,19 +41,57 @@ GitHub Actions          → ingest every 6h + weekly dataset export to data/expo
   linking to each day, outlet table with change vs the prior month, keyword themes
   (`lib/themes.ts`), the month's strongest headlines, curated events
   (`data/spike_annotations.json`).
+- `app/year/[year]/page.tsx` — Year in review (`/year/2025`, `/year/2026`, "so far"
+  through the last complete day): the year-over-year outlet comparison with the
+  collection-era note, three weightings, a robustness table that holds the collection
+  method fixed (`yearOverYearChecks()` in `lib/stats.ts`), month bars, an outlet slope
+  chart (server SVG), notable days, the strongest headlines with rationale
+  (`fetchExtremeHeadlines()`), methods and "how to cite". Same ISR pattern as day/month.
+- `app/findings/page.tsx` + `findings.ts` — Dated, generated findings, each linking to
+  the page that shows its number, plus common questions. No FAQPage markup (Google
+  shows FAQ results only for gov/health sites). Lead finding per decision D9: every
+  outlet lower in 2026 than 2025, always with the collection-era caveat.
+- `app/about/page.tsx` — Who runs it, independence, changelog of everything that moved
+  the numbers (add an entry when that happens), corrections. ProfilePage JSON-LD.
 - `app/data/page.tsx` — Data & API docs.
+- Day and month pages show `EraNote` (components/content.tsx) when the period touches
+  the backfill; the year page has its own collection note.
 - `lib/recaps.ts` — aggregation + the generated sentences (every clause restates a
-  number already on the page; thresholds stop it narrating noise). `lib/format.ts` —
+  number already on the page; thresholds stop it narrating noise). `lib/stats.ts` —
+  long-range numbers (periods, three weightings, outlet changes, collection-era
+  constants and checks), pure functions over `daily_scores` that take the last complete
+  day as their end; `scripts/check_claims.py` computes the same figures in Python.
+- Never quote the in-progress UTC day in a headline number: use `lastCompleteDay()`
+  (lib/api.ts). Copy that quotes a mean names its weighting when it isn't the default
+  headline-weighted one. `lib/format.ts` —
   shared formatters/validators.
 - Day and month pages use `generateStaticParams() → []` + `dynamicParams`: rendered on
   first request, then ISR-cached. Nothing is prebuilt, so the build doesn't issue a
   Supabase query per day. Links into them set `prefetch={false}` for the same reason
   (a month calendar would otherwise trigger ~30 renders on view).
 - Days with fewer than 5 headlines are `noindex` and left out of the sitemap.
+- Page metadata goes through `pageMeta()` (lib/site.ts): title, canonical and matching
+  Open Graph + Twitter blocks, so a subpage never inherits the homepage's share title.
+
+### Attribution and Veteran Design links
+The index is a personal project credited to Veteran Design (VD). VD links are built with
+`vdUrl(path, campaign)` in `lib/site.ts`: `utm_source=sentimentindex&utm_medium=referral&
+utm_campaign=<page>`, rendered with `rel="noopener"` and no `noreferrer` (VD's GA4 uses
+the referrer). They appear only on /about, /methodology, /data and in the footer credit
+(`<MethodologyFooter credit />`, off by default). Keep them off the dashboard and the
+day, month and year pages — the neutral data surfaces.
+
+### Accessibility
+Light-mode `--color-positive/negative/accent` are text-strength (AA on white and the
+tints); text on an accent fill uses `text-on-accent`, never `text-white`. Every page's
+`<main>` has `id="content"` for the skip link in `app/layout.tsx`. Recheck with axe
+(light and dark, 1440 and 390) after changing colors or the source listbox.
 - `lib/og.tsx` — share cards for day/month pages (edge, plain REST fetch).
 
-### Public API (`app/api/v1/*`, `app/feed.xml`)
-`latest`, `daily`, `daily.csv`, `outlets`, plus an RSS feed. Every route is a **static
+### Public API (`app/api/v1/*`, `app/feed.xml`, `app/llms.txt`)
+`latest`, `daily`, `daily.csv`, `outlets`, plus an RSS feed and `/llms.txt` (a guide for
+language models with a "current state as of <last complete day>" block; it replaced
+`public/llms.txt`). Every route is a **static
 route handler** with `revalidate = 21600`: the CDN serves it, and Supabase sees at
 most one query per route per 6h no matter how many clients call. That is the whole
 cost model — **handlers must not read the request** (query params, headers), which
@@ -184,7 +229,7 @@ code ingested in between, and trigger the export workflow so the public dataset 
 
 **Retired:** VentureBeat AI (last data 2026-09-03). Its Feedburner feed froze (HTTP 200, stale items) and the direct venturebeat.com feeds sit behind a Vercel bot challenge. Retired sources are marked `"active": false, "retired": "YYYY-MM-DD"` in `data/sources.json` and are hidden from the site entirely: Python skips them at ingest *and* `aggregate_daily()` leaves them out of `daily_scores`; `lib/data.ts` / `lib/clientData.ts` filter their headlines out of every fetch; `SOURCES` in `lib/types.ts` is active-only. A retired source's rows stay in the `headlines` table unless deleted, and `export_data.py` leaves them out of the public export (they are not rescored on model changes, so they would sit there on stale scores). VentureBeat's 1,982 rows were deleted from the database on 2026-12-01 since the feed is not coming back; the last copy is `data/export/headlines.json` at commit `3a6db42`. After retiring a source, run `python3 scripts/reaggregate.py` (dry run) then `--apply` to rebuild historical `daily_scores` without it (VentureBeat's removal shifted the index by −0.022 on average). To bring a source back, fix its `rss`, delete those two keys, and reaggregate.
 
-Ingestion is RSS-only. A NewsAPI.ai (Event Registry) backfill script existed earlier for historical gaps but was removed — over 14 days of routine operation it contributed zero headlines (RSS covers the 6h window fully), so it wasn't worth the paid quota.
+Ingestion is RSS-only. A NewsAPI.ai (Event Registry) backfill script existed earlier and supplied the history before live collection: headlines dated 2025-01-01 → 2026-04-22. Live RSS began 2026-03-25 and overlaps it, so 03-25 → 04-22 hold both, and RSS is the only source from 04-23 (constants in `lib/stats.ts`; disclosed on /methodology#collection-eras and in the export's `collection` column). It was then removed — over 14 days of routine operation it contributed zero new headlines (RSS covers each ingest window fully), so it wasn't worth the paid quota. The two methods pick different stories (RSS reads about +0.08 higher on matched outlet-days), so any comparison across spring 2026 carries the collection-era caveat.
 
 ### Database (Supabase)
 Three tables:
@@ -226,7 +271,7 @@ python scripts/fetch_and_build.py
 
 ## Known Limitations
 
-- RSS feeds only retain ~1 week of history, and there is no backfill source, so headlines are permanently lost if the 6h ingestion misses a window for longer than that. The weekly `data/export/` commit backs up what's already in the DB, but can't recover never-ingested headlines.
+- RSS feeds only retain ~1 week of history, and there is no backfill source, so headlines are permanently lost if the scheduled ingest misses a window for longer than that. The weekly `data/export/` commit backs up what's already in the DB, but can't recover never-ingested headlines.
 - Claude Opus scoring costs about $4–5/month in API credit; falls back to VADER if API key not set or API errors (and alerts when most of a run fell back)
 - VADER fallback uses word-boundary regex for domain adjustments but still lacks context awareness
 

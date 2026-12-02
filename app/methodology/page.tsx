@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { MethodologyToc } from "@/components/MethodologyToc";
 import sources from "@/data/sources.json";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
-import { SCORER_MODEL_ID, SCORER_NAME, vdUrl } from "@/lib/site";
+import { SCORER_MODEL_ID, SCORER_NAME, pageMeta, vdUrl } from "@/lib/site";
 import { MethodologyFooter } from "@/components/MethodologyFooter";
 import { getDailyScores } from "@/lib/data";
 import { lastCompleteDay, utcToday } from "@/lib/api";
@@ -17,18 +17,11 @@ export const revalidate = 21600;
 
 const DESCRIPTION = `How the AI Sentiment Index works: ${SCORER_NAME} scores every AI headline from ${ACTIVE_SOURCE_COUNT} outlets for its stance toward AI on a −1.0 to +1.0 scale, with a lexicon fallback, a pipeline that runs several times a day, two collection eras, and honest limitations.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Methodology",
   description: DESCRIPTION,
-  alternates: { canonical: "/methodology" },
-  openGraph: {
-    title: "Methodology · AI Sentiment Index",
-    description: DESCRIPTION,
-    url: "/methodology",
-    siteName: "AI Sentiment Index",
-    type: "website",
-  },
-};
+  path: "/methodology",
+});
 
 const TOC_SECTIONS = [
   { n: "01", id: "scoring", label: "Scoring" },
@@ -46,7 +39,7 @@ const PIPELINE = [
   { step: "GitHub Actions", detail: "cron · several times a day" },
   { step: "Claude scoring", detail: "title + summary" },
   { step: "Supabase", detail: "headlines · daily_scores" },
-  { step: "Next.js ISR", detail: "revalidates every 6h" },
+  { step: "Next.js ISR", detail: "refreshed after each run" },
 ];
 
 // Dates and counts in the collection-eras section come from the 2026-12-01
@@ -477,8 +470,9 @@ export default async function MethodologyPage() {
             scores only what is new &mdash; dropping any the scorer judges
             not really about AI. Headlines and daily aggregates &mdash;
             mean, counts, per-source breakdowns &mdash; are upserted into two
-            Supabase tables, and the Next.js frontend picks up new data within
-            six hours via incremental static regeneration.
+            Supabase tables. The run then tells the Next.js site to refresh,
+            so pages and the API show new data a minute or two later; cached
+            pages also expire on their own every six hours.
           </p>
 
           <div className="rounded-xl border border-border bg-card card-glow p-5 my-5">

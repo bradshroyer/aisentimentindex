@@ -22,12 +22,13 @@ import {
 } from "@/lib/recaps";
 import { themeStats } from "@/lib/themes";
 import type { DailyScore } from "@/lib/types";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, pageMeta } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MethodologyFooter } from "@/components/MethodologyFooter";
 import {
   Breadcrumbs,
   DistributionBar,
+  EraNote,
   HeadlineList,
   JsonLd,
   LINK_CLASS,
@@ -80,18 +81,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = pageTitle(loaded.summary);
   const description = metaDescription(monthSummary(loaded.summary, loaded.prev));
 
-  return {
+  return pageMeta({
     title,
     description,
-    alternates: { canonical: `/monthly/${month}` },
-    openGraph: {
-      title: `${title} · AI Sentiment Index`,
-      description,
-      url: `/monthly/${month}`,
-      siteName: "AI Sentiment Index",
-      type: "article",
-    },
-  };
+    path: `/monthly/${month}`,
+    image: `/monthly/${month}/opengraph-image`,
+    type: "article",
+  });
 }
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -198,6 +194,7 @@ export default async function MonthPage({ params }: Props) {
           <h1 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">
             {pageTitle(m)}
           </h1>
+          <EraNote from={`${month}-01`} to={monthEnd(month)} />
         </header>
 
         <section className="animate-in delay-1 rounded-xl border border-border bg-card card-glow px-5 py-5 sm:px-6 sm:py-6">
@@ -361,6 +358,18 @@ export default async function MonthPage({ params }: Props) {
             )}
           </section>
         )}
+
+        <p className="text-xs text-text-secondary leading-relaxed">
+          The longer view:{" "}
+          <Link prefetch={false} href={`/year/${month.slice(0, 4)}`} className={LINK_CLASS}>
+            {month.slice(0, 4)} in review
+          </Link>{" "}
+          and the index&rsquo;s{" "}
+          <Link href="/findings" className={LINK_CLASS}>
+            key findings
+          </Link>
+          .
+        </p>
 
         <PrevNext
           prev={prev ? { href: `/monthly/${prev.month}`, label: monthLabel(prev.month) } : null}

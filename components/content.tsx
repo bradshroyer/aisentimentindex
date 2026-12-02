@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Headline } from "@/lib/types";
 import type { MonthSummary, SourceRow } from "@/lib/recaps";
-import { MONTHS_SHORT, formatScore, monthLabel, shortDate, toneClass } from "@/lib/format";
+import { MONTHS_SHORT, formatScore, longDate, monthLabel, shortDate, toneClass } from "@/lib/format";
+import { LAST_BACKFILL_DAY, RSS_INGEST_START } from "@/lib/stats";
 
 // Presentational pieces shared by the server-rendered content pages
 // (/day/[date], /monthly, /monthly/[month], /year/[year], /data). No hooks and no "use
@@ -359,5 +360,36 @@ export function MonthBars({
         })}
       </div>
     </div>
+  );
+}
+
+/**
+ * One line on how a day's or month's headlines were collected, for periods
+ * that touch the backfill (see /methodology#collection-eras). Renders
+ * nothing for periods collected entirely by live RSS.
+ */
+export function EraNote({ from, to, unit = "month" }: { from: string; to: string; unit?: "day" | "month" }) {
+  if (from > LAST_BACKFILL_DAY) return null;
+  const eras = (
+    <Link href="/methodology#collection-eras" className={LINK_CLASS}>
+      collection eras
+    </Link>
+  );
+  return (
+    <p className="text-xs text-text-secondary leading-relaxed border-l-2 border-accent/60 pl-3">
+      {to < RSS_INGEST_START ? (
+        <>
+          Headlines dated before {longDate(RSS_INGEST_START)}{" "}are almost all from a backfill, collected
+          after the fact in March and April 2026 from a news-search API (NewsAPI.ai) rather than live from the
+          outlets&rsquo; RSS feeds. See {eras}.
+        </>
+      ) : (
+        <>
+          This {unit} mixes two collection methods: a news-search backfill (NewsAPI.ai), which supplied
+          headlines dated through {longDate(LAST_BACKFILL_DAY)}, and live RSS collection, which began on{" "}
+          {longDate(RSS_INGEST_START)}. See {eras}.
+        </>
+      )}
+    </p>
   );
 }

@@ -86,7 +86,7 @@ export default async function FindingsPage() {
   };
 
   return (
-    <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main id="content" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <JsonLd data={breadcrumbJsonLd(SITE_URL, CRUMBS, PATH)} />
       {webPage && <JsonLd data={webPage} />}
       <SiteHeader

@@ -82,11 +82,14 @@ export function pageMeta({
   description,
   path,
   image,
+  type = "website",
 }: {
   title: string;
   description: string;
   path: string;
   image?: string;
+  /** "article" for dated pages (day, month). */
+  type?: "website" | "article";
 }): Metadata {
   const fullTitle = `${title} · ${SITE_NAME}`;
   const images = [image ?? DEFAULT_SHARE_IMAGE];
@@ -99,7 +102,7 @@ export function pageMeta({
       description,
       url: path,
       siteName: OG_SITE_NAME,
-      type: "website",
+      type,
       images,
     },
     twitter: {

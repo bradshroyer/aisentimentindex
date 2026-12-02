@@ -137,9 +137,10 @@ export default async function DataPage() {
           <SectionHeading>Endpoints</SectionHeading>
           <p className="text-sm text-text-secondary leading-relaxed mb-5">
             Plain <Mono>GET</Mono> requests returning JSON, with CORS open to
-            every origin so they work from a browser. Responses are cached for
-            up to six hours and new headlines arrive several times a day, so
-            polling more often than every few hours returns the same data.
+            every origin so they work from a browser. Responses come from a
+            CDN cache that refreshes shortly after each ingest run, several
+            times a day, so polling more often than hourly mostly returns the
+            same data.
           </p>
 
           <ul className="space-y-3">

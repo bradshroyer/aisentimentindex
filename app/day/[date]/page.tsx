@@ -19,12 +19,13 @@ import {
   metaDescription,
   type DayContext,
 } from "@/lib/recaps";
-import { SCORER_NAME, SITE_URL } from "@/lib/site";
+import { SCORER_NAME, SITE_URL, pageMeta } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MethodologyFooter } from "@/components/MethodologyFooter";
 import {
   Breadcrumbs,
   DistributionBar,
+  EraNote,
   HeadlineList,
   JsonLd,
   LINK_CLASS,
@@ -73,17 +74,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = metaDescription(daySummary(ctx, isLatest));
 
   return {
-    title,
-    description,
-    alternates: { canonical: `/day/${date}` },
+    ...pageMeta({ title, description, path: `/day/${date}`, image: `/day/${date}/opengraph-image`, type: "article" }),
     robots: { index: ctx.day.count >= MIN_HEADLINES_TO_INDEX, follow: true },
-    openGraph: {
-      title: `${title} · AI Sentiment Index`,
-      description,
-      url: `/day/${date}`,
-      siteName: "AI Sentiment Index",
-      type: "article",
-    },
   };
 }
 
@@ -141,6 +133,7 @@ export default async function DayPage({ params }: Props) {
           <h1 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">
             AI news sentiment on {longDate(date)}
           </h1>
+          <EraNote from={date} to={date} unit="day" />
         </header>
 
         {/* Hero: the day's reading, how it compares, how it splits */}
