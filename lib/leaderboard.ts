@@ -189,7 +189,7 @@ export function leaderboardSummary(
 
   const lead =
     `As of ${longDate(bounds.until)}, ${bottom.source} is the most critical of AI among the ` +
-    `${rows.length} news outlets this index tracks${qualifier}: its AI headlines over the past year ` +
+    `${named.length} news outlets this index tracks${qualifier}: its AI headlines over the past year ` +
     `averaged ${formatScore(bottom.mean)} on a scale from −1 (critical of AI) to +1 (positive about AI). ` +
     `${top.source} is the most positive, at ${formatScore(top.mean)}.`;
 
@@ -198,7 +198,9 @@ export function leaderboardSummary(
   // Counted on the rounded score, so it matches the signs shown in the table.
   const below = rows.filter((r) => Math.round(r.mean * 100) < 0).length;
   const nextCritical = named.slice(-3, -1).reverse();
-  let spread = `That is a spread of ${formatMagnitude(top.mean - bottom.mean)} between the two ends of the table`;
+  let spread =
+    `That is a spread of ${formatMagnitude(top.mean - bottom.mean)} between ` +
+    (qualifier ? "those two" : "the two ends of the table");
   spread +=
     below === 0
       ? "; no outlet averages below zero."
@@ -249,7 +251,7 @@ export function leaderboardSummary(
   }
 
   const description =
-    `As of ${shortDate(bounds.until, true)}, ${bottom.source} is the most critical of ${rows.length} news outlets toward AI ` +
+    `As of ${shortDate(bounds.until, true)}, ${bottom.source} is the most critical of ${named.length} news outlets${qualifier} toward AI ` +
     `(${formatScore(bottom.mean)} over the past year) and ${top.source} the most positive (${formatScore(top.mean)}).`;
 
   return { lead, sentences, description };

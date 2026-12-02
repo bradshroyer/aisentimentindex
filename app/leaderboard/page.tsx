@@ -34,7 +34,13 @@ const TITLE = "Which News Outlets Are Most Critical of AI? Outlet Rankings";
 const H1 = "Which news outlets are most critical of AI?";
 const FALLBACK_DESCRIPTION = `How ${ACTIVE_SOURCE_COUNT} major news outlets rank on sentiment toward AI, from most positive to most critical, based on every AI headline they publish.`;
 
-const CRUMBS: Crumb[] = [{ label: "Dashboard", href: "/" }, { label: "Leaderboard" }];
+// Collection eras, from data/export/headlines.csv (backfill rows carry
+// second-precision timestamps, RSS ingest rows microsecond ones): live RSS
+// ingest starts 2026-03-25; the backfill's last rows are dated 2026-04-22.
+const RSS_SINCE = "2026-03-25";
+const BACKFILL_UNTIL = "2026-04-22";
+
+const CRUMBS: Crumb[] =[{ label: "Dashboard", href: "/" }, { label: "Leaderboard" }];
 
 export async function generateMetadata(): Promise<Metadata> {
   const dailyScores = await getDailyScores();
@@ -189,8 +195,13 @@ export default async function LeaderboardPage() {
             <span className="text-text-primary">What this measures:</span> the stance toward AI in each
             outlet&rsquo;s AI headlines, not the quality, accuracy or fairness of its journalism. Headlines
             come from each outlet&rsquo;s public RSS feed, which is a sample of what it publishes rather than
-            all of it; headlines dated before late March 2026 were collected by a one-time news-search
-            backfill instead. See the <Link href="/methodology" className={LINK_CLASS}>methodology</Link>.
+            all of it. Headlines dated before {longDate(RSS_SINCE)} came from a one-time news-search
+            backfill instead, and that backfill also supplied some headlines through{" "}
+            {longDate(BACKFILL_UNTIL)}
+            {bounds && bounds.since <= BACKFILL_UNTIL
+              ? ", so the past-year ranking mixes both sources."
+              : "."}{" "}
+            See the <Link href="/methodology" className={LINK_CLASS}>methodology</Link>.
           </p>
         </header>
 
