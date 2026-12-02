@@ -14,14 +14,26 @@ export async function fetchDailyScores(): Promise<DailyScore[]> {
   const supabase = getSupabase();
 
   if (supabase) {
-    const { data, error } = await supabase
-      .from("daily_scores")
-      .select("*")
-      .order("date", { ascending: true });
+    // PostgREST caps a response at 1000 rows, and this table gains one row a
+    // day (it passes 1000 around Sep 2027), so page through it the same way
+    // fetchHeadlinesBetween does. `date` is the primary key, so ordering by it
+    // keeps the pages stable.
+    const rows = [];
+    const pageSize = 1000;
+    for (let offset = 0; ; offset += pageSize) {
+      const { data, error } = await supabase
+        .from("daily_scores")
+        .select("*")
+        .order("date", { ascending: true })
+        .range(offset, offset + pageSize - 1);
 
-    if (error) throw error;
+      if (error) throw error;
+      if (!data || data.length === 0) break;
+      rows.push(...data);
+      if (data.length < pageSize) break;
+    }
 
-    return (data ?? []).map((row) =>
+    return rows.map((row) =>
       withoutRetired({
         date: row.date,
         mean: row.mean,
