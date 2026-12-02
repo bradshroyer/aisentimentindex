@@ -92,6 +92,14 @@ DATA_START_DATE = "2026-02-28"
 # constraint on (title_normalized, source, date) is the final guard anyway.
 DEDUP_LOOKBACK_DAYS = 14
 
+# Outlets edit headlines after publishing, and an edited title is a new
+# (title_normalized, source, date) key, so the same article used to be stored
+# once per wording. An entry is also skipped when its outlet already has the
+# same article URL (normalize_url) dated within this many days. Wider gaps are
+# usually republished or evergreen pages (monthly deal posts, live hubs) and
+# are kept. scripts/dedupe_urls.py applies the same rule to stored rows.
+URL_DEDUP_DAYS = 1
+
 # Feeds dark (zero raw entries) for this many consecutive runs trigger a
 # nonzero exit, which fires the workflow's ingestion-failure issue.
 # 8 runs ≈ 2 days at the 6h cadence.
@@ -177,6 +185,38 @@ def normalize_text(text: str) -> str:
         .replace("\u2013", "-").replace("\u2014", "--")       # – —
         .strip()
     )
+
+
+def normalize_url(url: Optional[str]) -> Optional[str]:
+    """Article identity for duplicate detection: drop the scheme, a leading
+    www., the query string (RSS links carry tracking params), the fragment and
+    a trailing slash, and lowercase. None for an empty URL."""
+    if not url or not url.strip():
+        return None
+    u = url.strip().split("#", 1)[0].split("?", 1)[0].rstrip("/").lower()
+    return re.sub(r"^https?://(www\.)?", "", u) or None
+
+
+def _days_apart(a: str, b: str) -> int:
+    return abs((datetime.strptime(a, "%Y-%m-%d") - datetime.strptime(b, "%Y-%m-%d")).days)
+
+
+def is_url_duplicate(h: dict, known: dict[tuple[str, str], list[str]]) -> bool:
+    """True if `known` (keyed (source, normalize_url)) holds a date within
+    URL_DEDUP_DAYS of this headline's date."""
+    key = normalize_url(h.get("url"))
+    if key is None:
+        return False
+    return any(
+        _days_apart(h["date"], d) <= URL_DEDUP_DAYS
+        for d in known.get((h["source"], key), [])
+    )
+
+
+def remember_url(h: dict, known: dict[tuple[str, str], list[str]]) -> None:
+    key = normalize_url(h.get("url"))
+    if key is not None:
+        known.setdefault((h["source"], key), []).append(h["date"])
 
 
 def is_ai_related(title: str, summary: str = "") -> bool:
@@ -556,6 +596,30 @@ def load_existing_titles(sb) -> set[str]:
     return titles
 
 
+def load_existing_urls(sb) -> dict[tuple[str, str], list[str]]:
+    """Recent stored articles as {(source, normalize_url): [dates]}, for
+    is_url_duplicate. Same lookback as the title dedup."""
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=DEDUP_LOOKBACK_DAYS)).strftime("%Y-%m-%d")
+    known: dict[tuple[str, str], list[str]] = {}
+    offset = 0
+    page_size = 1000
+    while True:
+        result = (
+            sb.table("headlines")
+            .select("id,source,url,date")
+            .gte("date", cutoff)
+            .order("id")
+            .range(offset, offset + page_size - 1)
+            .execute()
+        )
+        for row in result.data or []:
+            remember_url(row, known)
+        if len(result.data or []) < page_size:
+            break
+        offset += page_size
+    return known
+
+
 def find_stale_feeds(
     entry_counts: dict[str, int],
     newest: dict[str, datetime],
@@ -686,6 +750,18 @@ def main():
         )
 
     new_headlines = [h for h in new_headlines if h["title"] not in existing_titles]
+
+    # Same article under an edited headline (stored, or earlier in this run).
+    known_urls = load_existing_urls(sb)
+    kept = []
+    for h in new_headlines:
+        if is_url_duplicate(h, known_urls):
+            continue
+        remember_url(h, known_urls)
+        kept.append(h)
+    if len(kept) < len(new_headlines):
+        print(f"Skipped {len(new_headlines) - len(kept)} edited headline(s) of articles already stored")
+    new_headlines = kept
 
     dates_touched: set[str] = {h["date"] for h in new_headlines}
 

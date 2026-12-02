@@ -5,6 +5,7 @@ backfill_progress.json
 .backfill_progress.json
 .rescore_batches.json
 rescore-backup-*.csv
+dedupe-backup-*.csv
 
 # Data (dev fallback only — Supabase is source of truth)
 data.json

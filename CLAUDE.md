@@ -101,6 +101,10 @@ the run.
   resumes from `.rescore_batches.json` instead of paying for new batches.
 - `reaggregate.py` — rebuild `daily_scores` from `headlines` (e.g. after retiring a
   source). Dry run by default; `--apply` to write, `--since` to limit.
+- `dedupe_urls.py` — delete stored duplicates of one article (same outlet + `normalize_url`,
+  dated within `URL_DEDUP_DAYS`), keeping the RSS row, then the lowest id. Dry run by default;
+  `--apply` backs the rows up to a git-ignored `dedupe-backup-*.csv` first. Run
+  `reaggregate.py --apply` after. 1,178 rows removed on 2026-12-02.
 - `schema.sql` — Supabase table definitions + RLS policies
 - `migrations/` — incremental SQL migrations applied via Supabase SQL editor
 
@@ -117,6 +121,10 @@ the run.
   `last_entry_at`. Degrades to a warning if the table is missing.
 - Ingest is insert-only (`ignore_duplicates`): a headline already in the table is never
   rescored or overwritten by a later run. Only `rescore.py` rewrites scores.
+- One row per story: the DB key is (title_normalized, source, date), so an outlet editing a
+  headline used to create a second row. Ingest now also skips an entry whose outlet already
+  has the same article URL (query string ignored) dated within `URL_DEDUP_DAYS` (1) — the
+  first wording wins. Wider gaps (monthly deal pages, live hubs) are kept as separate rows.
 - Claude scoring uses structured outputs (no prefill/temperature — current models reject both);
   the SDK retries 429/529/5xx (`max_retries=5`); a safety refusal is retried once on
   `CLAUDE_FALLBACK_MODEL`; other failures fall back to VADER for that headline. `scored_by`
