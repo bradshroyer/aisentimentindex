@@ -12,6 +12,7 @@ import {
 import { aggregate, summarizeMonths, type MonthSummary } from "@/lib/recaps";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
 import { SITE_URL, pageMeta } from "@/lib/site";
+import { publishedNotes } from "@/lib/weekly";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MethodologyFooter } from "@/components/MethodologyFooter";
 import {
@@ -104,6 +105,15 @@ export default async function MonthlyIndexPage() {
             <Link href="/findings" className={LINK_CLASS}>
               findings
             </Link>
+            {publishedNotes().length > 0 && (
+              <>
+                , and the{" "}
+                <Link href="/weekly" className={LINK_CLASS}>
+                  weekly notes
+                </Link>{" "}
+                go through recent weeks story by story
+              </>
+            )}
             . Headlines dated before late March 2026 come from a news-search backfill rather than live RSS;
             see{" "}
             <Link href="/methodology#collection-eras" className={LINK_CLASS}>

@@ -1,8 +1,9 @@
 {
   "week": "2026-W27",
   "status": "DRAFT",
-  "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
-  "published": false,
+  "label": "Published on 2026-12-02 at https://sentimentindex.ai/weekly/2026-W27. Drafted by Claude from the week's data and checked by an automatic review.",
+  "published": true,
+  "published_on": "2026-12-02",
   "retrospective": true,
   "written_on": "2026-12-02",
   "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",

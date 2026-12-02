@@ -1266,5 +1266,56 @@ class Check(unittest.TestCase):
         self.assertEqual(wp.check_problems(self.record, self.f, self.hs), [])
 
 
+class Publish(unittest.TestCase):
+    """scripts/publish_weekly.py: the only thing that sets "published"."""
+
+    def setUp(self):
+        import publish_weekly
+        self.pw = publish_weekly
+        f = fixture_facts()
+        self.record = fake_record("2026-W48", f, good_post(f), dt.datetime(2026, 12, 2, tzinfo=dt.timezone.utc))
+        self.day = dt.date(2026, 12, 8)
+
+    def test_a_new_record_is_not_published(self):
+        self.assertIs(self.record["published"], False)
+        self.assertEqual(wp.status_line(self.record), wp.DRAFT_LINE)
+
+    def test_publishing_changes_only_the_publication_fields(self):
+        out = self.pw.set_published(self.record, True, self.day)
+        self.assertIs(out["published"], True)
+        self.assertEqual(out["published_on"], "2026-12-08")
+        self.assertEqual(list(out)[:5], ["week", "status", "label", "published", "published_on"])
+        self.assertEqual(out["label"], "Published on 2026-12-08 at https://sentimentindex.ai/weekly/2026-W48. "
+                                       "Drafted by Claude from the week's data and checked by an automatic review.")
+        for k in self.record:
+            if k not in ("published", "label"):
+                self.assertEqual(out[k], self.record[k], k)
+        self.assertEqual(wp.text_sha(out["post"]), wp.text_sha(self.record["post"]))
+        self.assertIs(self.record["published"], False)  # the input is left alone
+        md = wp.render_markdown(out)
+        self.assertEqual(md.splitlines()[0], out["label"])
+        self.assertNotIn("DRAFT — not published", md)
+
+    def test_publishing_again_keeps_the_first_date(self):
+        once = self.pw.set_published(self.record, True, self.day)
+        twice = self.pw.set_published(once, True, dt.date(2027, 1, 1))
+        self.assertEqual(twice["published_on"], "2026-12-08")
+
+    def test_taking_down_restores_the_draft_record(self):
+        up = self.pw.set_published(self.record, True, self.day)
+        down = self.pw.set_published(up, False, self.day)
+        self.assertEqual(down, self.record)
+        self.assertEqual(list(down), list(self.record))
+
+    def test_decide(self):
+        d = self.pw.decide
+        live = {"published": True}
+        self.assertEqual(d({}, [], publish=True), "publish")
+        self.assertEqual(d({}, [], publish=False), "ready")
+        self.assertEqual(d({}, ["week count: 1 -> 2"], publish=True), "not ready")
+        self.assertEqual(d(live, [], publish=True), "keep")
+        self.assertEqual(d(live, ["week count: 1 -> 2"], publish=False), "take down")
+
+
 if __name__ == "__main__":
     unittest.main()

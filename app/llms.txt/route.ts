@@ -6,6 +6,7 @@ import { LEAD_RANGE_DAYS } from "@/lib/leaderboard";
 import { LAST_BACKFILL_DAY, RSS_INGEST_START, outletRanking, periodStats } from "@/lib/stats";
 import { ACTIVE_SOURCE_COUNT, SOURCES } from "@/lib/types";
 import { SCORER_NAME, SITE_URL } from "@/lib/site";
+import { publishedNotes } from "@/lib/weekly";
 
 // /llms.txt: a plain-text guide to the site for language models, with a
 // "current state" block computed from daily_scores through the last
@@ -54,6 +55,7 @@ export async function GET() {
   // Year pages exist once a year has a complete day (same rule as the sitemap).
   const through = lastCompleteDay(dailyScores, utcToday())?.date ?? "";
   const years = [...new Set(dailyScores.filter((d) => d.date <= through).map((d) => d.date.slice(0, 4)))];
+  const notes = publishedNotes();
 
   const body = [
     "# AI Sentiment Index",
@@ -72,6 +74,11 @@ export async function GET() {
     `- [Leaderboard](${SITE_URL}/leaderboard): outlets ranked from most positive to most critical toward AI`,
     ...years.map((y) => `- [${y} in review](${SITE_URL}/year/${y}): the year's numbers, outlet by outlet, with method checks`),
     `- [Monthly recaps](${SITE_URL}/monthly): one page per month, each linking to a page per day at /day/YYYY-MM-DD`,
+    ...(notes.length > 0
+      ? [
+          `- [Weekly notes](${SITE_URL}/weekly): one note per week (Monday to Sunday, UTC) on what the coverage contained, at /weekly/YYYY-Www. Drafted by Claude from that week's data and checked by an automatic review, with every story tied to a scored headline. Latest: ${notes[0].label} (${SITE_URL}/weekly/${notes[0].week})`,
+        ]
+      : []),
     `- [Methodology](${SITE_URL}/methodology): scoring approach, model choice, pipeline, collection eras, weighting, limitations`,
     `- [Data & API](${SITE_URL}/data): endpoint documentation, fields, license`,
     `- [About](${SITE_URL}/about): who runs it, independence, changelog`,

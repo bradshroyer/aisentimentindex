@@ -32,7 +32,7 @@ GitHub Actions          → ingest several times a day (cron) + weekly dataset e
   table, headline list, month bars, collection-era note, JSON-LD) shared by the
   content pages below
 - `components/SiteNav.tsx` — at most six items (Dashboard, Leaderboard, Findings,
-  Monthly, Data, Methodology); About is linked from the footer
+  Monthly, Data, Methodology); About and the weekly notes are linked from the footer
 
 ### Content pages (crawlable, zero client JS of their own)
 - `app/day/[date]/page.tsx` — One page per day: reading, generated summary, outlet
@@ -47,6 +47,10 @@ GitHub Actions          → ingest several times a day (cron) + weekly dataset e
   method fixed (`yearOverYearChecks()` in `lib/stats.ts`), month bars, an outlet slope
   chart (server SVG), notable days, the strongest headlines with rationale
   (`fetchExtremeHeadlines()`), methods and "how to cite". Same ISR pattern as day/month.
+- `app/weekly/page.tsx`, `app/weekly/[week]/page.tsx` — Weekly notes (`/weekly/2026-W40`),
+  rendered from the JSON records in `data/weekly/` (never the `.md`): title, dek, sections
+  with numbered citations, picks, the cited headlines, the week's day and outlet tables,
+  and a "how this note was made" section. See "Weekly notes" below for what may render.
 - `app/findings/page.tsx` + `findings.ts` — Dated, generated findings, each linking to
   the page that shows its number, plus common questions. No FAQPage markup (Google
   shows FAQ results only for gov/health sites). Lead finding per decision D9: every
@@ -73,13 +77,47 @@ GitHub Actions          → ingest several times a day (cron) + weekly dataset e
 - Page metadata goes through `pageMeta()` (lib/site.ts): title, canonical and matching
   Open Graph + Twitter blocks, so a subpage never inherits the homepage's share title.
 
+### Weekly notes (`/weekly`)
+`lib/weekly.ts` (server-only) bundles every `data/weekly/*.json` at build time through
+`require.context`, so the pages make no database query and a new note needs a commit and
+a deploy, not a code change. The note pages are fully static (`dynamicParams = false`: a
+week without a visible note is a real 404, and so is `/weekly` while nothing is published).
+Because they read no `daily_scores`, they render `<MethodologyFooter />` without the
+dataset figures.
+
+**Publication gate.** A note renders only when its record has `"published": true` *and*
+passes `gateProblems()`: status `DRAFT`, a completed review with nothing open, and a
+`review.text_sha` that still matches the text (a hand edit after the review hides the
+note). `scripts/publish_weekly.py` is the only thing that sets `published`, and only for
+a note that passes everything `weekly_post.py WEEK --check` checks against the live data.
+Publishing is a commit; the 31 notes for 2026-W18 to W48 were published on 2026-12-02. The
+Tuesday scheduled task that drafts each new note also runs the publish step when the draft
+passes, so merging its PR is what puts that note live. The page cannot see the database, so after a dedupe, rescore or
+reaggregate run `python3 scripts/publish_weekly.py` (audit; `--apply` takes down notes
+that no longer match) and regenerate what it flags. Redrafting a week writes
+`published: false` again.
+
+- Everything that lists notes (sitemap, `feed.xml`, `llms.txt`, the monthly pages, the
+  homepage's `ThisWeek`, the footer link) uses `publishedNotes()` and shows nothing until
+  one is published. The footer is also rendered inside the client Dashboard, so it learns
+  whether `/weekly` exists from `components/SiteFlags.tsx`, a context the root layout fills.
+- The feed carries only notes written at the time (not `retrospective` ones), so the 2026
+  backfill never lands in a reader as 29 new items.
+- The pages never render the record's `label`, `review` notes, `failures`, `attempts` or
+  `provenance`; those are for the editor.
+- `WEEKLY_PREVIEW=1` (local only; ignored when `VERCEL_ENV=production`) also renders
+  unpublished notes that pass the gate, with a banner and `noindex`:
+  `WEEKLY_PREVIEW=1 npm run dev`.
+- Displayed figures come from the record's frozen display strings (`mean_display`,
+  `delta_display`), not recomputed floats, so a table can't disagree with the note's text.
+
 ### Attribution and Veteran Design links
 The index is a personal project credited to Veteran Design (VD). VD links are built with
 `vdUrl(path, campaign)` in `lib/site.ts`: `utm_source=sentimentindex&utm_medium=referral&
 utm_campaign=<page>`, rendered with `rel="noopener"` and no `noreferrer` (VD's GA4 uses
 the referrer). They appear only on /about, /methodology, /data and in the footer credit
 (`<MethodologyFooter credit />`, off by default). Keep them off the dashboard and the
-day, month and year pages — the neutral data surfaces.
+day, week, month and year pages — the neutral data surfaces.
 
 ### Accessibility
 Light-mode `--color-positive/negative/accent` are text-strength (AA on white and the
@@ -89,7 +127,8 @@ tints); text on an accent fill uses `text-on-accent`, never `text-white`. Every 
 - `lib/og.tsx` — share cards for day/month pages (edge, plain REST fetch).
 
 ### Public API (`app/api/v1/*`, `app/feed.xml`, `app/llms.txt`)
-`latest`, `daily`, `daily.csv`, `outlets`, plus an RSS feed and `/llms.txt` (a guide for
+`latest`, `daily`, `daily.csv`, `outlets`, plus an RSS feed (daily readings and the recent
+weekly notes) and `/llms.txt` (a guide for
 language models with a "current state as of <last complete day>" block; it replaced
 `public/llms.txt`). Every route is a **static
 route handler** with `revalidate = 21600`: the CDN serves it, and Supabase sees at
@@ -150,8 +189,8 @@ the run.
   dated within `URL_DEDUP_DAYS`), keeping the RSS row, then the lowest id. Dry run by default;
   `--apply` backs the rows up to a git-ignored `dedupe-backup-*.csv` first. Run
   `reaggregate.py --apply` after. 1,178 rows removed on 2026-12-02.
-- `weekly_post.py` — weekly-note pilot (not published anywhere yet). It freezes a week's facts, has Opus
-  draft a cited note and validates it into `data/weekly/`. A second call then reviews the draft against
+- `weekly_post.py` — drafts the weekly notes shown at `/weekly` once published. It freezes a week's facts,
+  has Opus draft a cited note and validates it into `data/weekly/` with `"published": false`. A second call then reviews the draft against
   its cited headlines (attribution, dropped hedges, unsupported details) and sends findings back for up
   to two rewrites; sensitive passages are listed "For the editor" in the .md. About $0.40–0.50 a week
   in all. `--review WEEK` runs that step on a saved draft. The facts go stale whenever the data under
@@ -159,6 +198,11 @@ the run.
   the facts and lists every visible difference, re-runs the validator on the saved text and requires a
   passed review. Regenerate on drift. The validator also rejects causal claims about the index ("X
   lifted the week") and a superlative that drops its "among outlets with at least 10 headlines".
+- `publish_weekly.py` — the publish step for weekly notes: runs the `--check` conditions against the live
+  data and sets `"published": true` (plus `published_on`, the record's `label` and the first line of the
+  `.md`) on notes that pass. Dry run by default; `--apply` to write. `WEEK...` or `--all` to publish, no
+  argument to audit the published notes (exit 1 and, with `--apply`, a take-down for any that drifted),
+  `--unpublish WEEK --apply` to take one down. No API call. Commit the changed files to go live.
 - `schema.sql` — Supabase table definitions + RLS policies
 - `migrations/` — incremental SQL migrations applied via Supabase SQL editor
 
