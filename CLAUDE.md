@@ -155,6 +155,17 @@ the run.
   whenever the data under them changes (dedupe, rescore, reaggregate), so run `--check WEEK` before
   merging a note: it rebuilds the facts and lists every visible difference. Regenerate on drift.
   The validator also rejects causal claims about the index ("X lifted the week").
+- `tag_topics.py` — **pilot, not yet in use** (2026-12): tag-only pass that gives each on-topic
+  headline 1–2 topics and the companies it is about, from the fixed lists in `data/topics.json`
+  (17 topics + `other`, 30 companies; a proposal awaiting approval). Writes only `topics`,
+  `companies`, `companies_other`, `tagged_by` — never a score column, never `daily_scores`.
+  Dry run by default; `--apply` needs migration 009 (`scripts/migrations/009_topics.sql`,
+  **not yet applied**); `--batch` is resumable via `.tag_batches.json` like rescore;
+  `--from-export --sample N --out f.jsonl` and `--compare a b` are the pilot tools. Ingest does
+  not tag yet and the site still uses `lib/themes.ts`. Pilot (200 headlines): Opus 5.5 at low
+  effort gave the same topics on a rerun 97% of the time (Haiku 5.5: 83%) at ~$0.0019/headline
+  (Haiku ~$0.0001); a full-history pass is about $28 on Opus via `--batch`, under $2 on Haiku.
+  Tests: `python3 -m unittest scripts/test_tag_topics.py`.
 - `schema.sql` — Supabase table definitions + RLS policies
 - `migrations/` — incremental SQL migrations applied via Supabase SQL editor
 
@@ -287,7 +298,9 @@ python scripts/fetch_and_build.py
   need for raw headlines when computing source-filtered stacked bars)
 
 - Model-tagged topics at ingest, replacing the keyword themes in `lib/themes.ts`
-  (needs a migration + a one-off backfill, roughly the cost of a full rescore)
+  (needs a migration + a one-off backfill, roughly the cost of a full rescore). Tooling
+  and a pilot exist — see `tag_topics.py` above; waiting on approval of the topic list,
+  then: apply migration 009, run the pass, wire tagging into ingest, switch the pages.
 - Per-topic pages once topics are model-tagged
 
 Shipped from earlier versions of this list: per-day pages, monthly recaps, public

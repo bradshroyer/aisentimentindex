@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "status": "PROPOSED 2026-12-02 - not approved, nothing in the database uses it yet. Read by scripts/tag_topics.py (the tagging prompt and the output schema are built from this file).",
+  "topics": [
+    {
+      "slug": "products",
+      "label": "Products & launches",
+      "definition": "new models, features, apps and devices; hands-on reviews, comparisons and how-to guides for AI tools"
+    },
+    {
+      "slug": "markets",
+      "label": "Markets & investment",
+      "definition": "stock moves, earnings, funding rounds, valuations, IPOs, AI capital spending and whether it pays off, bubble talk"
+    },
+    {
+      "slug": "industry",
+      "label": "Company moves & people",
+      "definition": "AI companies' strategy and internal affairs: leadership, hires and departures, talent wars, partnerships, acquisitions, restructuring, rivalries"
+    },
+    {
+      "slug": "infrastructure",
+      "label": "Chips, data centers & energy",
+      "definition": "AI chips and memory, data-center construction, compute capacity, power and water demand, local fights over data centers"
+    },
+    {
+      "slug": "policy",
+      "label": "Regulation & policy",
+      "definition": "laws and bills, regulators, executive action, government investigations and inquiries, international governance, politicians' positions on AI"
+    },
+    {
+      "slug": "courts",
+      "label": "Courts & lawsuits",
+      "definition": "lawsuits, rulings, settlements and trials involving AI or AI companies"
+    },
+    {
+      "slug": "geopolitics",
+      "label": "Geopolitics & national security",
+      "definition": "the US-China race and other countries' AI ambitions, export controls, military and intelligence use, sovereign AI"
+    },
+    {
+      "slug": "safety",
+      "label": "AI safety & risk",
+      "definition": "model misbehaviour, alignment and safety research, dangerous capabilities, catastrophic-risk warnings, labs' safety practices, calls to slow down"
+    },
+    {
+      "slug": "harms",
+      "label": "Misuse & harms",
+      "definition": "deepfakes, scams, abuse imagery, misinformation, harmful chatbot interactions, bias and discrimination, AI errors that hurt people"
+    },
+    {
+      "slug": "security-privacy",
+      "label": "Cybersecurity & privacy",
+      "definition": "AI-enabled hacking and cyber defence, vulnerabilities, data collection and training on user data, surveillance"
+    },
+    {
+      "slug": "jobs",
+      "label": "Jobs & work",
+      "definition": "layoffs and hiring tied to AI, automation of roles, skills and careers, AI in recruitment, labour organising"
+    },
+    {
+      "slug": "adoption",
+      "label": "Business & government adoption",
+      "definition": "how companies and public bodies put AI to use: enterprise strategy, productivity and usage surveys, public-sector deployments"
+    },
+    {
+      "slug": "creative",
+      "label": "Creative work, media & copyright",
+      "definition": "artists, music, film, games, publishing and journalism; training-data and likeness disputes; AI-generated content in media"
+    },
+    {
+      "slug": "education",
+      "label": "Education & young people",
+      "definition": "schools, universities and students; children and teenagers using AI"
+    },
+    {
+      "slug": "health",
+      "label": "Health & medicine",
+      "definition": "clinical tools, diagnosis, drug discovery, mental health, health and fitness devices"
+    },
+    {
+      "slug": "science",
+      "label": "Science, research & robotics",
+      "definition": "research findings about how AI works, AI used for scientific discovery, benchmarks, robots and autonomous machines"
+    },
+    {
+      "slug": "society",
+      "label": "Society & culture",
+      "definition": "public opinion and backlash, relationships with chatbots, AI in everyday consumer life, ethics and religion, cultural commentary"
+    },
+    {
+      "slug": "other",
+      "label": "Other",
+      "definition": "nothing above fits: general explainers, broad look-ahead pieces, roundups with no dominant subject"
+    }
+  ],
+  "companies": [
+    { "name": "OpenAI", "slug": "openai", "aliases": ["Open AI", "ChatGPT", "GPT", "Sora", "Codex"] },
+    { "name": "Google", "slug": "google", "aliases": ["Alphabet", "Gemini", "DeepMind", "Google DeepMind", "YouTube"] },
+    { "name": "Anthropic", "slug": "anthropic", "aliases": ["Claude"] },
+    { "name": "Nvidia", "slug": "nvidia", "aliases": [] },
+    { "name": "Meta", "slug": "meta", "aliases": ["Meta Platforms", "Facebook", "Instagram", "WhatsApp", "Llama"] },
+    { "name": "Microsoft", "slug": "microsoft", "aliases": ["Copilot", "GitHub", "Azure", "LinkedIn"] },
+    { "name": "Apple", "slug": "apple", "aliases": ["Siri"] },
+    { "name": "Amazon", "slug": "amazon", "aliases": ["AWS", "Amazon Web Services", "Alexa"] },
+    { "name": "DeepSeek", "slug": "deepseek", "aliases": [] },
+    { "name": "xAI", "slug": "xai", "aliases": ["Grok"] },
+    { "name": "SpaceX", "slug": "spacex", "aliases": [] },
+    { "name": "Tesla", "slug": "tesla", "aliases": [] },
+    { "name": "SoftBank", "slug": "softbank", "aliases": ["SoftBank Group"] },
+    { "name": "Oracle", "slug": "oracle", "aliases": [] },
+    { "name": "Alibaba", "slug": "alibaba", "aliases": ["Qwen"] },
+    { "name": "Samsung", "slug": "samsung", "aliases": ["Samsung Electronics"] },
+    { "name": "Perplexity", "slug": "perplexity", "aliases": ["Perplexity AI"] },
+    { "name": "AMD", "slug": "amd", "aliases": ["Advanced Micro Devices"] },
+    { "name": "CoreWeave", "slug": "coreweave", "aliases": [] },
+    { "name": "Palantir", "slug": "palantir", "aliases": [] },
+    { "name": "Hugging Face", "slug": "hugging-face", "aliases": [] },
+    { "name": "Broadcom", "slug": "broadcom", "aliases": [] },
+    { "name": "Intel", "slug": "intel", "aliases": [] },
+    { "name": "Adobe", "slug": "adobe", "aliases": ["Firefly"] },
+    { "name": "Mistral", "slug": "mistral", "aliases": ["Mistral AI"] },
+    { "name": "ByteDance", "slug": "bytedance", "aliases": ["TikTok", "Doubao"] },
+    { "name": "SK Hynix", "slug": "sk-hynix", "aliases": [] },
+    { "name": "Salesforce", "slug": "salesforce", "aliases": [] },
+    { "name": "TSMC", "slug": "tsmc", "aliases": ["Taiwan Semiconductor"] },
+    { "name": "Cursor", "slug": "cursor", "aliases": ["Anysphere"] }
+  ]
+}
