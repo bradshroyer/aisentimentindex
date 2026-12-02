@@ -10,7 +10,7 @@ So I built this. The AI Sentiment Index tracks daily media sentiment about AI ac
 
 ## How It Works
 
-Python scripts run every 6 hours via GitHub Actions. They pull RSS feeds from 13 outlets — TechCrunch, NYT, BBC, Wired, The Verge, MIT Tech Review, Bloomberg, and more. Each headline and summary is scored using Claude Opus for context-aware sentiment analysis. Claude scores the *stance toward AI* (not just word sentiment), so "Anthropic Wins Court Order Pausing Ban" correctly scores positive even though words like "ban" sound negative. VADER serves as a fallback when the API key isn't available. Results are stored in Supabase (Postgres).
+Python scripts run several times a day via GitHub Actions. They pull RSS feeds from 13 outlets — TechCrunch, NYT, BBC, Wired, The Verge, MIT Tech Review, Bloomberg, and more. Each headline and summary is scored using Claude Opus for context-aware sentiment analysis. Claude scores the *stance toward AI* (not just word sentiment), so "Anthropic Wins Court Order Pausing Ban" correctly scores positive even though words like "ban" sound negative. VADER serves as a fallback when the API key isn't available. Results are stored in Supabase (Postgres).
 
 The frontend is a Next.js app deployed on Vercel. The chart is interactive — click any data point to drill into that day's headlines.
 
@@ -20,7 +20,7 @@ Full details on the scoring approach — including how Claude compares to VADER 
 
 - **Frontend:** Next.js 16, Tailwind CSS, Chart.js (react-chartjs-2)
 - **Database:** Supabase (Postgres)
-- **Data pipeline:** Python (Claude Opus scoring, VADER fallback), GitHub Actions (6h cron)
+- **Data pipeline:** Python (Claude Opus scoring, VADER fallback), GitHub Actions (cron, several times a day)
 - **Hosting:** Vercel
 
 ## What You See
@@ -35,7 +35,7 @@ Full details on the scoring approach — including how Claude compares to VADER 
 
 ## API
 
-Free, no key, CORS open to any origin. Responses are CDN-cached and refresh every 6 hours with ingestion. Full docs: [sentimentindex.ai/data](https://sentimentindex.ai/data).
+Free, no key, CORS open to any origin. Responses are CDN-cached and refresh shortly after each ingest run. Full docs: [sentimentindex.ai/data](https://sentimentindex.ai/data).
 
 | Endpoint | Returns |
 |---|---|
@@ -79,7 +79,7 @@ scripts/
   rescore.py             → re-run Claude over VADER-fallback rows
   schema.sql             → Supabase table definitions
   migrations/            → SQL migrations applied via Supabase SQL editor
-.github/workflows/       → GitHub Actions: 6h ingest cron + weekly export
+.github/workflows/       → GitHub Actions: ingest cron (several times a day) + weekly export
 ```
 
 ## Running Locally

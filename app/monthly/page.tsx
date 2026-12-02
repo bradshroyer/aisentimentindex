@@ -11,12 +11,13 @@ import {
 } from "@/lib/format";
 import { aggregate, summarizeMonths, type MonthSummary } from "@/lib/recaps";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, pageMeta } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MethodologyFooter } from "@/components/MethodologyFooter";
 import {
   Breadcrumbs,
   JsonLd,
+  LINK_CLASS,
   MonthBars,
   SectionHeading,
   SectionLabel,
@@ -28,18 +29,11 @@ export const revalidate = 21600;
 
 const DESCRIPTION = `Month-by-month recaps of how ${ACTIVE_SOURCE_COUNT} major news outlets covered AI: the monthly sentiment score, the days that moved it, outlet rankings, and the headlines behind the number.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Monthly recaps: how the media covered AI",
   description: DESCRIPTION,
-  alternates: { canonical: "/monthly" },
-  openGraph: {
-    title: "Monthly recaps · AI Sentiment Index",
-    description: DESCRIPTION,
-    url: "/monthly",
-    siteName: "AI Sentiment Index",
-    type: "website",
-  },
-};
+  path: "/monthly",
+});
 
 const CRUMBS: Crumb[] = [{ label: "Dashboard", href: "/" }, { label: "Monthly" }];
 
@@ -96,6 +90,27 @@ export default async function MonthlyIndexPage() {
               )}
             </p>
           )}
+          <p className="text-sm text-text-secondary leading-relaxed">
+            Year by year:{" "}
+            {[...new Set(months.map((m) => m.month.slice(0, 4)))].map((y, i) => (
+              <span key={y}>
+                {i > 0 && " · "}
+                <Link prefetch={false} href={`/year/${y}`} className={LINK_CLASS}>
+                  {y} in review
+                </Link>
+              </span>
+            ))}
+            . The headline numbers are on{" "}
+            <Link href="/findings" className={LINK_CLASS}>
+              findings
+            </Link>
+            . Headlines dated before late March 2026 come from a news-search backfill rather than live RSS;
+            see{" "}
+            <Link href="/methodology#collection-eras" className={LINK_CLASS}>
+              collection eras
+            </Link>
+            .
+          </p>
         </header>
 
         {months.length > 1 && (

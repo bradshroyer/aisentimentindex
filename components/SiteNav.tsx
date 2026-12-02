@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+// At most six items; About lives in the footer.
 const LINKS = [
   { href: "/", label: "Dashboard" },
   { href: "/leaderboard", label: "Leaderboard" },
+  { href: "/findings", label: "Findings" },
   { href: "/monthly", label: "Monthly" },
   { href: "/data", label: "Data" },
   { href: "/methodology", label: "Methodology" },

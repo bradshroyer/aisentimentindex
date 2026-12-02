@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { fetchDailyScores } from "@/lib/data";
 import { summarizeMonths } from "@/lib/recaps";
 import { SITE_URL } from "@/lib/site";
+import { lastCompleteDay, utcToday } from "@/lib/api";
 
 const siteUrl = SITE_URL;
 
@@ -22,10 +23,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const core: MetadataRoute.Sitemap = [
     { url: siteUrl, lastModified: dataModified, changeFrequency: "daily", priority: 1 },
     { url: `${siteUrl}/leaderboard`, lastModified: dataModified, changeFrequency: "daily", priority: 0.8 },
+    { url: `${siteUrl}/findings`, lastModified: dataModified, changeFrequency: "daily", priority: 0.8 },
     { url: `${siteUrl}/monthly`, lastModified: dataModified, changeFrequency: "daily", priority: 0.8 },
     { url: `${siteUrl}/data`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/methodology`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${siteUrl}/about`, changeFrequency: "monthly", priority: 0.5 },
   ];
+
+  // Year pages exist once a year has a complete day (app/year/[year]).
+  const through = lastCompleteDay(dailyScores, utcToday())?.date;
+  const years = through
+    ? [...new Set(dailyScores.filter((d) => d.date <= through).map((d) => d.date.slice(0, 4)))].sort().reverse()
+    : [];
+  const yearPages: MetadataRoute.Sitemap = years.map((y) => {
+    const done = `${y}-12-31` <= through!;
+    return {
+      url: `${siteUrl}/year/${y}`,
+      lastModified: new Date((done ? `${y}-12-31` : through!) + "T12:00:00Z"),
+      changeFrequency: done ? "yearly" : "daily",
+      priority: done ? 0.7 : 0.8,
+    };
+  });
 
   const monthPages: MetadataRoute.Sitemap = [...months].reverse().map((m) => ({
     url: `${siteUrl}/monthly/${m.month}`,
@@ -45,5 +63,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.4,
     }));
 
-  return [...core, ...monthPages, ...dayPages];
+  return [...core, ...yearPages, ...monthPages, ...dayPages];
 }

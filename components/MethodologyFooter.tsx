@@ -40,7 +40,7 @@ export function MethodologyFooter({
   const META = [
     { label: "Model", value: SCORER_MODEL_ID },
     { label: "Scale", value: "−1.0 to +1.0" },
-    { label: "Updates", value: "every 6h" },
+    { label: "Updates", value: "several times a day" },
     { label: "Fallback", value: "lexical scorer" },
     { label: "Headlines", value: totalHeadlines.toLocaleString() },
     {
