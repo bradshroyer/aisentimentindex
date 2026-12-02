@@ -39,9 +39,14 @@ GitHub Actions          → ingest + topic tagging several times a day (cron) + 
 - `app/day/[date]/page.tsx` — One page per day: reading, generated summary, outlet
   table, every headline. The dashboard's day panel links here ("Full day page").
 - `app/monthly/page.tsx`, `app/monthly/[month]/page.tsx` — Monthly recaps: calendar
-  linking to each day, outlet table with change vs the prior month, keyword themes
-  (`lib/themes.ts`), the month's strongest headlines, curated events
-  (`data/spike_annotations.json`).
+  linking to each day, outlet table with change vs the prior month, a topics table and
+  the most-covered companies from the model tags (`lib/topics.ts`; see below), the
+  month's strongest headlines, curated events (`data/spike_annotations.json`).
+  The topics table counts a headline under each of its one or two topics, leaves out
+  `topics IS NULL` rows (counted in a note), and greys out rows under
+  `MIN_HEADLINES_FOR_TOPIC_MEAN` (10) without a score. The month's fetch adds `topics`
+  and `companies` through its own column list (`fetchMonthHeadlines` in `lib/data.ts`);
+  they never go into the shared `HEADLINE_COLUMNS`.
 - `app/year/[year]/page.tsx` — Year in review (`/year/2025`, `/year/2026`, "so far"
   through the last complete day): the year-over-year outlet comparison with the
   collection-era note, three weightings, a robustness table that holds the collection
@@ -232,7 +237,7 @@ the run.
   `--apply` tags every untagged row with direct calls (~$0.002 each) and cannot see a local
   `.tag_batches.json`. Ongoing cost about $5/month: ~$3.40 in calls (~1,800 on-topic headlines a
   month) plus ~$1.80 in prompt-cache writes (one 3,009-token write per run that has rows to tag).
-  The site still uses `lib/themes.ts`.
+  The monthly pages read the tags (`lib/topics.ts`).
   Tests: `python3 -m unittest scripts/test_tag_topics.py`.
 - `schema.sql` — Supabase table definitions + RLS policies
 - `migrations/` — incremental SQL migrations applied via Supabase SQL editor
@@ -365,7 +370,6 @@ python scripts/fetch_and_build.py
 - Per-source pos/neg/neu in `daily_scores.by_source` (would remove the dashboard's
   need for raw headlines when computing source-filtered stacked bars)
 
-- Replace the keyword themes in `lib/themes.ts` with the model tags on the monthly pages
 - `/topic/<slug>` and `/company/<slug>` pages from the tags (history is tagged)
 
 Shipped from earlier versions of this list: per-day pages, monthly recaps, public

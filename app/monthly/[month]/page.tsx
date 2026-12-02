@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDailyScores, fetchHeadlinesBetween } from "@/lib/data";
+import { getDailyScores, fetchMonthHeadlines } from "@/lib/data";
 import { SPIKE_ANNOTATIONS } from "@/lib/annotations";
 import {
   formatScore,
@@ -20,7 +20,13 @@ import {
   summarizeMonths,
   type MonthSummary,
 } from "@/lib/recaps";
-import { themeStats } from "@/lib/themes";
+import {
+  MIN_HEADLINES_FOR_COMPANY,
+  MIN_HEADLINES_FOR_TOPIC_MEAN,
+  TOP_COMPANIES,
+  tagBreakdown,
+  type TagRow,
+} from "@/lib/topics";
 import type { DailyScore } from "@/lib/types";
 import { SITE_URL, pageMeta } from "@/lib/site";
 import { notesInMonth } from "@/lib/weekly";
@@ -152,13 +158,65 @@ function MonthCalendar({ month, days }: { month: string; days: DailyScore[] }) {
   );
 }
 
+/**
+ * Topic or company rows: count, share of tagged headlines, mean. A row under
+ * MIN_HEADLINES_FOR_TOPIC_MEAN is greyed and shows no score — a mean over a
+ * handful of headlines would read as more precise than it is.
+ */
+function TagTable({ rows, keyLabel, caption }: { rows: TagRow[]; keyLabel: string; caption: string }) {
+  const th = "px-2 py-3 font-normal text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary";
+  return (
+    <div className="rounded-xl border border-border bg-card card-glow overflow-x-auto">
+      <table className="w-full table-fixed text-xs font-mono tabular-nums">
+        <caption className="sr-only">{caption}</caption>
+        <thead className="border-b border-border">
+          <tr>
+            <th scope="col" className={`${th} pl-4 text-left`}>{keyLabel}</th>
+            <th scope="col" className={`${th} w-[5.5rem] text-right`}>Headlines</th>
+            <th scope="col" className={`${th} w-[3.75rem] text-right`}>Share</th>
+            <th scope="col" className={`${th} w-[4.25rem] pr-4 text-right`}>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.key} className="border-b border-border/60 last:border-b-0">
+              <th
+                scope="row"
+                className={`px-2 pl-4 py-2.5 text-left font-normal ${r.solid ? "text-text-primary" : "text-text-tertiary"}`}
+              >
+                {r.label}
+              </th>
+              <td className={`px-2 py-2.5 text-right ${r.solid ? "text-text-secondary" : "text-text-tertiary"}`}>
+                {r.count.toLocaleString("en-US")}
+              </td>
+              <td className="px-2 py-2.5 text-right text-text-tertiary">
+                {r.share > 0 && r.share < 0.005 ? "<1%" : `${Math.round(r.share * 100)}%`}
+              </td>
+              <td className="px-2 pr-4 py-2.5 text-right">
+                {r.solid ? (
+                  <span className={toneClass(r.mean)}>{formatScore(r.mean)}</span>
+                ) : (
+                  <span className="text-text-tertiary">
+                    <span aria-hidden="true">—</span>
+                    <span className="sr-only">too few headlines for a score</span>
+                  </span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default async function MonthPage({ params }: Props) {
   const { month } = await params;
   const loaded = await loadMonth(month);
   if (!loaded) notFound();
 
   const { dailyScores, summary: m, prev, next } = loaded;
-  const headlines = await fetchHeadlinesBetween(`${month}-01`, monthEnd(month));
+  const headlines = await fetchMonthHeadlines(`${month}-01`, monthEnd(month));
 
   const crumbs: Crumb[] = [
     { label: "Dashboard", href: "/" },
@@ -167,7 +225,7 @@ export default async function MonthPage({ params }: Props) {
   ];
 
   const summary = monthSummary(m, prev);
-  const themes = themeStats(headlines);
+  const tags = tagBreakdown(headlines);
   const events = SPIKE_ANNOTATIONS.filter((a) => a.date.startsWith(month));
   // Published weekly notes for weeks that touch this month, oldest first.
   const weeklyNotes = notesInMonth(month).reverse();
@@ -318,38 +376,43 @@ export default async function MonthPage({ params }: Props) {
           </section>
         )}
 
-        {themes.length > 0 && (
+        {tags.topics.length > 0 && (
           <section className="animate-in delay-4">
-            <SectionLabel>Themes</SectionLabel>
+            <SectionLabel>Topics</SectionLabel>
             <SectionHeading>What the coverage was about</SectionHeading>
-            <div className="rounded-xl border border-border bg-card card-glow overflow-hidden">
-              <div className="grid grid-cols-[1fr_12ch_6ch] gap-3 px-4 py-3 border-b border-border text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary">
-                <span>Theme</span>
-                <span className="text-right">Headlines</span>
-                <span className="text-right">Score</span>
-              </div>
-              <ul>
-                {themes.map((t) => (
-                  <li
-                    key={t.slug}
-                    className="grid grid-cols-[1fr_12ch_6ch] gap-3 items-center px-4 py-2.5 border-b border-border last:border-b-0 text-xs font-mono"
-                  >
-                    <span className="text-text-primary truncate">{t.label}</span>
-                    <span className="text-right tabular-nums text-text-secondary">
-                      {t.count}
-                      <span className="text-text-tertiary"> · {Math.round(t.share * 100)}%</span>
-                    </span>
-                    <span className={`text-right tabular-nums ${toneClass(t.mean)}`}>
-                      {formatScore(t.mean)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <TagTable rows={tags.topics} keyLabel="Topic" caption={`Headlines per topic in ${monthLabel(month)}, with each topic's share of tagged headlines and mean score.`} />
             <p className="mt-3 text-[11px] font-mono text-text-tertiary leading-relaxed">
-              Themes are matched by keyword on the headline text &mdash; a rough
-              cut for orientation, not a model judgment. A headline can match
-              several themes or none. The scores themselves are model-scored.
+              Each headline is tagged by the model with one or two topics, main
+              topic first, and counts under both, so the counts add up to more
+              than the {tags.tagged.toLocaleString("en-US")}{" "}
+              tagged headlines and
+              the shares to more than 100%. Scores are the mean of a topic&rsquo;s
+              headlines, shown only where there are at least{" "}
+              {MIN_HEADLINES_FOR_TOPIC_MEAN}; greyed rows have fewer.
+              {tags.untagged > 0 && (
+                <>
+                  {" "}
+                  {tags.untagged.toLocaleString("en-US")}{" "}
+                  {tags.untagged === 1 ? "headline is" : "headlines are"} not
+                  tagged yet and {tags.untagged === 1 ? "is" : "are"} left out
+                  of this table and the one below.
+                </>
+              )}
+            </p>
+          </section>
+        )}
+
+        {tags.companies.length > 0 && (
+          <section className="animate-in delay-4">
+            <SectionLabel>Companies</SectionLabel>
+            <SectionHeading>Most-covered companies this month</SectionHeading>
+            <TagTable rows={tags.companies} keyLabel="Company" caption={`The most-covered companies in ${monthLabel(month)}, with each one's share of tagged headlines and mean score.`} />
+            <p className="mt-3 text-[11px] font-mono text-text-tertiary leading-relaxed">
+              Companies the model tagged a headline as being about, from a fixed
+              list of 30; a headline can name several. Up to {TOP_COMPANIES} are
+              listed, each named in at least {MIN_HEADLINES_FOR_COMPANY} headlines,
+              with the same score rule as above. The tagging is least reliable on
+              companies mentioned only in passing.
             </p>
           </section>
         )}

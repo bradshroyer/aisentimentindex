@@ -170,6 +170,25 @@ export async function fetchDayHeadlines(date: string): Promise<Headline[]> {
   }
 }
 
+// The monthly pages break the month down by the model's topic and company
+// tags, so their fetch adds those two columns. Like `rationale`, they stay out
+// of HEADLINE_COLUMNS, which feeds the homepage payload.
+const MONTH_HEADLINE_COLUMNS = `${HEADLINE_COLUMNS},topics,companies`;
+
+/**
+ * One month's headlines, with `topics` and `companies`. Falls back to the
+ * plain columns if migration 009 isn't applied to this database, in which
+ * case every row reads as untagged and the topics section stays hidden.
+ */
+export async function fetchMonthHeadlines(since: string, until: string): Promise<Headline[]> {
+  try {
+    return await fetchHeadlinesBetween(since, until, MONTH_HEADLINE_COLUMNS);
+  } catch (err) {
+    if ((err as { code?: string } | null)?.code !== UNDEFINED_COLUMN) throw err;
+    return fetchHeadlinesBetween(since, until);
+  }
+}
+
 /**
  * The `n` highest- and lowest-scored headlines dated in [since, until], with
  * `rationale`, for pages that quote a long period's strongest readings (the
