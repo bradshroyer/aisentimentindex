@@ -1,0 +1,954 @@
+{
+  "week": "2026-W29",
+  "status": "DRAFT",
+  "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
+  "published": false,
+  "retrospective": true,
+  "written_on": "2026-12-02",
+  "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
+  "post": {
+    "title": "Data centre pause, Siri reviews and chip forecasts in a slightly lower week",
+    "dek": "The index read +0.07 for Jul 13 – Jul 19, down 0.02 from the prior week's +0.09, across 303 headlines.",
+    "direction": "down",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "The week read +0.07, down 0.02 from +0.09 the prior week. Of 303 on-topic headlines, 160 scored positive (53%), 126 negative (42%) and 17 neutral. This week's reading of +0.07 is the lowest since 2026-W18 (week of April 27, 2026), which read the same +0.07.",
+        "cites": []
+      },
+      {
+        "heading": "Apple v OpenAI, a new Siri and New York's data centre pause",
+        "body": "Monday read +0.02 and Tuesday −0.03. Monday's headlines included Apple's lawsuit accusing OpenAI of stealing trade secrets, which The Verge and Ars Technica both carried, alongside upbeat hands-on looks at Apple's AI-powered Siri from The Verge and Wired, joined on Tuesday by ZDNet AI's \"7 ways the new Siri is dramatically better\". Bloomberg had TSMC's quarterly sales jump as a sign AI computing demand remains intact, while The Guardian told of New York nurses replaced by AI, with their union warning about quality of care. On Tuesday, CNBC Tech, TechCrunch, The Guardian and Ars Technica all ran New York's one-year pause on new large data centres ordered by Gov. Kathy Hochul. Beside that sat Bloomberg on Nebius selling AI computing capacity to Reflection AI, The Guardian on Anthony Albanese promising fast-track approvals for datacentres, CNBC Tech on employees suing Meta over AI-assisted layoffs, and Wired on a study calling YouTube and X \"Gateways\" to nudify apps.",
+        "cites": [
+          29967,
+          29992,
+          30012,
+          30014,
+          30018,
+          30031,
+          30047,
+          30062,
+          30075,
+          30076,
+          30078,
+          30088,
+          30089,
+          30096,
+          30097
+        ]
+      },
+      {
+        "heading": "Chip forecasts, a unicorn and companion bots",
+        "body": "Wednesday and Thursday each read +0.19. Wednesday's headlines included CNBC Tech on ASML raising its sales forecast for a second time this year on AI chip demand and on Alibaba's Qwen set to be integrated in Apple Intelligence, TechCrunch on Indian AI coding startup Emergent becoming a unicorn, and The Guardian on George Lucas likening AI sceptics to luddites. Wired ran a first-person account of ending up in \"Chatbot Hell\" over a missing ebike delivery. On Thursday, Bloomberg had TSMC raising its sales and spending outlook to catch an AI \"Megatrend\", and also a China crackdown on AI companion bots and virtual lovers.",
+        "cites": [
+          30112,
+          30120,
+          30124,
+          30127,
+          30132,
+          30181,
+          30192
+        ]
+      },
+      {
+        "heading": "Selloff talk and valuations, Friday into the weekend",
+        "body": "Friday read +0.03. Saturday, July 18 had the week's lowest daily reading, −0.12. Sunday read +0.08. Friday paired Bloomberg on chipmaker Kioxia's market value halving from its peak on an AI selloff with TechCrunch on Databricks reaching a new valuation after recasting itself as an AI company. Saturday's headlines included CNBC Tech on the AI trade dominating the market during earnings season and Fox News Tech on a \"HalluSquatting\" attack exploiting AI coding assistants. On Sunday, Bloomberg wrote that Big Tech needs to justify AI spending as investors dump stocks, while TechCrunch profiled nonprofit Current AI building free AI.",
+        "cites": [
+          30255,
+          30318,
+          30337,
+          30338,
+          30358,
+          30360
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines this week, ZDNet AI was the most positive at +0.22, and The Guardian was the most critical at −0.22, up from −0.32. Among outlets with at least 10 headlines in both weeks, Wired moved the most, from +0.00 to −0.15. TechCrunch read +0.18 across 68 headlines; Bloomberg read +0.08 across 90, down from +0.19; CNBC Tech read +0.08 and The Verge +0.01. NYT Technology read +0.28 on just 5 headlines.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 30075,
+        "why": "Ars Technica frames New York's data centre moratorium as a possible blueprint for others, a story four outlets carried this week."
+      },
+      {
+        "id": 29992,
+        "why": "The Guardian gives a ground-level view of hospital nurses whose jobs went to AI software and their union's contract dispute."
+      },
+      {
+        "id": 30358,
+        "why": "Bloomberg sums up the investor pressure on Big Tech to justify its AI spending after a chip and tech selloff."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "superlatives: pick 30358 says 'biggest' without restating a precomputed comparison: 'Bloomberg sums up the investor pressure on the biggest AI spenders after a chip and tech selloff.'"
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    }
+  ],
+  "facts": {
+    "week": "2026-W29",
+    "start": "2026-07-13",
+    "end": "2026-07-19",
+    "label": "Jul 13 – Jul 19, 2026",
+    "last_complete_day": "2026-12-01",
+    "data_through": "2026-12-02",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 303,
+      "pos": 160,
+      "neg": 126,
+      "neu": 17,
+      "mean": 0.0657,
+      "mean_display": "+0.07",
+      "pos_share_display": "53%",
+      "neg_share_display": "42%"
+    },
+    "prior_week": {
+      "week": "2026-W28",
+      "start": "2026-07-06",
+      "end": "2026-07-12",
+      "count": 344,
+      "mean": 0.0929,
+      "mean_display": "+0.09"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": -0.02,
+      "delta_raw": -0.0272,
+      "delta_display": "−0.02",
+      "magnitude_display": "0.02",
+      "direction": "down"
+    },
+    "days": [
+      {
+        "date": "2026-07-13",
+        "weekday": "Monday",
+        "label": "Mon Jul 13",
+        "count": 50,
+        "low_volume": false,
+        "mean": 0.015,
+        "mean_display": "+0.02",
+        "pos": 22,
+        "neg": 23,
+        "neu": 5
+      },
+      {
+        "date": "2026-07-14",
+        "weekday": "Tuesday",
+        "label": "Tue Jul 14",
+        "count": 73,
+        "low_volume": false,
+        "mean": -0.0342,
+        "mean_display": "−0.03",
+        "pos": 35,
+        "neg": 37,
+        "neu": 1
+      },
+      {
+        "date": "2026-07-15",
+        "weekday": "Wednesday",
+        "label": "Wed Jul 15",
+        "count": 46,
+        "low_volume": false,
+        "mean": 0.1859,
+        "mean_display": "+0.19",
+        "pos": 30,
+        "neg": 14,
+        "neu": 2
+      },
+      {
+        "date": "2026-07-16",
+        "weekday": "Thursday",
+        "label": "Thu Jul 16",
+        "count": 64,
+        "low_volume": false,
+        "mean": 0.1914,
+        "mean_display": "+0.19",
+        "pos": 43,
+        "neg": 18,
+        "neu": 3
+      },
+      {
+        "date": "2026-07-17",
+        "weekday": "Friday",
+        "label": "Fri Jul 17",
+        "count": 44,
+        "low_volume": false,
+        "mean": 0.0307,
+        "mean_display": "+0.03",
+        "pos": 21,
+        "neg": 19,
+        "neu": 4
+      },
+      {
+        "date": "2026-07-18",
+        "weekday": "Saturday",
+        "label": "Sat Jul 18",
+        "count": 13,
+        "low_volume": false,
+        "mean": -0.1231,
+        "mean_display": "−0.12",
+        "pos": 3,
+        "neg": 10,
+        "neu": 0
+      },
+      {
+        "date": "2026-07-19",
+        "weekday": "Sunday",
+        "label": "Sun Jul 19",
+        "count": 13,
+        "low_volume": false,
+        "mean": 0.0846,
+        "mean_display": "+0.08",
+        "pos": 6,
+        "neg": 5,
+        "neu": 2
+      }
+    ],
+    "low_volume_days": [],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "NYT Technology",
+        "count": 5,
+        "mean": 0.28,
+        "mean_display": "+0.28",
+        "prior_count": 7,
+        "prior_mean": -0.1429,
+        "prior_mean_display": "−0.14",
+        "delta": 0.42,
+        "delta_display": "+0.42",
+        "magnitude_display": "0.42"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 6,
+        "mean": 0.2583,
+        "mean_display": "+0.26",
+        "prior_count": 6,
+        "prior_mean": 0.2083,
+        "prior_mean_display": "+0.21",
+        "delta": 0.05,
+        "delta_display": "+0.05",
+        "magnitude_display": "0.05"
+      },
+      {
+        "source": "ZDNet AI",
+        "count": 16,
+        "mean": 0.2187,
+        "mean_display": "+0.22",
+        "prior_count": 18,
+        "prior_mean": 0.2417,
+        "prior_mean_display": "+0.24",
+        "delta": -0.02,
+        "delta_display": "−0.02",
+        "magnitude_display": "0.02"
+      },
+      {
+        "source": "TechCrunch",
+        "count": 68,
+        "mean": 0.1845,
+        "mean_display": "+0.18",
+        "prior_count": 53,
+        "prior_mean": 0.1632,
+        "prior_mean_display": "+0.16",
+        "delta": 0.02,
+        "delta_display": "+0.02",
+        "magnitude_display": "0.02"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 90,
+        "mean": 0.0828,
+        "mean_display": "+0.08",
+        "prior_count": 139,
+        "prior_mean": 0.1942,
+        "prior_mean_display": "+0.19",
+        "delta": -0.11,
+        "delta_display": "−0.11",
+        "magnitude_display": "0.11"
+      },
+      {
+        "source": "CNBC Tech",
+        "count": 32,
+        "mean": 0.0797,
+        "mean_display": "+0.08",
+        "prior_count": 35,
+        "prior_mean": 0.0957,
+        "prior_mean_display": "+0.10",
+        "delta": -0.02,
+        "delta_display": "−0.02",
+        "magnitude_display": "0.02"
+      },
+      {
+        "source": "The Verge",
+        "count": 27,
+        "mean": 0.0093,
+        "mean_display": "+0.01",
+        "prior_count": 22,
+        "prior_mean": 0.1182,
+        "prior_mean_display": "+0.12",
+        "delta": -0.11,
+        "delta_display": "−0.11",
+        "magnitude_display": "0.11"
+      },
+      {
+        "source": "NPR Technology",
+        "count": 3,
+        "mean": 0.0,
+        "mean_display": "+0.00",
+        "prior_count": 4,
+        "prior_mean": -0.1625,
+        "prior_mean_display": "−0.16",
+        "delta": 0.16,
+        "delta_display": "+0.16",
+        "magnitude_display": "0.16"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 9,
+        "mean": -0.0667,
+        "mean_display": "−0.07",
+        "prior_count": 8,
+        "prior_mean": -0.2375,
+        "prior_mean_display": "−0.24",
+        "delta": 0.17,
+        "delta_display": "+0.17",
+        "magnitude_display": "0.17"
+      },
+      {
+        "source": "Wired",
+        "count": 15,
+        "mean": -0.1467,
+        "mean_display": "−0.15",
+        "prior_count": 18,
+        "prior_mean": 0.0,
+        "prior_mean_display": "+0.00",
+        "delta": -0.15,
+        "delta_display": "−0.15",
+        "magnitude_display": "0.15"
+      },
+      {
+        "source": "The Guardian",
+        "count": 29,
+        "mean": -0.2155,
+        "mean_display": "−0.22",
+        "prior_count": 27,
+        "prior_mean": -0.3222,
+        "prior_mean_display": "−0.32",
+        "delta": 0.1,
+        "delta_display": "+0.10",
+        "magnitude_display": "0.10"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "lowest_day",
+        "claim": "Saturday, July 18, 2026 had the week's lowest daily reading (−0.12) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Saturday",
+          "Jul 18",
+          "July 18"
+        ],
+        "values": [
+          "−0.12"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, ZDNet AI was the most positive (+0.22).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "ZDNet AI"
+        ],
+        "values": [
+          "+0.22"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.22).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "The Guardian"
+        ],
+        "values": [
+          "−0.22"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, Wired moved the most: +0.00 to −0.15 (−0.15).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "Wired"
+        ],
+        "values": [
+          "−0.15",
+          "0.15"
+        ]
+      },
+      {
+        "id": "lowest_week_since",
+        "claim": "This week's reading (+0.07) is the lowest since 2026-W18 (week of April 27, 2026), which read the same +0.07; the 10 weeks in between all read higher.",
+        "terms": [
+          "lowest",
+          "since"
+        ],
+        "subjects": [
+          "2026-W18",
+          "Apr 27",
+          "April 27"
+        ],
+        "values": [
+          "+0.07",
+          "+0.07"
+        ],
+        "numbers": [
+          "10"
+        ],
+        "dates": [
+          "2026-04-27"
+        ]
+      }
+    ],
+    "annotations": [],
+    "headlines": [
+      {
+        "id": 29967,
+        "date": "2026-07-13",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "TSMC's Sales Soar 36% in Latest Sign of AI Spending Momentum",
+        "summary": "Taiwan Semiconductor Manufacturing Co. reported a 36% jump in quarterly sales, meeting elevated expectations while signaling global demand for AI computing remains intact.",
+        "url": "https://www.bloomberg.com/news/articles/2026-07-13/tsmc-sales-surge-36-in-fresh-sign-of-ai-spending-momentum",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A 36% quarterly sales jump at the chipmaker indicates global demand for AI computing is holding up.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29992,
+        "date": "2026-07-13",
+        "weekday": "Monday",
+        "source": "The Guardian",
+        "title": "The New York nurses replaced by AI: 'It should concern every patient who cares about quality of care'",
+        "summary": "The union for 12 nurses laid off by Montefiore hospital say company broke contract they recently won through a strikeMarilyn Shuler has worked as a utilization review nurse for 39 years at Montefiore hospital in the Bronx in New York City, helping to read patient charts and communicate with insurance companies over coverage.After nearly four decades in her job, Shuler is one of 12 nurses who were laid off Sunday after being replaced with AI-powered software, according to the New York State Nurses Association (NYSNA), which represents nurses at the hospital. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/jul/13/nurses-new-york-ai",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Twelve hospital nurses lost jobs to AI software, and their union warns of care quality risks and a broken contract.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30012,
+        "date": "2026-07-13",
+        "weekday": "Monday",
+        "source": "The Verge",
+        "title": "Siri AI makes the Apple Watch finally feel like a wrist computer",
+        "summary": "Siri has been on the Apple Watch since day one, though I'm usually hard-pressed to find people who actually make good use of it. It's kind of just… been there - mostly as a way to set timers when my hands are full. But after playing around with the watchOS 27 developer beta, I get [&#8230;]",
+        "url": "https://www.theverge.com/tech/964800/watchos-27-preview-siri-ai-apple-watch-gestures-smartwatch",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A hands-on look at the watchOS 27 beta finds Siri's AI upgrade makes the watch far more useful than before.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30014,
+        "date": "2026-07-13",
+        "weekday": "Monday",
+        "source": "The Verge",
+        "title": "The 6 wildest claims in Apple&#8217;s lawsuit against OpenAI",
+        "summary": "When Apple employees interviewed for jobs at OpenAI, the AI startup's hardware head allegedly asked them to show up with something unusual: components they were working on and unreleased product samples. That's according to a blockbuster lawsuit filed by Apple, which accuses OpenAI of stealing confidential documents, spying on hardware prototypes, and tricking one of [&#8230;]",
+        "url": "https://www.theverge.com/tech/964843/apple-openai-lawsuit-wildest-claims",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Apple's lawsuit accuses OpenAI of stealing confidential documents and spying on prototypes, putting a leading AI company under legal pressure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30018,
+        "date": "2026-07-13",
+        "weekday": "Monday",
+        "source": "Ars Technica",
+        "title": "Apple sues OpenAI after ex-engineer allegedly used bug to steal trade secrets",
+        "summary": "OpenAI accused of conspiring with former Apple employees to steal trade secrets.",
+        "url": "https://arstechnica.com/tech-policy/2026/07/apple-sues-openai-after-ex-engineer-allegedly-used-bug-to-steal-trade-secrets/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "OpenAI faces a lawsuit alleging it conspired with former Apple staff to steal trade secrets, creating legal and reputational risk.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30031,
+        "date": "2026-07-13",
+        "weekday": "Monday",
+        "source": "Wired",
+        "title": "Siri AI Is Becoming Apple's Everything Tool",
+        "summary": "Apple's revamped Siri is more than a voice assistant; it's now the backbone of the iPhone user experience. You can try it now through the iOS 27 public beta.",
+        "url": "https://www.wired.com/story/siri-ai-is-now-apple-everything-tool/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Apple's revamped Siri now anchors the whole iPhone experience and is available to try in a public beta.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30047,
+        "date": "2026-07-14",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "Nebius to Sell $1 Billion in AI Capacity to Reflection",
+        "summary": "Cloud provider Nebius Group NV agreed to sell more than $1 billion worth of computing power to Reflection AI, a developer of artificial intelligence models that was launched by two former Google DeepMind researchers.",
+        "url": "https://www.bloomberg.com/news/articles/2026-07-14/nebius-to-sell-1-billion-in-ai-capacity-to-startup-reflection",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A billion-dollar compute deal for an AI model developer signals strong demand and investment in AI infrastructure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30062,
+        "date": "2026-07-14",
+        "weekday": "Tuesday",
+        "source": "The Guardian",
+        "title": "Anthony Albanese promises fast-track approvals for datacentres to shore up AI investment",
+        "summary": "PM to declare Australia the first country worldwide to bring economic, social, security and environmental issues from AI under single office in major speechGet our breaking news email, free app or daily news podcastAnthony Albanese says the federal government will introduce faster approval processes for AI projects, including datacentres, across Australia, seeking to shore up investor certainty and maintain community confidence in the rapidly advancing technology.Announcing the creation of a new office of AI to be established within his department in a major speech on Wednesday, the prime minister will declare Australia is set to become the first country in the world to bring the economic, social, national security and environmental issues stemming from AI into a single, national framework. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/jul/14/anthony-albanese-promises-fast-track-approvals-for-datacentres-to-shore-up-ai-investment",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Australia plans faster approvals for AI projects and datacentres plus a national AI office, supporting investment and growth.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30075,
+        "date": "2026-07-14",
+        "weekday": "Tuesday",
+        "source": "Ars Technica",
+        "title": "New York bans data center construction for a year, rattling AI industry",
+        "summary": "New York's data center moratorium may become the blueprint for anti-AI movement.",
+        "url": "https://arstechnica.com/tech-policy/2026/07/new-york-is-the-first-state-to-impose-a-data-center-moratorium/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "A year-long halt on new data centers blocks AI infrastructure growth and could become a model for other anti-AI efforts.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30076,
+        "date": "2026-07-14",
+        "weekday": "Tuesday",
+        "source": "CNBC Tech",
+        "title": "Employees sue Meta, alleging discrimination in using AI to make layoffs",
+        "summary": "The lawsuit filed by current and former Meta employees underscores rising concerns about AI's impact on jobs and people with disabilities in the workforce.",
+        "url": "https://www.cnbc.com/2026/07/14/meta-lawsuit-layoffs-ai.html",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Workers allege Meta's AI-driven layoff decisions discriminated, adding legal pressure and concerns over AI's effect on jobs and disabled workers.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30078,
+        "date": "2026-07-14",
+        "weekday": "Tuesday",
+        "source": "CNBC Tech",
+        "title": "New York becomes first U.S. state to impose AI data center ban",
+        "summary": "New York became the first state to ban construction of 'hyperscale' AI data centers, for one year, after Gov. Kathy Hochul signed an executive order Tuesday.",
+        "url": "https://www.cnbc.com/2026/07/14/new-york-ai-data-center-ban.html",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A governor's executive order halts construction of hyperscale AI data centers statewide for a year, restricting AI infrastructure growth.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30088,
+        "date": "2026-07-14",
+        "weekday": "Tuesday",
+        "source": "TechCrunch",
+        "title": "New York State halts construction of all new data centers",
+        "summary": "New York has become the first state to temporarily halt approval of large data centers, as Gov. Kathy Hochul argues the AI-driven building boom shouldn't come at the expense of higher electricity costs, water supplies, or local control.",
+        "url": "https://techcrunch.com/2026/07/14/new-york-state-halts-construction-of-all-new-data-centers/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A state pause on large data center approvals over electricity, water and local concerns slows AI infrastructure buildout.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30089,
+        "date": "2026-07-14",
+        "weekday": "Tuesday",
+        "source": "The Guardian",
+        "title": "New York becomes first state to impose one-year pause on new AI datacenters",
+        "summary": "Governor Kathy Hochul issues executive order enacting a moratorium on the large, resource-intensive AI facilitiesNew York became the first US state to enact a moratorium on new datacenters on Tuesday.Governor Kathy Hochul issued an executive order mandating a one-year statewide pause on the large facilities used to power artificial intelligence products, which she signed at a mid-morning press conference. Continue reading...",
+        "url": "https://www.theguardian.com/us-news/2026/jul/14/new-york-moratorium-ai-datacenters",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "A statewide one-year halt on new AI datacenters restricts the infrastructure AI products depend on, setting a regulatory precedent.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30096,
+        "date": "2026-07-14",
+        "weekday": "Tuesday",
+        "source": "Wired",
+        "title": "YouTube and X Have Become 'Gateways' to Nudify Apps",
+        "summary": "A new study found that social media platforms are referring people to sites where they can create nonconsensual, sexually explicit deepfakes for as little as $1 an image.",
+        "url": "https://www.wired.com/story/youtube-and-x-have-become-gateways-to-nudify-apps/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Study finds major platforms steer users to cheap tools for making nonconsensual explicit deepfakes, highlighting AI-enabled abuse.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30097,
+        "date": "2026-07-14",
+        "weekday": "Tuesday",
+        "source": "ZDNet AI",
+        "title": "I've used the iOS 27 beta for a month: 7 ways the new Siri is dramatically better",
+        "summary": "Siri AI is the star of iOS 27, and now most iPhone users can try it with the first public beta of the OS.",
+        "url": "https://www.zdnet.com/article/public-beta-ios-27-siri-ai-hands-on-testing/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A month of hands-on testing finds Apple's AI-powered Siri much improved, and most iPhone users can now try it.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30112,
+        "date": "2026-07-15",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "ASML rises 4% after hiking sales forecast for second time this year on strong AI chip demand",
+        "summary": "ASML on Wednesday raised its guidance for a second time this year as its customers continue to ramp up their production capacity of AI chips.",
+        "url": "https://www.cnbc.com/2026/07/15/asml-2q-earnings-ai-chips-orders.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Customers expanding AI chip production pushed the chip-equipment maker to raise its sales outlook again, showing sustained AI demand.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30120,
+        "date": "2026-07-15",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "Alibaba's U.S.-listed shares rise 4% after Qwen AI set to be integrated in Apple Intelligence",
+        "summary": "The Cyberspace Administration of China on Wednesday included Apple's AI services on a list of approved providers.",
+        "url": "https://www.cnbc.com/2026/07/15/alibaba-qwen-ai-apple-intelligence.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Regulatory approval clears Alibaba's Qwen model for Apple Intelligence, lifting the stock and widening the model's reach.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30124,
+        "date": "2026-07-15",
+        "weekday": "Wednesday",
+        "source": "TechCrunch",
+        "title": "Indian AI coding startup Emergent becomes a unicorn with $130M Series C",
+        "summary": "The startup has reached a $120 million annualized revenue run rate and more than 200,000 paying customers.",
+        "url": "https://techcrunch.com/2026/07/15/indian-ai-coding-startup-emergent-becomes-a-unicorn-just-over-a-year-after-launch/",
+        "score": 0.75,
+        "score_display": "+0.75",
+        "rationale": "An AI coding startup raised fresh funding at a billion-dollar valuation, backed by strong revenue and a large paying customer base.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30127,
+        "date": "2026-07-15",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "George Lucas likens AI sceptics to luddites clinging to horses and carts",
+        "summary": "Star Wars director calls AI technology 'the future' of film-making and says 'there's nothing you can do about it'The Star Wars director, George Lucas, has added his voice to the growing chorus of film-makers receptive to the rising use of AI tools in moviemaking.Speaking in an interview with A Rabbit's Foot, Lucas, 82, said: \"Artificial intelligence means it's much easier for us to make movies.\" Continue reading...",
+        "url": "https://www.theguardian.com/film/2026/jul/15/george-lucas-likens-ai-sceptics-to-luddites-clinging-to-horses-and-carts",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A celebrated director endorses AI as filmmaking's inevitable future and dismisses sceptics, lending prominent support to AI adoption.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30132,
+        "date": "2026-07-15",
+        "weekday": "Wednesday",
+        "source": "Wired",
+        "title": "My Ebike Delivery Went Missing. When I Tried to Recover It, I Ended Up in Chatbot Hell",
+        "summary": "Companies' increasing reliance on AI chatbots isn't making the customer service experience smarter. It's just making it more infuriating.",
+        "url": "https://www.wired.com/story/ebike-delivery-missing-when-i-tried-to-recover-it-i-ended-up-in-chatbot-hell/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Companies leaning on AI chatbots for customer service is leaving customers more frustrated, not better served.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30181,
+        "date": "2026-07-16",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "TSMC Hikes Sales, Spending Outlook to Catch AI 'Megatrend'",
+        "summary": "Taiwan Semiconductor Manufacturing Co. raised its spending and revenue projections for the year, reflecting its confidence that torrid growth in demand for chips and data centers will extend into 2027 and beyond.",
+        "url": "https://www.bloomberg.com/news/articles/2026-07-16/tsmc-beats-lofty-estimates-in-latest-sign-of-sustained-ai-demand",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Chipmaker raised revenue and spending forecasts, expecting strong AI chip and data center demand to continue into 2027.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30192,
+        "date": "2026-07-16",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "AI Companion Bots and Virtual Lovers Face China Crackdown",
+        "summary": "Beijing is shunning virtual lovers, which had grown into a popular social substitute",
+        "url": "https://www.bloomberg.com/news/newsletters/2026-07-16/ai-companion-bots-and-virtual-lovers-face-china-crackdown",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Beijing is cracking down on AI companion bots that had become a popular social substitute, curbing a growing AI product category.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30255,
+        "date": "2026-07-17",
+        "weekday": "Friday",
+        "source": "Bloomberg",
+        "title": "Chipmaker Kioxia's Market Value Halves From Peak on AI Selloff",
+        "summary": "Japanese memory chipmaker Kioxia Holdings Corp.'s market capitalization halved in just a month since becoming the nation's most valuable company, on growing concerns the AI-driven rally in the sector has gone too far.",
+        "url": "https://www.bloomberg.com/news/articles/2026-07-17/chipmaker-kioxia-s-market-value-halves-from-peak-on-ai-selloff",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A memory chipmaker's value halved in a month amid concerns the AI-driven chip rally has gone too far.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30318,
+        "date": "2026-07-17",
+        "weekday": "Friday",
+        "source": "TechCrunch",
+        "title": "Databricks hits $188B valuation, extending its run as AI's favorite second act",
+        "summary": "Databricks has remade its image into an AI company and has published research on the cost savings of open weight AI models for coding.",
+        "url": "https://techcrunch.com/2026/07/17/databricks-hits-188b-valuation-extending-its-run-as-ais-favorite-second-act/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Databricks reaches a $188B valuation after recasting itself as an AI company, showing strong investor appetite for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30337,
+        "date": "2026-07-18",
+        "weekday": "Saturday",
+        "source": "CNBC Tech",
+        "title": "The AI rotation stole the spotlight from a strong start to earnings season",
+        "summary": "The AI trade dominated the market once again this week, upstaging an impressive start to the second-quarter earnings season.",
+        "url": "https://www.cnbc.com/2026/07/18/the-ai-rotation-stole-the-spotlight-from-a-strong-start-to-earnings-season-.html",
+        "score": 0.3,
+        "score_display": "+0.30",
+        "rationale": "Investor enthusiasm for AI stocks drove the market this week, outshining strong corporate earnings results.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30338,
+        "date": "2026-07-18",
+        "weekday": "Saturday",
+        "source": "Fox News Tech",
+        "title": "HalluSquatting AI attack could hijack your computer",
+        "summary": "HalluSquatting exploits AI coding assistants that hallucinate fake repository names, letting attackers register those names and deliver malware.",
+        "url": "https://www.foxnews.com/tech/hallusquatting-ai-attack-could-hijack-your-computer",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Attackers could exploit coding assistants' hallucinated repository names to plant malware, exposing a security weakness in AI tools.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30358,
+        "date": "2026-07-19",
+        "weekday": "Sunday",
+        "source": "Bloomberg",
+        "title": "Big Tech Needs to Justify AI Spending as Investors Dump Stocks",
+        "summary": "After last week's wipeout in chips and the broader selloff in technology stocks, pressure is building for the biggest spenders on artificial intelligence to justify their expenditures to beleaguered traders with increasingly itchy fingers hovering over their sell buttons.",
+        "url": "https://www.bloomberg.com/news/articles/2026-07-19/big-tech-needs-to-justify-ai-spending-as-investors-dump-stocks",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "After a chip wipeout and tech selloff, investors are pressing the biggest AI spenders to justify their outlays.",
+        "low_volume_day": false
+      },
+      {
+        "id": 30360,
+        "date": "2026-07-19",
+        "weekday": "Sunday",
+        "source": "TechCrunch",
+        "title": "Nonprofit Current AI is racing to build the World Wide Web of AI, free for all",
+        "summary": "Current AI, a non-profit building AI that leaves no one culture behind, has made remarkable progress across devices, AI chat and more.",
+        "url": "https://techcrunch.com/2026/07/19/nonprofit-current-ai-is-racing-to-build-the-world-wide-web-of-ai-free-for-all/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A nonprofit reports strong progress building free, culturally inclusive AI across devices and chat, broadening open access to AI.",
+        "low_volume_day": false
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 303 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.00",
+      "+0.01",
+      "+0.02",
+      "+0.03",
+      "+0.05",
+      "+0.07",
+      "+0.08",
+      "+0.09",
+      "+0.10",
+      "+0.12",
+      "+0.16",
+      "+0.17",
+      "+0.18",
+      "+0.19",
+      "+0.21",
+      "+0.22",
+      "+0.24",
+      "+0.26",
+      "+0.28",
+      "+0.30",
+      "+0.42",
+      "+0.60",
+      "+0.70",
+      "+0.75",
+      "0",
+      "0.02",
+      "0.05",
+      "0.10",
+      "0.11",
+      "0.15",
+      "0.16",
+      "0.17",
+      "0.42",
+      "1",
+      "10",
+      "11",
+      "126",
+      "13",
+      "139",
+      "14",
+      "15",
+      "16",
+      "160",
+      "17",
+      "18",
+      "19",
+      "2",
+      "21",
+      "22",
+      "23",
+      "27",
+      "29",
+      "3",
+      "30",
+      "303",
+      "32",
+      "344",
+      "35",
+      "37",
+      "4",
+      "42%",
+      "43",
+      "44",
+      "46",
+      "5",
+      "50",
+      "53",
+      "53%",
+      "6",
+      "64",
+      "68",
+      "7",
+      "73",
+      "8",
+      "9",
+      "90",
+      "−0.02",
+      "−0.03",
+      "−0.07",
+      "−0.11",
+      "−0.12",
+      "−0.14",
+      "−0.15",
+      "−0.16",
+      "−0.22",
+      "−0.24",
+      "−0.32",
+      "−0.50",
+      "−0.60",
+      "−0.70"
+    ],
+    "consistency": {
+      "headlines_fetched": 303,
+      "daily_scores_count": 303,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 0.75,
+    "calls": [
+      {
+        "attempt": 1,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNJCBLDVumBkKpHq7Ef",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 11822,
+          "output_tokens": 2665,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.100588
+      },
+      {
+        "attempt": 2,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNKooEERCEpUd9pbS79",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 13601,
+          "output_tokens": 2211,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.098624
+      }
+    ],
+    "tokens": {
+      "input": 25423,
+      "output": 4876
+    },
+    "total_cost_usd": 0.199212,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-02",
+    "data_fetched_at": "2026-12-02T18:24:59+00:00",
+    "generated_at": "2026-12-02T18:25:39+00:00",
+    "script": "scripts/weekly_post.py"
+  }
+}

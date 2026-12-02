@@ -17,13 +17,18 @@ The validator rejects a draft when a number isn't in the facts, a section has no
 citation or cites an id outside the facts, a quote doesn't match the cited
 headline's DB text exactly, an outlet name isn't written as on the site, the
 direction is wrong (flat when |change| < 0.02), a superlative isn't one of the
-precomputed comparisons, it names a low-volume day, or it falls outside
-250-600 words; and it rejects causal claims about the index ("X lifted the
-week", "Y offset Z"): readings are averages of every headline, so the facts
-can't say which story made one. Sections that only restate the facts' numbers
+precomputed comparisons, it names a low-volume day, it falls outside
+250-600 words, or one section's paragraph runs past 170 words; and it rejects
+causal claims about the index ("X lifted the week", "Y offset Z", a title or
+dek that says the index "read +0.09 as chip deals sat beside lawsuits"):
+readings are averages of every headline, so the facts can't say which story
+made one. Sections that only restate the facts' numbers
 may go uncited. One retry with the failure list; a second failure is written
 out as "NEEDS EDIT". Nothing here publishes: a person reviews, and merging is
 the publish step.
+
+Running a week again replaces its draft; the new JSON and .md list the dropped
+run under provenance.earlier_runs with its cost and the --reason given.
 
 Frozen facts go stale when the data under them changes (a dedupe, rescore or
 reaggregate; on 2026-12-02 a dedupe made the W47 pilot draft cite deleted rows
@@ -76,6 +81,9 @@ HEADLINES_PER_SIDE = 14    # strongest negative + strongest positive -> up to 28
 PER_OUTLET_PER_SIDE = 3
 SUMMARY_PROMPT_CHARS = 300
 WORDS_MIN, WORDS_MAX = 250, 600
+# One section is one paragraph. In the 2026 backfill every paragraph reviewers
+# called a list of stories (11-14 in a row) ran 175+ words; none at 168 or under did.
+SECTION_WORDS_MAX = 170
 # Weekly comparisons look back only to the first full ISO week after the last
 # NewsAPI.ai backfill rows (2026-04-22), so "since" claims never span the
 # change in collection method. The same line stops the prior-week comparison:
@@ -770,6 +778,22 @@ CAUSAL_CONNECTIVE = re.compile(r"\b(" + _CONNECTIVES + r")\b")
 CAUSAL_FRAMING = re.compile(r"\b(" + _VERBS + r"|" + _CONNECTIVES + r")\b", re.I)
 INDEX_REF = re.compile(r"[+−]\d\.\d\d|\b(?:index|readings?|read|mood|tone|sentiment|moved|week|"
                        r"Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b", re.I)
+# Titles and deks only. The soft forms the verb list above lets through: a
+# reading joined to the week's stories by "as" or "amid" ("The index read −0.03,
+# down 0.07, as funding news sat beside lawsuits", "holds at +0.09 amid chip
+# deals"), and a story that does something to the index ("coverage turns AI
+# index slightly negative"). "As" in a comparison or about time is left alone:
+# "the same +0.09 as the week before", "as low as", "as the week went on".
+READING_REF = re.compile(r"[+−]\d\.\d\d|\b(?:index|readings?|read|mood|tone|sentiment|"
+                         r"(?:higher|lower|flat|positive|negative) week)\b", re.I)
+FRAMING_LINK = re.compile(
+    r"\b(amid(?:st)?|(?<!such )(?<!same )(?<!well )as(?= )"
+    r"(?! (?:well|of|many|much|few|little|low|high|far|long|soon|in|it did|a whole|last week|"
+    r"the (?:prior|previous|preceding)|the week(?!['’]s))\b)(?! [+−]?\d))\b", re.I)
+FRAMING_OBJECT = re.compile(
+    r"\b((?:turn(?:s|ed|ing)?|tip(?:s|ped|ping)?|sen[dt]s?|sending|keeps?|kept|keeping|leaves?|left|leaving|"
+    r"nudg(?:e|es|ed|ing)|tilt(?:s|ed|ing)?)\s+(?:the\s+)?(?:week['’]s\s+)?(?:AI\s+)?"
+    r"(?:index|readings?|mood|tone|sentiment)\b|turn(?:s|ed|ing)?\s+the\s+week\b)", re.I)
 STORY_WORDS = re.compile(r"\b(report(?:s|ed|ing)?|cover(?:s|ed|ing)|coverage of|wr(?:ote|ites)|ran|runs|said|says|"
                          r"described|quot(?:ed|ing)|according to|stor(?:y|ies)|article|lawsuit|sued)\b", re.I)
 
@@ -994,6 +1018,16 @@ def validate(post: dict, facts: dict, sources_file: Path = SOURCES_FILE) -> list
                          f"was, which the facts can't support. Put the reading and the stories side by side "
                          f"instead: {sentence.strip()!r}")
 
+    # Titles and deks: the reading and the stories side by side, never joined.
+    for where in ("title", "dek"):
+        for sentence in _sentences(_strip_quotes(post.get(where, ""))):
+            m = FRAMING_OBJECT.search(sentence) or (
+                FRAMING_LINK.search(sentence) if READING_REF.search(sentence) else None)
+            if m:
+                fail(f"causal: {where} says {m.group(1)!r}, which ties the reading to the week's stories. "
+                     f"State the reading, end the clause, then list what ran (a semicolon, or \"its "
+                     f"headlines included ...\"): {sentence.strip()!r}")
+
     # Direction.
     want = facts["change"]["direction"]
     if post.get("direction") != want:
@@ -1009,6 +1043,13 @@ def validate(post: dict, facts: dict, sources_file: Path = SOURCES_FILE) -> list
     n = word_count(post)
     if not WORDS_MIN <= n <= WORDS_MAX:
         fail(f"length: dek + sections run {n} words; the note must be {WORDS_MIN}–{WORDS_MAX}")
+    for i, s in enumerate(sections, 1):
+        n = len(re.findall(r"\S+", s.get("body", "")))
+        if n > SECTION_WORDS_MAX:
+            fail(f"density: section {i} ({s.get('heading', '')!r}) runs {n} words in one paragraph; the "
+                 f"limit is {SECTION_WORDS_MAX}, because a longer one reads as a list of stories. Describe "
+                 f"fewer stories there (the note doesn't have to use every headline in the facts), or, if "
+                 f"the note has fewer than 5 sections, split that stretch of days into two sections")
     return failures
 
 
@@ -1201,6 +1242,22 @@ def make_record(week: str, result: dict, facts: dict, spend_cap: float, fetched_
     }
 
 
+def carry_earlier_runs(record: dict, previous: Optional[dict], reason: str) -> dict:
+    """A regenerated note keeps the run it replaces in its provenance (when,
+    how it ended, what it cost and why it was dropped), so the week's real
+    spend stays on the record after the earlier draft's files are overwritten."""
+    if not previous:
+        return record
+    was = previous.get("provenance", {})
+    runs = list(was.get("earlier_runs", []))
+    runs.append({"generated_at": was.get("generated_at"), "status": previous.get("status"),
+                 "total_cost_usd": was.get("total_cost_usd", 0.0), "reason": reason})
+    prov = record["provenance"]
+    prov["earlier_runs"] = runs
+    prov["week_spend_usd"] = round(prov["total_cost_usd"] + sum(r["total_cost_usd"] for r in runs), 6)
+    return record
+
+
 def write_outputs(record: dict, out_dir: Path) -> tuple:
     out_dir.mkdir(parents=True, exist_ok=True)
     jp, mp = out_dir / f"{record['week']}.json", out_dir / f"{record['week']}.md"
@@ -1219,6 +1276,9 @@ def main() -> int:
     parser.add_argument("--today", help="override today's UTC date (YYYY-MM-DD) for the completeness check")
     parser.add_argument("--out", default=str(OUT_DIR), help="output directory (default data/weekly)")
     parser.add_argument("--spend-cap", type=float, default=SPEND_CAP_USD, help="abort past this many USD")
+    parser.add_argument("--reason", default="regenerated",
+                        help="when this run replaces a saved draft: why that one was dropped (kept in the "
+                             "new draft's provenance with its cost)")
     args = parser.parse_args()
 
     from dotenv import load_dotenv
@@ -1264,6 +1324,15 @@ def main() -> int:
             print(f"  - {x}")
         return 1
 
+    # A draft already on file is about to be replaced; keep what it cost and why.
+    previous = None
+    old_path = Path(args.out) / f"{args.week}.json"
+    if old_path.exists():
+        try:
+            previous = json.loads(old_path.read_text())
+        except (OSError, ValueError):
+            print(f"warning: could not read {old_path}; its run will not be listed", file=sys.stderr)
+
     import anthropic
     client = anthropic.Anthropic(max_retries=3)
     print(f"Drafting {args.week} ({facts['label']}) with {MODEL}...")
@@ -1275,6 +1344,7 @@ def main() -> int:
 
     record = make_record(args.week, result, facts, args.spend_cap, fetched_at,
                          dt.datetime.now(dt.timezone.utc))
+    record = carry_earlier_runs(record, previous, args.reason)
     jp, mp = write_outputs(record, Path(args.out))
     print(f"{result['status']}: wrote {jp} and {mp} (${result['total_cost_usd']:.4f})")
     for f in result["failures"]:

@@ -404,6 +404,32 @@ class Validate(unittest.TestCase):
         p["sections"][1]["heading"] = "What pulled it down"
         self.assertFails(p, "causal", "pulled")
 
+    def test_title_and_dek_must_not_join_the_reading_to_stories(self):
+        # Wordings the 2026 backfill let through: no listed verb, same claim.
+        dek = self.post["dek"]
+        for field, text, word in (
+                ("dek", dek[:-1] + ", as funding news sat beside lawsuits.", "'as'"),
+                ("dek", dek[:-1] + ", as coverage moved from funding to lawsuits.", "'as'"),
+                ("title", "Index edges up as AI earnings run beside job stories", "'as'"),
+                ("title", "AI coverage holds at +0.07 amid chip deals", "'amid'"),
+                ("title", "Election week coverage turns AI index slightly negative", "turns AI index"),
+                ("dek", dek + " A late selloff left the index short of its high.", "left the index")):
+            p = copy.deepcopy(self.post)
+            p[field] = text
+            self.assertFails(p, "causal", word)
+
+    def test_as_in_a_comparison_or_about_time_is_not_causal(self):
+        dek = self.post["dek"]
+        for field, text in (
+                ("dek", dek[:-1] + "; its headlines included funding rounds as well as lawsuits."),
+                ("dek", dek + " Daily readings went as low as " + M + "0.10 as the week went on."),
+                ("dek", dek + " Readings turned negative late in the week."),
+                ("dek", "The AI Sentiment Index read +0.07 this week, not the same +0.04 as the week before."),
+                ("title", "Funding rounds, a lawsuit and AI as a homework tool")):
+            p = copy.deepcopy(self.post)
+            p[field] = text
+            self.assertEqual([x for x in self.failures(p) if x.startswith("causal")], [], text)
+
     def test_causal_body(self):
         for sentence, word in (("Dell's forecast lifted Tuesday's reading.", "lifted Tuesday"),
                                ("Its lawsuit offset part of the funding news.", "offset"),
@@ -522,6 +548,18 @@ class Validate(unittest.TestCase):
         p = copy.deepcopy(self.post)
         p["sections"][0]["body"] += FILLER * 20
         self.assertFails(p, "length")
+
+    def test_one_section_must_not_run_long(self):
+        # A 175+ word paragraph was a run of 11-14 stories in every backfill case.
+        def words(sec):
+            return len(sec["body"].split())
+        p = copy.deepcopy(self.post)
+        p["sections"][1]["body"] += " more" * (wp.SECTION_WORDS_MAX - words(p["sections"][1]))
+        self.assertEqual(words(p["sections"][1]), wp.SECTION_WORDS_MAX)
+        self.assertEqual(self.failures(p), [])
+        p["sections"][1]["body"] += " more"
+        self.assertFails(p, "density", "section 2")
+        self.assertEqual(len(self.failures(p)), 1)
 
     def test_picks(self):
         p = copy.deepcopy(self.post)
@@ -734,6 +772,37 @@ class Retrospective(unittest.TestCase):
 
 
 # ── Drift check ──
+
+class EarlierRuns(unittest.TestCase):
+    def setUp(self):
+        self.f = fixture_facts()
+        self.new = fake_record("2026-W48", self.f, good_post(self.f), dt.datetime(2026, 12, 2, 20, 0))
+
+    def test_first_draft_lists_none(self):
+        r = wp.carry_earlier_runs(copy.deepcopy(self.new), None, "regenerated")
+        self.assertEqual(r, self.new)
+        self.assertNotIn("Earlier run", wp.render_markdown(r))
+
+    def test_replaced_draft_keeps_its_cost_and_reason(self):
+        old = fake_record("2026-W48", self.f, good_post(self.f), dt.datetime(2026, 12, 2, 17, 0))
+        r = wp.carry_earlier_runs(copy.deepcopy(self.new), old, "review: the dek misread Friday")
+        runs = r["provenance"]["earlier_runs"]
+        self.assertEqual(runs, [{"generated_at": "2026-12-02T17:00:00", "status": "DRAFT",
+                                 "total_cost_usd": 0.1, "reason": "review: the dek misread Friday"}])
+        self.assertEqual(r["provenance"]["week_spend_usd"], 0.2)
+        self.assertEqual(r["provenance"]["total_cost_usd"], 0.1)  # this run's own cost is unchanged
+        md = wp.render_markdown(r)
+        self.assertIn("- Earlier run, discarded (2026-12-02T17:00:00, DRAFT, $0.1000): review: the dek "
+                      "misread Friday", md)
+        self.assertIn("- Spend on this week including discarded runs: $0.2000", md)
+
+    def test_a_third_run_keeps_both(self):
+        old = fake_record("2026-W48", self.f, good_post(self.f), dt.datetime(2026, 12, 2, 17, 0))
+        mid = wp.carry_earlier_runs(copy.deepcopy(self.new), old, "first")
+        r = wp.carry_earlier_runs(copy.deepcopy(self.new), mid, "second")
+        self.assertEqual([x["reason"] for x in r["provenance"]["earlier_runs"]], ["first", "second"])
+        self.assertAlmostEqual(r["provenance"]["week_spend_usd"], 0.3)
+
 
 class Drift(unittest.TestCase):
     def setUp(self):

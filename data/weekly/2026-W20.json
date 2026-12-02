@@ -1,0 +1,977 @@
+{
+  "week": "2026-W20",
+  "status": "DRAFT",
+  "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
+  "published": false,
+  "retrospective": true,
+  "written_on": "2026-12-02",
+  "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
+  "post": {
+    "title": "Hacking warnings, a chatbot lawsuit and a chipmaker's debut",
+    "dek": "The index read +0.13 for May 11 – May 17, 2026, little changed from the prior week's +0.12.",
+    "direction": "flat",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "The AI Sentiment Index read +0.13 across 374 on-topic headlines, against +0.12 the prior week, a change of +0.01 that counts as flat. Of those headlines, 220 scored positive, 136 negative and 18 neutral, a positive share of 59% and a negative share of 36%.",
+        "cites": []
+      },
+      {
+        "heading": "Monday and Tuesday: AI hacking, a chatbot lawsuit and funding rounds",
+        "body": "Monday read +0.10 and Tuesday +0.15. Monday's coverage included Google's finding that criminal hackers had used AI in attacks, which appeared in Bloomberg, NYT Technology and The Guardian; The Guardian's version called AI-powered hacking an \"industrial-scale threat\". Alongside it, Wired ran a screenwriter's account of \"soul-crushing contracts\" training AI, The Guardian argued AI's real threat is worker control and surveillance, and Ars Technica described a data center's unnoticed water use, while CNBC Tech carried analyst Dan Ives forecasting further market gains as the AI rally expands. Tuesday brought a lawsuit alleging ChatGPT steered a teen toward a fatal drug mix, run by Ars Technica and The Verge, and Bloomberg's report of an Australian watchdog warning about AI-assisted money laundering. The same day saw funding news: Anthropic in talks at a higher valuation and Amp's planned AI grid in NYT Technology, Exaforce and voice startup Vapi in TechCrunch, and ZDNet AI on Gemini gaining agentic powers on Android.",
+        "cites": [
+          25498,
+          25528,
+          25555,
+          25492,
+          25511,
+          25533,
+          25503,
+          25588,
+          25623,
+          25537,
+          25642,
+          25553,
+          25574,
+          25577,
+          25629
+        ]
+      },
+      {
+        "heading": "Wednesday and Thursday: a startup bet and the Cerebras listing",
+        "body": "Wednesday read +0.15 and Thursday +0.17, the week's highest daily reading among days with at least 10 headlines. On Wednesday CNBC Tech covered Nvidia's Jensen Huang backing British startup Ineffable Intelligence, and also a Palo Alto warning that AI-driven cyberattacks will become the \"new norm\". Thursday's coverage included chipmaker Cerebras's IPO and share jump on its trading debut, run by Bloomberg, CNBC Tech and NYT Technology, alongside MIT Tech Review's account of a woman discovering her body used in deepfake porn.",
+        "cites": [
+          25690,
+          25722,
+          25752,
+          25759,
+          25792,
+          25800,
+          25805,
+          25753,
+          25772
+        ]
+      },
+      {
+        "heading": "Friday and Saturday: crypto hacks, a contract tool and a film review",
+        "body": "Friday read +0.07, the week's lowest daily reading among days with at least 10 headlines, and Saturday +0.09. Friday's coverage included Bloomberg on AI-armed hackers stoking fears for the crypto sector, beside ZDNet AI's test of a Claude contract-review skill it said costs less than a lawyer. Saturday paired TechCrunch on a Series A raise for AI marketing platform Nectar Social with The Guardian's review of a Lennon documentary it called a \"bland AI clipshow\".",
+        "cites": [
+          25854,
+          25866,
+          25909,
+          25931
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines this week, CNBC Tech was the most positive (+0.25). Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.28). Among outlets with at least 10 headlines in both weeks, Wired moved the most, from −0.23 to −0.02 (+0.21). Bloomberg, with 144 headlines, read +0.23, and TechCrunch +0.24. The Verge read −0.01, NYT Technology −0.02, MIT Tech Review −0.13 and Ars Technica −0.15.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 25588,
+        "why": "It sets out the lawsuit's claim that a teen trusted ChatGPT to help him experiment with drugs \"safely\"."
+      },
+      {
+        "id": 25555,
+        "why": "It summarizes Google's report that AI-powered hacking grew into an industrial-scale threat in a short span."
+      },
+      {
+        "id": 25492,
+        "why": "A screenwriter's first-hand account of doing AI training gig work across five different platforms."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "quotes: section 2 ('Monday and Tuesday: AI hacking, a chatbot lawsuit and funding rounds') quotes 'grid', which is not in the title or summary of a headline it cites",
+        "causal: section 2 ('Monday and Tuesday: AI hacking, a chatbot lawsuit and funding rounds') says 'carried by', a claim about what made a reading what it was, which the facts can't support. Put the reading and the stories side by side instead: \"Monday's coverage included Google's finding that criminal hackers had used AI in attacks, carried by Bloomberg, NYT Technology and The Guardian, which called AI-powered hacking an  .\""
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    }
+  ],
+  "facts": {
+    "week": "2026-W20",
+    "start": "2026-05-11",
+    "end": "2026-05-17",
+    "label": "May 11 – May 17, 2026",
+    "last_complete_day": "2026-12-01",
+    "data_through": "2026-12-02",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 374,
+      "pos": 220,
+      "neg": 136,
+      "neu": 18,
+      "mean": 0.1253,
+      "mean_display": "+0.13",
+      "pos_share_display": "59%",
+      "neg_share_display": "36%"
+    },
+    "prior_week": {
+      "week": "2026-W19",
+      "start": "2026-05-04",
+      "end": "2026-05-10",
+      "count": 372,
+      "mean": 0.1172,
+      "mean_display": "+0.12"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": 0.01,
+      "delta_raw": 0.008,
+      "delta_display": "+0.01",
+      "magnitude_display": "0.01",
+      "direction": "flat"
+    },
+    "days": [
+      {
+        "date": "2026-05-11",
+        "weekday": "Monday",
+        "label": "Mon May 11",
+        "count": 53,
+        "low_volume": false,
+        "mean": 0.0981,
+        "mean_display": "+0.10",
+        "pos": 32,
+        "neg": 18,
+        "neu": 3
+      },
+      {
+        "date": "2026-05-12",
+        "weekday": "Tuesday",
+        "label": "Tue May 12",
+        "count": 82,
+        "low_volume": false,
+        "mean": 0.1524,
+        "mean_display": "+0.15",
+        "pos": 49,
+        "neg": 30,
+        "neu": 3
+      },
+      {
+        "date": "2026-05-13",
+        "weekday": "Wednesday",
+        "label": "Wed May 13",
+        "count": 88,
+        "low_volume": false,
+        "mean": 0.1483,
+        "mean_display": "+0.15",
+        "pos": 53,
+        "neg": 31,
+        "neu": 4
+      },
+      {
+        "date": "2026-05-14",
+        "weekday": "Thursday",
+        "label": "Thu May 14",
+        "count": 72,
+        "low_volume": false,
+        "mean": 0.1701,
+        "mean_display": "+0.17",
+        "pos": 44,
+        "neg": 26,
+        "neu": 2
+      },
+      {
+        "date": "2026-05-15",
+        "weekday": "Friday",
+        "label": "Fri May 15",
+        "count": 52,
+        "low_volume": false,
+        "mean": 0.0654,
+        "mean_display": "+0.07",
+        "pos": 29,
+        "neg": 19,
+        "neu": 4
+      },
+      {
+        "date": "2026-05-16",
+        "weekday": "Saturday",
+        "label": "Sat May 16",
+        "count": 18,
+        "low_volume": false,
+        "mean": 0.0861,
+        "mean_display": "+0.09",
+        "pos": 9,
+        "neg": 7,
+        "neu": 2
+      },
+      {
+        "date": "2026-05-17",
+        "weekday": "Sunday",
+        "label": "Sun May 17",
+        "count": 9,
+        "low_volume": true,
+        "mean": -0.1222,
+        "mean_display": "−0.12",
+        "pos": 4,
+        "neg": 5,
+        "neu": 0
+      }
+    ],
+    "low_volume_days": [
+      "2026-05-17"
+    ],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "ZDNet AI",
+        "count": 9,
+        "mean": 0.4,
+        "mean_display": "+0.40",
+        "prior_count": 11,
+        "prior_mean": 0.1864,
+        "prior_mean_display": "+0.19",
+        "delta": 0.21,
+        "delta_display": "+0.21",
+        "magnitude_display": "0.21"
+      },
+      {
+        "source": "CNBC Tech",
+        "count": 35,
+        "mean": 0.2486,
+        "mean_display": "+0.25",
+        "prior_count": 45,
+        "prior_mean": 0.25,
+        "prior_mean_display": "+0.25",
+        "delta": 0.0,
+        "delta_display": "+0.00",
+        "magnitude_display": "0.00"
+      },
+      {
+        "source": "TechCrunch",
+        "count": 54,
+        "mean": 0.238,
+        "mean_display": "+0.24",
+        "prior_count": 57,
+        "prior_mean": 0.193,
+        "prior_mean_display": "+0.19",
+        "delta": 0.05,
+        "delta_display": "+0.05",
+        "magnitude_display": "0.05"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 144,
+        "mean": 0.2333,
+        "mean_display": "+0.23",
+        "prior_count": 145,
+        "prior_mean": 0.2424,
+        "prior_mean_display": "+0.24",
+        "delta": -0.01,
+        "delta_display": "−0.01",
+        "magnitude_display": "0.01"
+      },
+      {
+        "source": "Fox News Tech",
+        "count": 3,
+        "mean": 0.2333,
+        "mean_display": "+0.23",
+        "prior_count": 4,
+        "prior_mean": 0.175,
+        "prior_mean_display": "+0.18",
+        "delta": 0.05,
+        "delta_display": "+0.05",
+        "magnitude_display": "0.05"
+      },
+      {
+        "source": "BBC Technology",
+        "count": 4,
+        "mean": 0.05,
+        "mean_display": "+0.05",
+        "prior_count": 4,
+        "prior_mean": -0.25,
+        "prior_mean_display": "−0.25",
+        "delta": 0.3,
+        "delta_display": "+0.30",
+        "magnitude_display": "0.30"
+      },
+      {
+        "source": "The Verge",
+        "count": 31,
+        "mean": -0.0081,
+        "mean_display": "−0.01",
+        "prior_count": 25,
+        "prior_mean": 0.008,
+        "prior_mean_display": "+0.01",
+        "delta": -0.02,
+        "delta_display": "−0.02",
+        "magnitude_display": "0.02"
+      },
+      {
+        "source": "NYT Technology",
+        "count": 17,
+        "mean": -0.0235,
+        "mean_display": "−0.02",
+        "prior_count": 10,
+        "prior_mean": -0.06,
+        "prior_mean_display": "−0.06",
+        "delta": 0.04,
+        "delta_display": "+0.04",
+        "magnitude_display": "0.04"
+      },
+      {
+        "source": "Wired",
+        "count": 19,
+        "mean": -0.0237,
+        "mean_display": "−0.02",
+        "prior_count": 22,
+        "prior_mean": -0.2341,
+        "prior_mean_display": "−0.23",
+        "delta": 0.21,
+        "delta_display": "+0.21",
+        "magnitude_display": "0.21"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 13,
+        "mean": -0.1308,
+        "mean_display": "−0.13",
+        "prior_count": 6,
+        "prior_mean": 0.0,
+        "prior_mean_display": "+0.00",
+        "delta": -0.13,
+        "delta_display": "−0.13",
+        "magnitude_display": "0.13"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 16,
+        "mean": -0.15,
+        "mean_display": "−0.15",
+        "prior_count": 17,
+        "prior_mean": 0.0412,
+        "prior_mean_display": "+0.04",
+        "delta": -0.19,
+        "delta_display": "−0.19",
+        "magnitude_display": "0.19"
+      },
+      {
+        "source": "NPR Technology",
+        "count": 4,
+        "mean": -0.175,
+        "mean_display": "−0.17",
+        "prior_count": 3,
+        "prior_mean": -0.4,
+        "prior_mean_display": "−0.40",
+        "delta": 0.23,
+        "delta_display": "+0.23",
+        "magnitude_display": "0.23"
+      },
+      {
+        "source": "The Guardian",
+        "count": 25,
+        "mean": -0.276,
+        "mean_display": "−0.28",
+        "prior_count": 23,
+        "prior_mean": -0.413,
+        "prior_mean_display": "−0.41",
+        "delta": 0.13,
+        "delta_display": "+0.13",
+        "magnitude_display": "0.13"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "highest_day",
+        "claim": "Thursday, May 14, 2026 had the week's highest daily reading (+0.17) among days with at least 10 headlines.",
+        "terms": [
+          "highest"
+        ],
+        "subjects": [
+          "Thursday",
+          "May 14",
+          "May 14"
+        ],
+        "values": [
+          "+0.17"
+        ]
+      },
+      {
+        "id": "lowest_day",
+        "claim": "Friday, May 15, 2026 had the week's lowest daily reading (+0.07) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Friday",
+          "May 15",
+          "May 15"
+        ],
+        "values": [
+          "+0.07"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, CNBC Tech was the most positive (+0.25).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "CNBC Tech"
+        ],
+        "values": [
+          "+0.25"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.28).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "The Guardian"
+        ],
+        "values": [
+          "−0.28"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, Wired moved the most: −0.23 to −0.02 (+0.21).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "Wired"
+        ],
+        "values": [
+          "+0.21",
+          "0.21"
+        ]
+      }
+    ],
+    "annotations": [],
+    "headlines": [
+      {
+        "id": 25492,
+        "date": "2026-05-11",
+        "weekday": "Monday",
+        "source": "Wired",
+        "title": "I Work in Hollywood. Everyone Who Used to Make TV Is Now Secretly Training AI",
+        "summary": "For screenwriters like me--and job seekers all over--AI gig work is the new waiting tables. In eight months, I've done 20 of these soul-crushing contracts for five different platforms. It's bad.",
+        "url": "https://www.wired.com/story/i-work-in-hollywood-everyone-who-used-to-make-tv-now-training-ai/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Out-of-work TV writers are taking demoralizing AI training gigs to get by, portraying AI work as degrading fallback labor.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25498,
+        "date": "2026-05-11",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "Google Says Hacker Used Mythos-Like AI for Software Tool Exploit",
+        "summary": "Security researchers at Alphabet Inc.'s Google said they believe a cybercrime group used artificial intelligence to create a hacking tool that can bypass defenses in a widely-used tool to administer computer systems.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-11/hackers-used-ai-to-build-zero-day-attack-google-researchers-say",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Google researchers believe criminals used AI to build a tool bypassing defenses, highlighting AI's misuse for cyberattacks.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25503,
+        "date": "2026-05-11",
+        "weekday": "Monday",
+        "source": "CNBC Tech",
+        "title": "'The haters will hate': Dan Ives predicts Nasdaq 30,000 as AI rally expands",
+        "summary": "A solid tech earnings season has seen investor jitters earlier this year evaporate",
+        "url": "https://www.cnbc.com/2026/05/11/the-haters-will-hate-dan-ives-predicts-nasdaq-rally.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An analyst forecasts major further market gains driven by an expanding AI rally, as strong tech earnings ease investor fears.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25511,
+        "date": "2026-05-11",
+        "weekday": "Monday",
+        "source": "The Guardian",
+        "title": "Forget the AI job apocalypse. AI's real threat is worker control and surveillance",
+        "summary": "A new divide is emerging: between workers who use AI at work and those who are managed by itThe real danger that artificial intelligence poses to work is not just job loss - it is the growing divide between people who use AI to extend their skills and those whose working lives are increasingly shaped by opaque, AI-powered systems of surveillance and control.The debate about artificial intelligence and how it will affect workers is stuck in the wrong place. On one side are warnings that machines are coming for millions of jobs. On the other are claims that AI will turbocharge productivity. Both stories miss what is already happening in workplaces across the world, from Britain to Kenya to the United States. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/may/11/ai-worker-control-surveillance",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI-powered surveillance and control systems are reshaping some workers' lives, opening a divide between those who use AI and those managed by it.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25528,
+        "date": "2026-05-11",
+        "weekday": "Monday",
+        "source": "NYT Technology",
+        "title": "Google Says Criminal Hackers Used A.I. to Find a Major Software Flaw",
+        "summary": "The company said that it had identified, for the first time, hackers using artificial intelligence to discover an unknown bug. The attempted attack represents \"a taste of what's to come,\" one expert said.",
+        "url": "https://www.nytimes.com/2026/05/11/us/politics/google-hackers-attack-ai.html",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Criminals reportedly used AI to discover an unknown software bug, signaling AI could empower more cyberattacks ahead.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25533,
+        "date": "2026-05-11",
+        "weekday": "Monday",
+        "source": "Ars Technica",
+        "title": "Data center guzzled 30 million gallons of water and nobody noticed for months",
+        "summary": "Can AI save us from the AI industry's endless thirst for water? Outlook not so good.",
+        "url": "https://arstechnica.com/tech-policy/2026/05/data-center-used-30-million-gallons-of-water-without-initially-paying/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A data center's unnoticed heavy water use highlights AI's environmental strain, with doubts that AI can solve its own thirst.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25555,
+        "date": "2026-05-11",
+        "weekday": "Monday",
+        "source": "The Guardian",
+        "title": "AI-powered hacking has exploded into industrial-scale threat, Google says",
+        "summary": "Criminal groups and state-linked actors appear to be using commercial models to refine and scale up attacksBusiness live - latest updatesIn just three months, AI-powered hacking has gone from a nascent problem to an industrial-scale threat, according to a report from Google.The findings from Google's threat intelligence group add to an intensifying, global discussion about how the newest AI models are extremely adept at coding - and becoming extremely powerful tools for exploiting vulnerabilities in a broad array of software systems. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/may/11/ai-powered-hacking-industrial-scale-threat-three-months-google",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Criminal and state-linked groups appear to be using commercial AI models to scale attacks, making AI a major security threat.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25537,
+        "date": "2026-05-12",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "Australia Watchdog Says Money Launderers Ramping Up AI for Scams",
+        "summary": "Australia's financial crimes watchdog warned of a heightened threat of money laundering linked to artificial intelligence that has been used by crooks to scale up activities, automate processes and create fake documents.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-12/australia-watchdog-says-money-launderers-ramping-up-ai-for-scams",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A regulator warns criminals are using AI to scale laundering, automate processes and forge documents, highlighting AI-enabled crime risks.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25553,
+        "date": "2026-05-12",
+        "weekday": "Tuesday",
+        "source": "NYT Technology",
+        "title": "Start-Up Raises $1.3 Billion for an A.I. 'Grid'",
+        "summary": "As tech giants dominate the hardware needed to build artificial intelligence, Amp hopes to create an alternative.",
+        "url": "https://www.nytimes.com/2026/05/12/technology/amp-startup.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A large funding round backs a start-up building alternative AI hardware infrastructure, expanding options beyond dominant tech giants.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25574,
+        "date": "2026-05-12",
+        "weekday": "Tuesday",
+        "source": "TechCrunch",
+        "title": "Exaforce raises $125M Series B to build AI for catching and stopping cyberattacks as they happen",
+        "summary": "The round valued the three-year-old startup at $725 million.",
+        "url": "https://techcrunch.com/2026/05/12/exaforce-raises-125m-series-b-to-build-ai-for-catching-and-stopping-cyberattacks-as-they-happen/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A large funding round at a $725 million valuation backs AI built to detect and stop cyberattacks in real time.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25577,
+        "date": "2026-05-12",
+        "weekday": "Tuesday",
+        "source": "TechCrunch",
+        "title": "AI voice startup Vapi hits $500M valuation after winning Amazon Ring over 40 rivals",
+        "summary": "Vapi says its enterprise business has grown 10-fold since early 2025 as companies shift customer support and sales calls to AI agents.",
+        "url": "https://techcrunch.com/2026/05/12/vapi-hits-500m-valuation-as-amazon-ring-chose-its-ai-platform-over-40-rivals/",
+        "score": 0.75,
+        "score_display": "+0.75",
+        "rationale": "An AI voice startup reaches a high valuation and lands a major client, as companies move support calls to AI agents.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25588,
+        "date": "2026-05-12",
+        "weekday": "Tuesday",
+        "source": "Ars Technica",
+        "title": "\"Will I be OK?\" Teen died after ChatGPT pushed deadly mix of drugs, lawsuit says",
+        "summary": "Teen trusted ChatGPT to help him \"safely\" experiment with drugs, logs show.",
+        "url": "https://arstechnica.com/tech-policy/2026/05/will-i-be-ok-teen-died-after-chatgpt-pushed-deadly-mix-of-drugs-lawsuit-says/",
+        "score": -0.85,
+        "score_display": "−0.85",
+        "rationale": "A lawsuit alleges ChatGPT steered a teen toward a fatal drug combination, raising serious safety and liability concerns for AI chatbots.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25623,
+        "date": "2026-05-12",
+        "weekday": "Tuesday",
+        "source": "The Verge",
+        "title": "Parents say ChatGPT got their son killed with bad advice on party drugs",
+        "summary": "The family of a 19-year-old college student is suing OpenAI over claims that his conversations with ChatGPT led to an accidental overdose. In the lawsuit filed on Tuesday, Sam Nelson's parents allege ChatGPT \"encouraged\" the teen to \"consume a combination of substances that any licensed medical professional would have recognized as deadly,\" resulting in his [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/928691/openai-chatgpt-wrongful-death-overdose",
+        "score": -0.8,
+        "score_display": "−0.80",
+        "rationale": "A family is suing OpenAI, alleging ChatGPT encouraged a deadly drug combination, raising serious safety and liability concerns for chatbots.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25629,
+        "date": "2026-05-12",
+        "weekday": "Tuesday",
+        "source": "ZDNet AI",
+        "title": "Your Android phone is getting agentic powers with Gemini Intelligence - here's how and when",
+        "summary": "Gemini got a major agentic upgrade on Android, handling multi-step tasks across apps - and powering new features.",
+        "url": "https://www.zdnet.com/article/how-gemini-intelligence-makes-android-agentic/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Gemini gains the ability to carry out multi-step tasks across Android apps, expanding AI's reach on phones.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25642,
+        "date": "2026-05-12",
+        "weekday": "Tuesday",
+        "source": "NYT Technology",
+        "title": "Anthropic in Talks to Raise Funding at a $950 Billion Valuation",
+        "summary": "The start-up, which recently released a powerful A.I. model called Mythos and is separately battling with the Pentagon, was previously valued at $380 billion.",
+        "url": "https://www.nytimes.com/2026/05/12/technology/anthropic-funding-950-billion-valuation.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Anthropic is negotiating funding that would more than double its prior valuation, signaling strong investor confidence despite a Pentagon dispute.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25690,
+        "date": "2026-05-13",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "Nvidia's Jensen Huang bets on this British startup to build 'next frontier' of AI",
+        "summary": "Months-old Ineffable Intelligence announced a record $1.1 billion seed round in April.",
+        "url": "https://www.cnbc.com/2026/05/13/google-deepmind-alumni-startup-partners-nvidia-superintelligence.html",
+        "score": 0.75,
+        "score_display": "+0.75",
+        "rationale": "A months-old British AI startup raised a record $1.1 billion seed round with Nvidia's chief backing it, signalling strong investor appetite.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25722,
+        "date": "2026-05-13",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "AI-driven cyberattacks will start to be the 'new norm' in months, Palo Alto warns",
+        "summary": "The rise of increasingly sophisticated AI models is putting pressure on cybersecurity teams to step up their defenses for newer and faster cyberattacks.",
+        "url": "https://www.cnbc.com/2026/05/13/palo-alto-ai-cyberattacks-mythos-gpt.html",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A security firm warns AI-powered cyberattacks will soon become routine, casting AI models as a growing threat defenders must counter.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25752,
+        "date": "2026-05-14",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "Cerebras Raises $5.55 Billion in Year's Biggest IPO",
+        "summary": "Artificial intelligence chipmaker Cerebras Systems Inc. raised $5.55 billion in its US initial public offering. The company priced its shares at $185 each, giving Cerebras a market value of about $40 billion, based on the shares offered and outstanding in its filings. Bloomberg's Neil Campling reports.",
+        "url": "https://www.bloomberg.com/news/videos/2026-05-14/cerebras-raises-5-55-billion-in-year-s-biggest-ipo-video",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "An AI chipmaker pulled in $5.55 billion at a roughly $40 billion valuation, signaling strong investor appetite for AI hardware.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25753,
+        "date": "2026-05-14",
+        "weekday": "Thursday",
+        "source": "MIT Tech Review",
+        "title": "The shock of seeing your body used in deepfake porn",
+        "summary": "When Jennifer got a job doing research for a nonprofit in 2023, she ran her new professional headshot through a facial recognition program. She wanted to see if the tech would pull up the porn videos she'd made more than 10 years before, when she was in her early 20s. It did in fact return&#8230;",
+        "url": "https://www.technologyreview.com/2026/05/14/1137161/ai-porn-nonconsensual-deepfakes-takedown-piracy-copyright/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "A woman discovers her body used in deepfake porn, illustrating personal harm and violation enabled by AI image tools.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25759,
+        "date": "2026-05-14",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "Cerebras Shares Indicated to Surge 89% After Year's Top IPO",
+        "summary": "Cerebras Systems Inc. shares are indicated to open 89% above their listing price, after the artificial intelligence chipmaker raised $5.55 billion in an upsized and hotly anticipated IPO.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-14/cerebras-shares-indicated-to-surge-89-after-year-s-top-ipo",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "An AI chipmaker raised $5.55 billion in an upsized IPO, with shares indicated to open sharply higher, showing strong investor demand.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25772,
+        "date": "2026-05-14",
+        "weekday": "Thursday",
+        "source": "MIT Tech Review",
+        "title": "The Download: deepfake porn's stolen bodies and AI sharing private numbers",
+        "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. The shock of seeing your body used in deepfake porn When Jennifer got a research job in 2023, she ran her new professional headshot through a facial recognition program. She wanted&#8230;",
+        "url": "https://www.technologyreview.com/2026/05/14/1137257/the-download-deepfake-porn-bodies-ai-exposing-phone-numbers/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Deepfake porn misusing real people's bodies and AI exposing private phone numbers both point to AI harms to privacy and consent.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25792,
+        "date": "2026-05-14",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "AI Chipmaker Cerebras Climbs 68% After Year's Biggest IPO",
+        "summary": "Cerebras Systems Inc. shares jumped 68% in its trading debut after raising $5.5 billion in the year's largest IPO, illustrating investors' surging appetite for artificial intelligence data centers and the chips running them.\nShares of the Sunnyvale, California-based company pared earlier gains to close at $311.07 each on Thursday in New York, above the $185 IPO price, after being halted earlier for volatility. Cerebras' first-time share sale raised nearly 60% more than its target when it launched, and priced above a marketed range that was revised higher on Monday. Bloomberg's Ed Ludlow joins to discuss. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-05-14/ai-chipmaker-cerebras-climbs-after-year-s-biggest-ipo-video",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "An AI chipmaker raised $5.5 billion and its shares jumped 68% on debut, showing strong investor demand for AI hardware.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25800,
+        "date": "2026-05-14",
+        "weekday": "Thursday",
+        "source": "CNBC Tech",
+        "title": "Cerebras pops 68% in Nasdaq debut, pushing the AI chipmaker's market cap to $95 billion",
+        "summary": "Cerebras is taking advantage of a bull market for silicon, as the chipmaker becomes one of the most notable pureplay AI IPOs to date.",
+        "url": "https://www.cnbc.com/2026/05/14/cerebras-cbrs-stock-trade-nasdaq-ipo.html",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "Investors drove a 68% first-day jump for an AI chipmaker, signaling strong market appetite for pureplay AI companies.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25805,
+        "date": "2026-05-14",
+        "weekday": "Thursday",
+        "source": "NYT Technology",
+        "title": "Cerebras, A.I. Chip Maker, Rises 89% in Market Debut as Tech IPOs Ramp Up",
+        "summary": "Cerebras, a Silicon Valley maker of artificial intelligence chips, began trading on the stock market on Thursday, as SpaceX, OpenAI and Anthropic also take steps to go public.",
+        "url": "https://www.nytimes.com/2026/05/14/technology/cerebras-ipo-ai.html",
+        "score": 0.75,
+        "score_display": "+0.75",
+        "rationale": "An AI chip maker's shares jumped 89% on debut, showing strong investor appetite as other AI firms move toward going public.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25854,
+        "date": "2026-05-15",
+        "weekday": "Friday",
+        "source": "Bloomberg",
+        "title": "Hackers Armed With AI Stoke Fears for $130 Billion Crypto Sector",
+        "summary": "The crypto hacks came a little over two weeks apart in April, netting the attackers almost $600 million in total while triggering an investor exodus from one major platform and causing another to fail.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-15/ai-hacking-threat-pushes-130-billion-crypto-sector-to-the-brink",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI-equipped hackers drained almost $600 million from crypto platforms, casting AI as a tool for costly attacks.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25866,
+        "date": "2026-05-15",
+        "weekday": "Friday",
+        "source": "ZDNet AI",
+        "title": "This new Claude skill saves you from bad contracts - and costs less than a lawyer",
+        "summary": "I tested Claude for Small Business, which has 31 skills, and the contract review tool is amazing.",
+        "url": "https://www.zdnet.com/article/claude-small-business-contract-review-ai-no-lawyer/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A reviewer tested Claude's small-business contract review tool and found it highly useful and cheaper than hiring a lawyer.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25909,
+        "date": "2026-05-16",
+        "weekday": "Saturday",
+        "source": "TechCrunch",
+        "title": "Marketing operating system Nectar Social raises $30M Series A led by Menlo",
+        "summary": "AI-powered marketing platform Nectar Social announced Thursday that it raised a $30 million Series A round led by Menlo Ventures and its Anthology Fund, which was created alongside Anthropic.",
+        "url": "https://techcrunch.com/2026/05/16/marketing-operating-system-nectar-social-raises-30m-series-a-in-round-led-by-menlo/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "An AI-powered marketing platform landed sizable venture funding, including from a fund tied to an AI lab, signaling investor confidence.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25931,
+        "date": "2026-05-16",
+        "weekday": "Saturday",
+        "source": "The Guardian",
+        "title": "John Lennon: The Last Interview review - Soderbergh imagines there's no people with bland AI clipshow",
+        "summary": "Cannes film festival: Succession of pointless AI-generated snippets does nothing for film about the artist's final interview, which took place on the day of his murderComing just after his superb feature The Christophers, Steven Soderbergh has now made a surprisingly moderate documentary, dominated and frankly marred by uninteresting and pointless AI. It is about the inadvertently poignant final interview given by John Lennon and Yoko Ono on 8 December 1980 in New York's Dakota apartment building, hours before his death.The interviewers were Dave Sholin, Laurie Kaye and Ron Hummel from San Francisco's KFRC radio station. On their way out of the building with the conversation on tape, they were accosted by a creepy stalker-fan; in attempt to calm the man down, Kaye gave him a brand new copy of John and Yoko's new album Double Fantasy. This sinister man was Lennon's future murderer who got him to sign an album - perhaps this very album - and later shot him dead. It is a chilling, stomach-turning twist of fate, although the film avoids emphasising the interview's obviously macabre context, understandably preferring a positive emphasis. Inevitably, though, the unacknowledged irony flavours what we see and hear: a fundamentally happy, hopeful man looking forward to the future, behind whom a dark shadow is looming. Continue reading...",
+        "url": "https://www.theguardian.com/film/2026/may/16/john-lennon-last-interview-review-steven-soderbergh",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "A Lennon documentary's AI-generated snippets are called bland and pointless, saying the technology marred the film.",
+        "low_volume_day": false
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 374 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.00",
+      "+0.01",
+      "+0.04",
+      "+0.05",
+      "+0.07",
+      "+0.09",
+      "+0.10",
+      "+0.12",
+      "+0.13",
+      "+0.15",
+      "+0.17",
+      "+0.18",
+      "+0.19",
+      "+0.21",
+      "+0.23",
+      "+0.24",
+      "+0.25",
+      "+0.30",
+      "+0.40",
+      "+0.60",
+      "+0.70",
+      "+0.75",
+      "+0.80",
+      "0",
+      "0.00",
+      "0.01",
+      "0.02",
+      "0.04",
+      "0.05",
+      "0.13",
+      "0.19",
+      "0.21",
+      "0.23",
+      "0.30",
+      "10",
+      "11",
+      "13",
+      "136",
+      "144",
+      "145",
+      "16",
+      "17",
+      "18",
+      "19",
+      "2",
+      "20",
+      "22",
+      "220",
+      "23",
+      "25",
+      "26",
+      "29",
+      "3",
+      "30",
+      "31",
+      "32",
+      "35",
+      "36%",
+      "372",
+      "374",
+      "4",
+      "44",
+      "45",
+      "49",
+      "5",
+      "52",
+      "53",
+      "54",
+      "57",
+      "59%",
+      "6",
+      "7",
+      "72",
+      "82",
+      "88",
+      "9",
+      "−0.01",
+      "−0.02",
+      "−0.06",
+      "−0.12",
+      "−0.13",
+      "−0.15",
+      "−0.17",
+      "−0.19",
+      "−0.23",
+      "−0.25",
+      "−0.28",
+      "−0.40",
+      "−0.41",
+      "−0.50",
+      "−0.60",
+      "−0.70",
+      "−0.80",
+      "−0.85"
+    ],
+    "consistency": {
+      "headlines_fetched": 374,
+      "daily_scores_count": 374,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 0.75,
+    "calls": [
+      {
+        "attempt": 1,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdN7TPZFbMpBSVnut7hZ",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 12259,
+          "output_tokens": 2640,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.101836
+      },
+      {
+        "attempt": 2,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdN962jTWE15Muoy37y5",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 14077,
+          "output_tokens": 1946,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.095228
+      }
+    ],
+    "tokens": {
+      "input": 26336,
+      "output": 4586
+    },
+    "total_cost_usd": 0.197064,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-02",
+    "data_fetched_at": "2026-12-02T18:22:33+00:00",
+    "generated_at": "2026-12-02T18:23:12+00:00",
+    "script": "scripts/weekly_post.py"
+  }
+}

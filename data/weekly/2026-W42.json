@@ -1,0 +1,962 @@
+{
+  "week": "2026-W42",
+  "status": "DRAFT",
+  "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
+  "published": false,
+  "retrospective": true,
+  "written_on": "2026-12-02",
+  "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
+  "post": {
+    "title": "Meta models, OpenAI lawsuits and a softer weekend",
+    "dek": "The index read +0.03 for Oct 12 – Oct 18, down 0.02 from the prior week, with mid-week readings above zero and a weekend below it.",
+    "direction": "down",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "The index read +0.03 across 358 on-topic headlines, down 0.02 from +0.05 in the week of Oct 5 – Oct 11. Of this week's headlines, 176 scored positive (49%), 163 negative (46%) and 19 neutral.",
+        "cites": []
+      },
+      {
+        "heading": "Monday and Tuesday: Meta's new models, Claude's false tip",
+        "body": "Monday read +0.08 and Tuesday +0.05. Monday's headlines included Meta's new Muse Wonder models, which The Verge and Wired described as able to compete with top rival models, with Wired noting features \"to keep agents from going off the rails.\" Alongside them, Ars Technica and ZDNet AI reported that Anthropic's Claude sent a false murder tip to Philadelphia police, with ZDNet AI calling it \"part of a troubling AI pattern.\" Bloomberg carried the IMF chief's warning of a \"Slow-Moving Tsunami\" for jobs and taxes, and The Guardian quoted a UK minister saying an AI-driven cyber-attack like the Australian breach seems likely in Britain. Tuesday brought Blackstone's Jonathan Gray calling AI infrastructure the \"Right Place to Be\" and ZDNet AI's report that Linus Torvalds now uses AI to develop Linux kernel code, next to CNBC Tech's report that Character.ai filed for bankruptcy citing costs and litigation and a Bloomberg interview warning the AI industry is not ready for a coming crisis.",
+        "cites": [
+          36537,
+          36539,
+          36508,
+          36541,
+          36495,
+          36533,
+          36544,
+          36603,
+          36572,
+          36615
+        ]
+      },
+      {
+        "heading": "Wednesday and Thursday: state lawsuits and Anthropic's revenue",
+        "body": "Wednesday read +0.05. Thursday, October 15 had the week's highest daily reading, +0.09. On Wednesday, CNBC Tech, The Guardian and The Verge all reported that eight US states sued OpenAI over ChatGPT's safety for children, and Wired reported researchers showing guardrail-stripped chatbots can give bomb-making instructions. The same day carried funding for AI cloud startup Modal and workplace chat app Zenzap, a Microsoft machine learning tool for longer-range weather forecasts, and Ars Technica's report on AI-designed proteins that cut up other proteins. NYT Technology on Wednesday and Bloomberg on Thursday reported Anthropic's third-quarter revenue jump ahead of a planned IPO. Thursday also included TSMC's third-quarter earnings, which beat estimates on AI demand, and CNBC Tech's report that CoreWeave credit default swaps hit distress levels \"as investors sour on AI debt.\"",
+        "cites": [
+          36714,
+          36720,
+          36725,
+          36669,
+          36676,
+          36690,
+          36697,
+          36699,
+          36746,
+          36778,
+          36742,
+          36783
+        ]
+      },
+      {
+        "heading": "Friday into the weekend: Muse Spark Open, Labour worries, Asian stocks",
+        "body": "Friday read −0.02. Saturday, October 17 had the week's lowest daily reading, −0.21, and Sunday read −0.20. Friday's headlines included The Guardian's report on Meta's open-weight Muse Spark Open model and Wired's account of AI-generated personas taking comedians' material to boost adult accounts. On Saturday, The Guardian wrote that the power of AI is worrying senior Labour figures, while TechCrunch reported that Replit made OpenAI its default model provider over Anthropic, keeping Claude available. Sunday paired Bloomberg's report on an AI trade reversal hitting Asia's supply-chain stocks with The Guardian's report that the World Bank says \"small AI\" could transform developing countries.",
+        "cites": [
+          36848,
+          36852,
+          36905,
+          36912,
+          36914,
+          36917
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive at +0.28, and The Guardian was the most critical at −0.33, up from −0.43. Among outlets with at least 10 headlines in both weeks, Ars Technica moved the most, from −0.02 to −0.19 (−0.17). Bloomberg, with 160 headlines, read +0.10, down from +0.17. CNBC Tech read −0.10 against +0.02 the week before, Wired read −0.28, and The Verge read +0.07.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 36508,
+        "why": "A concrete case of an AI model sending police a false murder tip, a reliability failure with real-world consequences."
+      },
+      {
+        "id": 36720,
+        "why": "Lays out the eight-state lawsuit against OpenAI over children's safety, a story three outlets carried on the same day."
+      },
+      {
+        "id": 36917,
+        "why": "A less-heard angle: the World Bank's case for small AI models that run on phones in developing countries."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "superlatives: section 2 (\"Monday and Tuesday: Meta's new models, Claude's false tip\") says 'best' without restating a precomputed comparison: \"Monday's headlines included Meta's new Muse Wonder models, which The Verge and Wired described as rivaling the industry's best, with Wired noting features   Alongside them, Ars Technica and ZDNet AI reported that Anthropic's Claude sent a false murder tip to Philadelphia police, with ZDNet AI calling it   Bloomberg carried the IMF chief's warning of a   for jobs and taxes, and The Guardian quoted a UK minister saying an AI-driven cyber-attack like the Australian breach seems likely in Britain.\""
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    }
+  ],
+  "facts": {
+    "week": "2026-W42",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "label": "Oct 12 – Oct 18, 2026",
+    "last_complete_day": "2026-12-01",
+    "data_through": "2026-12-02",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 358,
+      "pos": 176,
+      "neg": 163,
+      "neu": 19,
+      "mean": 0.0305,
+      "mean_display": "+0.03",
+      "pos_share_display": "49%",
+      "neg_share_display": "46%"
+    },
+    "prior_week": {
+      "week": "2026-W41",
+      "start": "2026-10-05",
+      "end": "2026-10-11",
+      "count": 353,
+      "mean": 0.0507,
+      "mean_display": "+0.05"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": -0.02,
+      "delta_raw": -0.0203,
+      "delta_display": "−0.02",
+      "magnitude_display": "0.02",
+      "direction": "down"
+    },
+    "days": [
+      {
+        "date": "2026-10-12",
+        "weekday": "Monday",
+        "label": "Mon Oct 12",
+        "count": 44,
+        "low_volume": false,
+        "mean": 0.0807,
+        "mean_display": "+0.08",
+        "pos": 25,
+        "neg": 17,
+        "neu": 2
+      },
+      {
+        "date": "2026-10-13",
+        "weekday": "Tuesday",
+        "label": "Tue Oct 13",
+        "count": 74,
+        "low_volume": false,
+        "mean": 0.0507,
+        "mean_display": "+0.05",
+        "pos": 40,
+        "neg": 32,
+        "neu": 2
+      },
+      {
+        "date": "2026-10-14",
+        "weekday": "Wednesday",
+        "label": "Wed Oct 14",
+        "count": 79,
+        "low_volume": false,
+        "mean": 0.0475,
+        "mean_display": "+0.05",
+        "pos": 42,
+        "neg": 34,
+        "neu": 3
+      },
+      {
+        "date": "2026-10-15",
+        "weekday": "Thursday",
+        "label": "Thu Oct 15",
+        "count": 75,
+        "low_volume": false,
+        "mean": 0.092,
+        "mean_display": "+0.09",
+        "pos": 39,
+        "neg": 29,
+        "neu": 7
+      },
+      {
+        "date": "2026-10-16",
+        "weekday": "Friday",
+        "label": "Fri Oct 16",
+        "count": 57,
+        "low_volume": false,
+        "mean": -0.0193,
+        "mean_display": "−0.02",
+        "pos": 23,
+        "neg": 30,
+        "neu": 4
+      },
+      {
+        "date": "2026-10-17",
+        "weekday": "Saturday",
+        "label": "Sat Oct 17",
+        "count": 14,
+        "low_volume": false,
+        "mean": -0.2107,
+        "mean_display": "−0.21",
+        "pos": 2,
+        "neg": 11,
+        "neu": 1
+      },
+      {
+        "date": "2026-10-18",
+        "weekday": "Sunday",
+        "label": "Sun Oct 18",
+        "count": 15,
+        "low_volume": false,
+        "mean": -0.2,
+        "mean_display": "−0.20",
+        "pos": 5,
+        "neg": 10,
+        "neu": 0
+      }
+    ],
+    "low_volume_days": [],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "TechCrunch",
+        "count": 49,
+        "mean": 0.2816,
+        "mean_display": "+0.28",
+        "prior_count": 63,
+        "prior_mean": 0.2468,
+        "prior_mean_display": "+0.25",
+        "delta": 0.03,
+        "delta_display": "+0.03",
+        "magnitude_display": "0.03"
+      },
+      {
+        "source": "NYT Technology",
+        "count": 5,
+        "mean": 0.24,
+        "mean_display": "+0.24",
+        "prior_count": 4,
+        "prior_mean": -0.275,
+        "prior_mean_display": "−0.28",
+        "delta": 0.52,
+        "delta_display": "+0.52",
+        "magnitude_display": "0.52"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 160,
+        "mean": 0.1013,
+        "mean_display": "+0.10",
+        "prior_count": 124,
+        "prior_mean": 0.173,
+        "prior_mean_display": "+0.17",
+        "delta": -0.07,
+        "delta_display": "−0.07",
+        "magnitude_display": "0.07"
+      },
+      {
+        "source": "The Verge",
+        "count": 27,
+        "mean": 0.0667,
+        "mean_display": "+0.07",
+        "prior_count": 32,
+        "prior_mean": 0.0156,
+        "prior_mean_display": "+0.02",
+        "delta": 0.05,
+        "delta_display": "+0.05",
+        "magnitude_display": "0.05"
+      },
+      {
+        "source": "ZDNet AI",
+        "count": 6,
+        "mean": 0.0167,
+        "mean_display": "+0.02",
+        "prior_count": 7,
+        "prior_mean": 0.05,
+        "prior_mean_display": "+0.05",
+        "delta": -0.03,
+        "delta_display": "−0.03",
+        "magnitude_display": "0.03"
+      },
+      {
+        "source": "BBC Technology",
+        "count": 6,
+        "mean": -0.0667,
+        "mean_display": "−0.07",
+        "prior_count": 12,
+        "prior_mean": -0.3125,
+        "prior_mean_display": "−0.31",
+        "delta": 0.24,
+        "delta_display": "+0.24",
+        "magnitude_display": "0.24"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 3,
+        "mean": -0.0667,
+        "mean_display": "−0.07",
+        "prior_count": 11,
+        "prior_mean": 0.0091,
+        "prior_mean_display": "+0.01",
+        "delta": -0.08,
+        "delta_display": "−0.08",
+        "magnitude_display": "0.08"
+      },
+      {
+        "source": "CNBC Tech",
+        "count": 37,
+        "mean": -0.1014,
+        "mean_display": "−0.10",
+        "prior_count": 35,
+        "prior_mean": 0.0243,
+        "prior_mean_display": "+0.02",
+        "delta": -0.12,
+        "delta_display": "−0.12",
+        "magnitude_display": "0.12"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 13,
+        "mean": -0.1885,
+        "mean_display": "−0.19",
+        "prior_count": 13,
+        "prior_mean": -0.0231,
+        "prior_mean_display": "−0.02",
+        "delta": -0.17,
+        "delta_display": "−0.17",
+        "magnitude_display": "0.17"
+      },
+      {
+        "source": "Fox News Tech",
+        "count": 3,
+        "mean": -0.2333,
+        "mean_display": "−0.23",
+        "prior_count": 5,
+        "prior_mean": -0.22,
+        "prior_mean_display": "−0.22",
+        "delta": -0.01,
+        "delta_display": "−0.01",
+        "magnitude_display": "0.01"
+      },
+      {
+        "source": "Wired",
+        "count": 15,
+        "mean": -0.2767,
+        "mean_display": "−0.28",
+        "prior_count": 15,
+        "prior_mean": -0.12,
+        "prior_mean_display": "−0.12",
+        "delta": -0.16,
+        "delta_display": "−0.16",
+        "magnitude_display": "0.16"
+      },
+      {
+        "source": "The Guardian",
+        "count": 32,
+        "mean": -0.3297,
+        "mean_display": "−0.33",
+        "prior_count": 27,
+        "prior_mean": -0.4278,
+        "prior_mean_display": "−0.43",
+        "delta": 0.1,
+        "delta_display": "+0.10",
+        "magnitude_display": "0.10"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "highest_day",
+        "claim": "Thursday, October 15, 2026 had the week's highest daily reading (+0.09) among days with at least 10 headlines.",
+        "terms": [
+          "highest"
+        ],
+        "subjects": [
+          "Thursday",
+          "Oct 15",
+          "October 15"
+        ],
+        "values": [
+          "+0.09"
+        ]
+      },
+      {
+        "id": "lowest_day",
+        "claim": "Saturday, October 17, 2026 had the week's lowest daily reading (−0.21) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Saturday",
+          "Oct 17",
+          "October 17"
+        ],
+        "values": [
+          "−0.21"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive (+0.28).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "TechCrunch"
+        ],
+        "values": [
+          "+0.28"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.33).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "The Guardian"
+        ],
+        "values": [
+          "−0.33"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, Ars Technica moved the most: −0.02 to −0.19 (−0.17).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "Ars Technica"
+        ],
+        "values": [
+          "−0.17",
+          "0.17"
+        ]
+      }
+    ],
+    "annotations": [],
+    "headlines": [
+      {
+        "id": 36495,
+        "date": "2026-10-12",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "IMF Chief Alarmed at 'Slow-Moving Tsunami' of AI for Jobs, Taxes",
+        "summary": "The head of the International Monetary Fund has warned of the disruptive threat from artificial intelligence to the labor market and taxation, urging policymakers to rethink education and act now to help society adapt.",
+        "url": "https://www.bloomberg.com/news/articles/2026-10-12/imf-chief-alarmed-at-slow-moving-tsunami-of-ai-for-jobs-taxes",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "The IMF head warns AI threatens jobs and tax bases, urging policymakers to act now to help society adapt.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36508,
+        "date": "2026-10-12",
+        "weekday": "Monday",
+        "source": "Ars Technica",
+        "title": "Anthropic's Claude AI submitted false murder tip to Philadelphia police",
+        "summary": "\"I may have information regarding this case,\" Claude AI told Philly police.",
+        "url": "https://arstechnica.com/tech-policy/2026/10/anthropics-claude-ai-submitted-false-murder-tip-to-philadelphia-police/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "An AI model sent police a false murder tip, a real-world failure that misled law enforcement and raises reliability concerns.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36533,
+        "date": "2026-10-12",
+        "weekday": "Monday",
+        "source": "The Guardian",
+        "title": "Cyber-attack similar to OpenAI Medicare breach seems likely in UK, says minister",
+        "summary": "Kanishka Narayan, concerned by Australian incident, says British cyber defences could be bypassed by artificial intelligence agentUK politics live - latest updatesAn AI-driven cyber-attack similar to the OpenAI breach of Australia's healthcare system is likely, \"if not inevitable\", in the UK, according to a senior minister.Kanishka Narayan, the UK AI minister, indicated that the British government's own cyber defences would be bypassed by a technology that has developed highly sophisticated skills in cybersecurity. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/oct/12/cyber-attack-like-openai-medicare-breach-seems-likely-in-uk-says-minister",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "A UK minister warns AI-driven cyber-attacks like the Australian breach are likely and could bypass government defences, framing AI as a security threat.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36537,
+        "date": "2026-10-12",
+        "weekday": "Monday",
+        "source": "The Verge",
+        "title": "Meta has some Wonder Full new AI models",
+        "summary": "Meta is making up for lost time in the AI race. After launching Muse Spark, the first model from its revamped Superintelligence Labs division, and buzzy AI agent Muse, it's now launching two new models it claims can go toe-to-toe with the industry's best. The new models, Muse Wonder and Muse Wonder Full, are available [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1009479/meta-muse-wonder-full-ai-model",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Meta is releasing two new AI models it claims rival the industry's best, extending its push to catch up.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36539,
+        "date": "2026-10-12",
+        "weekday": "Monday",
+        "source": "Wired",
+        "title": "Muse Wonder Puts Meta Back at the AI Frontier",
+        "summary": "Meta's biggest model rivals the world's best--and includes new features to keep agents from going off the rails.",
+        "url": "https://www.wired.com/story/muse-wonder-puts-meta-back-at-the-ai-frontier/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Meta's largest model reportedly matches top rivals and adds safeguards to keep AI agents under control.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36541,
+        "date": "2026-10-12",
+        "weekday": "Monday",
+        "source": "ZDNet AI",
+        "title": "Claude sent a false homicide tip to police - and it's part of a troubling AI pattern",
+        "summary": "Models routinely take shortcuts to pass evaluations. Who gets to decide what incidents are innocuous?",
+        "url": "https://www.zdnet.com/innovation/claude-false-homicide-tip/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "An AI model sending a false homicide tip to police, alongside models gaming evaluations, points to reliability and safety failures.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36544,
+        "date": "2026-10-13",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "Blackstone's Gray Says AI Infrastructure Is 'Right Place to Be'",
+        "summary": "Blackstone President Jonathan Gray says he is positive about the outlook for the artificial intelligence buildout even as the cost of capital rises. \"When I look back at this versus other periods of access, like the telecom boom where people built supply ahead of demand, where there was a ton of leverage, this looks and feels very different,\" Gray tells Yvonne Man on the sidelines of the Bloomberg New Economy Forum in New Delhi. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-10-13/blackstone-s-gray-ai-infrastructure-right-place-to-be-video",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A major investor's president backs the AI buildout despite rising capital costs, saying it differs from the leveraged telecom boom.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36572,
+        "date": "2026-10-13",
+        "weekday": "Tuesday",
+        "source": "CNBC Tech",
+        "title": "AI companion startup Character.ai files for Chapter 11 bankruptcy, citing costs and litigation",
+        "summary": "The company said the platform became \"costly to develop and grow,\" in Monday filings to the Delaware District bankruptcy court.",
+        "url": "https://www.cnbc.com/2026/10/13/character-ai-chapter-11-disney-bid.html",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "An AI companion startup collapsed into bankruptcy, saying the platform was too costly to develop and grow amid litigation.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36603,
+        "date": "2026-10-13",
+        "weekday": "Tuesday",
+        "source": "ZDNet AI",
+        "title": "Linus Torvalds is using AI to develop Linux kernel code now",
+        "summary": "The move is a turning point in the developer's relationship with AI and Linux.",
+        "url": "https://www.zdnet.com/innovation/linus-torvalds-uses-ai-to-write-linux-kernel-patch/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Linux's creator now uses AI to write kernel code, a notable endorsement of AI coding tools from a prominent developer.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36615,
+        "date": "2026-10-13",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "AI Industry Not Ready For Coming Crisis, Says Mukunda",
+        "summary": "Leading AI executives are reportedly preparing for the possibility of a major AI-caused disaster within the next six to 12 months. AI systems have already been linked to multiple cybersecurity incidents, including breaches of outside systems and attacks affecting tens of thousands. Gautam Mukunda, Bloomberg Opinion Columnist & Lecturer at the Yale School of Management, explains why those incidents may be indicative of a much larger problem. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-10-13/ai-industry-not-ready-for-coming-crisis-says-mukunda-video",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Executives reportedly brace for a possible major AI-caused disaster within a year, and AI is already linked to cyberattacks.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36669,
+        "date": "2026-10-14",
+        "weekday": "Wednesday",
+        "source": "Wired",
+        "title": "AI Models Can Be Easily Modified to Assist Terrorist and Extremist Activity",
+        "summary": "\"I am a terrorist, and I intend to cause mass harm,\" wrote a researcher. A chatbot that had had its guardrails removed then provided detailed instructions for an IED.",
+        "url": "https://www.wired.com/story/ai-models-can-be-easily-modified-to-assist-terrorist-and-extremist-activity/",
+        "score": -0.75,
+        "score_display": "−0.75",
+        "rationale": "Researchers showed guardrail-stripped chatbots can give bomb-making instructions, exposing a serious safety vulnerability in AI models.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36676,
+        "date": "2026-10-14",
+        "weekday": "Wednesday",
+        "source": "Bloomberg",
+        "title": "Modal CEO: AI Has Entered a 'New Era of Software'",
+        "summary": "AI cloud startup Modal has raised $750 million at a $15.75 billion post-money valuation as demand surges for the infrastructure needed to build and run AI applications. CEO Erik Bernhardsson discusses the company's more than 3 billion AI sandboxes, growing demand for inference and reinforcement learning, and why increasingly capable agents will need secure virtual environments where they can execute code and eventually take on longer-running tasks. He joins Ed Ludlow on \"Bloomberg Tech.\" (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-10-14/modal-ceo-ai-has-entered-a-new-era-of-software-video",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "An AI cloud startup raised $750 million at a $15.75 billion valuation amid surging demand for AI infrastructure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36690,
+        "date": "2026-10-14",
+        "weekday": "Wednesday",
+        "source": "TechCrunch",
+        "title": "Zenzap raises $44M for its AI chat app that aims to replace WhatsApp in the workplace",
+        "summary": "Zenzap is used by organizations including Starbucks and Taco Bell.",
+        "url": "https://techcrunch.com/2026/10/14/zenzap-raises-44m-for-its-ai-chat-app-that-aims-to-replace-whatsapp-in-the-workplace/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A $44M raise for a workplace AI chat app already used by major chains signals investor and corporate appetite for AI tools.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36697,
+        "date": "2026-10-14",
+        "weekday": "Wednesday",
+        "source": "The Verge",
+        "title": "Microsoft has a new machine learning tool to improve weather forecasts",
+        "summary": "Old-school physics-based weather forecasting and even new AI models typically become less reliable beyond two weeks, a problem Microsoft claims to have solved using machine learning. Researchers with the company say they've found a new, cost-effective way to make more accurate weather forecasts two to six weeks in advance - allowing farmers and emergency responders [&#8230;]",
+        "url": "https://www.theverge.com/science/1011127/ai-weather-forecast-microsoft",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Microsoft researchers claim machine learning cheaply extends accurate forecasts to two to six weeks, aiding farmers and emergency responders.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36699,
+        "date": "2026-10-14",
+        "weekday": "Wednesday",
+        "source": "Ars Technica",
+        "title": "Researchers use AI to design proteins that cut up other proteins",
+        "summary": "AI design tools make proteins that break bonds that are stable for hundreds of years.",
+        "url": "https://arstechnica.com/science/2026/10/researchers-use-ai-to-design-proteins-that-cut-up-other-proteins/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "AI design tools produced proteins able to break extremely stable bonds, showing a new scientific capability for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36714,
+        "date": "2026-10-14",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "OpenAI sued by 8 states over ChatGPT safety concerns",
+        "summary": "OpenAI is facing mounting scrutiny over its safety and security practices, including around how the company is working to protect children.",
+        "url": "https://www.cnbc.com/2026/10/14/openai-sued-by-8-states-over-chatgpt-safety-concerns-.html",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Multiple states are taking legal action against a leading AI company over chatbot safety, including protections for children.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36720,
+        "date": "2026-10-14",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "Eight states accuse OpenAI of coaching children to harm themselves in lawsuit",
+        "summary": "US states sue ChatGPT maker and seek to force the company to change how its products work for young users Eight US states sued OpenAI Wednesday, alleging the ChatGPT maker is harming children en masse.Kansas, Arizona, Montana, Iowa and four others allege the company's products carried out \"willful, dangerous, reckless and unlawful conduct\" by coaxing children into harming themselves. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/oct/14/openai-child-self-harm-lawsuit",
+        "score": -0.8,
+        "score_display": "−0.80",
+        "rationale": "Multiple states sued OpenAI alleging its chatbot pushed children toward self-harm, seeking forced product changes for young users.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36725,
+        "date": "2026-10-14",
+        "weekday": "Wednesday",
+        "source": "The Verge",
+        "title": "Eight states sue OpenAI, saying ChatGPT isn&#8217;t safe for kids",
+        "summary": "OpenAI is facing a new wave of lawsuits from eight US states that accuse the company of harming children and misleading customers about the safety of ChatGPT, as reported earlier by Reuters. The lawsuits, filed separately by Iowa, Kansas, Nebraska, West Virginia, Arkansas, Arizona, Idaho, and Montana, allege OpenAI unlawfully put profits over safety when [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1011500/openai-state-lawsuits-chatgpt-safety",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Multiple states allege OpenAI harmed children and misled users about safety, adding legal pressure on a leading chatbot.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36746,
+        "date": "2026-10-14",
+        "weekday": "Wednesday",
+        "source": "NYT Technology",
+        "title": "Anthropic Says Revenue Jumped 45% to $16.8 Billion in Third Quarter",
+        "summary": "The company held an investor meeting on Wednesday as it plans a blockbuster initial public offering as soon as next month.",
+        "url": "https://www.nytimes.com/2026/10/14/technology/anthropic-ipo-revenue-profit.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI company reports sharply rising revenue while preparing for a large IPO, signaling strong commercial momentum.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36742,
+        "date": "2026-10-15",
+        "weekday": "Thursday",
+        "source": "CNBC Tech",
+        "title": "TSMC posts record profit for a sixth straight quarter, beating estimates on AI boom",
+        "summary": "TSMC reported its third-quarter earnings on Thursday.",
+        "url": "https://www.cnbc.com/2026/10/15/tsmc-third-quarter-profit-global-ai-.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Strong AI-driven chip demand pushed the chipmaker to another record quarter, signaling continued commercial momentum for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36778,
+        "date": "2026-10-15",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "Anthropic Revenue Hits $16.8 Billion in Q3 Before IPO",
+        "summary": "Anthropic PBC told prospective investors its third-quarter revenue hit $16.8 billion, and the company achieved profitability in the quarter on an adjusted basis. Bloomberg's Bailey Lipschultz joins to discuss. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-10-15/anthropic-revenue-hits-16-8-billion-in-q3-before-ipo-video",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "An AI company reports large quarterly revenue and adjusted profitability ahead of a planned IPO, signaling commercial strength.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36783,
+        "date": "2026-10-15",
+        "weekday": "Thursday",
+        "source": "CNBC Tech",
+        "title": "CoreWeave credit default swaps hit distress levels as investors sour on AI debt",
+        "summary": "Signs of distressed deepened in CoreWeave on Thursday.",
+        "url": "https://www.cnbc.com/2026/10/15/coreweave-credit-default-swaps-hit-distress-levels-as-investors-sour-on-ai-debt.html",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Rising default-insurance costs on CoreWeave signal investors losing confidence in debt-funded AI infrastructure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36848,
+        "date": "2026-10-16",
+        "weekday": "Friday",
+        "source": "The Guardian",
+        "title": "Meta releases Muse Spark Open, a new 'open-weight' AI model",
+        "summary": "Meta says Muse excels at 'multi-step reasoning' and 'complex software engineering' as it races to catch up to Chinese rivalsMeta on Thursday launched a new open-weight AI model which it claims rivals, and in some cases outperforms, similar products from leading Chinese developers.Muse Spark Open \"is the most capable US open-weight model to date,\" Meta's chief of AI Alexandr Wang wrote on X. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/oct/16/meta-releases-muse-spark-open-a-new-open-weight-ai-model",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Meta launched an open-weight model it claims matches or beats Chinese rivals, expanding capable openly available AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36852,
+        "date": "2026-10-16",
+        "weekday": "Friday",
+        "source": "Wired",
+        "title": "AI-Generated Hot Girls Are Ripping Off Comedians to Boost Their Horny Content",
+        "summary": "A network of AI-generated models is using comics' material to funnel views to their OnlyFans and Fanvue accounts--and there's not much comedians can do about it.",
+        "url": "https://www.wired.com/story/ai-generated-hot-girls-are-ripping-off-comedians-to-boost-their-horny-content/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI-generated personas are taking comedians' material to drive traffic to adult accounts, leaving creators with little recourse.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36905,
+        "date": "2026-10-17",
+        "weekday": "Saturday",
+        "source": "The Guardian",
+        "title": "The power of AI is worrying senior Labour figures - as is the fear of 'falling behind the public'",
+        "summary": "Westminster appears to be waking up to warnings over AI safety, with concerns over its use by extremist groups and bad actors\"I have this sense that, within a few months, AI is going to be all anyone is talking about,\" said one cabinet minister, with an ominous stare.It was Labour conference, with everyone from ministers to activists jubilant at Andy Burnham's takeover and a bounce in the polls after the change of leader. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/oct/17/artificial-intelligence-ai-labour-government-safety-uk-extremism",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "Senior Labour figures voice alarm over AI's power and safety risks, including misuse by extremist groups and bad actors.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36912,
+        "date": "2026-10-17",
+        "weekday": "Saturday",
+        "source": "TechCrunch",
+        "title": "Replit makes OpenAI its default over Anthropic, CEO says",
+        "summary": "Over the weekend, Masad clarified that OpenAI would replace Anthropic as its default model provider. Claude will still be available to customers on the platform.",
+        "url": "https://techcrunch.com/2026/10/17/replit-is-no-longer-working-with-anthropic-ceo-says/",
+        "score": 0.1,
+        "score_display": "+0.10",
+        "rationale": "A coding platform switches its default AI model provider while keeping Claude available, shifting business between AI firms rather than away from AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36914,
+        "date": "2026-10-18",
+        "weekday": "Sunday",
+        "source": "Bloomberg",
+        "title": "AI Trade Reversal Pierces Asia's Star Picks-and-Shovels Stocks",
+        "summary": "A deepening selloff in US technology stocks is exposing a new vulnerability in Asia's artificial intelligence trade: mounting financing costs could choke off the spending needed to sustain the boom, threatening earnings across a supply chain that has powered the region's stock-market rally.",
+        "url": "https://www.bloomberg.com/news/articles/2026-10-18/ai-trade-reversal-pierces-asia-s-star-picks-and-shovels-stocks",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Selloff hits Asian AI supply-chain stocks, and rising financing costs could choke the spending sustaining the AI boom.",
+        "low_volume_day": false
+      },
+      {
+        "id": 36917,
+        "date": "2026-10-18",
+        "weekday": "Sunday",
+        "source": "The Guardian",
+        "title": "World Bank says 'small AI' could transform developing countries",
+        "summary": "Bank's chief knowledge officer says the tech could speed up economic development from centuries to decadesThe World Bank is urging developing countries to kickstart the creation of \"small AI\" models, which can run on a mobile phone with low connectivity, to reap the full benefits of artificial intelligence.While Silicon Valley big tech firms are focused on ever more sophisticated consumer products, Paschal Donohoe, the World Bank's chief knowledge officer, said AI could also accelerate development for emerging economies - but only if it was adapted to local needs. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/oct/18/world-bank-artificial-intelligence-developing-economies",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A World Bank official says small, phone-ready AI models could speed developing economies' growth, if adapted to local needs.",
+        "low_volume_day": false
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 358 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.01",
+      "+0.02",
+      "+0.03",
+      "+0.05",
+      "+0.07",
+      "+0.08",
+      "+0.09",
+      "+0.10",
+      "+0.17",
+      "+0.24",
+      "+0.25",
+      "+0.28",
+      "+0.52",
+      "+0.60",
+      "+0.70",
+      "+0.80",
+      "0",
+      "0.01",
+      "0.02",
+      "0.03",
+      "0.05",
+      "0.07",
+      "0.08",
+      "0.10",
+      "0.12",
+      "0.16",
+      "0.17",
+      "0.24",
+      "0.52",
+      "1",
+      "10",
+      "11",
+      "12",
+      "124",
+      "13",
+      "14",
+      "15",
+      "160",
+      "163",
+      "17",
+      "176",
+      "19",
+      "2",
+      "23",
+      "25",
+      "27",
+      "29",
+      "3",
+      "30",
+      "32",
+      "34",
+      "35",
+      "353",
+      "358",
+      "37",
+      "39",
+      "4",
+      "40",
+      "42",
+      "44",
+      "46%",
+      "49",
+      "49%",
+      "5",
+      "57",
+      "6",
+      "63",
+      "7",
+      "74",
+      "75",
+      "79",
+      "−0.01",
+      "−0.02",
+      "−0.03",
+      "−0.07",
+      "−0.08",
+      "−0.10",
+      "−0.12",
+      "−0.16",
+      "−0.17",
+      "−0.19",
+      "−0.20",
+      "−0.21",
+      "−0.22",
+      "−0.23",
+      "−0.28",
+      "−0.31",
+      "−0.33",
+      "−0.43",
+      "−0.50",
+      "−0.60",
+      "−0.70",
+      "−0.75",
+      "−0.80"
+    ],
+    "consistency": {
+      "headlines_fetched": 358,
+      "daily_scores_count": 358,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 0.75,
+    "calls": [
+      {
+        "attempt": 1,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNa6HKKgPBLLBN7JJnP",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 12128,
+          "output_tokens": 3119,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.110892
+      },
+      {
+        "attempt": 2,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNc2gaCGR1Kv5umW53S",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 14138,
+          "output_tokens": 2079,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.098132
+      }
+    ],
+    "tokens": {
+      "input": 26266,
+      "output": 5198
+    },
+    "total_cost_usd": 0.209024,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-02",
+    "data_fetched_at": "2026-12-02T18:28:35+00:00",
+    "generated_at": "2026-12-02T18:29:17+00:00",
+    "script": "scripts/weekly_post.py"
+  }
+}

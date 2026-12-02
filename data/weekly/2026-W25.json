@@ -1,0 +1,975 @@
+{
+  "week": "2026-W25",
+  "status": "DRAFT",
+  "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
+  "published": false,
+  "retrospective": true,
+  "written_on": "2026-12-02",
+  "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
+  "post": {
+    "title": "Anthropic order, big AI deals and a quiet weekend",
+    "dek": "The index read +0.09 for the week of June 15, little changed from +0.10 the week before, across 283 headlines.",
+    "direction": "flat",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "The week read +0.09 across 283 headlines, against +0.10 in the prior week: down 0.01, which counts as flat. Of the week's headlines, 59% scored positive and 38% negative. This week's reading (+0.09) is the lowest since 2026-W18 (week of April 27, 2026), when it read +0.07.",
+        "cites": []
+      },
+      {
+        "heading": "Anthropic access order, Cursor and Fin deals",
+        "body": "Monday read +0.06 and Tuesday +0.15, the week's highest daily reading. Monday's coverage included a US government order under which Anthropic shut off access to Mythos and Fable 5, in reports from Bloomberg, ZDNet AI and TechCrunch, which argued the ban \"was never about an AI jailbreak.\" The same day, Bloomberg and CNBC Tech had Salesforce agreeing to buy AI customer service firm Fin, TechCrunch had Sarvam becoming India's newest AI unicorn, and TechCrunch also warned that \"The AI layoff wave is becoming a powder keg.\" Tuesday's coverage included SpaceX buying the AI coding startup Cursor, in reports from The Verge, CNBC Tech and NYT Technology; Qualcomm's CEO saying AI agents will replace apps; and botanists in The Guardian saying AI could help save vital plants. Alongside those, Ars Technica described a critical Copilot vulnerability that let hackers steal users' 2FA codes.",
+        "cites": [
+          27948,
+          27949,
+          27962,
+          27995,
+          27942,
+          27951,
+          27953,
+          27955,
+          28041,
+          28061,
+          28064,
+          28010,
+          28014,
+          28021
+        ]
+      },
+      {
+        "heading": "Bank deployments, bubble warnings and jobs",
+        "body": "Wednesday read +0.08 and Thursday +0.10. Wednesday's coverage included HSBC expecting large gains from Google AI tools, world model maker Odyssey reaching a new valuation backed by Amazon, and Amazon founder Bezos telling BBC Technology that AI will create more jobs for humans. Beside them were Man Group's warning of a \"violent\" correction in AI credit markets, a Stuart Russell column in The Guardian on unsafe AI, Ars Technica's view that \"Dangerous\" AI models are coming, a Pew Research survey in TechCrunch finding few Americans expect a positive impact from AI, and The Verge on Anthropic being \"hit by export rules nobody understands.\" Thursday included Swiss startup Prem raising a Series A round, and Yann LeCun in CNBC Tech calling xAI a failure and warning of a \"big bubble explosion.\"",
+        "cites": [
+          28100,
+          28181,
+          28135,
+          28103,
+          28131,
+          28168,
+          28182,
+          28187,
+          28213,
+          28219
+        ]
+      },
+      {
+        "heading": "Export controls, Siri and a literary prize",
+        "body": "Friday read +0.04 and Saturday −0.01, the week's lowest daily reading. Friday's coverage included Bloomberg on the Commerce Department order against Anthropic and the legal questions it raises, next to TechCrunch on Ambani's Reliance weaving AI into telecom services. Saturday paired Wired's hands-on review calling the new Siri AI \"conversational, omnipresent, and actually helpful\" with The Guardian on Granta ending its publication of Commonwealth short story prize winners after an AI controversy.",
+        "cites": [
+          28316,
+          28319,
+          28353,
+          28348
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines, TechCrunch was the most positive at +0.16 and The Guardian the most critical at −0.18. CNBC Tech moved the most, from +0.24 to +0.07 (−0.17). Bloomberg, with 125 headlines, read +0.14. Wired read −0.10, The Verge −0.04 and Ars Technica −0.04.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 28187,
+        "why": "It lays out how the government order disrupted access to Anthropic's newest models, including for users inside the US."
+      },
+      {
+        "id": 28316,
+        "why": "It examines the legal questions around using export control laws to decide who can access AI systems."
+      },
+      {
+        "id": 28182,
+        "why": "It sets a Pew Research survey of public views on AI beside Wall Street's enthusiasm."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "causal: section 2 (\"Anthropic's models pulled, Cursor and Fin bought\") says 'pulled', a claim about what made a reading what it was, which the facts can't support. Put the reading and the stories side by side instead: \"Anthropic's models pulled, Cursor and Fin bought\"",
+        "causal: section 2 (\"Anthropic's models pulled, Cursor and Fin bought\") says 'carried by', a claim about what made a reading what it was, which the facts can't support. Put the reading and the stories side by side instead: \"Monday's coverage included a US government order that led Anthropic to shut off access to Mythos and Fable 5, carried by Bloomberg, ZDNet AI and TechCrunch, which argued the ban   The same day, Bloomberg and CNBC Tech had Salesforce agreeing to buy AI customer service firm Fin, TechCrunch had Sarvam becoming India's newest AI unicorn, and TechCrunch also warned that   Tuesday's coverage included SpaceX buying the AI coding startup Cursor, run by The Verge, CNBC Tech and NYT Technology; Qualcomm's CEO saying AI agents will replace apps; and botanists in The Guardian saying AI could help save vital plants.\""
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    }
+  ],
+  "facts": {
+    "week": "2026-W25",
+    "start": "2026-06-15",
+    "end": "2026-06-21",
+    "label": "Jun 15 – Jun 21, 2026",
+    "last_complete_day": "2026-12-01",
+    "data_through": "2026-12-02",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 283,
+      "pos": 166,
+      "neg": 107,
+      "neu": 10,
+      "mean": 0.0894,
+      "mean_display": "+0.09",
+      "pos_share_display": "59%",
+      "neg_share_display": "38%"
+    },
+    "prior_week": {
+      "week": "2026-W24",
+      "start": "2026-06-08",
+      "end": "2026-06-14",
+      "count": 410,
+      "mean": 0.1027,
+      "mean_display": "+0.10"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": -0.01,
+      "delta_raw": -0.0133,
+      "delta_display": "−0.01",
+      "magnitude_display": "0.01",
+      "direction": "flat"
+    },
+    "days": [
+      {
+        "date": "2026-06-15",
+        "weekday": "Monday",
+        "label": "Mon Jun 15",
+        "count": 50,
+        "low_volume": false,
+        "mean": 0.057,
+        "mean_display": "+0.06",
+        "pos": 28,
+        "neg": 22,
+        "neu": 0
+      },
+      {
+        "date": "2026-06-16",
+        "weekday": "Tuesday",
+        "label": "Tue Jun 16",
+        "count": 70,
+        "low_volume": false,
+        "mean": 0.1507,
+        "mean_display": "+0.15",
+        "pos": 44,
+        "neg": 22,
+        "neu": 4
+      },
+      {
+        "date": "2026-06-17",
+        "weekday": "Wednesday",
+        "label": "Wed Jun 17",
+        "count": 62,
+        "low_volume": false,
+        "mean": 0.0774,
+        "mean_display": "+0.08",
+        "pos": 38,
+        "neg": 24,
+        "neu": 0
+      },
+      {
+        "date": "2026-06-18",
+        "weekday": "Thursday",
+        "label": "Thu Jun 18",
+        "count": 63,
+        "low_volume": false,
+        "mean": 0.1032,
+        "mean_display": "+0.10",
+        "pos": 38,
+        "neg": 23,
+        "neu": 2
+      },
+      {
+        "date": "2026-06-19",
+        "weekday": "Friday",
+        "label": "Fri Jun 19",
+        "count": 23,
+        "low_volume": false,
+        "mean": 0.0435,
+        "mean_display": "+0.04",
+        "pos": 12,
+        "neg": 8,
+        "neu": 3
+      },
+      {
+        "date": "2026-06-20",
+        "weekday": "Saturday",
+        "label": "Sat Jun 20",
+        "count": 10,
+        "low_volume": false,
+        "mean": -0.01,
+        "mean_display": "−0.01",
+        "pos": 4,
+        "neg": 5,
+        "neu": 1
+      },
+      {
+        "date": "2026-06-21",
+        "weekday": "Sunday",
+        "label": "Sun Jun 21",
+        "count": 5,
+        "low_volume": true,
+        "mean": -0.06,
+        "mean_display": "−0.06",
+        "pos": 2,
+        "neg": 3,
+        "neu": 0
+      }
+    ],
+    "low_volume_days": [
+      "2026-06-21"
+    ],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "MIT Tech Review",
+        "count": 5,
+        "mean": 0.26,
+        "mean_display": "+0.26",
+        "prior_count": 4,
+        "prior_mean": 0.075,
+        "prior_mean_display": "+0.08",
+        "delta": 0.18,
+        "delta_display": "+0.18",
+        "magnitude_display": "0.18"
+      },
+      {
+        "source": "Fox News Tech",
+        "count": 6,
+        "mean": 0.2167,
+        "mean_display": "+0.22",
+        "prior_count": 5,
+        "prior_mean": 0.15,
+        "prior_mean_display": "+0.15",
+        "delta": 0.07,
+        "delta_display": "+0.07",
+        "magnitude_display": "0.07"
+      },
+      {
+        "source": "ZDNet AI",
+        "count": 9,
+        "mean": 0.1611,
+        "mean_display": "+0.16",
+        "prior_count": 17,
+        "prior_mean": 0.103,
+        "prior_mean_display": "+0.10",
+        "delta": 0.06,
+        "delta_display": "+0.06",
+        "magnitude_display": "0.06"
+      },
+      {
+        "source": "TechCrunch",
+        "count": 48,
+        "mean": 0.1594,
+        "mean_display": "+0.16",
+        "prior_count": 57,
+        "prior_mean": 0.1947,
+        "prior_mean_display": "+0.19",
+        "delta": -0.03,
+        "delta_display": "−0.03",
+        "magnitude_display": "0.03"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 125,
+        "mean": 0.1412,
+        "mean_display": "+0.14",
+        "prior_count": 158,
+        "prior_mean": 0.1725,
+        "prior_mean_display": "+0.17",
+        "delta": -0.03,
+        "delta_display": "−0.03",
+        "magnitude_display": "0.03"
+      },
+      {
+        "source": "CNBC Tech",
+        "count": 23,
+        "mean": 0.0739,
+        "mean_display": "+0.07",
+        "prior_count": 38,
+        "prior_mean": 0.2421,
+        "prior_mean_display": "+0.24",
+        "delta": -0.17,
+        "delta_display": "−0.17",
+        "magnitude_display": "0.17"
+      },
+      {
+        "source": "NYT Technology",
+        "count": 3,
+        "mean": -0.0333,
+        "mean_display": "−0.03",
+        "prior_count": 13,
+        "prior_mean": -0.0308,
+        "prior_mean_display": "−0.03",
+        "delta": 0.0,
+        "delta_display": "+0.00",
+        "magnitude_display": "0.00"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 10,
+        "mean": -0.04,
+        "mean_display": "−0.04",
+        "prior_count": 20,
+        "prior_mean": -0.0975,
+        "prior_mean_display": "−0.10",
+        "delta": 0.06,
+        "delta_display": "+0.06",
+        "magnitude_display": "0.06"
+      },
+      {
+        "source": "BBC Technology",
+        "count": 5,
+        "mean": -0.04,
+        "mean_display": "−0.04",
+        "prior_count": 5,
+        "prior_mean": 0.14,
+        "prior_mean_display": "+0.14",
+        "delta": -0.18,
+        "delta_display": "−0.18",
+        "magnitude_display": "0.18"
+      },
+      {
+        "source": "The Verge",
+        "count": 20,
+        "mean": -0.04,
+        "mean_display": "−0.04",
+        "prior_count": 40,
+        "prior_mean": -0.0113,
+        "prior_mean_display": "−0.01",
+        "delta": -0.03,
+        "delta_display": "−0.03",
+        "magnitude_display": "0.03"
+      },
+      {
+        "source": "Wired",
+        "count": 13,
+        "mean": -0.1,
+        "mean_display": "−0.10",
+        "prior_count": 21,
+        "prior_mean": 0.0286,
+        "prior_mean_display": "+0.03",
+        "delta": -0.13,
+        "delta_display": "−0.13",
+        "magnitude_display": "0.13"
+      },
+      {
+        "source": "The Guardian",
+        "count": 15,
+        "mean": -0.1767,
+        "mean_display": "−0.18",
+        "prior_count": 27,
+        "prior_mean": -0.2537,
+        "prior_mean_display": "−0.25",
+        "delta": 0.07,
+        "delta_display": "+0.07",
+        "magnitude_display": "0.07"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "highest_day",
+        "claim": "Tuesday, June 16, 2026 had the week's highest daily reading (+0.15) among days with at least 10 headlines.",
+        "terms": [
+          "highest"
+        ],
+        "subjects": [
+          "Tuesday",
+          "Jun 16",
+          "June 16"
+        ],
+        "values": [
+          "+0.15"
+        ]
+      },
+      {
+        "id": "lowest_day",
+        "claim": "Saturday, June 20, 2026 had the week's lowest daily reading (−0.01) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Saturday",
+          "Jun 20",
+          "June 20"
+        ],
+        "values": [
+          "−0.01"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive (+0.16).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "TechCrunch"
+        ],
+        "values": [
+          "+0.16"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.18).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "The Guardian"
+        ],
+        "values": [
+          "−0.18"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, CNBC Tech moved the most: +0.24 to +0.07 (−0.17).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "CNBC Tech"
+        ],
+        "values": [
+          "−0.17",
+          "0.17"
+        ]
+      },
+      {
+        "id": "lowest_week_since",
+        "claim": "This week's reading (+0.09) is the lowest since 2026-W18 (week of April 27, 2026), when it read +0.07; the 6 weeks in between all read higher.",
+        "terms": [
+          "lowest",
+          "since"
+        ],
+        "subjects": [
+          "2026-W18",
+          "Apr 27",
+          "April 27"
+        ],
+        "values": [
+          "+0.09",
+          "+0.07"
+        ],
+        "numbers": [
+          "6"
+        ],
+        "dates": [
+          "2026-04-27"
+        ]
+      }
+    ],
+    "annotations": [],
+    "headlines": [
+      {
+        "id": 27942,
+        "date": "2026-06-15",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "Salesforce to Buy AI Customer Service Firm Fin for $3.6 Billion",
+        "summary": "Salesforce Inc. has agreed to buy Fin, a firm that develops artificial intelligence-powered customer agents, for about $3.6 billion as the software company works to win new business for enterprise AI.",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-15/salesforce-to-buy-ai-customer-service-firm-fin-for-3-6-billion",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A multibillion-dollar acquisition of an AI agent maker signals strong corporate investment in enterprise AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27948,
+        "date": "2026-06-15",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "Anthropic Restricts Mythos After US Order",
+        "summary": "Anthropic has shut off access to its most advanced AI models after a Trump administration order citing national security concerns. The move could set a major precedent for AI regulation, with implications for OpenAI, Google, Meta and beyond.\n\n (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-06-15/anthropic-restricts-mythos-after-us-order-video",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A government national security order forced Anthropic to cut off its most advanced models, possibly setting precedent for wider restrictions.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27949,
+        "date": "2026-06-15",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "US Orders Anthropic to Block Foreign Access to Mythos",
+        "summary": "The US government has ordered Anthropic PBC to disable access to its most advanced AI models, such as Mythos and Fable 5, for all foreign nationals. The order comes after the US government discovered it's possible to \"jailbreak,\" or bypass the guardrails, of the Fable 5. Bloomberg's Neil Campling reports. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-06-15/us-orders-anthropic-to-block-foreign-access-to-mythos-video",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Government restricts foreign access to Anthropic's top models after discovering Fable 5's guardrails can be jailbroken, curbing reach and exposing safety gaps.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27951,
+        "date": "2026-06-15",
+        "weekday": "Monday",
+        "source": "CNBC Tech",
+        "title": "Salesforce to buy AI customer service platform Fin for $3.6 billion to boost agentic offerings",
+        "summary": "Businesses are accelerating their agentic offerings for enterprises as competition heats up.",
+        "url": "https://www.cnbc.com/2026/06/15/salesforce-ai-customer-service-fin-acquistion.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A multibillion-dollar acquisition of an AI customer service platform signals strong corporate investment in agentic AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27953,
+        "date": "2026-06-15",
+        "weekday": "Monday",
+        "source": "TechCrunch",
+        "title": "Sarvam becomes India's newest AI unicorn with $234 million funding round led by HCLTech",
+        "summary": "Indian IT services company HCLTech is investing $150 million in the Bengaluru startup.",
+        "url": "https://techcrunch.com/2026/06/15/sarvam-becomes-indias-newest-ai-unicorn-with-234-million-funding-round-led-by-hcltech/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A major IT services firm's large investment lifts an Indian AI startup to billion-dollar valuation, signaling strong investor backing.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27955,
+        "date": "2026-06-15",
+        "weekday": "Monday",
+        "source": "TechCrunch",
+        "title": "The AI layoff wave is becoming a powder keg",
+        "summary": "What makes this combustible: at the very moment that tens of thousands of workers are being shown the door, a small cohort of AI insiders is becoming wealthy on a scale that's hard to comprehend.",
+        "url": "https://techcrunch.com/2026/06/15/the-ai-layoff-wave-is-becoming-a-powder-keg/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Tens of thousands lose jobs to AI while a small group of insiders grows enormously rich, fueling potential unrest.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27962,
+        "date": "2026-06-15",
+        "weekday": "Monday",
+        "source": "ZDNet AI",
+        "title": "Why Anthropic suddenly pulled Fable 5 and Mythos 5 for everyone",
+        "summary": "Claude Fable 5 and Mythos 5 are gone. The reason? A US government directive.",
+        "url": "https://www.zdnet.com/article/why-anthropic-suddenly-pulled-fable-5-and-mythos-5-for-everyone/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Anthropic withdrew two Claude models from all users under a US government directive, cutting off access to its AI products.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27995,
+        "date": "2026-06-15",
+        "weekday": "Monday",
+        "source": "TechCrunch",
+        "title": "The US government's Anthropic models ban was never about an AI jailbreak",
+        "summary": "The Trump administration's decision that forced Anthropic to pull its latest cybersecurity models could be reactionary, retaliatory, or both, but the message is clear: The AI industry isn't immune from U.S. government interference.",
+        "url": "https://techcrunch.com/2026/06/15/the-us-governments-anthropic-models-ban-was-never-about-an-ai-jailbreak/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Government action forced an AI company to pull its cybersecurity models, signaling the industry is exposed to federal interference.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28010,
+        "date": "2026-06-16",
+        "weekday": "Tuesday",
+        "source": "CNBC Tech",
+        "title": "Qualcomm CEO says AI agents will replace apps -- as chip giant works on 40 new AI-powered devices",
+        "summary": "Qualcomm CEO Cristiano Amon said he is bullish on smart glasses which could eventually become as big as the smartphone.",
+        "url": "https://www.cnbc.com/2026/06/16/qualcomm-ceo-ai-devices-agents.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A major chipmaker's chief predicts agents will supplant apps while building dozens of AI-powered devices, signaling strong industry commitment.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28014,
+        "date": "2026-06-16",
+        "weekday": "Tuesday",
+        "source": "The Guardian",
+        "title": "AI could help win 'race against extinction' of vital plants, say botanists",
+        "summary": "Tech is helping to identify and save new specimens and could open 'genomic goldmine' of fungi dataThe rise of AI and digitisation could be a turning point in the \"race against extinction\" faced by botanists trying to identify and save vital plants before they vanish, according to a major report from Royal Botanic Gardens, Kew.New technology is enabling scientists to track how flowering times have shifted by weeks around the world, rapidly identify new specimens and even get crucial genetic data from 180-year-old fungus specimens, potentially opening a \"genomic goldmine\". Digitisation and online access to millions of specimens that were until now only accessible in archives is also producing new insights, especially in the global south. Continue reading...",
+        "url": "https://www.theguardian.com/environment/2026/jun/16/ai-could-help-win-race-against-extinction-of-vital-plants-say-botanists",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A Kew report says AI and digitisation are already speeding specimen identification and could help botanists save plants before extinction.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28021,
+        "date": "2026-06-16",
+        "weekday": "Tuesday",
+        "source": "Ars Technica",
+        "title": "Critical Copilot vulnerability allowed hackers to seal 2FA code from users",
+        "summary": "SearchLeak exploit shows why the industry's approach to LLM security fails over and over.",
+        "url": "https://arstechnica.com/security/2026/06/critical-copilot-vulnerability-allowed-hackers-to-seal-2fa-code-from-users/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "A critical flaw let attackers steal users' 2FA codes through Copilot, pointing to repeated failures in securing LLMs.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28041,
+        "date": "2026-06-16",
+        "weekday": "Tuesday",
+        "source": "The Verge",
+        "title": "SpaceX is officially buying Cursor for $60 billion",
+        "summary": "Days after its massive IPO, SpaceX says it is spending $60 billion to buy Cursor - a bet designed to help Elon Musk's sprawling rocket / AI / social media behemoth win over lucrative enterprise customers and close the gap with AI rivals like Anthropic and OpenAI. The takeover was not entirely unexpected: SpaceX announced [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/950571/spacex-is-officially-buying-cursor-for-60-billion",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A $60 billion acquisition of an AI coding company signals huge investment aimed at competing with leading AI rivals.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28061,
+        "date": "2026-06-16",
+        "weekday": "Tuesday",
+        "source": "CNBC Tech",
+        "title": "SpaceX to acquire the AI coding startup Cursor for $60 billion",
+        "summary": "The deal will help to bolster the company's efforts to compete with rivals like Anthropic and OpenAI, which also offer popular coding tools.",
+        "url": "https://www.cnbc.com/2026/06/16/spacex-spcx-cursor-acquisition-ipo.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A $60 billion acquisition of an AI coding startup signals huge valuations and intensifying competition in AI coding tools.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28064,
+        "date": "2026-06-16",
+        "weekday": "Tuesday",
+        "source": "NYT Technology",
+        "title": "Riding High After I.P.O., SpaceX Will Buy A.I. Start-Up for $60 Billion",
+        "summary": "SpaceX exercised its option to acquire Cursor in an all-stock deal, bolstering Elon Musk's ambitions in artificial intelligence.",
+        "url": "https://www.nytimes.com/2026/06/16/business/spacex-cursor-aquisition-ipo.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A $60 billion all-stock acquisition of an AI start-up signals heavy investment and strengthens Musk's AI ambitions.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28100,
+        "date": "2026-06-17",
+        "weekday": "Wednesday",
+        "source": "Bloomberg",
+        "title": "HSBC Expects Over $100 Million Gains From Using Google AI Tools",
+        "summary": "HSBC Holdings Plc said it will use Alphabet Inc.'s Google Cloud to roll out artificial intelligence across its global operations, including through projects that can each generate more than $100 million in extra revenue or savings.",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-17/hsbc-google-ai-partnership-set-to-add-over-100-million-gains",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A major bank is deploying Google AI globally, expecting individual projects to yield over $100 million in revenue or savings.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28103,
+        "date": "2026-06-17",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "AI credit markets at risk of 'violent' correction and investors must stay clear-eyed, Man Group says",
+        "summary": "AI credit markets are at risk of a 'violent' correction and investors must stay clear-eyed to do well, Man Group says",
+        "url": "https://www.cnbc.com/2026/06/17/ai-credit-markets-at-risk-of-violent-correction-man-group-says.html",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "An investment manager warns AI credit markets could face a violent correction, signalling bubble-style financial risk for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28131,
+        "date": "2026-06-17",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "Will it take a 'Chernobyl-scale disaster' for us to regulate cyber weapons of mass destruction? | Stuart Russell",
+        "summary": "Unrestrained development of unsafe AI systems is leading to intolerable risksStuart Russell is a computer scientist known for his contributions to AI and a new Guardian US columnistThe AI company Anthropic has been making major headlines recently. Its trillion-dollar IPO plan and its blood feud with secretary of defense Pete Hegseth have attracted much attention, but two other events may be even more consequential.In early June, the company posted an article describing early signs of recursive self-improvement (RSI), a process in which an AI system devises ways to increase its own intelligence, leading to a greater ability to improve itself, and so on.Stuart Russell is a distinguished professor of computer science at University of California, Berkeley, the president of the International Association for Safe and Ethical Artificial Intelligence and a Guardian US columnist Continue reading...",
+        "url": "https://www.theguardian.com/commentisfree/2026/jun/17/anthropic-ai-rsi-fable",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "A leading computer scientist warns unsafe AI development creates intolerable risks and urges regulation before a catastrophe forces it.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28135,
+        "date": "2026-06-17",
+        "weekday": "Wednesday",
+        "source": "BBC Technology",
+        "title": "AI will create more jobs for humans, not replace them, Bezos says",
+        "summary": "The Amazon founder, who now has robotics and space travel companies, thinks AI will create a labour shortage.",
+        "url": "https://www.bbc.com/news/articles/ceqdrw2yy3vo?at_medium=RSS&at_campaign=rss",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A prominent tech founder predicts AI will add jobs and even cause a labour shortage, countering displacement fears.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28168,
+        "date": "2026-06-17",
+        "weekday": "Wednesday",
+        "source": "Ars Technica",
+        "title": "\"Dangerous\" AI models are coming no matter what",
+        "summary": "AI models with advanced hacking capabilities will soon be the norm.",
+        "url": "https://arstechnica.com/ai/2026/06/dangerous-ai-models-are-coming-no-matter-what/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI models with advanced hacking capabilities are expected to become widespread soon, raising security dangers that can't be avoided.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28181,
+        "date": "2026-06-17",
+        "weekday": "Wednesday",
+        "source": "TechCrunch",
+        "title": "World model maker Odyssey nabs $1.45B valuation backed by Amazon and other big names",
+        "summary": "World models are the next big thing in AI beyond LLMs and, with this round, Odyssey has cemented itself as one of the startups to watch.",
+        "url": "https://techcrunch.com/2026/06/17/world-model-maker-odyssey-nabs-1-45b-valuation-backed-by-amazon-and-other-big-names/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI world-model startup reached a $1.45B valuation with Amazon backing, signaling strong investor confidence in AI beyond LLMs.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28182,
+        "date": "2026-06-17",
+        "weekday": "Wednesday",
+        "source": "TechCrunch",
+        "title": "Only 16 percent of Americans think AI will have a positive impact on society, a new study shows",
+        "summary": "Although Wall Street loves AI, every day Americans are significantly less optimistic about the industry, a new report from Pew Research shows.",
+        "url": "https://techcrunch.com/2026/06/17/only-16-percent-of-americans-think-ai-will-have-a-positive-impact-on-society-a-new-study-shows/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Pew survey finds just 16 percent of Americans expect AI to benefit society, showing weak public support despite Wall Street enthusiasm.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28187,
+        "date": "2026-06-17",
+        "weekday": "Wednesday",
+        "source": "The Verge",
+        "title": "Anthropic got hit by export rules nobody understands",
+        "summary": "Anthropic has spent much of this week fighting to get its newest AI models back online after the Trump administration abruptly ordered the company to cut access for all foreign nationals, including users inside the US and its own employees, forcing Anthropic to block access to Fable 5 and Mythos 5 for everyone. \"To my [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/951703/anthropic-shutdown-export-controls",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A government order forced Anthropic to block its newest models for everyone, disrupting access to major AI products.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28213,
+        "date": "2026-06-18",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "Swiss AI Startup Prem Is Raising $100 Million Series A Round",
+        "summary": "Prem AI, a Swiss startup that helps companies including hedge funds and law firms run artificial intelligence models on their own private infrastructure, is raising $100 million in a Series A funding round.",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-18/swiss-ai-startup-prem-is-raising-100-million-series-a-round",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A startup helping firms run AI models on private infrastructure is raising a large Series A, signaling investor appetite.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28219,
+        "date": "2026-06-18",
+        "weekday": "Thursday",
+        "source": "CNBC Tech",
+        "title": "Godfather of AI blasts Musk's xAI as 'failure,' says labs are risking a 'big bubble explosion'",
+        "summary": "Yann LeCun's comments renew a long-running spat with Musk and cast doubt over valuations of some of the world's biggest AI companies.",
+        "url": "https://www.cnbc.com/2026/06/18/yann-lecun-elon-musk-xai-failure-ai-labs-bubble-risk.html",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A prominent AI researcher calls xAI a failure and warns lab valuations risk a bubble bursting, casting doubt on AI investment.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28316,
+        "date": "2026-06-19",
+        "weekday": "Friday",
+        "source": "Bloomberg",
+        "title": "Lutnick's Anthropic Crackdown Claims New Power Over AI Models",
+        "summary": "The Trump administration's push to rein in Anthropic PBC, outlined in a recent Commerce Department order, relies on an unprecedented use of export control laws and raises legal questions about whether the US can dictate who can access artificial intelligence systems.",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-19/lutnick-s-anthropic-crackdown-claims-new-power-over-ai-models",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A Commerce Department order uses export control laws to restrict Anthropic, asserting new government control over AI access.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28319,
+        "date": "2026-06-19",
+        "weekday": "Friday",
+        "source": "TechCrunch",
+        "title": "Billionaire Ambani wants AI in every call, app, and home",
+        "summary": "Reliance is weaving AI into telecom services used by more than 500 million people.",
+        "url": "https://techcrunch.com/2026/06/19/billionaire-ambani-wants-ai-in-every-call-app-and-home/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Reliance is building AI into telecom services reaching over 500 million users, a massive push toward everyday AI adoption.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28348,
+        "date": "2026-06-20",
+        "weekday": "Saturday",
+        "source": "The Guardian",
+        "title": "Granta stops publishing short story award winners over AI controversy",
+        "summary": "Literary magazine will no longer engage in 'external publishing partnerships' after Commonwealth prize furoreThe prominent literary magazine Granta will no longer publish the winning entries of the annual Commonwealth short story prize after one of this year's winners drew widespread accusations of AI use.The magazine said it would no longer be involved in \"external publishing partnerships\" in which it had no editorial control. Continue reading...",
+        "url": "https://www.theguardian.com/books/2026/jun/20/granta-magazine-commonwealth-short-story-prize-ai",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "A literary magazine ended a prize partnership after accusations that a winning story used AI, showing backlash against AI writing.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28353,
+        "date": "2026-06-20",
+        "weekday": "Saturday",
+        "source": "Wired",
+        "title": "Siri AI Hands On: A Smart, Helpful Assistant",
+        "summary": "The new Siri AI is conversational, omnipresent, and actually helpful.",
+        "url": "https://www.wired.com/story/siri-ai-hands-on-iphone/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A hands-on test finds the new AI-powered Siri conversational and genuinely useful, a favorable verdict on an AI assistant.",
+        "low_volume_day": false
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 283 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.00",
+      "+0.03",
+      "+0.04",
+      "+0.06",
+      "+0.07",
+      "+0.08",
+      "+0.09",
+      "+0.10",
+      "+0.14",
+      "+0.15",
+      "+0.16",
+      "+0.17",
+      "+0.18",
+      "+0.19",
+      "+0.22",
+      "+0.24",
+      "+0.26",
+      "+0.60",
+      "+0.70",
+      "0",
+      "0.00",
+      "0.01",
+      "0.02",
+      "0.03",
+      "0.05",
+      "0.06",
+      "0.07",
+      "0.13",
+      "0.17",
+      "0.18",
+      "1",
+      "10",
+      "107",
+      "12",
+      "125",
+      "13",
+      "15",
+      "158",
+      "166",
+      "17",
+      "2",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "27",
+      "28",
+      "283",
+      "3",
+      "38",
+      "38%",
+      "4",
+      "40",
+      "410",
+      "44",
+      "48",
+      "5",
+      "50",
+      "57",
+      "59%",
+      "6",
+      "62",
+      "63",
+      "7",
+      "70",
+      "8",
+      "9",
+      "−0.01",
+      "−0.03",
+      "−0.04",
+      "−0.06",
+      "−0.10",
+      "−0.13",
+      "−0.17",
+      "−0.18",
+      "−0.25",
+      "−0.50",
+      "−0.60",
+      "−0.70"
+    ],
+    "consistency": {
+      "headlines_fetched": 283,
+      "daily_scores_count": 283,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 0.75,
+    "calls": [
+      {
+        "attempt": 1,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNFyEuU55CWM7UWgUSr",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 11945,
+          "output_tokens": 2522,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.09822
+      },
+      {
+        "attempt": 2,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNHZ3uUCj2esisobK3X",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 13926,
+          "output_tokens": 2131,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.098324
+      }
+    ],
+    "tokens": {
+      "input": 25871,
+      "output": 4653
+    },
+    "total_cost_usd": 0.196544,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-02",
+    "data_fetched_at": "2026-12-02T18:24:29+00:00",
+    "generated_at": "2026-12-02T18:25:08+00:00",
+    "script": "scripts/weekly_post.py"
+  }
+}

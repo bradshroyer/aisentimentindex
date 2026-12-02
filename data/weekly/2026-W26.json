@@ -1,0 +1,938 @@
+{
+  "week": "2026-W26",
+  "status": "DRAFT",
+  "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
+  "published": false,
+  "retrospective": true,
+  "written_on": "2026-12-02",
+  "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
+  "post": {
+    "title": "AI headlines hold steady through chips, layoffs and a Friday selloff",
+    "dek": "The index read +0.09 for Jun 22 – Jun 28, 2026, unchanged from the prior week, with positive readings most days and a negative Tuesday and Friday.",
+    "direction": "flat",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "The index read +0.09 across 353 headlines, the same as the prior week's +0.09, a change of 0.00. Of this week's headlines, 192 were positive, 146 negative and 15 neutral, a split of 54% positive to 41% negative.",
+        "cites": []
+      },
+      {
+        "heading": "Monday and Tuesday: funding rounds, security warnings and Oracle job cuts",
+        "body": "Monday read +0.14. Its coverage included AI-services startup Baseten reaching a $13 billion valuation (Bloomberg), SpaceX signing a computing power deal with open-source AI startup Reflection (CNBC Tech), and Google investing in A24 to build AI movie tools (The Verge). Beside those, The Guardian carried a Five Eyes statement warning that AI models able to \"take down governments and business\" are months away, plus a critical review of Cory Doctorow's book on AI's economic costs, while The Verge described AI-generated listing images misleading renters. Tuesday read −0.04. Bloomberg and CNBC Tech both reported that Oracle cut thousands of roles over the past year, with some jobs replaced by AI, and TechCrunch kept a running list of 2026 tech layoffs where employers cited AI. Ars Technica interviewed Doctorow on how to burst the AI bubble, and The Verge found Sony's AI Camera Assistant \"exactly as bad as it looks.\" On the same day Bloomberg reported Abu Dhabi's MGX raising a large AI fund.",
+        "cites": [
+          28420,
+          28435,
+          28444,
+          28411,
+          28403,
+          28465,
+          28486,
+          28496,
+          28474,
+          28508,
+          28530,
+          28511
+        ]
+      },
+      {
+        "heading": "Wednesday and Thursday: OpenAI's first chip and an ancient scroll",
+        "body": "Wednesday read +0.18, and Thursday also read +0.18. Wednesday's coverage included OpenAI revealing its first AI processor, Jalapeño, built with Broadcom, which CNBC Tech and The Verge both carried; Qualcomm's deal for AI startup Modular (CNBC Tech); Bloomberg's follow-up on the MGX fund; and The Guardian's account of AI helping read a papyrus scroll burnt in the Vesuvius eruption. Alongside these, The Guardian ran an interview in which Doctorow argued AI will never deliver what it promises, and Bloomberg reported that cases involving child predators are exploding as AI floods the internet with images while investigator budgets fall behind. Thursday's coverage included a Wired investigation finding some results from a British police crime-prediction system couldn't be trusted, next to TechCrunch's report on General Intuition raising money to train AI agents on video game data.",
+        "cites": [
+          28621,
+          28632,
+          28620,
+          28587,
+          28673,
+          28598,
+          28615,
+          28732,
+          28749
+        ]
+      },
+      {
+        "heading": "Friday into the weekend: a tech stock rout, a drone rescue and a BIS warning",
+        "body": "Friday, June 26, 2026 had the week's lowest daily reading, at −0.12. Its coverage included CNBC Tech's report of SoftBank and SK Hynix sliding in an Asian tech selloff amid concern over the rising cost of AI infrastructure, alongside TechCrunch's report that OpenAI hired Uber's India chief to lead its push into India. Saturday read +0.17 and Sunday +0.13. On Saturday The Guardian carried two items on an AI-powered drone that found two hikers lost in Kosciuszko national park within five hours, while The Verge asked why Apple was charging more for \"Big Tech's AI obsession.\" Sunday's coverage paired TechCrunch's interview with an Indian payments chief who expects AI to be heavily involved in digital payment growth with Bloomberg's report that the Bank for International Settlements listed an AI bust among threats to global prosperity.",
+        "cites": [
+          28800,
+          28870,
+          28892,
+          28913,
+          28919,
+          28932,
+          28950
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive at +0.23. TechCrunch also moved the most among outlets with at least 10 headlines in both weeks, from +0.16 to +0.23 (+0.07). Bloomberg, with 172 headlines, read +0.17, and CNBC Tech read +0.04. On the other side, The Verge read −0.06, Wired −0.15, and among outlets with at least 10 headlines this week, The Guardian was the most critical at −0.19.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 28411,
+        "why": "A rare joint warning from five countries' signals agencies about how soon powerful AI models could threaten governments and businesses."
+      },
+      {
+        "id": 28673,
+        "why": "A concrete research result: AI helped recover hidden text from a scroll burnt in the Vesuvius eruption."
+      },
+      {
+        "id": 28950,
+        "why": "The Bank for International Settlements places a possible AI bust among the threats to global growth and credit."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "superlatives: section 2 ('Monday and Tuesday: funding rounds, security warnings and Oracle job cuts') says 'biggest' without restating a precomputed comparison: \"Ars Technica interviewed Doctorow on how to burst the AI bubble, and The Verge found Sony's AI Camera Assistant   On the same day Bloomberg reported Abu Dhabi's MGX raising one of the biggest AI funds.\"",
+        "superlatives: section 4 ('Friday into the weekend: a tech stock rout, a drone rescue and a BIS warning') says 'biggest' without restating a precomputed comparison: \"Its coverage included CNBC Tech's report of SoftBank and SK Hynix sliding in an Asian tech selloff amid concern over the rising cost of AI infrastructure, alongside TechCrunch's report that OpenAI hired Uber's India chief to lead its biggest market outside the US.\""
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    }
+  ],
+  "facts": {
+    "week": "2026-W26",
+    "start": "2026-06-22",
+    "end": "2026-06-28",
+    "label": "Jun 22 – Jun 28, 2026",
+    "last_complete_day": "2026-12-01",
+    "data_through": "2026-12-02",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 353,
+      "pos": 192,
+      "neg": 146,
+      "neu": 15,
+      "mean": 0.0887,
+      "mean_display": "+0.09",
+      "pos_share_display": "54%",
+      "neg_share_display": "41%"
+    },
+    "prior_week": {
+      "week": "2026-W25",
+      "start": "2026-06-15",
+      "end": "2026-06-21",
+      "count": 283,
+      "mean": 0.0894,
+      "mean_display": "+0.09"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": 0.0,
+      "delta_raw": -0.0007,
+      "delta_display": "+0.00",
+      "magnitude_display": "0.00",
+      "direction": "flat"
+    },
+    "days": [
+      {
+        "date": "2026-06-22",
+        "weekday": "Monday",
+        "label": "Mon Jun 22",
+        "count": 48,
+        "low_volume": false,
+        "mean": 0.1417,
+        "mean_display": "+0.14",
+        "pos": 30,
+        "neg": 18,
+        "neu": 0
+      },
+      {
+        "date": "2026-06-23",
+        "weekday": "Tuesday",
+        "label": "Tue Jun 23",
+        "count": 60,
+        "low_volume": false,
+        "mean": -0.0433,
+        "mean_display": "−0.04",
+        "pos": 23,
+        "neg": 32,
+        "neu": 5
+      },
+      {
+        "date": "2026-06-24",
+        "weekday": "Wednesday",
+        "label": "Wed Jun 24",
+        "count": 90,
+        "low_volume": false,
+        "mean": 0.1839,
+        "mean_display": "+0.18",
+        "pos": 58,
+        "neg": 28,
+        "neu": 4
+      },
+      {
+        "date": "2026-06-25",
+        "weekday": "Thursday",
+        "label": "Thu Jun 25",
+        "count": 63,
+        "low_volume": false,
+        "mean": 0.1762,
+        "mean_display": "+0.18",
+        "pos": 40,
+        "neg": 20,
+        "neu": 3
+      },
+      {
+        "date": "2026-06-26",
+        "weekday": "Friday",
+        "label": "Fri Jun 26",
+        "count": 53,
+        "low_volume": false,
+        "mean": -0.1189,
+        "mean_display": "−0.12",
+        "pos": 16,
+        "neg": 36,
+        "neu": 1
+      },
+      {
+        "date": "2026-06-27",
+        "weekday": "Saturday",
+        "label": "Sat Jun 27",
+        "count": 19,
+        "low_volume": false,
+        "mean": 0.1711,
+        "mean_display": "+0.17",
+        "pos": 12,
+        "neg": 6,
+        "neu": 1
+      },
+      {
+        "date": "2026-06-28",
+        "weekday": "Sunday",
+        "label": "Sun Jun 28",
+        "count": 20,
+        "low_volume": false,
+        "mean": 0.125,
+        "mean_display": "+0.13",
+        "pos": 13,
+        "neg": 6,
+        "neu": 1
+      }
+    ],
+    "low_volume_days": [],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "TechCrunch",
+        "count": 44,
+        "mean": 0.2295,
+        "mean_display": "+0.23",
+        "prior_count": 48,
+        "prior_mean": 0.1594,
+        "prior_mean_display": "+0.16",
+        "delta": 0.07,
+        "delta_display": "+0.07",
+        "magnitude_display": "0.07"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 172,
+        "mean": 0.1663,
+        "mean_display": "+0.17",
+        "prior_count": 125,
+        "prior_mean": 0.1412,
+        "prior_mean_display": "+0.14",
+        "delta": 0.03,
+        "delta_display": "+0.03",
+        "magnitude_display": "0.03"
+      },
+      {
+        "source": "ZDNet AI",
+        "count": 12,
+        "mean": 0.1042,
+        "mean_display": "+0.10",
+        "prior_count": 9,
+        "prior_mean": 0.1611,
+        "prior_mean_display": "+0.16",
+        "delta": -0.06,
+        "delta_display": "−0.06",
+        "magnitude_display": "0.06"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 6,
+        "mean": 0.1,
+        "mean_display": "+0.10",
+        "prior_count": 5,
+        "prior_mean": 0.26,
+        "prior_mean_display": "+0.26",
+        "delta": -0.16,
+        "delta_display": "−0.16",
+        "magnitude_display": "0.16"
+      },
+      {
+        "source": "CNBC Tech",
+        "count": 32,
+        "mean": 0.0422,
+        "mean_display": "+0.04",
+        "prior_count": 23,
+        "prior_mean": 0.0739,
+        "prior_mean_display": "+0.07",
+        "delta": -0.03,
+        "delta_display": "−0.03",
+        "magnitude_display": "0.03"
+      },
+      {
+        "source": "NPR Technology",
+        "count": 5,
+        "mean": 0.01,
+        "mean_display": "+0.01",
+        "prior_count": 1
+      },
+      {
+        "source": "NYT Technology",
+        "count": 9,
+        "mean": -0.0055,
+        "mean_display": "−0.01",
+        "prior_count": 3,
+        "prior_mean": -0.0333,
+        "prior_mean_display": "−0.03",
+        "delta": 0.02,
+        "delta_display": "+0.02",
+        "magnitude_display": "0.02"
+      },
+      {
+        "source": "The Verge",
+        "count": 21,
+        "mean": -0.0619,
+        "mean_display": "−0.06",
+        "prior_count": 20,
+        "prior_mean": -0.04,
+        "prior_mean_display": "−0.04",
+        "delta": -0.02,
+        "delta_display": "−0.02",
+        "magnitude_display": "0.02"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 8,
+        "mean": -0.125,
+        "mean_display": "−0.13",
+        "prior_count": 10,
+        "prior_mean": -0.04,
+        "prior_mean_display": "−0.04",
+        "delta": -0.09,
+        "delta_display": "−0.09",
+        "magnitude_display": "0.09"
+      },
+      {
+        "source": "Wired",
+        "count": 16,
+        "mean": -0.1469,
+        "mean_display": "−0.15",
+        "prior_count": 13,
+        "prior_mean": -0.1,
+        "prior_mean_display": "−0.10",
+        "delta": -0.05,
+        "delta_display": "−0.05",
+        "magnitude_display": "0.05"
+      },
+      {
+        "source": "The Guardian",
+        "count": 24,
+        "mean": -0.1854,
+        "mean_display": "−0.19",
+        "prior_count": 15,
+        "prior_mean": -0.1767,
+        "prior_mean_display": "−0.18",
+        "delta": -0.01,
+        "delta_display": "−0.01",
+        "magnitude_display": "0.01"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "lowest_day",
+        "claim": "Friday, June 26, 2026 had the week's lowest daily reading (−0.12) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Friday",
+          "Jun 26",
+          "June 26"
+        ],
+        "values": [
+          "−0.12"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive (+0.23).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "TechCrunch"
+        ],
+        "values": [
+          "+0.23"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.19).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "The Guardian"
+        ],
+        "values": [
+          "−0.19"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, TechCrunch moved the most: +0.16 to +0.23 (+0.07).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "TechCrunch"
+        ],
+        "values": [
+          "+0.07",
+          "0.07"
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "date": "2026-06-24",
+        "label": "Micron chip rally",
+        "direction": "up",
+        "blurb": "Micron's forecast beat estimates on AI demand and Qualcomm projected $15B in data-center sales, lifting chipmakers."
+      },
+      {
+        "date": "2026-06-26",
+        "label": "AI stock rout",
+        "direction": "down",
+        "blurb": "AI stocks tumbled: Oracle had its worst week since 2001 on AI-financing worries and SoftBank fell on a reported OpenAI IPO delay."
+      }
+    ],
+    "headlines": [
+      {
+        "id": 28403,
+        "date": "2026-06-22",
+        "weekday": "Monday",
+        "source": "The Guardian",
+        "title": "The Reverse Centaur's Guide to Life After AI by Cory Doctorow review - the real price of artificial intelligence",
+        "summary": "A vivid and entertaining polemic on the economics of the tech revolution, filled with righteous ireAs former Google CEO Eric Schmidt &nbsp;could tell you, AI is a hard sell these days. Last month, he tried talking up&nbsp;the AI revolution during a commencement address at the University of Arizona and was loudly booed by students about to enter an AI-ravaged job market. His discombobulation was telling.Schmidt is not the only AI booster to crash out with students recently as the popular backlash grows. Every week brings a new story about some writer, publisher or academic who has torched their reputation by using an unreliable chatbot. Most US voters are opposed to the construction of vast, resource-guzzling new datacentres. A majority believe AI will negatively impact not just jobs but creativity and human relationships. In some quarters, saying that AI has any benefits at all is akin to saying that biological warfare gets a bad rap. As a New York Times column put it: \"AI populism is here. And no one is ready.\" Continue reading...",
+        "url": "https://www.theguardian.com/books/2026/jun/22/the-reverse-centaurs-guide-to-life-after-ai-by-cory-doctorow-review-the-real-price-of-artificial-intelligence",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "A polemic on AI's economic costs arrives amid booing of AI boosters, voter opposition to datacentres and fears for jobs.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28411,
+        "date": "2026-06-22",
+        "weekday": "Monday",
+        "source": "The Guardian",
+        "title": "AI models that can take down governments and business months away, rare Five Eyes statement warns",
+        "summary": "Signal agencies in Australia, the US, the UK, New Zealand and Canada sound alarm after Trump blocks foreign nationals from Anthropic's Fable AI modelPowerful AI models capable of taking down governments and businesses are mere months away, cyber intelligence agencies for the Five Eyes have warned in a rare joint statement, urging leaders to \"act now\".The surprising public intervention by signals agencies for Australia, the US, the UK, New Zealand and Canada comes after the Trump administration earlier this month decided to block \"foreign nationals\" from using a much-hyped AI model built by tech company Anthropic, called Fable. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/jun/22/anthropic-claude-fable-ai-model-artificial-intelligence-national-security",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Five Eyes signals agencies warn AI models capable of taking down governments and businesses are months away, urging immediate action.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28420,
+        "date": "2026-06-22",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "AI-Services Startup Baseten Nabs $13 Billion Valuation",
+        "summary": "Baseten, which provides software and computing capacity to companies tapping into lower-cost AI models, just closed a $1.5 billion Series F round at a $13 billion valuation. Baseten CEO Tuhin Srivastava and Apoorv Agrawal, partner at Altimeter, which co-lead this round, sit down with Ed Ludlow on \"Bloomberg Tech.\" (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-06-22/ai-services-startup-baseten-nabs-13-billion-valuation-video",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A large funding round and high valuation for an AI infrastructure provider signal strong investor appetite for AI services.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28435,
+        "date": "2026-06-22",
+        "weekday": "Monday",
+        "source": "CNBC Tech",
+        "title": "SpaceX signs computing power deal with open-source AI startup Reflection worth up to $6.3 billion",
+        "summary": "SpaceX has turned its Colossus data center into a commercial computing power platform, landing recent deals with Anthropic, Google and Cursor.",
+        "url": "https://www.cnbc.com/2026/06/22/spacex-ai-colossus-data-center-reflection.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A multibillion-dollar compute deal with an AI startup adds to growing commercial demand for AI data center capacity.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28444,
+        "date": "2026-06-22",
+        "weekday": "Monday",
+        "source": "The Verge",
+        "title": "Google invests in A24 to build AI movie tools",
+        "summary": "Google's DeepMind AI lab is teaming up with A24 to develop new movie production technologies that aim to help future filmmakers \"expand their storytelling possibilities.\" As part of this new research and development collaboration, The Wall Street Journal reports that Google is investing \"around $75 million\" into A24, marking the first time the search giant [&#8230;]",
+        "url": "https://www.theverge.com/entertainment/953596/google-deepmind-a24-studio-ai-partnership",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A major film studio gains roughly $75 million and a DeepMind partnership to develop AI filmmaking tools, broadening AI's creative adoption.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28465,
+        "date": "2026-06-22",
+        "weekday": "Monday",
+        "source": "The Verge",
+        "title": "AI is cursing renters with the promise of impossible homes",
+        "summary": "Joyce, a native New Yorker, didn't think finding her first solo apartment in the city would be easy. But she also didn't think it'd be \"hell.\" After looking at a lot of tiny, overpriced places she described as \"shitholes,\" Joyce found her dream apartment: a reasonably priced studio in Manhattan. \"It was big and airy, [&#8230;]",
+        "url": "https://www.theverge.com/report/953888/ai-virtual-staging-real-estate-apartment-listings",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI-generated listing images are misleading renters with apartments that don't match reality, harming apartment hunters.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28474,
+        "date": "2026-06-23",
+        "weekday": "Tuesday",
+        "source": "TechCrunch",
+        "title": "The running list: major tech layoffs in 2026 where employers cited AI",
+        "summary": "A running look -- in reverse chronological order -- at the bigger tech companies that have announced significant layoffs this year with AI as a stated factor.",
+        "url": "https://techcrunch.com/2026/06/22/the-running-list-major-tech-layoffs-in-2026-where-employers-cited-ai/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Tracks large tech job cuts this year where companies named AI as a reason, tying AI to workforce losses.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28486,
+        "date": "2026-06-23",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "Oracle Slashed 21,000 in 12 Months as AI Replaces Some Roles",
+        "summary": "Oracle Corp. reduced its workforce by a wider scale than previously known, cutting 21,000 employees in the past 12 months. The reductions include jobs that were eliminated by the use of artificial intelligence. Neil Campling reports on Bloomberg Television. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-06-23/oracle-slashed-21-000-in-12-months-as-ai-replaces-roles-video",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Oracle cut 21,000 workers over a year, with some of the eliminated jobs taken over by artificial intelligence.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28496,
+        "date": "2026-06-23",
+        "weekday": "Tuesday",
+        "source": "CNBC Tech",
+        "title": "Oracle sheds 21,000 roles over the past year amid wave of AI layoffs from tech giants",
+        "summary": "\"The adoption and deployment of AI technologies across our operations have resulted, and may continue to result, in reductions to our workforce,\" Oracle said.",
+        "url": "https://www.cnbc.com/2026/06/23/oracle-ai-job-cuts-layoffs-21000.html",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Oracle ties large workforce cuts to deploying AI internally and warns more reductions may follow, adding to job-loss concerns.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28508,
+        "date": "2026-06-23",
+        "weekday": "Tuesday",
+        "source": "Ars Technica",
+        "title": "How to burst the AI bubble: Strike at its roots",
+        "summary": "Sci-fi author/tech journalist Cory Doctorow on his new book, The Reverse Centaur's Guide to Life After AI.",
+        "url": "https://arstechnica.com/gadgets/2026/06/how-to-burst-the-ai-bubble-strike-at-its-roots/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A prominent critic promotes a book arguing the AI bubble should be burst, urging an attack on its foundations.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28511,
+        "date": "2026-06-23",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "MGX's $50 Billion Raise Sets Up One of the Biggest AI Funds Ever",
+        "summary": "Abu Dhabi's MGX has raised close to $50 billion from regional and global investors to accelerate spending on artificial intelligence infrastructure and technology, according to people familiar with the matter.",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-23/abu-dhabi-s-mgx-raises-about-50-billion-to-accelerate-ai-deals",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A reported near-$50 billion raise to accelerate AI infrastructure and technology spending signals heavy investor commitment to AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28530,
+        "date": "2026-06-23",
+        "weekday": "Tuesday",
+        "source": "The Verge",
+        "title": "Sony's AI Camera Assistant is exactly as bad as it looks",
+        "summary": "When Sony announced the Xperia 1 VIII last month, it promoted the phone by sharing some of the worst photos taken on a Sony camera in years. These weren't just any photos, though: they were taken with Sony's new AI Camera Assistant. After a week with the Xperia 1 VIII, I'm here to tell you [&#8230;]",
+        "url": "https://www.theverge.com/tech/954676/sony-xperia-1-viii-ai-camera-assistant",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A reviewer's week of testing found Sony's AI camera feature produces poor photos, a product failure for AI photography.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28587,
+        "date": "2026-06-24",
+        "weekday": "Wednesday",
+        "source": "Bloomberg",
+        "title": "MGX Sets Up $50 Billion AI Fund",
+        "summary": "Abu Dhabi's MGX has raised close to $50 billion from regional and global investors, marking one of the biggest ever dedicated AI investment vehicles. Nandu Nair reports. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-06-24/mgx-sets-up-50-billion-ai-fund-video",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Investors committing close to $50 billion to one of the largest dedicated AI funds signals strong capital appetite for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28598,
+        "date": "2026-06-24",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "'You can't make billions without hurting people': Cory Doctorow on Elon Musk, the AI bubble and bosses' cruel fantasies",
+        "summary": "The writer who coined the word 'enshittification' tells us why AI will never deliver what it promises - and why it still appeals so much to those in powerA \"centaur\", in automation theory, is a person assisted by a machine, and a \"reverse centaur\", hero of Cory Doctorow's new book, The Reverse Centaur's Guide to Life After AI, is a \"human who is conscripted into acting as an assistant to a machine\". Every warehouse worker who ever had to urinate in a water bottle because they couldn't otherwise meet the fulfilment targets set by an algorithm is a reverse centaur. Reaching into the future, everyone who has to sit in a self-driving truck to make sure it doesn't crash, presumably on minimum rather than truck-driver wages, is a reverse centaur; as is every lawyer no longer on lawyer's money checking Gemini's command of precedent, every indie band scraping a living doing covers of AI-generated hits, and so on. That, anyway, is the promise: AI is coming for your job, and it is coming for your kids' jobs, and there is no point fighting it because the future's already here.Wiping out the world of work, and with it our ability to sustain ourselves and live autonomous lives, is only the beginning, if you listen to AI's architects. Elon Musk has called it the single greatest threat to human civilisation, Sam Altman has said it will \"most likely lead to the end of the world\" and Dario Amodei, CEO of Anthropic, memorably forecast that AI would come to see us the way we see animals: cute to have around but ultimately a resource to be exploited. \"AI people claim they're about to create God, by teaching words to a word-guessing programme,\" Doctorow says. \"It's grandiose.\" Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/jun/24/cory-doctorow-on-elon-musk-ai-bubble-bosses-cruel-fantasies",
+        "score": -0.75,
+        "score_display": "−0.75",
+        "rationale": "Doctorow argues AI will never deliver on its promises, calls it a bubble, and says it conscripts workers into serving machines.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28615,
+        "date": "2026-06-24",
+        "weekday": "Wednesday",
+        "source": "Bloomberg",
+        "title": "Fight Against Child Predators Gets Short Shrift While Cases Explode in AI Era",
+        "summary": "Budgets for investigators are falling behind as AI floods the internet with images",
+        "url": "https://www.bloomberg.com/news/newsletters/2026-06-24/online-child-sex-abuse-in-ai-era-shows-shortage-of-funding-to-fight-back",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "AI is flooding the internet with child abuse images while investigator budgets fall behind, linking AI to exploding predator cases.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28620,
+        "date": "2026-06-24",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "Qualcomm inks deal for AI startup Modular to bolster software stack, data center build-out",
+        "summary": "Qualcomm is looking to expand its position in the data center market as AI demand skyrockets.",
+        "url": "https://www.cnbc.com/2026/06/24/qualcomm-ai-chip-modular-software.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Qualcomm's deal for an AI startup to strengthen data center software reflects corporate investment chasing surging AI demand.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28621,
+        "date": "2026-06-24",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "OpenAI unveils first chip as part of Broadcom deal in effort to 'build the full stack'",
+        "summary": "Eight months after announcing a custom chip deal, OpenAI and Broadcom are revealing their first joint project: Jalapeño.",
+        "url": "https://www.cnbc.com/2026/06/24/openai-and-broadcom-reveal-jalapeno-first-ai-chip-in-partnership.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "OpenAI's first custom chip, built with Broadcom, advances its push to control its own hardware stack.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28632,
+        "date": "2026-06-24",
+        "weekday": "Wednesday",
+        "source": "The Verge",
+        "title": "OpenAI reveals its first AI processor: Jalapeño",
+        "summary": "OpenAI has just revealed a new \"intelligence processor\" chip for AI servers made in partnership with Broadcom. The chip, called Jalape&#241;o, is designed to power current and future large language models, according to an announcement on Wednesday. Jalape&#241;o is an ASIC (Application-Specific Integrated Circuit), meaning it's designed for a specific purpose: AI inference. With AI [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/955939/openai-reveals-its-first-ai-processor-jalapeno",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "OpenAI unveiled a custom Broadcom-built inference chip for its language models, expanding its own AI hardware capabilities.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28673,
+        "date": "2026-06-24",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "AI helps read papyrus scroll burnt to crisp during Vesuvius eruption",
+        "summary": "Previously hidden text revealed without unrolling scroll discusses stoic philosophy on ethics, art and human behaviourThe surviving part of an ancient scroll that was burnt to a crisp when Mount Vesuvius erupted nearly 2,000 years ago has been virtually unwrapped and read with help from artificial intelligence.Researchers uncovered 20 columns of previously hidden text covering more than a metre of charred papyrus without physically unrolling the scroll. The work discusses stoic philosophy on ethics, art and human behaviour and dates to the second or late-third century BC. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/jun/24/ai-read-papyrus-scroll-burnt-vesuvius-eruption",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "AI helped researchers recover 20 columns of hidden text from a charred ancient scroll, a research success credited partly to AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28732,
+        "date": "2026-06-25",
+        "weekday": "Thursday",
+        "source": "Wired",
+        "title": "British Police Built a Sprawling Crime-Prediction Machine. Some Results Couldn't Be Trusted",
+        "summary": "As UK police embrace the AI revolution, a WIRED investigation reveals the messy inside story of one region's experiment with predictive analytics.",
+        "url": "https://www.wired.com/story/british-police-built-a-sprawling-crime-prediction-machine-some-results-couldnt-be-trusted/",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "An investigation found a police predictive analytics system produced some untrustworthy results, undermining confidence in AI policing tools.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28749,
+        "date": "2026-06-25",
+        "weekday": "Thursday",
+        "source": "TechCrunch",
+        "title": "From Fortnite to robots: General Intuition raises $2.3B on bet that video games can train AI agents for the real world",
+        "summary": "General Intuition has raised $320 million to scale AI trained on millions of hours of gameplay, betting action data can help AI develop something closer to human intuition.",
+        "url": "https://techcrunch.com/2026/06/25/from-fortnite-to-robots-general-intuitions-2-3b-bet-that-video-games-can-train-ai-agents-for-the-real-world/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A startup secured major funding to train AI agents on gameplay data, a sizable investor bet on its approach.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28800,
+        "date": "2026-06-26",
+        "weekday": "Friday",
+        "source": "CNBC Tech",
+        "title": "SoftBank plunges 13%, SK Hynix slides 10% as Asia tech rout tracks declines in the U.S.",
+        "summary": "SoftBank Group plunged, leading a broad selloff in Asian technology stocks amid mounting concerns over the rising cost of artificial intelligence infrastructure.",
+        "url": "https://www.cnbc.com/2026/06/26/global-tech-stocks-ai-infrastructure-costs-selloff-softbank-apple.html",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Asian tech stocks sold off sharply on worries over rising AI infrastructure costs, signaling investor doubt about AI spending.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28870,
+        "date": "2026-06-26",
+        "weekday": "Friday",
+        "source": "TechCrunch",
+        "title": "OpenAI poaches Uber India chief to lead its biggest market outside the US",
+        "summary": "The hire marks OpenAI's latest push into India, expanding offices, partnerships and hiring.",
+        "url": "https://techcrunch.com/2026/06/26/openai-poaches-uber-india-chief-to-lead-its-biggest-market-outside-the-u-s/",
+        "score": 0.5,
+        "score_display": "+0.50",
+        "rationale": "OpenAI is expanding in India with a senior hire, new offices, partnerships and hiring, signalling growth in a major market.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28892,
+        "date": "2026-06-27",
+        "weekday": "Saturday",
+        "source": "The Guardian",
+        "title": "Hikers lost in Kosciuszko national park rescued within five hours by AI drone",
+        "summary": "Fire and Rescue NSW uses thermal imaging and a mobile phone red light to quickly locate men who veered off walking track near JindabyneGet our breaking news email, free app or daily news podcastTwo hikers who veered off a walking track in Kosciuszko national park have been found within five hours using a drone powered by artificial intelligence, a first-of-its-kind mission, Fire and Rescue NSW (FRNSW) has said.The two men, aged in their 20s, were reported missing at 7pm on Tuesday evening after they failed to return to a rendezvous point on time. Continue reading...",
+        "url": "https://www.theguardian.com/australia-news/2026/jun/27/ai-drone-rescue-kosciuszko-national-park-hikers-fire-rescue-nsw",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI-powered drone located two missing hikers within five hours in a first-of-its-kind rescue mission, a practical lifesaving use.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28913,
+        "date": "2026-06-27",
+        "weekday": "Saturday",
+        "source": "The Guardian",
+        "title": "Australian rescue team uses AI-powered drone to find lost hikers - video",
+        "summary": "Two men in their 20s were found within five hours thanks to an artificial intelligence-powered drone, which used thermal imaging to locate them. Two hikers veered off a walking track in Kosciuszko national park, New South Wales, on Tuesday, and were found about half a kilometre off the track. It was the first time the FRNSW drone's AI detection system had been used to rescue missing peopleHikers lost in Kosciuszko national park rescued within five hours by AI drone Continue reading...",
+        "url": "https://www.theguardian.com/australia-news/video/2026/jun/27/australian-rescue-team-uses-ai-powered-drone-to-find-lost-hikers-video",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI detection system on a rescue drone used thermal imaging to locate two lost hikers within five hours, its first rescue.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28919,
+        "date": "2026-06-27",
+        "weekday": "Saturday",
+        "source": "The Verge",
+        "title": "Why is Apple asking me to pay more for Big Tech's AI obsession?",
+        "summary": "Tim Cook recently said price increases were \"unavoidable\" and described the company's pricing as \"unsustainable.\" The 16-inch MacBook Pro saw its price go up by $300. The 11-inch iPad Air went from $599 to $749. Even the HomePod Mini got a $30 bump to $129. Cook squarely placed the blame at the feet of the [&#8230;]",
+        "url": "https://www.theverge.com/report/958678/apple-consumer-price-increase-ai-big-tech",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "Apple raised device prices, with the story tying the hikes to Big Tech's AI spending, pushing AI costs onto consumers.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28932,
+        "date": "2026-06-28",
+        "weekday": "Sunday",
+        "source": "TechCrunch",
+        "title": "Indian payments chief thinks AI will be heavily involved in next era of digital payment growth",
+        "summary": "Dilip Asbe said that newer UPI apps could be more competitive with a viable commercial model",
+        "url": "https://techcrunch.com/2026/06/27/indian-payments-chief-thinks-ai-will-be-heavily-involved-in-next-era-of-digital-payment-growth/",
+        "score": 0.4,
+        "score_display": "+0.40",
+        "rationale": "A payments executive expects AI to play a major role in the next phase of digital payment growth, signaling industry confidence.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28950,
+        "date": "2026-06-28",
+        "weekday": "Sunday",
+        "source": "Bloomberg",
+        "title": "AI Bust Risks Ripple Effects From Growth to Credit, BIS Says",
+        "summary": "An artificial-intelligence bust, inflation and fiscal stress are among the most alarming threats to global prosperity at present, the Bank for International Settlements warned.",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-28/ai-bust-risks-ripple-effects-from-growth-to-credit-bis-says",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "The BIS ranks a possible AI bust among the top threats to global prosperity, with effects reaching growth and credit.",
+        "low_volume_day": false
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 353 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.00",
+      "+0.01",
+      "+0.02",
+      "+0.03",
+      "+0.04",
+      "+0.07",
+      "+0.09",
+      "+0.10",
+      "+0.13",
+      "+0.14",
+      "+0.16",
+      "+0.17",
+      "+0.18",
+      "+0.23",
+      "+0.26",
+      "+0.40",
+      "+0.50",
+      "+0.60",
+      "+0.70",
+      "0",
+      "0.00",
+      "0.01",
+      "0.02",
+      "0.03",
+      "0.05",
+      "0.06",
+      "0.07",
+      "0.09",
+      "0.16",
+      "1",
+      "10",
+      "11",
+      "12",
+      "125",
+      "13",
+      "146",
+      "15",
+      "16",
+      "172",
+      "18",
+      "19",
+      "192",
+      "20",
+      "21",
+      "23",
+      "24",
+      "26",
+      "28",
+      "283",
+      "3",
+      "30",
+      "32",
+      "353",
+      "36",
+      "4",
+      "40",
+      "41%",
+      "44",
+      "48",
+      "5",
+      "53",
+      "54%",
+      "58",
+      "6",
+      "60",
+      "63",
+      "7",
+      "8",
+      "9",
+      "90",
+      "−0.01",
+      "−0.02",
+      "−0.03",
+      "−0.04",
+      "−0.05",
+      "−0.06",
+      "−0.09",
+      "−0.10",
+      "−0.12",
+      "−0.13",
+      "−0.15",
+      "−0.16",
+      "−0.18",
+      "−0.19",
+      "−0.50",
+      "−0.60",
+      "−0.70",
+      "−0.75"
+    ],
+    "consistency": {
+      "headlines_fetched": 353,
+      "daily_scores_count": 353,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 0.75,
+    "calls": [
+      {
+        "attempt": 1,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNEhsQVVitxEcZB3jna",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 12321,
+          "output_tokens": 2970,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.108684
+      },
+      {
+        "attempt": 2,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNGbWyAEKHXUM7M7ddv",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 14448,
+          "output_tokens": 2215,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.102092
+      }
+    ],
+    "tokens": {
+      "input": 26769,
+      "output": 5185
+    },
+    "total_cost_usd": 0.210776,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-02",
+    "data_fetched_at": "2026-12-02T18:24:11+00:00",
+    "generated_at": "2026-12-02T18:24:55+00:00",
+    "script": "scripts/weekly_post.py"
+  }
+}

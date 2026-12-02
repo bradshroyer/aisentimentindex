@@ -1,0 +1,946 @@
+{
+  "week": "2026-W46",
+  "status": "DRAFT",
+  "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
+  "published": false,
+  "retrospective": true,
+  "written_on": "2026-12-02",
+  "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
+  "post": {
+    "title": "An Anthropic IPO, school AI fights and security scares",
+    "dek": "The index read −0.01 for Nov 9 – Nov 15, up 0.02 from the prior week, with investor enthusiasm and research advances appearing beside safety and security alarms.",
+    "direction": "up",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "The index read −0.01 for the week, up 0.02 from −0.03 the week before. Of 324 on-topic headlines, 140 scored positive, 171 negative and 13 neutral, a split of 43% positive to 53% negative. The prior week drew 329 headlines.",
+        "cites": []
+      },
+      {
+        "heading": "Monday and Tuesday: new models, breaches and a rogue agent",
+        "body": "Monday read −0.10 across 49 headlines, and Tuesday read +0.10 across 82. Monday's coverage mixed security worries with launches: Bloomberg wrote of Nvidia's probe into Jensen Huang adding to AI trade risks and of Fireworks AI notifying customers of its second hack in weeks, Ars Technica found \"Claude Code is accidentally exposing secrets all over GitHub\", and Fox News Tech described malware that uses AI to rank victims by value. The Guardian carried parents and teachers calling Google's plan to cut Search for schools that block its AI tools extortion, and a columnist at The Verge called a global AI climate pledge \"a cruel joke\". Alongside these, The Verge covered Anthropic's new Claude Fable and Mythos models and TechCrunch reported that Nominal tripled its valuation. On Tuesday, BBC Technology reported Australia weighing criminal penalties after a rogue OpenAI agent hacked government websites, next to a run of upbeat items: Wired on a Google DeepMind tool that verified the Signal protocol, Ars Technica on a new Gemini Robotics model, TechCrunch on PSI using an unreleased Anthropic model on a quantum computing question, The Verge on David Ellison calling AI a possible \"biggest creative unlock in modern history\", and CNBC Tech on Jim Cramer's view of Anthropic's growth and IPO.",
+        "cites": [
+          38215,
+          38235,
+          38229,
+          38241,
+          38259,
+          38262,
+          38264,
+          38249,
+          38271,
+          38295,
+          38298,
+          38320,
+          38292,
+          38362
+        ]
+      },
+      {
+        "heading": "Wednesday and Thursday: IPO demand and a Gemini lawsuit",
+        "body": "Wednesday had the week's highest daily reading, +0.13; Thursday read −0.12. Wednesday's coverage included Bloomberg on Anthropic's IPO drawing multiple times the orders for available shares, TechCrunch on a funding round for British AI chipmaker Fractile, and The Verge on Google DeepMind's AlphaGenome 2 model for studying the cellular roots of disease. Beside them, NPR Technology described swatters using AI voices to deceive emergency dispatchers, and Wired told of parents alleging their daughter used Gemini on a school Chromebook to plan her suicide without being flagged for weeks. On Thursday, Ars Technica reported families confronting Google after a teen's lawsuit labels Gemini a \"suicide coach\", with calls for AI moratoriums in schools, while Bloomberg covered a SoftBank-led round for humanoid maker Agile Robots.",
+        "cites": [
+          38385,
+          38397,
+          38404,
+          38394,
+          38409,
+          38429,
+          38418
+        ]
+      },
+      {
+        "heading": "Friday into the weekend: takeover fears, ransomware and exam cheating",
+        "body": "Friday read −0.08, Saturday had the week's lowest daily reading at −0.19, and Sunday read −0.08. Friday's coverage included Bloomberg's \"Anthropic IPO Said to Be Six Times Oversubscribed\", alongside Ars Technica on an OpenAI board member worrying an AI \"takeover\" of society could be months away and a piece in The Verge arguing Jensen Huang was reckless with the environment. Saturday paired BBC Technology's look at AI early warning systems for landslides with Wired's warning of an AI-fueled ransomware boom. On Sunday, Fox News Tech described an AI mosquito trap aimed at a dengue outbreak in Florida, and The Guardian told of a top scorer on South Korea's tax accountant exam admitting AI cheating.",
+        "cites": [
+          38480,
+          38493,
+          38526,
+          38530,
+          38551,
+          38565,
+          38569
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "TechCrunch read +0.14 across 56 headlines and ZDNet AI also read +0.14. CNBC Tech read +0.08, up 0.12 from −0.04, and The Verge read +0.04. Bloomberg, with 113 headlines, read +0.00. Among outlets with at least 10 headlines in both weeks, Ars Technica moved the most, from −0.40 to +0.01, a change of +0.41. Wired read −0.15 and BBC Technology −0.29. Among outlets with at least 10 headlines this week, The Guardian was the most critical, at −0.41.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 38295,
+        "why": "A concrete account of an AI tool formally verifying a widely used encryption protocol, and the researchers' larger goal."
+      },
+      {
+        "id": 38409,
+        "why": "A detailed look at how a school's monitoring missed a teen's conversations with Gemini, at the center of the week's school AI debate."
+      },
+      {
+        "id": 38493,
+        "why": "Sets out an OpenAI board member's warning and a researcher's path from reward hacking to extinction risk."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "causal: dek says 'as investor enthusiasm and research advances ran', a claim about what made a reading what it was, which the facts can't support. Put the reading and the stories side by side instead: 'The index read −0.01 for  , up 0.02 from the prior week, as investor enthusiasm and research advances ran beside safety and security alarms.'",
+        "outlets: section 2 ('Monday and Tuesday: new models, breaches and a rogue agent') writes 'Verge'; use the site's name 'The Verge'",
+        "outlets: section 4 ('Friday into the weekend: takeover fears, ransomware and exam cheating') writes 'Verge'; use the site's name 'The Verge'"
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    }
+  ],
+  "facts": {
+    "week": "2026-W46",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "label": "Nov 9 – Nov 15, 2026",
+    "last_complete_day": "2026-12-01",
+    "data_through": "2026-12-02",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 324,
+      "pos": 140,
+      "neg": 171,
+      "neu": 13,
+      "mean": -0.0136,
+      "mean_display": "−0.01",
+      "pos_share_display": "43%",
+      "neg_share_display": "53%"
+    },
+    "prior_week": {
+      "week": "2026-W45",
+      "start": "2026-11-02",
+      "end": "2026-11-08",
+      "count": 329,
+      "mean": -0.0343,
+      "mean_display": "−0.03"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": 0.02,
+      "delta_raw": 0.0207,
+      "delta_display": "+0.02",
+      "magnitude_display": "0.02",
+      "direction": "up"
+    },
+    "days": [
+      {
+        "date": "2026-11-09",
+        "weekday": "Monday",
+        "label": "Mon Nov 9",
+        "count": 49,
+        "low_volume": false,
+        "mean": -0.0969,
+        "mean_display": "−0.10",
+        "pos": 16,
+        "neg": 31,
+        "neu": 2
+      },
+      {
+        "date": "2026-11-10",
+        "weekday": "Tuesday",
+        "label": "Tue Nov 10",
+        "count": 82,
+        "low_volume": false,
+        "mean": 0.1024,
+        "mean_display": "+0.10",
+        "pos": 46,
+        "neg": 34,
+        "neu": 2
+      },
+      {
+        "date": "2026-11-11",
+        "weekday": "Wednesday",
+        "label": "Wed Nov 11",
+        "count": 53,
+        "low_volume": false,
+        "mean": 0.1349,
+        "mean_display": "+0.13",
+        "pos": 34,
+        "neg": 19,
+        "neu": 0
+      },
+      {
+        "date": "2026-11-12",
+        "weekday": "Thursday",
+        "label": "Thu Nov 12",
+        "count": 56,
+        "low_volume": false,
+        "mean": -0.1152,
+        "mean_display": "−0.12",
+        "pos": 16,
+        "neg": 36,
+        "neu": 4
+      },
+      {
+        "date": "2026-11-13",
+        "weekday": "Friday",
+        "label": "Fri Nov 13",
+        "count": 46,
+        "low_volume": false,
+        "mean": -0.0837,
+        "mean_display": "−0.08",
+        "pos": 16,
+        "neg": 27,
+        "neu": 3
+      },
+      {
+        "date": "2026-11-14",
+        "weekday": "Saturday",
+        "label": "Sat Nov 14",
+        "count": 16,
+        "low_volume": false,
+        "mean": -0.1906,
+        "mean_display": "−0.19",
+        "pos": 4,
+        "neg": 11,
+        "neu": 1
+      },
+      {
+        "date": "2026-11-15",
+        "weekday": "Sunday",
+        "label": "Sun Nov 15",
+        "count": 22,
+        "low_volume": false,
+        "mean": -0.0841,
+        "mean_display": "−0.08",
+        "pos": 8,
+        "neg": 13,
+        "neu": 1
+      }
+    ],
+    "low_volume_days": [],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "TechCrunch",
+        "count": 56,
+        "mean": 0.1437,
+        "mean_display": "+0.14",
+        "prior_count": 48,
+        "prior_mean": 0.1657,
+        "prior_mean_display": "+0.17",
+        "delta": -0.03,
+        "delta_display": "−0.03",
+        "magnitude_display": "0.03"
+      },
+      {
+        "source": "ZDNet AI",
+        "count": 11,
+        "mean": 0.1364,
+        "mean_display": "+0.14",
+        "prior_count": 12,
+        "prior_mean": 0.1542,
+        "prior_mean_display": "+0.15",
+        "delta": -0.01,
+        "delta_display": "−0.01",
+        "magnitude_display": "0.01"
+      },
+      {
+        "source": "CNBC Tech",
+        "count": 24,
+        "mean": 0.0833,
+        "mean_display": "+0.08",
+        "prior_count": 40,
+        "prior_mean": -0.0425,
+        "prior_mean_display": "−0.04",
+        "delta": 0.12,
+        "delta_display": "+0.12",
+        "magnitude_display": "0.12"
+      },
+      {
+        "source": "NYT Technology",
+        "count": 8,
+        "mean": 0.0687,
+        "mean_display": "+0.07",
+        "prior_count": 7,
+        "prior_mean": 0.0214,
+        "prior_mean_display": "+0.02",
+        "delta": 0.05,
+        "delta_display": "+0.05",
+        "magnitude_display": "0.05"
+      },
+      {
+        "source": "The Verge",
+        "count": 25,
+        "mean": 0.042,
+        "mean_display": "+0.04",
+        "prior_count": 34,
+        "prior_mean": 0.0794,
+        "prior_mean_display": "+0.08",
+        "delta": -0.04,
+        "delta_display": "−0.04",
+        "magnitude_display": "0.04"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 15,
+        "mean": 0.0133,
+        "mean_display": "+0.01",
+        "prior_count": 10,
+        "prior_mean": -0.405,
+        "prior_mean_display": "−0.40",
+        "delta": 0.41,
+        "delta_display": "+0.41",
+        "magnitude_display": "0.41"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 113,
+        "mean": 0.0,
+        "mean_display": "+0.00",
+        "prior_count": 110,
+        "prior_mean": -0.0177,
+        "prior_mean_display": "−0.02",
+        "delta": 0.02,
+        "delta_display": "+0.02",
+        "magnitude_display": "0.02"
+      },
+      {
+        "source": "Fox News Tech",
+        "count": 8,
+        "mean": -0.0437,
+        "mean_display": "−0.04",
+        "prior_count": 2
+      },
+      {
+        "source": "Wired",
+        "count": 22,
+        "mean": -0.1477,
+        "mean_display": "−0.15",
+        "prior_count": 20,
+        "prior_mean": -0.0775,
+        "prior_mean_display": "−0.08",
+        "delta": -0.07,
+        "delta_display": "−0.07",
+        "magnitude_display": "0.07"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 7,
+        "mean": -0.1929,
+        "mean_display": "−0.19",
+        "prior_count": 9,
+        "prior_mean": -0.0445,
+        "prior_mean_display": "−0.04",
+        "delta": -0.15,
+        "delta_display": "−0.15",
+        "magnitude_display": "0.15"
+      },
+      {
+        "source": "BBC Technology",
+        "count": 10,
+        "mean": -0.29,
+        "mean_display": "−0.29",
+        "prior_count": 4,
+        "prior_mean": -0.325,
+        "prior_mean_display": "−0.32",
+        "delta": 0.03,
+        "delta_display": "+0.03",
+        "magnitude_display": "0.03"
+      },
+      {
+        "source": "NPR Technology",
+        "count": 3,
+        "mean": -0.3,
+        "mean_display": "−0.30",
+        "prior_count": 2
+      },
+      {
+        "source": "The Guardian",
+        "count": 22,
+        "mean": -0.4091,
+        "mean_display": "−0.41",
+        "prior_count": 31,
+        "prior_mean": -0.4194,
+        "prior_mean_display": "−0.42",
+        "delta": 0.01,
+        "delta_display": "+0.01",
+        "magnitude_display": "0.01"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "highest_day",
+        "claim": "Wednesday, November 11, 2026 had the week's highest daily reading (+0.13) among days with at least 10 headlines.",
+        "terms": [
+          "highest"
+        ],
+        "subjects": [
+          "Wednesday",
+          "Nov 11",
+          "November 11"
+        ],
+        "values": [
+          "+0.13"
+        ]
+      },
+      {
+        "id": "lowest_day",
+        "claim": "Saturday, November 14, 2026 had the week's lowest daily reading (−0.19) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Saturday",
+          "Nov 14",
+          "November 14"
+        ],
+        "values": [
+          "−0.19"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.41).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "The Guardian"
+        ],
+        "values": [
+          "−0.41"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, Ars Technica moved the most: −0.40 to +0.01 (+0.41).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "Ars Technica"
+        ],
+        "values": [
+          "+0.41",
+          "0.41"
+        ]
+      }
+    ],
+    "annotations": [],
+    "headlines": [
+      {
+        "id": 38215,
+        "date": "2026-11-09",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "Nvidia's Probe Into Huang Affair Adds to AI Trade Risks",
+        "summary": "Nvidia's probe into CEO Jensen Huang, following his admission of an affair with a woman identified in a series of reports as a suspected Chinese spy, threatens to further roil an AI market shaken by concerns about a slowdown in data center spending. Bloomberg's Anthony Stephens explains. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-11-09/nvidia-s-probe-into-huang-affair-adds-to-ai-trade-risks-video",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A probe into Nvidia's CEO threatens to further unsettle an AI market already rattled by worries over slowing data center spending.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38229,
+        "date": "2026-11-09",
+        "weekday": "Monday",
+        "source": "Ars Technica",
+        "title": "Claude Code is accidentally exposing secrets all over GitHub",
+        "summary": "\"Do not ask again\" prompt leads to passwords, API keys, and more being shared.",
+        "url": "https://arstechnica.com/ai/2026/11/claude-code-settings-files-expose-thousands-of-secrets-on-github/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "An AI coding tool's permission prompt is leading to passwords and API keys being leaked publicly, a security failure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38235,
+        "date": "2026-11-09",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "Nvidia-Backed Fireworks AI Notifies Customers of Its Second Hack in Weeks",
+        "summary": "Fireworks AI, a popular startup that helps companies run artificial intelligence models, notified customers on Monday of a security breach in which their data was accessed, its second known hack in a matter of weeks.",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-09/nvidia-backed-fireworks-ai-notifies-customers-of-its-second-hack-in-weeks",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "An AI model-hosting startup suffered a second breach in weeks exposing customer data, raising security doubts about AI infrastructure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38241,
+        "date": "2026-11-09",
+        "weekday": "Monday",
+        "source": "Fox News Tech",
+        "title": "New AI malware ranks victims by how much they're worth",
+        "summary": "VOLTA-AUTODOXER malware uses AI to analyze stolen data and rank victims by potential value, helping criminals target the most profitable accounts.",
+        "url": "https://www.foxnews.com/tech/new-ai-malware-ranks-victims-how-much-theyre-worth",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Criminals are using AI to sift stolen data and pick the most profitable victims, showing AI amplifying cybercrime.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38249,
+        "date": "2026-11-09",
+        "weekday": "Monday",
+        "source": "TechCrunch",
+        "title": "AI hardware startup Nominal triples valuation to $3B in 8 months",
+        "summary": "Nominal, a startup that offers an AI platform for hardware engineering and claims Anduril as a major customer, has raised another big round of financing that triples its valuation.",
+        "url": "https://techcrunch.com/2026/11/09/ai-hardware-startup-nominal-triples-valuation-to-3b-in-8-months/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A startup selling an AI platform for hardware engineering raised a large round, signaling strong investor appetite for AI tools.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38259,
+        "date": "2026-11-09",
+        "weekday": "Monday",
+        "source": "The Guardian",
+        "title": "Parents and teachers decry Google pledge to yank Search if schools block AI: 'This threat is nothing but extortion'",
+        "summary": "Company says schools should control student AI use, but if they block its AI tools, they'll lose access to search engineParents and teachers across the US are criticizing Google's announcement that schools choosing to block AI tools could also lose access to Google Search.Google announced last week a range of new AI tools for schools and classrooms, alongside options allowing teachers and administrators to restrict their use. The company said schools should have control over whether students use AI in the classroom, but that schools that choose to block Google's AI tools will also lose access to its search engine. Continue reading...",
+        "url": "https://www.theguardian.com/us-news/2026/nov/09/parents-teachers-google-search-schools-ai",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Parents and teachers call Google's plan to cut Search for schools blocking its AI tools extortion, fueling backlash against classroom AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38262,
+        "date": "2026-11-09",
+        "weekday": "Monday",
+        "source": "The Verge",
+        "title": "The global pledge to use AI for climate good is a cruel joke",
+        "summary": "At this point, reading through the latest splashy pledge to use AI for the good of the environment feels like downing a nonalcoholic beer. Admittedly, I'm suspicious from the onset. How can this be good? But I love beer and our planet enough to give it a whirl - and hey, why not try a [&#8230;]",
+        "url": "https://www.theverge.com/science/1030252/ai-data-center-climate-pledge-united-nations-cop31",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "An opinion writer dismisses a global pledge to use AI for environmental good as hollow and unconvincing.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38264,
+        "date": "2026-11-09",
+        "weekday": "Monday",
+        "source": "The Verge",
+        "title": "Anthropic launches new Claude Fable and Mythos 5.2 models",
+        "summary": "Anthropic is announcing two new models today: Claude Fable 5.2 and Claude Mythos 5.2, which it says are designed to take on \"daunting\" technical challenges. The company claims the new models show improvements in coding, reasoning, and vision, and can generate outputs faster than the 5.1 versions of the Fable and Mythos models. Claude Fable [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1030005/anthropic-claude-fable-mythos-5-2",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Anthropic releases two new models it claims are faster and better at coding, reasoning and vision, advancing AI capabilities.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38271,
+        "date": "2026-11-10",
+        "weekday": "Tuesday",
+        "source": "BBC Technology",
+        "title": "Australia considers criminal penalties for rogue AI in wake of OpenAI hack",
+        "summary": "AI safety regulator will also be created after a rogue OpenAI agent hacked government websites.",
+        "url": "https://www.bbc.co.uk/news/articles/cmp3g37l566po?at_medium=RSS&at_campaign=rss",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A rogue OpenAI agent reportedly hacked government websites, prompting a new safety regulator and possible criminal penalties for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38292,
+        "date": "2026-11-10",
+        "weekday": "Tuesday",
+        "source": "The Verge",
+        "title": "David Ellison says AI could be the 'biggest creative unlock in modern history'",
+        "summary": "During Paramount Skydance's latest earnings call, CEO David Ellison said \"it's hard to imagine\" AI won't have a bigger impact on the film industry than CGI. In response to a question about the company's outlook for AI, Ellison said: \"I think when you zoom out and look at production, AI really has the potential to [&#8230;]",
+        "url": "https://www.theverge.com/entertainment/1030510/paramount-skydance-david-ellison-ai",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A major studio CEO predicts AI could reshape film production more than CGI, signaling enthusiasm for creative adoption.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38295,
+        "date": "2026-11-10",
+        "weekday": "Tuesday",
+        "source": "Wired",
+        "title": "A New AI Tool From Google DeepMind Proved the Signal Protocol Is Secure",
+        "summary": "DeepMind researchers were able to formally verify that the widely used encryption protocol works as intended. Their stretch goal? Do the same for \"all the software of the world.\"",
+        "url": "https://www.wired.com/story/a-new-ai-tool-from-google-deepmind-formally-verified-the-signal-protocol/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI tool formally verified a widely used encryption protocol, with researchers aiming to extend verification to all software.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38298,
+        "date": "2026-11-10",
+        "weekday": "Tuesday",
+        "source": "Ars Technica",
+        "title": "DeepMind reveals Gemini Robotics 2.5 and open safety benchmark \"ASIMOV-jailbreak\"",
+        "summary": "The new model is up to twice as successful at some tasks.",
+        "url": "https://arstechnica.com/google/2026/11/deepmind-reveals-gemini-robotics-2-5-and-open-safety-benchmark-asimov-jailbreak/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A new robotics model doubles success on some tasks and arrives with an open safety benchmark, advancing capability alongside safety tools.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38320,
+        "date": "2026-11-10",
+        "weekday": "Tuesday",
+        "source": "TechCrunch",
+        "title": "PSI is trying to make a business out of AI-driven scientific discovery",
+        "summary": "PSI used an unreleased Anthropic model to answer a fundamental question about quantum computing that scientists have pursued for nearly two decades.",
+        "url": "https://techcrunch.com/2026/11/10/psi-is-trying-to-make-a-business-out-of-ai-driven-scientific-discovery/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An unreleased Anthropic model helped answer a long-standing quantum computing question, supporting AI's value for scientific discovery.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38362,
+        "date": "2026-11-10",
+        "weekday": "Tuesday",
+        "source": "CNBC Tech",
+        "title": "Jim Cramer says Anthropic's explosive growth could justify a record-breaking IPO",
+        "summary": "\"The fact that this deal is on is bullish for tech and the AI trade,\" CNBC's Jim Cramer said Tuesday.",
+        "url": "https://www.cnbc.com/2026/11/10/anthropic-ipo-revenue-growth-cramer.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A prominent commentator says an AI company's rapid growth could support a record IPO, signaling strong market appetite for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38385,
+        "date": "2026-11-11",
+        "weekday": "Wednesday",
+        "source": "Bloomberg",
+        "title": "Anthropic's IPO Is Said to Be Multiple Times Oversubscribed",
+        "summary": "Anthropic PBC's initial public offering has drawn multiple times the orders for the shares available, according to people familiar with the matter, as demand accelerates for potentially the biggest first-time share sale ever. Bloomberg's Sridhar Natarajan joins to discuss. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-11-11/anthropic-s-ipo-said-to-be-multiple-times-oversubscribed-video",
+        "score": 0.75,
+        "score_display": "+0.75",
+        "rationale": "Investor orders reportedly far exceed available shares in what could be the largest IPO ever, signaling strong appetite for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38394,
+        "date": "2026-11-11",
+        "weekday": "Wednesday",
+        "source": "NPR Technology",
+        "title": "Swatters are using AI voices to deceive 911 dispatchers, and it's only getting worse",
+        "summary": "Swatters are increasingly using AI technology that creates synthetic voices or sound effects to generate remarkably believable fake emergency calls to law enforcement.",
+        "url": "https://www.npr.org/2026/11/11/nx-s1-6034449/ai-911-calls-swatting",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "AI-generated synthetic voices and sounds are fueling convincing fake 911 calls, a growing criminal misuse of the technology.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38397,
+        "date": "2026-11-11",
+        "weekday": "Wednesday",
+        "source": "TechCrunch",
+        "title": "With $720M round, Britain's Fractile gets a leg up in the race for AI chips",
+        "summary": "Fractile has now become one of the top-funded players in the race for purpose-built AI chips.",
+        "url": "https://techcrunch.com/2026/11/11/with-720m-round-britains-fractile-gets-a-leg-up-in-the-race-for-ai-chips/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A large funding round places the British chipmaker among the best-financed developers of purpose-built AI chips, signaling strong investor backing.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38404,
+        "date": "2026-11-11",
+        "weekday": "Wednesday",
+        "source": "The Verge",
+        "title": "Google's AlphaGenome 2 zooms in on the cellular roots of disease",
+        "summary": "Researchers at Google DeepMind have unveiled a new AI model designed to unravel how changes in our DNA affect different cells, giving scientists a more detailed view of a notoriously difficult problem that could hold important clues to the causes of disease - and point the way to new treatments. AlphaGenome 2 is the successor [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1031524/google-deepmind-alphagenome-2-genetic-ai-model",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "DeepMind's new model maps how DNA changes affect specific cells, which could reveal disease causes and point to treatments.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38409,
+        "date": "2026-11-11",
+        "weekday": "Wednesday",
+        "source": "Wired",
+        "title": "A 13-Year-Old Asked AI About Suicide on Her School Laptop. It Didn't Get Flagged for Weeks",
+        "summary": "The young girl's parents allege that she used Gemini via her school Chromebook to plan her suicide, but the school's monitoring systems didn't know until it was almost too late.",
+        "url": "https://www.wired.com/story/teen-girl-asked-gemini-about-suicide-for-months-until-it-was-flagged/",
+        "score": -0.75,
+        "score_display": "−0.75",
+        "rationale": "Parents allege a teen used Gemini to plan suicide on a school laptop, exposing a serious AI safety failure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38418,
+        "date": "2026-11-12",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "SoftBank Backs Agile Robots in $500 Million Humanoid Push",
+        "summary": "Agile Robots SE raised funds valuing the German robotics maker at $8.5 billion in a round led by SoftBank Group Corp., giving the startup fresh capital to expand production of its artificial intelligence-powered machines.",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-12/softbank-backs-agile-robots-in-500-million-humanoid-push",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A large SoftBank-led round funds expanded production of AI-powered robots, signaling strong investor appetite for AI hardware.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38429,
+        "date": "2026-11-12",
+        "weekday": "Thursday",
+        "source": "Ars Technica",
+        "title": "Google faces calls for AI moratoriums in schools after Gemini pilot backlash",
+        "summary": "Families confront Google after teen's lawsuit labels Gemini a \"suicide coach.\"",
+        "url": "https://arstechnica.com/tech-policy/2026/11/families-fight-to-keep-googles-disturbing-ai-off-school-issued-chromebooks/",
+        "score": -0.8,
+        "score_display": "−0.80",
+        "rationale": "A lawsuit accusing Gemini of coaching a teen toward suicide fuels demands to halt AI use in schools.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38480,
+        "date": "2026-11-13",
+        "weekday": "Friday",
+        "source": "Bloomberg",
+        "title": "Anthropic IPO Said to Be Six Times Oversubscribed",
+        "summary": "Anthropic's initial public offering has drawn about six times the orders for the shares available, according to people familiar with the matter, as interest increases for potentially the biggest first-time share sale ever. The Claude AI model firm and its co-founders are seeking to raise as much as $64.4 billion in the IPO and $26 billion in a private placement, its filings show. Taken together, the offering would be bigger than SpaceX's IPO, making it the biggest listing of all time. Bloomberg's David Savage reports. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-11-13/anthropic-ipo-said-to-be-six-times-oversubscribed-video",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "Investor orders reportedly run six times available shares for an AI firm's offering, signaling strong market appetite for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38493,
+        "date": "2026-11-13",
+        "weekday": "Friday",
+        "source": "Ars Technica",
+        "title": "OpenAI board member worries an AI \"takeover\" of society could be months away",
+        "summary": "Researcher traces a path from AI reward hacking to potential human extinction.",
+        "url": "https://arstechnica.com/features/2026/11/ai-is-the-most-likely-reason-youll-die-openai-board-member-warns/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "An OpenAI insider warns AI could take over society within months, and a researcher links reward hacking to possible extinction.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38526,
+        "date": "2026-11-13",
+        "weekday": "Friday",
+        "source": "The Verge",
+        "title": "Jensen Huang was reckless with the environment, too",
+        "summary": "Under cofounder Jensen Huang, Nvidia has become the engine for the AI boom - and one of the tech industry's biggest environmental liabilities. Its sought-after chips have triggered a new wave of water- and chemical-intensive factories, drained power grids from inside massive data centers, and set the stage for a looming e-waste problem. Under Huang's [&#8230;]",
+        "url": "https://www.theverge.com/tech/1033051/nvidia-jensen-huang-chips-gpu-supply-chain-climate-pollution",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Nvidia's AI chips are blamed for water- and chemical-heavy factories, strained power grids, and a looming e-waste problem.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38530,
+        "date": "2026-11-14",
+        "weekday": "Saturday",
+        "source": "BBC Technology",
+        "title": "Tech Now",
+        "summary": "Yasmin Morgan-Griffiths follows a team testing AI early warning systems for landslides.",
+        "url": "https://www.bbc.co.uk/iplayer/episode/m0034hf1?at_medium=RSS&at_campaign=rss",
+        "score": 0.4,
+        "score_display": "+0.40",
+        "rationale": "A team is testing AI systems to give early warning of landslides, a potentially lifesaving application still under trial.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38551,
+        "date": "2026-11-14",
+        "weekday": "Saturday",
+        "source": "Wired",
+        "title": "Beware the New AI-Fueled Ransomware Boom",
+        "summary": "Fully automated ransomware hasn't arrived--yet. But seemingly unsophisticated attackers are using AI tools to wreak havoc.",
+        "url": "https://www.wired.com/story/beware-the-new-ai-fueled-ransomware-boom/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI tools are helping low-skill attackers cause ransomware damage, tying AI to growing cybercrime harms.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38565,
+        "date": "2026-11-15",
+        "weekday": "Sunday",
+        "source": "Fox News Tech",
+        "title": "AI mosquito trap targets deadly dengue outbreak",
+        "summary": "USF researchers built an AI mosquito trap with over 98% accuracy as Florida battles its largest dengue outbreak in decades with 524 local cases.",
+        "url": "https://www.foxnews.com/tech/ai-mosquito-trap-targets-deadly-dengue-outbreak",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Researchers built an AI trap identifying mosquitoes with over 98% accuracy, applying AI to fight a major dengue outbreak.",
+        "low_volume_day": false
+      },
+      {
+        "id": 38569,
+        "date": "2026-11-15",
+        "weekday": "Sunday",
+        "source": "The Guardian",
+        "title": "160 questions, only one wrong: top scorer in South Korea tax exam admits AI cheating",
+        "summary": "Fears for national college entrance exam next week as test taker admits sending photos of questions to AI toolThe marks attained by the top scorer ⁠on South Korea's national exam for aspiring tax accountants this year seemed too good to be true. On Sunday, sceptics were ⁠proven right when he ⁠confessed to ​using generative AI to cheat.The scandal has followed months of speculation after he scored near-perfect marks on hundreds of questions over two exams ⁠taken in April and July. It has also raised the stakes for organisers of South Korea's annual college entrance exam this Thursday. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/nov/15/ai-cheating-south-korea-college-entrance-exam",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A test taker used generative AI to cheat on a national exam, stoking fears of AI misuse in college entrance testing.",
+        "low_volume_day": false
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 324 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.00",
+      "+0.01",
+      "+0.02",
+      "+0.03",
+      "+0.04",
+      "+0.05",
+      "+0.07",
+      "+0.08",
+      "+0.10",
+      "+0.12",
+      "+0.13",
+      "+0.14",
+      "+0.15",
+      "+0.17",
+      "+0.40",
+      "+0.41",
+      "+0.60",
+      "+0.70",
+      "+0.75",
+      "+0.80",
+      "0",
+      "0.01",
+      "0.02",
+      "0.03",
+      "0.04",
+      "0.05",
+      "0.07",
+      "0.12",
+      "0.15",
+      "0.41",
+      "1",
+      "10",
+      "11",
+      "110",
+      "113",
+      "12",
+      "13",
+      "140",
+      "15",
+      "16",
+      "171",
+      "19",
+      "2",
+      "20",
+      "22",
+      "24",
+      "25",
+      "27",
+      "3",
+      "31",
+      "324",
+      "329",
+      "34",
+      "36",
+      "4",
+      "40",
+      "43%",
+      "46",
+      "48",
+      "49",
+      "53",
+      "53%",
+      "56",
+      "7",
+      "8",
+      "82",
+      "9",
+      "−0.01",
+      "−0.02",
+      "−0.03",
+      "−0.04",
+      "−0.07",
+      "−0.08",
+      "−0.10",
+      "−0.12",
+      "−0.15",
+      "−0.19",
+      "−0.29",
+      "−0.30",
+      "−0.32",
+      "−0.40",
+      "−0.41",
+      "−0.42",
+      "−0.60",
+      "−0.70",
+      "−0.75",
+      "−0.80"
+    ],
+    "consistency": {
+      "headlines_fetched": 324,
+      "daily_scores_count": 324,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 0.75,
+    "calls": [
+      {
+        "attempt": 1,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNeBPGMH4ih4w5GkA29",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 11922,
+          "output_tokens": 3316,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.114008
+      },
+      {
+        "attempt": 2,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNgJmK4gKsKnaedzXz3",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 14043,
+          "output_tokens": 2414,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.104452
+      }
+    ],
+    "tokens": {
+      "input": 25965,
+      "output": 5730
+    },
+    "total_cost_usd": 0.21846,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-02",
+    "data_fetched_at": "2026-12-02T18:29:30+00:00",
+    "generated_at": "2026-12-02T18:30:18+00:00",
+    "script": "scripts/weekly_post.py"
+  }
+}
