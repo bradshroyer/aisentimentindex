@@ -2,44 +2,74 @@ import { fetchDailyScores, fetchHeadlines, headlinesSince } from "@/lib/data";
 import { Dashboard } from "@/components/Dashboard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { DataFreshness } from "@/components/DataFreshness";
-import { SCORER_NAME, SITE_URL } from "@/lib/site";
+import type { Metadata } from "next";
+import { utcToday } from "@/lib/api";
+import {
+  OG_SITE_NAME,
+  PERSON,
+  PERSON_REF,
+  SCORER_NAME,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
+
+const HOME_TITLE = `${SITE_NAME}: How ${ACTIVE_SOURCE_COUNT} News Outlets Cover AI, Daily`;
+const HOME_DESCRIPTION = `A daily index of media sentiment toward AI. Claude scores every AI headline from ${ACTIVE_SOURCE_COUNT} outlets — NYT, TechCrunch, The Verge, Wired, Bloomberg, BBC and more — on a −1 to +1 scale, updated several times a day.`;
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: "/",
+    siteName: OG_SITE_NAME,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+  },
+};
 
 // Dataset markup gets the index into Google Dataset Search; WebSite ties the
 // pages together for regular search. Rebuilt on each ISR revalidation so the
 // temporal coverage tracks the data.
+// The Person node carries the same @id as on veterandesign.com, so the two
+// sites' graphs resolve to one person.
 function buildJsonLd(firstDate: string | null, lastDate: string | null) {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      PERSON,
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
-        name: "AI Sentiment Index",
+        name: SITE_NAME,
+        alternateName: ["sentimentindex.ai", "AI News Sentiment Index"],
         description:
           `A daily index of media sentiment toward AI across ${ACTIVE_SOURCE_COUNT} major news outlets.`,
-        publisher: {
-          "@type": "Person",
-          name: "Brad Shroyer",
-          url: "https://bradshroyer.dev",
-        },
+        publisher: PERSON_REF,
       },
       {
         "@type": "Dataset",
+        "@id": `${SITE_URL}/#dataset`,
         name: "AI Sentiment Index — daily media sentiment toward AI",
         description:
-          `Daily mean sentiment scores (−1.0 anti-AI to +1.0 pro-AI) for AI news coverage across ${ACTIVE_SOURCE_COUNT} major outlets including NYT, TechCrunch, The Verge, Wired, Bloomberg and BBC. Each headline is scored for its stance toward AI by ${SCORER_NAME}; updated every 6 hours.`,
+          `Daily mean sentiment scores (−1.0 anti-AI to +1.0 pro-AI) for AI news coverage across ${ACTIVE_SOURCE_COUNT} major outlets including NYT, TechCrunch, The Verge, Wired, Bloomberg and BBC. Each headline is scored for its stance toward AI by ${SCORER_NAME}; updated several times a day.`,
         url: SITE_URL,
         sameAs: "https://github.com/bradshroyer/aisentimentindex",
-        creator: {
-          "@type": "Person",
-          name: "Brad Shroyer",
-          url: "https://bradshroyer.dev",
-        },
+        creator: PERSON_REF,
+        publisher: PERSON_REF,
         ...(firstDate && lastDate
           ? { temporalCoverage: `${firstDate}/${lastDate}` }
           : {}),
+        // The newest day with data: the dataset gains rows on every ingest.
+        ...(lastDate ? { dateModified: lastDate } : {}),
         isAccessibleForFree: true,
         // Canonical URL so Google recognizes the license (a repo blob URL reads
         // as "unspecified" in Dataset Search)
@@ -98,8 +128,8 @@ function buildJsonLd(firstDate: string | null, lastDate: string | null) {
   };
 }
 
-// Data refreshes every 6h via GitHub Actions, so match that cadence.
-// Any shorter and we're paying ISR writes for data that hasn't changed.
+// Ingest runs several times a day (GitHub Actions); a 6h window keeps ISR
+// writes down, and /api/revalidate refreshes sooner when configured.
 export const revalidate = 21600;
 
 export default async function Home() {
@@ -109,6 +139,10 @@ export default async function Home() {
     fetchHeadlines(since),
   ]);
 
+  // Computed once here and passed down, so the client's first render agrees
+  // with the server HTML. It is the UTC date at render time; the page is ISR
+  // cached, so the dashboard labels the partial day by its date.
+  const todayUtc = utcToday();
   const latestDate = dailyScores[dailyScores.length - 1]?.date ?? null;
   const jsonLd = buildJsonLd(
     dailyScores[0]?.date ?? null,
@@ -128,14 +162,21 @@ export default async function Home() {
       <SiteHeader
         tagline={
           <>
-            How positive or negative are major news outlets when they write about AI? A daily score from &minus;1.0 to +1.0 across {ACTIVE_SOURCE_COUNT} sources.
+            {`Daily media sentiment toward AI across ${ACTIVE_SOURCE_COUNT} news outlets.`}{" "}
+            Each AI headline is scored from &minus;1.0 to +1.0 for its stance
+            toward AI.
           </>
         }
       >
         {latestDate && <DataFreshness latestDate={latestDate} />}
       </SiteHeader>
 
-      <Dashboard dailyScores={dailyScores} initialHeadlines={headlines} initialSince={since} />
+      <Dashboard
+        dailyScores={dailyScores}
+        initialHeadlines={headlines}
+        initialSince={since}
+        todayUtc={todayUtc}
+      />
     </main>
   );
 }

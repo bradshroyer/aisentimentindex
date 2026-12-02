@@ -1,4 +1,4 @@
-import { apiMeta, json, round } from "@/lib/api";
+import { apiMeta, json, round, utcToday } from "@/lib/api";
 import { fetchDailyScores } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 
@@ -23,7 +23,7 @@ export async function GET() {
 
   const previous = dailyScores[dailyScores.length - 2] ?? null;
   const means = dailyScores.map((d) => d.mean);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = utcToday();
 
   return json({
     ...apiMeta(),
@@ -35,7 +35,9 @@ export async function GET() {
     neu: latest.neu,
     // The newest day keeps filling in until the day's last ingest run.
     in_progress: latest.date >= today,
-    previous: previous ? { date: previous.date, mean: round(previous.mean) } : null,
+    previous: previous
+      ? { date: previous.date, mean: round(previous.mean), count: previous.count }
+      : null,
     change_1d: previous ? round(latest.mean - previous.mean) : null,
     mean_7d: trailingMean(means, 7),
     mean_30d: trailingMean(means, 30),

@@ -1,15 +1,15 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
-const siteUrl = SITE_URL;
-
+// Open to every crawler. No `Host:` line: it is a Yandex-only directive that
+// other crawlers ignore or flag, and the canonical host is already set by the
+// www → apex redirect and each page's canonical link.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl,
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

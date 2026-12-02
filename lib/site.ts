@@ -1,9 +1,102 @@
+import type { Metadata } from "next";
+
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://sentimentindex.ai";
 
 export const SITE_HOST = new URL(SITE_URL).host;
 
+export const SITE_NAME = "AI Sentiment Index";
+
+/** og:site_name — the name plus the domain, so a shared card names both. */
+export const OG_SITE_NAME = `${SITE_NAME} (${SITE_HOST})`;
+
 // The model that scores headlines. Mirrors CLAUDE_MODEL in
 // scripts/fetch_and_build.py — change both together.
 export const SCORER_NAME = "Claude Opus";
 export const SCORER_MODEL_ID = "claude-opus-5-5";
+
+// ── Identity (JSON-LD) ──
+// The same @ids Veteran Design's site uses (veterandesign/src/lib/seo.ts), so
+// search engines join the two graphs into one person and one organization.
+// The index is a personal project: Brad is its creator and publisher; Veteran
+// Design is only where he works.
+
+const VD_SITE = "https://www.veterandesign.com";
+
+export const ORG = {
+  "@type": "Organization",
+  "@id": `${VD_SITE}/#organization`,
+  name: "Veteran Design",
+  url: VD_SITE,
+} as const;
+
+export const PERSON = {
+  "@type": "Person",
+  "@id": `${VD_SITE}/#brad-shroyer`,
+  name: "Brad Shroyer",
+  url: "https://www.bradshroyer.com",
+  worksFor: { "@id": ORG["@id"] },
+  sameAs: [
+    "https://www.bradshroyer.com",
+    "https://bradshroyer.dev",
+    "https://www.linkedin.com/in/bshroyer/",
+    "https://github.com/bradshroyer",
+  ],
+} as const;
+
+/** A JSON-LD reference to PERSON, for creator/publisher/author fields. */
+export const PERSON_REF = { "@id": PERSON["@id"] } as const;
+
+/** Outbound links to Veteran Design, tagged so its analytics can attribute them. */
+const VD_UTM = "utm_source=sentimentindex&utm_medium=referral&utm_campaign=ai-sentiment-index";
+export const VD_URLS = {
+  home: `${VD_SITE}/?${VD_UTM}`,
+  aiIntegration: `${VD_SITE}/ai-integration?${VD_UTM}`,
+} as const;
+
+// ── Page metadata ──
+
+/** The site-wide share card (app/opengraph-image.tsx). */
+const DEFAULT_SHARE_IMAGE = "/opengraph-image";
+
+/**
+ * Title, description, canonical and matching Open Graph + Twitter blocks for
+ * a page, so its share card carries its own title rather than whatever the
+ * layout or the homepage set. `title` is the short page title; the layout
+ * template appends the site name. `image` defaults to the site-wide card:
+ * setting `openGraph`/`twitter` on a page drops the images it would otherwise
+ * inherit from the root segment.
+ */
+export function pageMeta({
+  title,
+  description,
+  path,
+  image,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+}): Metadata {
+  const fullTitle = `${title} · ${SITE_NAME}`;
+  const images = [image ?? DEFAULT_SHARE_IMAGE];
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title: fullTitle,
+      description,
+      url: path,
+      siteName: OG_SITE_NAME,
+      type: "website",
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images,
+    },
+  };
+}

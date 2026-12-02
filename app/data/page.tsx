@@ -3,7 +3,8 @@ import Link from "next/link";
 import { getDailyScores } from "@/lib/data";
 import { formatScore, longDate } from "@/lib/format";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
-import { SITE_HOST, SITE_URL } from "@/lib/site";
+import { SITE_HOST, SITE_URL, pageMeta } from "@/lib/site";
+import { lastCompleteDay, utcToday } from "@/lib/api";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MethodologyFooter } from "@/components/MethodologyFooter";
 import {
@@ -20,18 +21,11 @@ export const revalidate = 21600;
 
 const DESCRIPTION = `Free JSON API, CSV, RSS feed and full dataset download for the AI Sentiment Index: daily media sentiment toward AI across ${ACTIVE_SOURCE_COUNT} outlets since January 2025. No key required.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Data & API",
   description: DESCRIPTION,
-  alternates: { canonical: "/data" },
-  openGraph: {
-    title: "Data & API · AI Sentiment Index",
-    description: DESCRIPTION,
-    url: "/data",
-    siteName: "AI Sentiment Index",
-    type: "website",
-  },
-};
+  path: "/data",
+});
 
 const CRUMBS: Crumb[] = [{ label: "Dashboard", href: "/" }, { label: "Data & API" }];
 
@@ -73,6 +67,7 @@ const FIELDS = [
   ["pos / neg / neu", "Headlines scoring above +0.05, below −0.05, or in between."],
   ["by_source", "Per outlet: that outlet's mean and headline count for the day."],
   ["in_progress", "On /latest: true while the newest day is still being ingested."],
+  ["previous", "On /latest: the previous day with data, with its mean and count. While in_progress is true, this is the last complete day."],
   ["mean_7d / mean_30d", "On /latest: simple average of the last 7 / 30 daily means — the chart's moving-average line."],
 ] as const;
 
@@ -94,7 +89,8 @@ function Mono({ children }: { children: React.ReactNode }) {
 
 export default async function DataPage() {
   const dailyScores = await getDailyScores();
-  const latest = dailyScores[dailyScores.length - 1] ?? null;
+  // The day in progress is a partial reading; quote the last complete day.
+  const latest = lastCompleteDay(dailyScores, utcToday());
   const totalHeadlines = dailyScores.reduce((sum, d) => sum + d.count, 0);
   const year = new Date().getUTCFullYear();
 
@@ -122,7 +118,7 @@ export default async function DataPage() {
             <p className="text-sm text-text-secondary leading-relaxed">
               {dailyScores.length.toLocaleString("en-US")} days and{" "}
               {totalHeadlines.toLocaleString("en-US")} scored headlines so far.
-              The latest reading is{" "}
+              The last full day&rsquo;s reading is{" "}
               <Link prefetch={false} href={`/day/${latest.date}`} className={LINK_CLASS}>
                 {formatScore(latest.mean)} on {longDate(latest.date)}
               </Link>
@@ -136,9 +132,9 @@ export default async function DataPage() {
           <SectionHeading>Endpoints</SectionHeading>
           <p className="text-sm text-text-secondary leading-relaxed mb-5">
             Plain <Mono>GET</Mono> requests returning JSON, with CORS open to
-            every origin so they work from a browser. Responses are cached and
-            refresh every six hours, in step with ingestion &mdash; polling
-            more often than that returns the same data.
+            every origin so they work from a browser. Responses are cached for
+            up to six hours and new headlines arrive several times a day, so
+            polling more often than every few hours returns the same data.
           </p>
 
           <ul className="space-y-3">
