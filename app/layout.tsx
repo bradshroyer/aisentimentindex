@@ -4,6 +4,8 @@ import "./globals.css";
 import { OG_SITE_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
 import { Analytics } from "@/components/Analytics";
+import { SiteFlagsProvider } from "@/components/SiteFlags";
+import { publishedNotes } from "@/lib/weekly";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
@@ -87,7 +89,8 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        {children}
+        {/* The footer links to /weekly only once a note is published. */}
+        <SiteFlagsProvider value={{ weeklyNotes: publishedNotes().length > 0 }}>{children}</SiteFlagsProvider>
         <Analytics />
       </body>
     </html>

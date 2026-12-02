@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Weekly "what moved it" note: PILOT ONLY, never published.
+"""Weekly "what moved it" note. This script drafts and checks; it never publishes.
 
 Builds a frozen facts JSON for one ISO week (Mon-Sun, UTC dates) from the same
 tables the site reads, asks Claude Opus for a 250-600-word note through a JSON
@@ -43,8 +43,10 @@ found nothing that must be fixed; anything else is "NEEDS EDIT" with the open
 findings listed. --review runs this step on a draft already on file. Typical
 cost per week: about $0.20 for the draft and $0.20-0.30 for the review.
 
-Nothing here publishes: a person reads the draft and the editor's notes, and
-merging is the publish step.
+Nothing here publishes. A record is written with "published": false, and the
+site (/weekly, lib/weekly.ts) shows only records where it is true. The one thing
+that sets it is scripts/publish_weekly.py, after a person has read the draft and
+the editor's notes, and only for a note that passes everything --check checks.
 
 Running a week again replaces its draft; the new JSON and .md list the dropped
 run under provenance.earlier_runs with its cost and the --reason given.
@@ -122,6 +124,7 @@ MONTHS_SHORT = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep
 MONTHS_LONG = ["", "January", "February", "March", "April", "May", "June", "July", "August",
                "September", "October", "November", "December"]
 DRAFT_LINE = "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed."
+SITE_URL = "https://sentimentindex.ai"
 
 
 # ── Formatting: must match lib/format.ts character for character ──
@@ -1485,10 +1488,20 @@ def drift(record: dict, live_facts: dict, live_headlines: list) -> list:
 
 # ── Output ──
 
+def status_line(record: dict) -> str:
+    """The first line of the .md and the record's "label": the DRAFT line until
+    scripts/publish_weekly.py publishes the note, then where it is published."""
+    if not record.get("published"):
+        return DRAFT_LINE
+    on = f" on {record['published_on']}" if record.get("published_on") else ""
+    return (f"Published{on} at {SITE_URL}/weekly/{record['week']}. Drafted by Claude from the week's "
+            f"data and checked by an automatic review.")
+
+
 def render_markdown(record: dict) -> str:
     facts, post = record["facts"], record.get("post")
     prov = record["provenance"]
-    lines = [DRAFT_LINE, ""]
+    lines = [status_line(record), ""]
     if record.get("retrospective"):
         lines += [record.get("retrospective_note")
                   or retrospective_note(parse_date(record["written_on"])), ""]
