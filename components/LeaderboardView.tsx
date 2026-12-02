@@ -4,10 +4,7 @@ import { useId, useMemo, useState } from "react";
 import Link from "next/link";
 import { TIME_RANGES } from "@/lib/types";
 import type { LeaderboardByRange } from "@/lib/leaderboard";
-
-function formatMean(n: number): string {
-  return (n >= 0 ? "+" : "") + n.toFixed(2);
-}
+import { formatScore } from "@/lib/format";
 
 const SPARK_W = 96;
 const SPARK_H = 24;
@@ -85,9 +82,24 @@ interface Props {
   leaderboards: LeaderboardByRange;
 }
 
-const GRID =
-  "grid-cols-[2ch_1fr_minmax(80px,1.5fr)_6ch] sm:grid-cols-[2ch_1fr_96px_minmax(160px,1.5fr)_6ch]";
+/** Spoken names for the range buttons and the table caption. */
+const RANGE_NAMES: Record<number, string> = {
+  7: "last 7 days",
+  30: "last 30 days",
+  90: "last 90 days",
+  180: "last 180 days",
+  365: "past year",
+  0: "all time",
+};
 
+const TH = "px-2 py-3 font-normal text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary";
+const TD = "px-2 py-3";
+
+/**
+ * The ranking as a real <table> (it server-renders, so crawlers and screen
+ * readers get rows and headers). Every range is precomputed on the server;
+ * the buttons only pick which rows to show.
+ */
 export function LeaderboardView({ leaderboards }: Props) {
   const [range, setRange] = useState<number>(365);
 
@@ -118,16 +130,19 @@ export function LeaderboardView({ leaderboards }: Props) {
       <div className="animate-in delay-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <p className="text-xs font-mono text-text-secondary">
           <span className="text-text-primary font-medium">{rows.length} outlets</span>{" "}
-          · {totalHeadlines.toLocaleString()} headlines · spread{" "}
+          · {totalHeadlines.toLocaleString("en-US")} headlines · spread{" "}
           <span className="text-text-primary font-medium tabular-nums">
             {spread.toFixed(2)}
           </span>
         </p>
-        <div className="flex gap-1 bg-surface-alt/50 rounded-lg p-1">
+        <div className="flex gap-1 bg-surface-alt/50 rounded-lg p-1" role="group" aria-label="Time range">
           {TIME_RANGES.map((r) => (
             <button
               key={r.label}
+              type="button"
               onClick={() => setRange(r.days)}
+              aria-pressed={range === r.days}
+              title={RANGE_NAMES[r.days]}
               className={`px-3 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer btn-glow ${
                 range === r.days
                   ? "bg-accent text-white"
@@ -140,59 +155,68 @@ export function LeaderboardView({ leaderboards }: Props) {
         </div>
       </div>
 
-      {rows.length >= 2 && (
-        <div className="animate-in delay-2 pt-1 pb-2">
-          <p className="font-serif italic text-base sm:text-lg text-text-secondary leading-snug">
-            Over the selected range,{" "}
-            <span className="text-positive">{rows[0].source}</span>{" "}
-            covers AI most positively; at the other end,{" "}
-            <span className="text-negative">{rows[rows.length - 1].source}</span>{" "}
-            covers it most critically.
-          </p>
-        </div>
-      )}
-
-      <div className="animate-in delay-3 rounded-xl border border-border bg-card card-glow overflow-hidden">
-        <div
-          className={`grid text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary px-4 py-3 border-b border-border gap-3 ${GRID}`}
-        >
-          <span>#</span>
-          <span>Outlet</span>
-          <span className="hidden sm:block">Trend</span>
-          <span className="hidden sm:flex items-center justify-between normal-case tracking-normal text-[9px]">
-            <span>critical</span>
-            <span className="tabular-nums">0</span>
-            <span>positive</span>
-          </span>
-          <span className="text-right">Score</span>
-        </div>
-
-        {rows.length === 0 ? (
-          <div className="px-4 py-8 text-center text-xs font-mono text-text-tertiary">
-            No data in the selected range.
-          </div>
-        ) : (
-          <ul>
-            {rows.map((r, i) => (
-              <li key={r.source}>
-                <Link
-                  href={`/?source=${encodeURIComponent(r.source)}&range=${range}`}
-                  className={`grid items-center px-4 py-3 gap-3 text-xs font-mono border-b border-border last:border-b-0 hover:bg-surface-alt/60 transition-colors group ${GRID}`}
+      <div className="animate-in delay-2 rounded-xl border border-border bg-card card-glow overflow-hidden">
+        <table className="w-full table-fixed text-xs font-mono">
+          <caption className="sr-only">
+            News outlets ranked by average sentiment toward AI, {RANGE_NAMES[range]}, most
+            positive first. Scores run from −1 (critical of AI) to +1 (positive about AI).
+          </caption>
+          <thead className="border-b border-border">
+            <tr>
+              <th scope="col" className={`${TH} pl-4 text-left w-10`}>#</th>
+              <th scope="col" className={`${TH} text-left`}>Outlet</th>
+              <th scope="col" className={`${TH} text-left hidden sm:table-cell w-[112px]`}>Trend</th>
+              <th scope="col" className={`${TH} w-[14%] sm:w-[32%]`}>
+                <span className="sr-only">Score bar</span>
+                <span
+                  className="hidden sm:flex items-center justify-between normal-case tracking-normal text-[9px]"
+                  aria-hidden="true"
                 >
-                  <span className="text-text-tertiary tabular-nums">
-                    {i + 1}
-                  </span>
-                  <span className="text-text-primary group-hover:text-accent transition-colors truncate">
-                    {r.source}
-                  </span>
-                  <span className="hidden sm:block">
+                  <span>critical</span>
+                  <span className="tabular-nums">0</span>
+                  <span>positive</span>
+                </span>
+              </th>
+              <th scope="col" className={`${TH} text-right w-14 sm:w-24`}>
+                <span className="sm:hidden" aria-hidden="true">N</span>
+                <span className="sr-only sm:not-sr-only">Headlines</span>
+              </th>
+              <th scope="col" className={`${TH} pr-4 text-right w-[3.75rem] sm:w-20`}>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="px-4 py-8 text-center text-text-tertiary">
+                  No data in the selected range.
+                </td>
+              </tr>
+            ) : (
+              rows.map((r, i) => (
+                <tr
+                  key={r.source}
+                  className="border-b border-border last:border-b-0 hover:bg-surface-alt/60 transition-colors group"
+                >
+                  <td className={`${TD} pl-4 text-text-tertiary tabular-nums`}>{i + 1}</td>
+                  <th scope="row" className={`${TD} text-left font-normal`}>
+                    <Link
+                      href={`/?source=${encodeURIComponent(r.source)}&range=${range}`}
+                      className="block truncate text-text-primary group-hover:text-accent transition-colors"
+                    >
+                      {r.source}
+                    </Link>
+                  </th>
+                  <td className={`${TD} hidden sm:table-cell`}>
                     <Sparkline points={r.series} domain={sparkDomain} />
-                  </span>
-                  <span className="block">
+                  </td>
+                  <td className={TD}>
                     <Bar mean={r.mean} maxAbs={maxAbs} />
-                  </span>
-                  <span
-                    className={`text-right tabular-nums ${
+                  </td>
+                  <td className={`${TD} text-right tabular-nums text-text-tertiary`}>
+                    {r.count.toLocaleString("en-US")}
+                  </td>
+                  <td
+                    className={`${TD} pr-4 text-right tabular-nums ${
                       r.mean > 0.05
                         ? "text-positive"
                         : r.mean < -0.05
@@ -200,13 +224,13 @@ export function LeaderboardView({ leaderboards }: Props) {
                         : "text-text-secondary"
                     }`}
                   >
-                    {formatMean(r.mean)}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
+                    {formatScore(r.mean)}
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
       </div>
     </div>
   );
