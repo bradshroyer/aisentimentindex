@@ -11,6 +11,7 @@ Next.js 16 (App Router) → Vercel
 Supabase (Postgres)     → headlines + daily_scores + feed_health tables
 Python scripts          → fetch/score/export → write to Supabase
 GitHub Actions          → ingest several times a day (cron) + weekly dataset export to data/export/
+                          + daily audit of the published weekly notes
 ```
 
 ### Frontend
@@ -94,7 +95,10 @@ Publishing is a commit; the 31 notes for 2026-W18 to W48 were published on 2026-
 Tuesday scheduled task that drafts each new note also runs the publish step when the draft
 passes, so merging its PR is what puts that note live. The page cannot see the database, so after a dedupe, rescore or
 reaggregate run `python3 scripts/publish_weekly.py` (audit; `--apply` takes down notes
-that no longer match) and regenerate what it flags. Redrafting a week writes
+that no longer match) and regenerate what it flags. `.github/workflows/weekly-audit.yml`
+runs the same audit daily and opens (or comments on) an issue labelled
+`weekly-notes-drift`; it is read-only and never takes a note down itself. It reads with the
+service-role key until a `NEXT_PUBLIC_SUPABASE_ANON_KEY` repo secret exists. Redrafting a week writes
 `published: false` again.
 
 - Everything that lists notes (sitemap, `feed.xml`, `llms.txt`, the monthly pages, the
