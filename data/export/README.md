@@ -32,9 +32,46 @@ the [API](https://sentimentindex.ai/data).
 | `about_ai` | bool / null | `false` = the scorer judged AI incidental to the story; these rows are **excluded from the index**. `null` = not judged, counted as relevant |
 | `rationale` | string / null | One-line reason for the score from the scoring model; `null` for rows scored before December 2026's rescore reaches them and for `vader` fallback rows |
 | `collection` | `backfill` / `rss` | How the headline was collected (see below). **Derived at export, not stored in the database:** `backfill` if `timestamp` has whole seconds (matches `^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\+00:00\|Z)$`), otherwise `rss` |
+| `topics` | string[] / null | 1–2 topic slugs from the fixed list in [`data/topics.json`](../topics.json), main topic first; `["other"]` when none fits. `null` = not tagged (see below) |
+| `companies` | string[] / null | Companies the story is about, as canonical names from the same file's list of 30 (aliases folded in: "ChatGPT" → `OpenAI`); `[]` = tagged, none of the 30. `null` = not tagged |
+| `tagged_by` | string / null | Model that assigned `topics` and `companies` (`claude-opus-5-5`; `claude-haiku-5-5` for a headline Opus declines). `null` = not tagged |
 
 `score` measures *stance toward AI*, not the tone of the words: "Anthropic Wins Court
 Order Pausing Ban" is positive. Title and summary are scored together.
+
+**CSV encoding of the list columns.** In `headlines.csv`, `topics` and `companies`
+are joined with `;` (`creative;industry`, `Meta;OpenAI`); no slug or name contains
+one. An empty cell is either `null` or `[]`: rows with an empty `tagged_by` are
+untagged, rows with one are tagged. `headlines.json` keeps them as real arrays and
+`null`. Split with e.g. `df["topics"].str.split(";")` in pandas.
+
+### Topic and company tags
+
+Tags describe what a story is about; they do not touch `score` or the index. Each
+on-topic headline gets them from a separate model call that sees the title and
+summary and picks only from the lists in [`data/topics.json`](../topics.json)
+(version 2, approved 2026-12-02: 18 topics plus `other`, and 30 companies). That
+file holds each topic's definition; the slugs are `products`, `markets`,
+`industry`, `infrastructure`, `policy`, `courts`, `geopolitics`, `safety`, `harms`,
+`security-privacy`, `jobs`, `adoption`, `creative`, `education`, `health`,
+`science`, `robotics`, `society` and `other`. A change to the list or to a
+definition is followed by retagging the whole history, so the tags in an export
+come from one version of the file.
+
+- **History:** every on-topic row (29,855) was tagged on 2026-12-02 by
+  `claude-opus-5-5` (low effort). 99.6% got a topic other than `other`, and 32%
+  got two. A check of 40 random rows by three graders found no wrong topic and one
+  wrong company tag; a company mentioned only in the background is the usual
+  mistake.
+- **New rows** are tagged by the same scheduled run that ingests them (four a
+  day), right after scoring.
+- **`null` means not tagged.** Rows with `about_ai = false` are never tagged,
+  since they are out of the index. An on-topic row with `null` tags was ingested
+  but not tagged yet (the tag step failed or hit its per-run limit); a later run
+  catches it up.
+- A company counts when the story is about it, not when it is named in passing,
+  and a story can have up to five. Companies outside the list of 30 are not
+  exported.
 
 ## `daily_scores.json`
 

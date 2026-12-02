@@ -20,12 +20,20 @@ from fetch_and_build import RSS_FEEDS, get_supabase
 EXPORT_DIR = Path(__file__).resolve().parent.parent / "data" / "export"
 
 # Explicit column orders keep diffs stable and drop internal columns
-# (title_normalized, created_at) from the public artifact.
+# (title_normalized, created_at) from the public artifact. companies_other
+# stays out too: it is uncanonical free text, kept for spotting names to add
+# to data/topics.json.
 HEADLINE_COLUMNS = [
     "id", "date", "timestamp", "source", "title", "summary", "url",
     "score", "score_raw", "scored_by", "about_ai", "rationale",
     "collection",  # derived, not stored; see collection_method()
+    # Added 2026-12 at the end, so earlier columns keep their positions.
+    "topics", "companies", "tagged_by",  # written by scripts/tag_topics.py
 ]
+# Array columns. JSON keeps them as arrays; a CSV cell joins them with ";"
+# (no topic slug or company name contains one) and leaves NULL empty.
+ARRAY_COLUMNS = ("topics", "companies")
+CSV_LIST_SEP = ";"
 DAILY_COLUMNS = ["date", "mean", "count", "pos", "neg", "neu", "sources", "by_source"]
 
 _WHOLE_SECOND_UTC = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\+00:00|Z)$")
@@ -79,11 +87,26 @@ def dump_json(path: Path, rows: list[dict], columns: list[str]) -> None:
         f.write("]\n")
 
 
+def csv_cell(value):
+    """A CSV cell for a list column: items joined with CSV_LIST_SEP; NULL and
+    [] both come out empty (tagged_by tells them apart)."""
+    if value is None:
+        return None
+    if any(CSV_LIST_SEP in str(v) for v in value):
+        raise ValueError(f"list item contains {CSV_LIST_SEP!r}: {value!r}")
+    return CSV_LIST_SEP.join(str(v) for v in value)
+
+
 def dump_csv(path: Path, rows: list[dict], columns: list[str]) -> None:
     with open(path, "w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=columns, extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(rows)
+        for row in rows:
+            out = dict(row)
+            for c in ARRAY_COLUMNS:
+                if c in columns:
+                    out[c] = csv_cell(row.get(c))
+            writer.writerow(out)
 
 
 def main():

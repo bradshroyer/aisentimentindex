@@ -203,7 +203,8 @@ const { date, mean } = await fetch("${SITE_URL}/api/v1/latest").then((r) => r.js
           <p className="text-sm text-text-secondary leading-relaxed">
             The API serves the daily aggregates. Every individual headline
             behind them &mdash; title, summary, outlet, date, score, the
-            one-line reason for it, and which model scored it &mdash; is exported weekly to the repository:
+            one-line reason for it, which model scored it, and its topics and
+            the companies it is about &mdash; is exported weekly to the repository:
           </p>
           <ul className="mt-4 space-y-2 text-sm">
             {[
