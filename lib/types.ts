@@ -15,6 +15,14 @@ export interface Headline {
    * undefined. NULL for rows scored before the column existed or by VADER.
    */
   rationale?: string | null;
+  /**
+   * Model tags from scripts/tag_topics.py (migration 009): 1–2 topic slugs
+   * from data/topics.json, main first, and the canonical company names. Only
+   * the monthly pages fetch them (`fetchMonthHeadlines` in lib/data.ts). NULL
+   * topics = not tagged yet.
+   */
+  topics?: string[] | null;
+  companies?: string[] | null;
 }
 
 export interface SourceStats {
