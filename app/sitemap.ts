@@ -3,6 +3,7 @@ import { fetchDailyScores } from "@/lib/data";
 import { summarizeMonths } from "@/lib/recaps";
 import { SITE_URL } from "@/lib/site";
 import { lastCompleteDay, utcToday } from "@/lib/api";
+import { publishedNotes } from "@/lib/weekly";
 
 const siteUrl = SITE_URL;
 
@@ -63,5 +64,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.4,
     }));
 
-  return [...core, ...yearPages, ...monthPages, ...dayPages];
+  // Weekly notes: published ones only (lib/weekly.ts). A note doesn't change
+  // once it is out, so it is dated by its publication.
+  const notes = publishedNotes();
+  const noteDate = (n: (typeof notes)[number]) => new Date((n.publishedOn ?? n.end) + "T12:00:00Z");
+  const weeklyPages: MetadataRoute.Sitemap =
+    notes.length > 0
+      ? [
+          { url: `${siteUrl}/weekly`, lastModified: noteDate(notes[0]), changeFrequency: "weekly", priority: 0.7 },
+          ...notes.map((n) => ({
+            url: `${siteUrl}/weekly/${n.week}`,
+            lastModified: noteDate(n),
+            changeFrequency: "yearly" as const,
+            priority: 0.6,
+          })),
+        ]
+      : [];
+
+  return [...core, ...yearPages, ...monthPages, ...weeklyPages, ...dayPages];
 }

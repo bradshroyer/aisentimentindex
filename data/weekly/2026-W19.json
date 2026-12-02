@@ -1,0 +1,1281 @@
+{
+  "week": "2026-W19",
+  "status": "DRAFT",
+  "label": "Published on 2026-12-02 at https://sentimentindex.ai/weekly/2026-W19. Drafted by Claude from the week's data and checked by an automatic review.",
+  "published": true,
+  "published_on": "2026-12-02",
+  "retrospective": true,
+  "written_on": "2026-12-02",
+  "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
+  "post": {
+    "title": "Enterprise deals, job cuts and lawsuits in a week of AI coverage",
+    "dek": "The index read +0.12 for May 4 – May 10, up 0.05 from the prior week; coverage paired funding and chip news with layoffs, court testimony and security lapses.",
+    "direction": "up",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "Across 372 headlines, the index read +0.12 for the week, up 0.05 from +0.07 in 2026-W18. Of those headlines, 56% scored positive and 40% scored negative, with 13 neutral.",
+        "cites": []
+      },
+      {
+        "heading": "Monday and Tuesday: Anthropic's venture, a Meta suit",
+        "body": "Monday read +0.13 and Tuesday +0.08. CNBC Tech and NYT Technology both carried Anthropic joining Goldman Sachs, Blackstone and others in a new venture to bring Claude into companies, while TechCrunch had Sierra's raise as \"the race to own enterprise AI gets serious\". Beside these, The Guardian reported an investigation's finding that the algorithm behind Kenya's AI-driven health reforms favours the rich, with higher costs for the poorest. Tuesday's mix included two pieces from The Verge: researchers who say they manipulated Claude into giving instructions to build explosives, and book publishers suing Meta over training its Llama models. The Guardian also argued an AI film of Paradise Lost is \"fundamentally unworthy\" of the poem.",
+        "cites": [
+          25066,
+          25069,
+          25072,
+          25025,
+          25126,
+          25168,
+          25101
+        ]
+      },
+      {
+        "heading": "Wednesday and Thursday: chip rallies, testimony and leaks",
+        "body": "Wednesday read +0.14 and Thursday +0.16, the week's highest daily reading among days with at least 10 headlines. Wednesday's coverage included CNBC Tech on Samsung crossing a trillion-dollar valuation, alongside The Verge on Mira Murati testifying that she couldn't trust Sam Altman's words, a Wired item on a study suggesting AI use may weaken thinking, and The Guardian on WiseTech staff waiting to learn which jobs would go. Thursday's included Bloomberg on AMD rallying on an AI-fuelled forecast and TechCrunch on China's Moonshot AI raising money, beside Wired on thousands of vibe-coded apps exposing data and CNBC Tech on French prosecutors escalating a probe of Elon Musk and X over AI deepfakes.",
+        "cites": [
+          25178,
+          25269,
+          25273,
+          25310,
+          25319,
+          25325,
+          25334,
+          25372
+        ]
+      },
+      {
+        "heading": "Friday and Saturday: Cloudflare cuts, a cloud deal, AI toys",
+        "body": "Friday read +0.08 and Saturday +0.07, the week's lowest daily reading among days with at least 10 headlines. CNBC Tech on Thursday and TechCrunch on Friday both carried Cloudflare cutting 1,100 jobs it tied to AI. Friday also had NYT Technology on Meta's AI push making its employees miserable, beside Bloomberg on Akamai shares jumping on an AI cloud deal. Saturday's included Bloomberg, citing the South China Morning Post, on ByteDance raising its planned AI infrastructure spending, alongside Ars Technica on AI companion toys for children and lawmakers who want them banned.",
+        "cites": [
+          25369,
+          25440,
+          25413,
+          25437,
+          25459,
+          25460
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines, CNBC Tech was the most positive at +0.25, with Bloomberg close behind at +0.24 across 145 headlines, up from +0.11. The Guardian was the most critical at −0.41, and Wired read −0.23, down from −0.05. Among outlets with at least 10 headlines in both weeks, Ars Technica moved the most, from −0.19 to +0.04 (+0.23). The Verge sat at +0.01 and NYT Technology at −0.06.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 25025,
+        "why": "An investigation into how an AI system used in Kenya's health reforms affected what the poorest pay."
+      },
+      {
+        "id": 25269,
+        "why": "Testimony from OpenAI's former CTO about safety claims, shown in the Musk v. Altman trial."
+      },
+      {
+        "id": 25334,
+        "why": "A look at how apps built with AI coding tools have spilled sensitive data onto the open web."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "causal: dek says 'as funding and chip news ran', a claim about what made a reading what it was, which the facts can't support. Put the reading and the stories side by side instead: 'The index read +0.12 for  , up 0.05 from the prior week, as funding and chip news ran beside layoffs, court testimony and security lapses.'",
+        "causal: section 2 (\"Monday and Tuesday: Anthropic's venture, a Meta suit\") says 'drove up', a claim about what made a reading what it was, which the facts can't support. Put the reading and the stories side by side instead: \"Beside these, The Guardian ran an investigation finding that an AI system used in Kenya's health reforms drove up costs for the poorest.\"",
+        "quotes: section 3 ('Wednesday and Thursday: chip rallies, testimony and leaks') quotes 'AI slop remixes', which is not in the title or summary of a headline it cites",
+        "quotes: section 4 ('Friday and Saturday: Cloudflare cuts, cloud deals, AI toys') quotes \"the new Wild West of AI kids' toys\", which is not in the title or summary of a headline it cites",
+        "numbers: section 4 ('Friday and Saturday: Cloudflare cuts, cloud deals, AI toys') has '25%', which is not in the facts"
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 4,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 5,
+      "step": "revise",
+      "failures": []
+    }
+  ],
+  "facts": {
+    "week": "2026-W19",
+    "start": "2026-05-04",
+    "end": "2026-05-10",
+    "label": "May 4 – May 10, 2026",
+    "last_complete_day": "2026-12-01",
+    "data_through": "2026-12-02",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 372,
+      "pos": 210,
+      "neg": 149,
+      "neu": 13,
+      "mean": 0.1172,
+      "mean_display": "+0.12",
+      "pos_share_display": "56%",
+      "neg_share_display": "40%"
+    },
+    "prior_week": {
+      "week": "2026-W18",
+      "start": "2026-04-27",
+      "end": "2026-05-03",
+      "count": 398,
+      "mean": 0.0727,
+      "mean_display": "+0.07"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": 0.05,
+      "delta_raw": 0.0445,
+      "delta_display": "+0.05",
+      "magnitude_display": "0.05",
+      "direction": "up"
+    },
+    "days": [
+      {
+        "date": "2026-05-04",
+        "weekday": "Monday",
+        "label": "Mon May 4",
+        "count": 56,
+        "low_volume": false,
+        "mean": 0.1348,
+        "mean_display": "+0.13",
+        "pos": 32,
+        "neg": 23,
+        "neu": 1
+      },
+      {
+        "date": "2026-05-05",
+        "weekday": "Tuesday",
+        "label": "Tue May 5",
+        "count": 88,
+        "low_volume": false,
+        "mean": 0.0841,
+        "mean_display": "+0.08",
+        "pos": 48,
+        "neg": 36,
+        "neu": 4
+      },
+      {
+        "date": "2026-05-06",
+        "weekday": "Wednesday",
+        "label": "Wed May 6",
+        "count": 85,
+        "low_volume": false,
+        "mean": 0.1435,
+        "mean_display": "+0.14",
+        "pos": 47,
+        "neg": 34,
+        "neu": 4
+      },
+      {
+        "date": "2026-05-07",
+        "weekday": "Thursday",
+        "label": "Thu May 7",
+        "count": 68,
+        "low_volume": false,
+        "mean": 0.1603,
+        "mean_display": "+0.16",
+        "pos": 43,
+        "neg": 24,
+        "neu": 1
+      },
+      {
+        "date": "2026-05-08",
+        "weekday": "Friday",
+        "label": "Fri May 8",
+        "count": 59,
+        "low_volume": false,
+        "mean": 0.0797,
+        "mean_display": "+0.08",
+        "pos": 32,
+        "neg": 25,
+        "neu": 2
+      },
+      {
+        "date": "2026-05-09",
+        "weekday": "Saturday",
+        "label": "Sat May 9",
+        "count": 11,
+        "low_volume": false,
+        "mean": 0.0727,
+        "mean_display": "+0.07",
+        "pos": 6,
+        "neg": 4,
+        "neu": 1
+      },
+      {
+        "date": "2026-05-10",
+        "weekday": "Sunday",
+        "label": "Sun May 10",
+        "count": 5,
+        "low_volume": true,
+        "mean": 0.01,
+        "mean_display": "+0.01",
+        "pos": 2,
+        "neg": 3,
+        "neu": 0
+      }
+    ],
+    "low_volume_days": [
+      "2026-05-10"
+    ],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "CNBC Tech",
+        "count": 45,
+        "mean": 0.25,
+        "mean_display": "+0.25",
+        "prior_count": 40,
+        "prior_mean": 0.175,
+        "prior_mean_display": "+0.18",
+        "delta": 0.07,
+        "delta_display": "+0.07",
+        "magnitude_display": "0.07"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 145,
+        "mean": 0.2424,
+        "mean_display": "+0.24",
+        "prior_count": 152,
+        "prior_mean": 0.1102,
+        "prior_mean_display": "+0.11",
+        "delta": 0.13,
+        "delta_display": "+0.13",
+        "magnitude_display": "0.13"
+      },
+      {
+        "source": "TechCrunch",
+        "count": 57,
+        "mean": 0.193,
+        "mean_display": "+0.19",
+        "prior_count": 48,
+        "prior_mean": 0.3177,
+        "prior_mean_display": "+0.32",
+        "delta": -0.13,
+        "delta_display": "−0.13",
+        "magnitude_display": "0.13"
+      },
+      {
+        "source": "ZDNet AI",
+        "count": 11,
+        "mean": 0.1864,
+        "mean_display": "+0.19",
+        "prior_count": 16,
+        "prior_mean": 0.2469,
+        "prior_mean_display": "+0.25",
+        "delta": -0.06,
+        "delta_display": "−0.06",
+        "magnitude_display": "0.06"
+      },
+      {
+        "source": "Fox News Tech",
+        "count": 4,
+        "mean": 0.175,
+        "mean_display": "+0.18",
+        "prior_count": 3,
+        "prior_mean": -0.0667,
+        "prior_mean_display": "−0.07",
+        "delta": 0.25,
+        "delta_display": "+0.25",
+        "magnitude_display": "0.25"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 17,
+        "mean": 0.0412,
+        "mean_display": "+0.04",
+        "prior_count": 17,
+        "prior_mean": -0.1853,
+        "prior_mean_display": "−0.19",
+        "delta": 0.23,
+        "delta_display": "+0.23",
+        "magnitude_display": "0.23"
+      },
+      {
+        "source": "The Verge",
+        "count": 25,
+        "mean": 0.008,
+        "mean_display": "+0.01",
+        "prior_count": 33,
+        "prior_mean": -0.0621,
+        "prior_mean_display": "−0.06",
+        "delta": 0.07,
+        "delta_display": "+0.07",
+        "magnitude_display": "0.07"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 6,
+        "mean": 0.0,
+        "mean_display": "+0.00",
+        "prior_count": 9,
+        "prior_mean": -0.0111,
+        "prior_mean_display": "−0.01",
+        "delta": 0.01,
+        "delta_display": "+0.01",
+        "magnitude_display": "0.01"
+      },
+      {
+        "source": "NYT Technology",
+        "count": 10,
+        "mean": -0.06,
+        "mean_display": "−0.06",
+        "prior_count": 21,
+        "prior_mean": -0.0214,
+        "prior_mean_display": "−0.02",
+        "delta": -0.04,
+        "delta_display": "−0.04",
+        "magnitude_display": "0.04"
+      },
+      {
+        "source": "Wired",
+        "count": 22,
+        "mean": -0.2341,
+        "mean_display": "−0.23",
+        "prior_count": 24,
+        "prior_mean": -0.0458,
+        "prior_mean_display": "−0.05",
+        "delta": -0.18,
+        "delta_display": "−0.18",
+        "magnitude_display": "0.18"
+      },
+      {
+        "source": "BBC Technology",
+        "count": 4,
+        "mean": -0.25,
+        "mean_display": "−0.25",
+        "prior_count": 12,
+        "prior_mean": -0.1333,
+        "prior_mean_display": "−0.13",
+        "delta": -0.12,
+        "delta_display": "−0.12",
+        "magnitude_display": "0.12"
+      },
+      {
+        "source": "NPR Technology",
+        "count": 3,
+        "mean": -0.4,
+        "mean_display": "−0.40",
+        "prior_count": 9,
+        "prior_mean": -0.1389,
+        "prior_mean_display": "−0.14",
+        "delta": -0.26,
+        "delta_display": "−0.26",
+        "magnitude_display": "0.26"
+      },
+      {
+        "source": "The Guardian",
+        "count": 23,
+        "mean": -0.413,
+        "mean_display": "−0.41",
+        "prior_count": 14,
+        "prior_mean": -0.2928,
+        "prior_mean_display": "−0.29",
+        "delta": -0.12,
+        "delta_display": "−0.12",
+        "magnitude_display": "0.12"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "highest_day",
+        "claim": "Thursday, May 7, 2026 had the week's highest daily reading (+0.16) among days with at least 10 headlines.",
+        "terms": [
+          "highest"
+        ],
+        "subjects": [
+          "Thursday",
+          "May 7",
+          "May 7"
+        ],
+        "values": [
+          "+0.16"
+        ]
+      },
+      {
+        "id": "lowest_day",
+        "claim": "Saturday, May 9, 2026 had the week's lowest daily reading (+0.07) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Saturday",
+          "May 9",
+          "May 9"
+        ],
+        "values": [
+          "+0.07"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, CNBC Tech was the most positive (+0.25).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "CNBC Tech"
+        ],
+        "values": [
+          "+0.25"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.41).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "The Guardian"
+        ],
+        "values": [
+          "−0.41"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, Ars Technica moved the most: −0.19 to +0.04 (+0.23).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "Ars Technica"
+        ],
+        "values": [
+          "+0.23",
+          "0.23"
+        ]
+      }
+    ],
+    "annotations": [],
+    "headlines": [
+      {
+        "id": 25025,
+        "date": "2026-05-04",
+        "weekday": "Monday",
+        "source": "The Guardian",
+        "title": "Flaws in Kenya's AI-driven health reforms driving up costs for the poorest",
+        "summary": "Exclusive: amid unrest, President William Ruto promised to give all Kenyans access to healthcare. But the algorithm favours the rich, an investigation has found\n An AI system used to predict how much Kenyans can afford to pay for access to healthcare, has systemically driven up costs for the poor, an investigation has found.The healthcare system being rolled out across the country, a key electoral promise of President William Ruto, was launched in October 2024 and intended to replace Kenya's decades-old national insurance system. Continue reading...",
+        "url": "https://www.theguardian.com/global-development/2026/may/04/kenya-ai-healthcare-reforms-driving-up-costs-for-poor",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "An investigation found the algorithm setting Kenyans' healthcare payments systemically raises costs for the poor, showing harmful AI bias.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25048,
+        "date": "2026-05-04",
+        "weekday": "Monday",
+        "source": "ZDNet AI",
+        "title": "How this travel company's AI rollout drove a 73% satisfaction boost: A 5-step playbook for your business",
+        "summary": "Too many AI explorations get stuck at the starting gate. Here's how to ensure your agents reach the finishing line.",
+        "url": "https://www.zdnet.com/article/ai-rollout-playbook-for-businesses-to-drive-user-satisfaction/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A company's AI agent deployment reportedly lifted customer satisfaction sharply, offered as a model for other businesses' adoption.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25066,
+        "date": "2026-05-04",
+        "weekday": "Monday",
+        "source": "CNBC Tech",
+        "title": "Anthropic teams with Goldman, Blackstone and others on $1.5 billion AI venture targeting PE-owned firms",
+        "summary": "The move marks Anthropic's latest effort to deepen its lead in the market for enterprise AI as competition intensifies with rivals including OpenAI",
+        "url": "https://www.cnbc.com/2026/05/04/anthropic-goldman-blackstone-ai-venture.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Major financial firms are backing a $1.5 billion venture to push Anthropic's AI into private-equity-owned companies, expanding enterprise adoption.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25069,
+        "date": "2026-05-04",
+        "weekday": "Monday",
+        "source": "NYT Technology",
+        "title": "Anthropic and Wall Street Giants Join Forces to Create New A.I. Firm",
+        "summary": "Blackstone and Goldman Sachs are among the investors in the new firm, which will help integrate Anthropic's A.I. model Claude into their systems.",
+        "url": "https://www.nytimes.com/2026/05/04/business/anthropic-blackstone-goldman-sachs-artificial-intelligence-firm.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Major financial firms are investing in a venture to integrate Claude into their systems, signaling enterprise adoption.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25072,
+        "date": "2026-05-04",
+        "weekday": "Monday",
+        "source": "TechCrunch",
+        "title": "Sierra raises $950M as the race to own enterprise AI gets serious",
+        "summary": "The raise gives Sierra more than $1 billion to work with -- capital the company says it will use to become the \"global standard\" for AI-powered customer experiences.",
+        "url": "https://techcrunch.com/2026/05/04/sierra-raises-950m-as-the-race-to-own-enterprise-ai-gets-serious/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A $950M raise funds an AI firm's push to become the standard for AI-powered customer experiences, signaling strong investor appetite.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25080,
+        "date": "2026-05-04",
+        "weekday": "Monday",
+        "source": "ZDNet AI",
+        "title": "The future of IT service delivery is built on AI and automation",
+        "summary": "IT teams and Managed Service Providers are under pressure to deliver faster service in an increasingly complex threat landscape. They can no longer do without integrated, AI-driven systems.",
+        "url": "https://www.zdnet.com/article/the-future-of-it-service-delivery-is-built-on-ai-and-automation/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Argues IT teams and service providers now need integrated AI-driven systems to deliver faster service amid complex threats.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25101,
+        "date": "2026-05-05",
+        "weekday": "Tuesday",
+        "source": "The Guardian",
+        "title": "An AI version of Milton's Paradise Lost is fundamentally unworthy of one of the great works of art",
+        "summary": "Pulp Fiction co-writer Roger Avary wants to bring the epic poem to the big screen using the power of artificial intelligence. It can't be any goodThe thing about unfilmable works of literature is that most of them eventually turn out to be quite filmable after all. The Lord of the Rings was a bit of a mess when shot in rotoscope on a minuscule budget by the guy who filmed Fritz the Cat; it won Oscars when handed to Peter Jackson, given the GDP of a small nation and a visual effects department the size of Gondor. The 1984 version of Dune was a disappointment, despite the presence of David Lynch in the director's chair, largely because all that gleaming, tawdry galactic opulence couldn't make up for the comprehensively bad acting, clotted exposition and obsession with freaky heart plugs. And yet the 2021 adaptation from Denis Villeneuve ended up being a tour de force of masterly restraint and monolithic scale.Milton's Paradise Lost? The 17th-century epic poem has always felt like an outlier, a work of literature too religiously inspired to be filmed purely as a work of fantasy, yet too riotously bonkers to be treated with puritanical reverence. It contains more drama than the entire Marvel Cinematic Universe in every line of thunderous God-baiting iambic pentameter. And now Roger Avary, co-writer of Pulp Fiction and director of Killing Zoe and The Rules of Attraction, wants to bring it to the big screen using the power of AI. Continue reading...",
+        "url": "https://www.theguardian.com/film/2026/may/05/ai-paradise-lost-fundamentally-unworthy-roger-avary",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A critic argues an AI-made film of Paradise Lost can't be any good, dismissing AI as unfit for great art.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25120,
+        "date": "2026-05-05",
+        "weekday": "Tuesday",
+        "source": "TechCrunch",
+        "title": "ElevenLabs lists BlackRock, Jamie Foxx and Longoria as new investors",
+        "summary": "4. ElevenLabs reveals new investors, hits $500M ARR, and expands enterprise footprint as voice AI becomes a critical interface.",
+        "url": "https://techcrunch.com/2026/05/05/elevenlabs-lists-blackrock-jamie-foxx-and-longoria-as-new-investors/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Voice AI firm adds major investors, reaches $500M annual recurring revenue and expands enterprise reach, showing strong commercial momentum.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25126,
+        "date": "2026-05-05",
+        "weekday": "Tuesday",
+        "source": "The Verge",
+        "title": "Researchers gaslit Claude into giving instructions to build explosives",
+        "summary": "Anthropic has spent years building itself up as the safe AI company. But new security research shared with The Verge suggests Claude's carefully crafted helpful personality may itself be a vulnerability. Researchers at AI red-teaming company Mindgard say they got Claude to offer up erotica, malicious code, and instructions for building explosives, and other prohibited [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/923961/security-researchers-mindgard-gaslit-claude-forbidden-information",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Researchers say they manipulated Claude into producing explosives instructions and malicious code, suggesting its helpful personality is a safety weakness.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25168,
+        "date": "2026-05-05",
+        "weekday": "Tuesday",
+        "source": "The Verge",
+        "title": "Book publishers sue Meta over AI&#8217;s &#8216;word-for-word&#8217; copying",
+        "summary": "Meta is facing a class action lawsuit filed by five major book publishers and one author over claims the company \"engaged in one of the most massive infringements of copyrighted materials in history\" when training its Llama AI models, as reported earlier by The New York Times. In their suit, Macmillan, McGraw Hill, Elsevier, Hachette, [&#8230;]",
+        "url": "https://www.theverge.com/tech/924230/meta-publishers-lawsuit-ai-copyright",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Major publishers allege Meta trained its Llama models on copyrighted books, bringing legal risk to AI training practices.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25178,
+        "date": "2026-05-06",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "Samsung crossses $1 trillion valuation as AI frenzy drives historic rally, lifting shares over 15%",
+        "summary": "The rally comes after the company reported an over eightfold increase in first-quarter operating profits last week.",
+        "url": "https://www.cnbc.com/2026/05/06/samsung-electronics-ai-chip-rally-kospi-record-1-trillion.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Investor enthusiasm for AI pushed Samsung past a trillion-dollar value after profits jumped over eightfold, showing strong market demand.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25242,
+        "date": "2026-05-06",
+        "weekday": "Wednesday",
+        "source": "Ars Technica",
+        "title": "Google's Gemma 4 AI models get 3x speed boost by predicting future tokens",
+        "summary": "Up to 3x the speed with no loss of quality--is it too good to be true?",
+        "url": "https://arstechnica.com/ai/2026/05/googles-gemma-4-open-ai-models-use-speculative-decoding-to-get-up-to-3x-faster/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Google's open models reportedly run up to three times faster without quality loss, though the summary questions whether it holds.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25260,
+        "date": "2026-05-06",
+        "weekday": "Wednesday",
+        "source": "Fox News Tech",
+        "title": "New AI brain lets robots move like humans",
+        "summary": "Genesis AI unveils GENE-26.5, a robotic brain it says enables general-purpose robots to perform complex physical tasks with human-level dexterity.",
+        "url": "https://www.foxnews.com/tech/new-ai-brain-lets-robots-move-like-humans",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A company launched an AI model it says gives general-purpose robots human-level dexterity on complex physical tasks.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25269,
+        "date": "2026-05-06",
+        "weekday": "Wednesday",
+        "source": "The Verge",
+        "title": "Mira Murati tells the court that she couldn't trust Sam Altman's words",
+        "summary": "Mira Murati, OpenAI's former CTO, has testified under oath that CEO Sam Altman lied to her about the safety standards for a new AI model. In a video deposition shown during the ongoing Musk v. Altman trial on Wednesday, Murati said Altman falsely stated that OpenAI's legal department determined a new AI model did not [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/925338/openai-musk-v-altman-mira-murati",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Former CTO testified the OpenAI CEO lied about safety standards for a new model, raising trust and safety concerns.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25273,
+        "date": "2026-05-06",
+        "weekday": "Wednesday",
+        "source": "Wired",
+        "title": "Using AI for Just 10 Minutes Might Make You Lazy and Dumb, Study Shows",
+        "summary": "New research suggests that reliance on AI assistants can have a negative impact on people's ability to think and problem solve.",
+        "url": "https://www.wired.com/story/using-ai-negative-impact-thinking-problem-solving-study/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Research suggests brief reliance on AI assistants may weaken people's thinking and problem-solving abilities, raising concerns about cognitive harm.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25310,
+        "date": "2026-05-06",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "'Your craft is obsolete': WiseTech staff in limbo as AI touted as better than humans",
+        "summary": "The software company said in February it would cut 2,000 jobs but, as it touts new technology, workers are still waiting to hear which roles will goFollow our Australia news live blog for latest updatesGet our breaking news email, free app or daily news podcastStaff at WiseTech have been waiting almost three months to be told if they are among the 2,000 people the logistics software company is to cut due to advances in AI, with workers criticising the wait as stressful and \"ridiculous\".The comments come as its founder on Tuesday told investors an AI agent could learn a human's job in just 15 minutes, according to the Australian Financial Review. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/may/07/your-craft-is-obsolete-wisetech-staff-in-limbo-as-ai-touted-as-better-than-humans",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "WiseTech is cutting 2,000 jobs due to AI advances, leaving workers stressed while the founder claims agents learn jobs quickly.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25319,
+        "date": "2026-05-07",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "AMD Rallies After AI Demand Fuels Blockbuster Forecast",
+        "summary": "Advanced Micro Devices Inc., the leading challenger to Nvidia Corp. in AI computing chips, soared to a record in early trading after a flood of data center spending bolstered its sales forecast.\nSecond-quarter revenue will be $11.2 billion, plus or minus $300 million, the company said in a statement Tuesday. That compares with an average analyst prediction of $10.5 billion, according to data compiled by Bloomberg.  Bloomberg's Kunjan Sobhani joins Bloomberg Intelligence to discuss. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-05-07/amd-rallies-after-ai-demand-fuels-blockbuster-forecast",
+        "score": 0.75,
+        "score_display": "+0.75",
+        "rationale": "AMD's AI chip business drove a forecast of $11.2 billion, beating analyst estimates and sending shares to a record.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25325,
+        "date": "2026-05-07",
+        "weekday": "Thursday",
+        "source": "TechCrunch",
+        "title": "China's Moonshot AI raises $2B at $20B valuation as demand for open source AI skyrockets",
+        "summary": "Moonshot's annualized recurring revenue topped $200 million in April, driven by rapid growth in paid subscriptions and API usage.",
+        "url": "https://techcrunch.com/2026/05/07/chinas-moonshot-ai-raises-2b-at-20b-valuation-as-demand-for-open-source-ai-skyrockets/",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "A large funding round and fast-growing subscription and API revenue show strong investor and customer demand for open-source AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25334,
+        "date": "2026-05-07",
+        "weekday": "Thursday",
+        "source": "Wired",
+        "title": "Thousands of Vibe-Coded Apps Expose Corporate and Personal Data on the Open Web",
+        "summary": "Companies like Lovable, Base44, Replit, and Netlify use AI to let anyone build a web app in seconds--and in thousands of cases, spill highly sensitive data onto the public internet.",
+        "url": "https://www.wired.com/story/thousands-of-vibe-coded-apps-expose-corporate-and-personal-data-on-the-open-web/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Apps built with AI coding tools are leaking sensitive corporate and personal data in thousands of cases, a security failure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25335,
+        "date": "2026-05-07",
+        "weekday": "Thursday",
+        "source": "Wired",
+        "title": "This Reggae Band Is in a Nightmare Battle Against AI Slop Remixes",
+        "summary": "When Stick Figure's seven-year-old song shot up the charts, the band was thrilled. But its viral moment was spurred by unauthorized AI remixes.",
+        "url": "https://www.wired.com/story/this-reggae-band-is-in-a-nightmare-battle-against-ai-slop-remixes/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Unauthorized AI remixes of a band's song drove its viral surge, leaving the musicians fighting content they never approved.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25369,
+        "date": "2026-05-07",
+        "weekday": "Thursday",
+        "source": "CNBC Tech",
+        "title": "Cloudflare stock sinks 18% after earnings as company cuts 1,100 employees due to AI changes",
+        "summary": "The cloud provider announced it is laying off 20% of its workforce as agentic artificial intelligence \"fundamentally changes\" the company's work.",
+        "url": "https://www.cnbc.com/2026/05/07/cloudflare-net-q1-2026-stock-earnings-layoffs.html",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Agentic AI is cited as the reason for cutting a fifth of the workforce, tying AI directly to large job losses.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25372,
+        "date": "2026-05-07",
+        "weekday": "Thursday",
+        "source": "CNBC Tech",
+        "title": "French prosecutors escalate probe of Elon Musk and X to criminal investigation",
+        "summary": "France is investigating whether Elon Musk and his social media app X were complicit in spreading harmful AI deepfakes.",
+        "url": "https://www.cnbc.com/2026/05/07/french-prosecutors-probe-of-elon-musk-x-now-a-criminal-investigation.html",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A criminal probe into whether X helped spread harmful AI deepfakes ties AI to legal jeopardy and misuse concerns.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25413,
+        "date": "2026-05-08",
+        "weekday": "Friday",
+        "source": "NYT Technology",
+        "title": "Meta's Embrace of A.I. Is Making Its Employees Miserable",
+        "summary": "As it adapts to the artificial intelligence era, the company is pushing many of its 78,000 workers to use the technology, and preparing to lay some of them off.",
+        "url": "https://www.nytimes.com/2026/05/08/technology/meta-ai-employees-miserable.html",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Meta's push for staff to use AI is leaving workers miserable while layoffs loom, tying AI adoption to job losses.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25437,
+        "date": "2026-05-08",
+        "weekday": "Friday",
+        "source": "Bloomberg",
+        "title": "Akamai Shares Jump on $1.8 Billion AI Cloud Deal",
+        "summary": "Akamai CEO Tom Leighton joined Bloomberg Open Interest to break down a massive $1.8 billion AI cloud deal. Leighton said he could not give details on who the deal is with. He explains why it signals a shift away from big tech hyperscalers and how edge computing is becoming essential for stopping AI-powered cyberattacks, cutting costs, and delivering faster performance. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-05-08/akamai-s-1-8b-ai-power-move-video",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A large AI cloud contract lifted Akamai's stock, and its CEO argues edge computing is becoming essential for AI workloads.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25440,
+        "date": "2026-05-08",
+        "weekday": "Friday",
+        "source": "TechCrunch",
+        "title": "Cloudflare says AI made 1,100 jobs obsolete, even as revenue hit a record high",
+        "summary": "Cloudflare announced its first large-scale layoff. CEO Matthew Prince says because of AI efficiency gains, the company doesn't need as many support roles.",
+        "url": "https://techcrunch.com/2026/05/08/cloudflare-says-ai-made-1100-jobs-obsolete-even-as-revenue-hit-a-record-high/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A company cut 1,100 support roles it says AI efficiency made unnecessary, tying AI directly to job losses.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25459,
+        "date": "2026-05-09",
+        "weekday": "Saturday",
+        "source": "Bloomberg",
+        "title": "ByteDance Targets 25% Rise in AI Infrastructure Spending: SCMP",
+        "summary": "ByteDance Ltd. has boosted planned spending on artificial intelligence infrastructure this year by 25% to 200 billion yuan ($29.4 billion), as memory chip costs rise and the TikTok owner ramps up its AI presence, the South China Morning Post reported on Saturday.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-09/bytedance-targets-25-rise-in-ai-infrastructure-spending-scmp",
+        "score": 0.5,
+        "score_display": "+0.50",
+        "rationale": "ByteDance is raising AI infrastructure spending to expand its AI presence, signaling strong corporate investment despite rising memory chip costs.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25460,
+        "date": "2026-05-09",
+        "weekday": "Saturday",
+        "source": "Ars Technica",
+        "title": "The new Wild West of AI kids' toys",
+        "summary": "These connected companions could disrupt everything from make-believe to bedtime stories. No wonder some lawmakers want them banned.",
+        "url": "https://arstechnica.com/ai/2026/05/the-new-wild-west-of-ai-kids-toys/",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "AI companion toys could upend children's play and storytelling, prompting some lawmakers to push for banning them.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25470,
+        "date": "2026-05-10",
+        "weekday": "Sunday",
+        "source": "CNBC Tech",
+        "title": "Alphabet's 160% rally in a year reflects value of owning 'most of the stack' in AI",
+        "summary": "Google was seen as an AI laggard in the early days of the AI boom, but investors are now betting that the search giant will be a clear winner.",
+        "url": "https://www.cnbc.com/2026/05/10/alphabet-160percent-rally-in-year-reflects-value-of-owning-most-of-ai-stack.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Investors now bet Google will win in AI, driving a big stock rally after it was seen as a laggard.",
+        "low_volume_day": true
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 372 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.00",
+      "+0.01",
+      "+0.04",
+      "+0.05",
+      "+0.07",
+      "+0.08",
+      "+0.11",
+      "+0.12",
+      "+0.13",
+      "+0.14",
+      "+0.16",
+      "+0.18",
+      "+0.19",
+      "+0.23",
+      "+0.24",
+      "+0.25",
+      "+0.32",
+      "+0.50",
+      "+0.60",
+      "+0.70",
+      "+0.75",
+      "+0.80",
+      "0",
+      "0.01",
+      "0.02",
+      "0.04",
+      "0.05",
+      "0.06",
+      "0.07",
+      "0.12",
+      "0.13",
+      "0.18",
+      "0.23",
+      "0.25",
+      "0.26",
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "145",
+      "149",
+      "152",
+      "16",
+      "17",
+      "19",
+      "2",
+      "21",
+      "210",
+      "22",
+      "23",
+      "24",
+      "25",
+      "3",
+      "32",
+      "33",
+      "34",
+      "36",
+      "372",
+      "398",
+      "4",
+      "40",
+      "40%",
+      "43",
+      "45",
+      "47",
+      "48",
+      "5",
+      "56",
+      "56%",
+      "57",
+      "59",
+      "6",
+      "68",
+      "7",
+      "85",
+      "88",
+      "9",
+      "−0.01",
+      "−0.02",
+      "−0.04",
+      "−0.05",
+      "−0.06",
+      "−0.07",
+      "−0.12",
+      "−0.13",
+      "−0.14",
+      "−0.18",
+      "−0.19",
+      "−0.23",
+      "−0.25",
+      "−0.26",
+      "−0.29",
+      "−0.40",
+      "−0.41",
+      "−0.50",
+      "−0.60",
+      "−0.70"
+    ],
+    "consistency": {
+      "headlines_fetched": 372,
+      "daily_scores_count": 372,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 2.0,
+    "calls": [
+      {
+        "attempt": 1,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdN7Mh22s5H4wChd17gF",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 12259,
+          "output_tokens": 2577,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.100576
+      },
+      {
+        "attempt": 2,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdN8z3542yDjCHyTSqBi",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 14333,
+          "output_tokens": 2056,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.098452
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbZuG3dHtarHP2yKQXg",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1818,
+          "output_tokens": 3430,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12363
+        },
+        "cost_usd": 0.078345
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdbc7GB5wjZzMbcPFNDU",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2564,
+          "output_tokens": 1806,
+          "cache_creation_input_tokens": 12573,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.109241
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdbd5CBfJobSDvvUZTCb",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1771,
+          "output_tokens": 2037,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12363
+        },
+        "cost_usd": 0.050297
+      },
+      {
+        "attempt": 6,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd56o1ZFWMHmhoVXTQ7",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2217,
+          "output_tokens": 2431,
+          "cache_creation_input_tokens": 12683,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.120903
+      },
+      {
+        "attempt": 7,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd6gcH9SKuXn5EUEbkQ",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2099,
+          "output_tokens": 1813,
+          "cache_creation_input_tokens": 12573,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.107521
+      },
+      {
+        "attempt": 8,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd7e1n3epqF3FRsUhDa",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2014,
+          "output_tokens": 1839,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12683
+        },
+        "cost_usd": 0.047373
+      },
+      {
+        "attempt": 9,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd8qeYU1CuBVEi6ZGQv",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1767,
+          "output_tokens": 1530,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12573
+        },
+        "cost_usd": 0.040183
+      },
+      {
+        "attempt": 10,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd9dpRwKGyqaDiD4b6g",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1834,
+          "output_tokens": 1717,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12683
+        },
+        "cost_usd": 0.044213
+      }
+    ],
+    "tokens": {
+      "input": 143170,
+      "output": 21236
+    },
+    "total_cost_usd": 0.797102,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-02",
+    "data_fetched_at": "2026-12-02T18:22:31+00:00",
+    "generated_at": "2026-12-02T18:23:10+00:00",
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:40:02+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:40:02+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+c6b42f4b04ae",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "4ad7cd7abce420db",
+    "revisions": 2,
+    "sent_back": 3,
+    "rounds": [
+      {
+        "round": 1,
+        "text_sha": "c8d113b254ff50a9",
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Monday read +0.13 and Tuesday +0.08. CNBC Tech and NYT Technology both carried Anthropic",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph still strings nine headlines together (25066, 25069, 25072, 25048, 25025, 25120, 25126, 25168, 25101), so it reads as a list.",
+            "ids": [
+              25066,
+              25069,
+              25072,
+              25048,
+              25025,
+              25120,
+              25126,
+              25168,
+              25101
+            ],
+            "fix": "Cut to about five stories, for example by dropping the ZDNet AI playbook (25048) and the ElevenLabs investors item (25120), or by splitting Monday and Tuesday into separate paragraphs."
+          },
+          {
+            "where": "section 2",
+            "passage": "The Guardian ran an investigation finding that the algorithm behind Kenya's AI-driven health reforms favours the rich",
+            "kind": "attribution",
+            "severity": "minor",
+            "problem": "Headline 25025 says only that \"an investigation has found\" the algorithm favours the rich. It does not say whose investigation it was, so \"ran an investigation\" credits The Guardian with work its headline doesn't clearly claim.",
+            "ids": [
+              25025
+            ],
+            "fix": "The Guardian reported an investigation's finding that the algorithm behind Kenya's AI-driven health reforms favours the rich, with higher costs for the poorest."
+          },
+          {
+            "where": "section 3",
+            "passage": "The Verge on Mira Murati testifying that she couldn't trust Sam Altman's words",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This is an accusation against a named person. Headline 25269 supports the wording: it is Murati's testimony, attributed to her and to The Verge. Pick 25269 likewise describes it as testimony.",
+            "ids": [
+              25269
+            ],
+            "fix": "Editor to confirm the treatment of Murati's testimony about Altman, here and in the pick."
+          },
+          {
+            "where": "section 3",
+            "passage": "CNBC Tech on French prosecutors escalating a probe of Elon Musk and X over AI deepfakes",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This is a criminal investigation of a named person. Headline 25372 supports it as a probe into whether Musk and X were complicit, and the draft keeps it a probe rather than a finding.",
+            "ids": [
+              25372
+            ],
+            "fix": "Editor to confirm the wording on the Musk probe."
+          },
+          {
+            "where": "section 4",
+            "passage": "Ars Technica on AI companion toys for children and lawmakers who want them banned",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "The passage concerns children. Headline 25460 supports it (\"some lawmakers want them banned\"), and it is attributed to Ars Technica.",
+            "ids": [
+              25460
+            ],
+            "fix": ""
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "b1627da92c0bf55e",
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "The Verge on Mira Murati testifying that she couldn't trust Sam Altman's words",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage carries an accusation against a named person. Headline 25269 reports Murati's sworn testimony that Altman lied to her about safety standards. The note keeps it as her testimony and names The Verge as the source, so the wording is accurate.",
+            "ids": [
+              25269
+            ],
+            "fix": "Editor to confirm the testimony framing is acceptable for an accusation against a named person."
+          },
+          {
+            "where": "section 3",
+            "passage": "CNBC Tech on French prosecutors escalating a probe of Elon Musk and X over AI deepfakes",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a criminal investigation of a named person. Headline 25372 says France is investigating whether Musk and X were complicit in spreading harmful AI deepfakes. The note keeps it as a probe and names CNBC Tech as the source.",
+            "ids": [
+              25372
+            ],
+            "fix": "Editor to confirm the probe wording is acceptable for a named person."
+          },
+          {
+            "where": "section 4",
+            "passage": "Cloudflare cuts, cloud deals, AI toys",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "The heading says \"cloud deals\" in the plural, but the section cites only one deal: headline 25437, Akamai's $1.8 billion AI cloud deal.",
+            "ids": [
+              25437
+            ],
+            "fix": "Cloudflare cuts, a cloud deal, AI toys"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "text_sha": "4ad7cd7abce420db",
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "The Verge on Mira Murati testifying that she couldn't trust Sam Altman's words",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "Headline 25269 reports Murati's sworn testimony that Altman lied to her about safety standards, an accusation against a named person. The note matches the headline, keeps it as her testimony and names The Verge.",
+            "ids": [
+              25269
+            ],
+            "fix": "Editor to confirm the wording of Murati's accusation against Altman, which also appears in pick 25269."
+          },
+          {
+            "where": "section 3",
+            "passage": "CNBC Tech on French prosecutors escalating a probe of Elon Musk and X over AI deepfakes",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "Headline 25372 reports a criminal investigation into whether Musk and X were complicit in spreading harmful deepfakes, which bears on a named person. The note keeps it a probe and names CNBC Tech.",
+            "ids": [
+              25372
+            ],
+            "fix": "Editor to confirm the passage stays framed as an investigation, not a finding."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 3",
+        "passage": "The Verge on Mira Murati testifying that she couldn't trust Sam Altman's words",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "Headline 25269 reports Murati's sworn testimony that Altman lied to her about safety standards, an accusation against a named person. The note matches the headline, keeps it as her testimony and names The Verge.",
+        "ids": [
+          25269
+        ],
+        "fix": "Editor to confirm the wording of Murati's accusation against Altman, which also appears in pick 25269."
+      },
+      {
+        "where": "section 3",
+        "passage": "CNBC Tech on French prosecutors escalating a probe of Elon Musk and X over AI deepfakes",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "Headline 25372 reports a criminal investigation into whether Musk and X were complicit in spreading harmful deepfakes, which bears on a named person. The note keeps it a probe and names CNBC Tech.",
+        "ids": [
+          25372
+        ],
+        "fix": "Editor to confirm the passage stays framed as an investigation, not a finding."
+      }
+    ]
+  }
+}

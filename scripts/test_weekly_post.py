@@ -332,8 +332,8 @@ def good_post(f):
                       f"was the most critical ({M}0.19). " + FILLER * 3),
              "cites": [2, 5]},
             {"heading": "Day by day",
-             "body": ("Wednesday had the week's highest daily reading (+0.20), and Friday the lowest "
-                      f"({M}0.10). Bloomberg reported that “Nvidia shares slide 5% as AI spending doubts "
+             "body": ("Wednesday had the week's highest daily reading (+0.20), and among days with at least "
+                      f"10 headlines Friday had the lowest ({M}0.10). Bloomberg reported that “Nvidia shares slide 5% as AI spending doubts "
                       "grow”. " + FILLER * 3),
              "cites": [3, 6]},
         ],
@@ -403,6 +403,32 @@ class Validate(unittest.TestCase):
         p = copy.deepcopy(self.post)
         p["sections"][1]["heading"] = "What pulled it down"
         self.assertFails(p, "causal", "pulled")
+
+    def test_title_and_dek_must_not_join_the_reading_to_stories(self):
+        # Wordings the 2026 backfill let through: no listed verb, same claim.
+        dek = self.post["dek"]
+        for field, text, word in (
+                ("dek", dek[:-1] + ", as funding news sat beside lawsuits.", "'as'"),
+                ("dek", dek[:-1] + ", as coverage moved from funding to lawsuits.", "'as'"),
+                ("title", "Index edges up as AI earnings run beside job stories", "'as'"),
+                ("title", "AI coverage holds at +0.07 amid chip deals", "'amid'"),
+                ("title", "Election week coverage turns AI index slightly negative", "turns AI index"),
+                ("dek", dek + " A late selloff left the index short of its high.", "left the index")):
+            p = copy.deepcopy(self.post)
+            p[field] = text
+            self.assertFails(p, "causal", word)
+
+    def test_as_in_a_comparison_or_about_time_is_not_causal(self):
+        dek = self.post["dek"]
+        for field, text in (
+                ("dek", dek[:-1] + "; its headlines included funding rounds as well as lawsuits."),
+                ("dek", dek + " Daily readings went as low as " + M + "0.10 as the week went on."),
+                ("dek", dek + " Readings turned negative late in the week."),
+                ("dek", "The AI Sentiment Index read +0.07 this week, not the same +0.04 as the week before."),
+                ("title", "Funding rounds, a lawsuit and AI as a homework tool")):
+            p = copy.deepcopy(self.post)
+            p[field] = text
+            self.assertEqual([x for x in self.failures(p) if x.startswith("causal")], [], text)
 
     def test_causal_body(self):
         for sentence, word in (("Dell's forecast lifted Tuesday's reading.", "lifted Tuesday"),
@@ -476,6 +502,73 @@ class Validate(unittest.TestCase):
         self.assertFails(self.edit(0, "TechCrunch was the most positive (+0.21)",
                                    "Bloomberg was the most positive (+0.21)"), "superlatives")
 
+    def test_superlative_keeps_its_condition_when_a_thin_row_beats_it(self):
+        # Sunday read −0.40 on 4 headlines: Friday is the lowest only among solid days.
+        self.assertEqual(set(wp.beaten_comparisons(self.f)), {"lowest_day"})
+        p = self.edit(2, "among days with at least 10 headlines Friday had the lowest", "Friday had the lowest")
+        self.assertFails(p, "superlatives", "condition")
+        # Nothing beats Wednesday's high, so that one may stand bare (as in the good post).
+
+    def test_moved_the_most_is_a_superlative(self):
+        f = copy.deepcopy(self.f)
+        move = next(c for c in f["comparisons"] if c["id"] == "biggest_outlet_move")
+        o = next(o for o in f["outlets"] if o["source"] == move["subjects"][0])
+        said = f"{o['source']} moved the most, from {o['prior_mean_display']} to {o['mean_display']}. "
+        p = copy.deepcopy(self.post)
+        p["sections"][0]["body"] = said + p["sections"][0]["body"]
+        self.assertEqual(wp.validate(p, f), [])  # "from A to B" states the move
+        other = next(x for x in f["outlets"] if x["source"] != o["source"])
+        p2 = copy.deepcopy(self.post)
+        p2["sections"][0]["body"] = f"{other['source']} moved the most. " + p2["sections"][0]["body"]
+        self.assertTrue([x for x in wp.validate(p2, f) if x.startswith("superlatives:")])
+        # A thin outlet with a bigger move puts the condition back in the sentence.
+        thin = next(x for x in f["outlets"] if x["source"] != o["source"])
+        thin.update(count=4, prior_count=4, magnitude_display="0.90")
+        self.assertIn("biggest_outlet_move", wp.beaten_comparisons(f))
+        self.assertTrue([x for x in wp.validate(p, f) if "condition" in x])
+        p["sections"][0]["body"] = "Among outlets with at least 10 headlines in both weeks, " + p["sections"][0]["body"]
+        self.assertFalse([x for x in wp.validate(p, f) if "condition" in x])
+
+    def test_the_condition_must_be_the_comparisons_own(self):
+        self.assertTrue(wp.has_condition("most_positive_outlet", "Among outlets with at least 10 headlines, X"))
+        self.assertTrue(wp.has_condition("lowest_day", "Among days with 10 headlines or more, Friday"))
+        self.assertTrue(wp.has_condition("lowest_day", "among days with ten or more headlines"))
+        self.assertFalse(wp.has_condition("lowest_day", "Friday, with 10 headlines, had"))
+        # The biggest move is among outlets with enough headlines in BOTH weeks.
+        this_week = "Among outlets with at least 10 headlines this week, X moved the most"
+        self.assertFalse(wp.has_condition("biggest_outlet_move", this_week))
+        self.assertTrue(wp.has_condition("biggest_outlet_move", this_week.replace("this week", "in both weeks")))
+
+    def test_other_ways_to_say_moved_the_most_are_superlatives_too(self):
+        for said in ("moved the most", "shifted the most", "moves the most", "had the widest move"):
+            p = copy.deepcopy(self.post)
+            p["sections"][0]["body"] = f"Wired {said} this week. " + p["sections"][0]["body"]
+            self.assertTrue([x for x in wp.validate(p, self.f) if x.startswith("superlatives:")], said)
+
+    def test_the_weeks_low_is_a_superlative(self):
+        # "the week's high" is the writer prompt's own example; the low here is beaten by a thin Sunday.
+        p = self.edit(2, "among days with at least 10 headlines Friday had the lowest", "Friday read the week's low")
+        self.assertFails(p, "superlatives", "condition")
+        ok = self.edit(2, "Wednesday had the week's highest daily reading (+0.20)",
+                       "Wednesday read +0.20, the week's high")
+        self.assertEqual(wp.validate(ok, self.f), [])
+        self.assertEqual(wp.validate(self.edit(1, "The Guardian carried", "Moved most of the week, The Guardian carried"),
+                                     self.f), [])
+        curly = self.edit(2, "among days with at least 10 headlines Friday had the lowest", "Friday read the week’s low")
+        self.assertFails(curly, "superlatives", "condition")
+        self.assertFalse(wp.SUPERLATIVE_RE.search("Sunday was the week's low-volume day"))
+
+    def test_a_week_superlative_beside_the_extreme_days_reading_is_not_a_day_claim(self):
+        f = copy.deepcopy(self.f)
+        week = {"id": "lowest_week_in_window", "claim": "x", "terms": ["lowest", "since"],
+                "subjects": ["2026-W18", "weeks"], "values": [f["index"]["mean_display"]]}
+        f["comparisons"].append(week)
+        f["allowed_numbers"].append("13")
+        p = copy.deepcopy(self.post)
+        p["sections"][2]["body"] = (f"This week's reading ({f['index']['mean_display']}) is the lowest of the "
+                                    f"13 weeks since 2026-W18, and Friday read {M}0.10. " + FILLER * 4)
+        self.assertFalse([x for x in wp.validate(p, f) if x.startswith("superlatives:")])
+
     def test_since_comparison_may_name_its_reference_date(self):
         c = next(c for c in self.f["comparisons"] if c["id"] == "highest_week_in_window")
         p = copy.deepcopy(self.post)
@@ -523,6 +616,18 @@ class Validate(unittest.TestCase):
         p["sections"][0]["body"] += FILLER * 20
         self.assertFails(p, "length")
 
+    def test_one_section_must_not_run_long(self):
+        # A 175+ word paragraph was a run of 11-14 stories in every backfill case.
+        def words(sec):
+            return len(sec["body"].split())
+        p = copy.deepcopy(self.post)
+        p["sections"][1]["body"] += " more" * (wp.SECTION_WORDS_MAX - words(p["sections"][1]))
+        self.assertEqual(words(p["sections"][1]), wp.SECTION_WORDS_MAX)
+        self.assertEqual(self.failures(p), [])
+        p["sections"][1]["body"] += " more"
+        self.assertFails(p, "density", "section 2")
+        self.assertEqual(len(self.failures(p)), 1)
+
     def test_picks(self):
         p = copy.deepcopy(self.post)
         p["picks"] = p["picks"][:2]
@@ -532,7 +637,239 @@ class Validate(unittest.TestCase):
         self.assertFails(p, "picks", "4242")
 
 
+# ── First RSS-only week: no comparison with the partly backfilled week before ──
+
+def daily_with_w17():
+    """The fixture history plus a loud W17 (+0.37, 31 a day) that must never show."""
+    rows = [day((dt.date(2026, 4, 20) + dt.timedelta(days=i)).isoformat(), 0.37, 31,
+                {"Bloomberg": {"mean": 0.37, "count": 31}}) for i in range(7)]
+    return rows + fixture_daily()
+
+
+def w18_headlines():
+    return [
+        hl(501, "2026-04-27", "Bloomberg", 0.6, "Chipmaker opens a new AI plant"),
+        hl(502, "2026-04-28", "Bloomberg", -0.6, "Court takes up an AI copyright case"),
+        hl(503, "2026-04-30", "Bloomberg", 0.5, "Bank adopts AI assistant for all staff"),
+    ]
+
+
+def w18_facts():
+    return wp.build_facts("2026-W18", daily_with_w17(), w18_headlines(), SOURCES, [], TODAY)
+
+
+def w18_post(f):
+    return {
+        "title": "AI coverage in the first RSS-only week",
+        "dek": f"The index read {f['index']['mean_display']} for {f['week']} across "
+               f"{f['index']['count']} headlines.",
+        "direction": f["change"]["direction"],
+        "sections": [
+            {"heading": "Chips and courts",
+             "body": ("Bloomberg reported a chipmaker opening a new AI plant and a court taking up an AI "
+                      "copyright case. " + FILLER * 4),
+             "cites": [501, 502]},
+            {"heading": "Banks",
+             "body": "Bloomberg reported a bank adopting an AI assistant for all staff. " + FILLER * 4,
+             "cites": [503]},
+        ],
+        "picks": [{"id": 501, "why": "A new plant."}, {"id": 502, "why": "A copyright test."},
+                  {"id": 503, "why": "A wide rollout."}],
+    }
+
+
+class FirstWeek(unittest.TestCase):
+    def setUp(self):
+        self.f = w18_facts()
+
+    def test_w18_has_no_prior_week_comparison(self):
+        f = self.f
+        self.assertEqual(f["start"], wp.COMPARISON_START.isoformat())
+        self.assertEqual(f["prior_week"]["week"], "2026-W17")
+        self.assertIs(f["prior_week"]["comparable"], False)
+        for k in ("count", "mean", "mean_display"):
+            self.assertIsNone(f["prior_week"][k], k)
+        ch = f["change"]
+        for k in ("delta", "delta_raw", "delta_display", "magnitude_display"):
+            self.assertNotIn(k, ch)
+        self.assertEqual(ch["direction"], "flat")
+        self.assertEqual(ch["note"], "no prior-week comparison")
+        self.assertIn("2026-W17", ch["reason"])
+
+    def test_w17_figures_never_reach_the_facts(self):
+        f = self.f
+        self.assertTrue(f["outlets"])
+        for o in f["outlets"]:
+            for k in ("prior_count", "prior_mean", "prior_mean_display", "delta", "delta_display",
+                      "magnitude_display"):
+                self.assertNotIn(k, o, o["source"])
+        self.assertNotIn("biggest_outlet_move", {c["id"] for c in f["comparisons"]})
+        self.assertFalse([c for c in f["comparisons"] if "since" in c["terms"]])
+        a = set(f["allowed_numbers"])
+        for v in ("+0.37", "0.42", f"{M}0.42", "217", "31"):  # W17's reading, the change, its counts
+            self.assertNotIn(v, a)
+        blob = json.dumps(wp.prompt_view(f), ensure_ascii=False)
+        self.assertNotIn("+0.37", blob)
+        self.assertNotIn("217", blob)
+
+    def test_w19_compares_with_w18(self):
+        daily = daily_with_w17()
+        for r in daily:
+            if "2026-05-04" <= r["date"] <= "2026-05-10":
+                r["mean"] = 0.05
+        f = wp.build_facts("2026-W19", daily, [], SOURCES, [], TODAY)
+        self.assertEqual(f["prior_week"]["week"], "2026-W18")
+        self.assertNotIn("comparable", f["prior_week"])
+        self.assertEqual(f["prior_week"]["mean_display"], f"{M}0.05")
+        self.assertEqual(f["change"]["delta_display"], "+0.10")
+        self.assertEqual(f["change"]["direction"], "up")
+        self.assertEqual(f["outlets"][0]["prior_count"], 140)
+
+    def test_missing_prior_data_keeps_its_own_note(self):
+        daily = [r for r in fixture_daily() if not "2026-11-16" <= r["date"] <= "2026-11-22"]
+        f = wp.build_facts("2026-W48", daily, [], SOURCES, [], TODAY)
+        self.assertEqual(f["change"]["note"], "no prior-week data")
+        self.assertEqual(f["prior_week"]["count"], 0)
+        self.assertNotIn("comparable", f["prior_week"])
+
+    def test_note_without_a_comparison_passes(self):
+        self.assertEqual(wp.validate(w18_post(self.f), self.f), [])
+
+    def test_note_must_not_compare_with_an_earlier_week(self):
+        for extra in ("That was up from the week before.", "The index was flat.",
+                      "The index held at that level.", "W17 read differently.",
+                      "The prior week's coverage was thinner."):
+            p = w18_post(self.f)
+            p["sections"][1]["body"] += " " + extra
+            fs = wp.validate(p, self.f)
+            self.assertTrue([x for x in fs if x.startswith("prior-week:")], (extra, fs))
+        p = w18_post(self.f)
+        p["dek"] += " It was little changed, the index showed."
+        self.assertTrue([x for x in wp.validate(p, self.f) if x.startswith("prior-week: dek")])
+
+    def test_prior_week_wording_is_fine_when_there_is_a_comparison(self):
+        f = fixture_facts()
+        p = good_post(f)  # its dek says "the week before"
+        p["sections"][0]["body"] += " The index was not flat."
+        self.assertEqual(wp.validate(p, f), [])
+
+    def test_markdown_omits_the_prior_week(self):
+        record = fake_record("2026-W18", self.f, w18_post(self.f), dt.datetime(2026, 12, 2, 18, 0, 0))
+        md = wp.render_markdown(record)
+        self.assertIn("index −0.05 (no prior-week comparison) · 140 headlines", md)
+        self.assertIn("Week: −0.05 over 140 headlines; no prior-week comparison.", md)
+        self.assertIn("| Bloomberg | −0.05 | 140 | — |", md)
+        self.assertNotIn("W17", md)
+        self.assertNotIn("+0.37", md)
+
+
+# ── Retrospective labelling ──
+
+def fake_record(week, facts, post, generated, status="DRAFT"):
+    result = {"status": status, "post": post, "failures": [], "attempts": [{"attempt": 1, "failures": []}],
+              "calls": [{"attempt": 1, "model": "claude-opus-5-5", "usage": {"input_tokens": 10,
+                                                                             "output_tokens": 5}}],
+              "total_cost_usd": 0.1}
+    return wp.make_record(week, result, facts, 0.75, "2026-12-02T17:00:00+00:00", generated)
+
+
+class Retrospective(unittest.TestCase):
+    END = dt.date(2026, 11, 29)  # Sunday of 2026-W48
+
+    def test_threshold_is_more_than_14_days_after_the_week_ended(self):
+        self.assertEqual(wp.RETROSPECTIVE_AFTER_DAYS, 14)
+        for days in (1, 3, 14):
+            self.assertEqual(wp.retrospective_fields(self.END, self.END + dt.timedelta(days=days)), {}, days)
+        got = wp.retrospective_fields(self.END, self.END + dt.timedelta(days=15))
+        self.assertEqual(got, {"retrospective": True, "written_on": "2026-12-14",
+                               "retrospective_note": "Written on December 14, 2026 from that week's data, "
+                                                     "not at the time."})
+
+    def test_note_written_at_the_time_is_unchanged(self):
+        f = fixture_facts()
+        record = fake_record("2026-W48", f, good_post(f), dt.datetime(2026, 12, 2, 17, 26, 50,
+                                                                      tzinfo=dt.timezone.utc))
+        for k in ("retrospective", "written_on", "retrospective_note"):
+            self.assertNotIn(k, record)
+        self.assertEqual(list(record)[:5], ["week", "status", "label", "published", "post"])
+        self.assertEqual(record["provenance"]["generated_at"], "2026-12-02T17:26:50+00:00")
+        md = wp.render_markdown(record)
+        self.assertEqual(md.splitlines()[:3], [wp.DRAFT_LINE, "", "# " + record["post"]["title"]])
+        self.assertNotIn("Written on", md)
+        self.assertNotIn("not at the time", md)
+
+    def test_backfilled_note_says_so_in_json_and_markdown(self):
+        f = w18_facts()
+        record = fake_record("2026-W18", f, w18_post(f), dt.datetime(2026, 12, 2, 18, 0, 0,
+                                                                     tzinfo=dt.timezone.utc))
+        self.assertIs(record["retrospective"], True)
+        self.assertEqual(record["written_on"], "2026-12-02")
+        self.assertEqual(record["label"], wp.DRAFT_LINE)
+        self.assertIs(record["published"], False)
+        json.dumps(record)  # still plain JSON
+        md = wp.render_markdown(record)
+        self.assertEqual(md.splitlines()[:4], [
+            wp.DRAFT_LINE, "",
+            "Written on December 2, 2026 from that week's data, not at the time.", ""])
+        self.assertEqual(md.splitlines()[4], "# " + record["post"]["title"])
+
+    def test_label_survives_a_needs_edit_draft_with_no_post(self):
+        f = w18_facts()
+        record = fake_record("2026-W18", f, None, dt.datetime(2026, 12, 2, 18, 0, 0), status="NEEDS EDIT")
+        record["failures"] = ["model: stopped early (refusal); no usable draft"]
+        lines = wp.render_markdown(record).splitlines()
+        self.assertEqual(lines[0], wp.DRAFT_LINE)
+        self.assertEqual(lines[2], "Written on December 2, 2026 from that week's data, not at the time.")
+        self.assertIn("NEEDS EDIT", lines[4])
+
+    def test_written_date_is_the_real_one_not_the_week(self):
+        # 15 days after W46 ended (Nov 15) is Nov 30: W46 written on Dec 2 is retrospective,
+        # W47 (ended Nov 22) and W48 (ended Nov 29) written the same day are not.
+        written = dt.date(2026, 12, 2)
+        self.assertTrue(wp.retrospective_fields(wp.week_bounds("2026-W46")[1], written))
+        self.assertEqual(wp.retrospective_fields(wp.week_bounds("2026-W47")[1], written), {})
+        self.assertEqual(wp.retrospective_fields(wp.week_bounds("2026-W48")[1], written), {})
+
+    def test_record_without_the_note_text_still_renders_it(self):
+        f = w18_facts()
+        record = fake_record("2026-W18", f, w18_post(f), dt.datetime(2026, 12, 2, 18, 0, 0))
+        del record["retrospective_note"]
+        self.assertIn("Written on December 2, 2026 from that week's data, not at the time.",
+                      wp.render_markdown(record).splitlines()[2])
+
+
 # ── Drift check ──
+
+class EarlierRuns(unittest.TestCase):
+    def setUp(self):
+        self.f = fixture_facts()
+        self.new = fake_record("2026-W48", self.f, good_post(self.f), dt.datetime(2026, 12, 2, 20, 0))
+
+    def test_first_draft_lists_none(self):
+        r = wp.carry_earlier_runs(copy.deepcopy(self.new), None, "regenerated")
+        self.assertEqual(r, self.new)
+        self.assertNotIn("Earlier run", wp.render_markdown(r))
+
+    def test_replaced_draft_keeps_its_cost_and_reason(self):
+        old = fake_record("2026-W48", self.f, good_post(self.f), dt.datetime(2026, 12, 2, 17, 0))
+        r = wp.carry_earlier_runs(copy.deepcopy(self.new), old, "review: the dek misread Friday")
+        runs = r["provenance"]["earlier_runs"]
+        self.assertEqual(runs, [{"generated_at": "2026-12-02T17:00:00", "status": "DRAFT",
+                                 "total_cost_usd": 0.1, "reason": "review: the dek misread Friday"}])
+        self.assertEqual(r["provenance"]["week_spend_usd"], 0.2)
+        self.assertEqual(r["provenance"]["total_cost_usd"], 0.1)  # this run's own cost is unchanged
+        md = wp.render_markdown(r)
+        self.assertIn("- Earlier run, discarded (2026-12-02T17:00:00, DRAFT, $0.1000): review: the dek "
+                      "misread Friday", md)
+        self.assertIn("- Spend on this week including discarded runs: $0.2000", md)
+
+    def test_a_third_run_keeps_both(self):
+        old = fake_record("2026-W48", self.f, good_post(self.f), dt.datetime(2026, 12, 2, 17, 0))
+        mid = wp.carry_earlier_runs(copy.deepcopy(self.new), old, "first")
+        r = wp.carry_earlier_runs(copy.deepcopy(self.new), mid, "second")
+        self.assertEqual([x["reason"] for x in r["provenance"]["earlier_runs"]], ["first", "second"])
+        self.assertAlmostEqual(r["provenance"]["week_spend_usd"], 0.3)
+
 
 class Drift(unittest.TestCase):
     def setUp(self):
@@ -581,6 +918,16 @@ def response(post=None, stop="end_turn", text=None, inp=10000, out=2000):
                               cache_read_input_tokens=0))
 
 
+def reviewed(*issues):
+    return response(text=json.dumps({"issues": list(issues)}), inp=10000, out=1000)
+
+
+def issue(severity="must_fix", where="section 1", passage="TechCrunch reported", kind="attribution",
+          problem="Headline 1 says the company said so.", fix="TechCrunch reported the company saying"):
+    return {"where": where, "passage": passage, "kind": kind, "severity": severity, "problem": problem,
+            "ids": [1], "fix": fix}
+
+
 class FakeClient:
     def __init__(self, responses):
         self.responses = list(responses)
@@ -600,7 +947,7 @@ class Generate(unittest.TestCase):
         self.bad["direction"] = "down"
 
     def test_request_shape(self):
-        c = FakeClient([response(self.good)])
+        c = FakeClient([response(self.good), reviewed()])
         r = wp.generate(self.f, c, log=lambda *_: None)
         req = c.requests[0]
         self.assertEqual(r["status"], "DRAFT")
@@ -609,15 +956,17 @@ class Generate(unittest.TestCase):
         self.assertEqual(req["output_config"]["format"]["type"], "json_schema")
         self.assertNotIn("temperature", req)
         self.assertEqual(req["messages"][-1]["role"], "user")  # no prefill
-        self.assertIn("<week_facts>", req["messages"][0]["content"])
-        self.assertAlmostEqual(r["total_cost_usd"], 0.08)
+        first = req["messages"][0]["content"][0]
+        self.assertIn("<week_facts>", first["text"])
+        self.assertEqual(first["cache_control"], {"type": "ephemeral"})
+        self.assertAlmostEqual(r["total_cost_usd"], 0.08 + 0.06)  # the draft and its review
 
     def test_retry_then_pass(self):
-        c = FakeClient([response(self.bad), response(self.good)])
+        c = FakeClient([response(self.bad), response(self.good), reviewed()])
         r = wp.generate(self.f, c, log=lambda *_: None)
         self.assertEqual(r["status"], "DRAFT")
-        self.assertEqual(len(r["calls"]), 2)
-        self.assertAlmostEqual(r["total_cost_usd"], 0.16)  # the retry is counted
+        self.assertEqual([x["step"] for x in r["calls"]], ["draft", "retry", "review"])
+        self.assertAlmostEqual(r["total_cost_usd"], 0.16 + 0.06)  # the retry is counted
         retry = c.requests[1]["messages"]
         self.assertEqual([m["role"] for m in retry], ["user", "assistant", "user"])
         self.assertIn("direction", retry[-1]["content"])
@@ -628,6 +977,7 @@ class Generate(unittest.TestCase):
         self.assertEqual(r["status"], "NEEDS EDIT")
         self.assertTrue(r["failures"])
         self.assertEqual(len(r["attempts"]), 2)
+        self.assertIsNone(r["review"])  # a draft the validator rejects twice isn't worth a review
 
     def test_refusal_and_bad_json(self):
         c = FakeClient([response(stop="refusal", text=""), response(text="{not json")])
@@ -660,6 +1010,311 @@ class Generate(unittest.TestCase):
         md = wp.render_markdown(record)
         self.assertEqual(md.splitlines()[0], wp.DRAFT_LINE)
         self.assertIn("NEEDS EDIT", md)
+
+
+class Review(unittest.TestCase):
+    """The review step: a second call reads the draft against the facts, and
+    what it finds goes back to the writer."""
+
+    def setUp(self):
+        self.f = fixture_facts()
+        self.good = good_post(self.f)
+        self.fixed = copy.deepcopy(self.good)
+        self.fixed["sections"][0]["body"] = self.fixed["sections"][0]["body"].replace(
+            "TechCrunch reported that", "TechCrunch carried the headline")
+        self.fixed2 = copy.deepcopy(self.fixed)
+        self.fixed2["picks"][0]["why"] = "A large funding round."
+        self.quiet = lambda *_: None
+
+    def gen(self, *responses, **kw):
+        c = FakeClient(responses)
+        return wp.generate(self.f, c, log=self.quiet, **kw), c
+
+    def test_review_request_is_its_own_conversation(self):
+        r, c = self.gen(response(self.good), reviewed())
+        req = c.requests[1]
+        self.assertEqual(req["system"], wp.REVIEW_PROMPT)
+        self.assertEqual(len(req["messages"]), 1)  # never the writer's turns
+        blocks = req["messages"][0]["content"]
+        self.assertEqual(blocks[0], c.requests[0]["messages"][0]["content"][0])  # same facts bytes
+        self.assertIn("<draft>", blocks[1]["text"])
+        self.assertEqual(req["output_config"]["format"]["schema"], wp.REVIEW_SCHEMA)
+        self.assertTrue(r["review"]["complete"])
+        self.assertEqual(r["review"]["version"], wp.review_version())
+
+    def test_must_fix_goes_back_to_the_writer_and_is_reviewed_again(self):
+        r, c = self.gen(response(self.good), reviewed(issue()), response(self.fixed), reviewed())
+        self.assertEqual(r["status"], "DRAFT")
+        self.assertEqual([x["step"] for x in r["calls"]], ["draft", "review", "revise", "review"])
+        self.assertEqual(r["post"], self.fixed)
+        revise = c.requests[2]["messages"]
+        self.assertEqual([m["role"] for m in revise], ["user", "assistant", "user"])
+        self.assertEqual(json.loads(revise[1]["content"]), self.good)
+        self.assertIn("Headline 1 says the company said so.", revise[2]["content"])
+        self.assertIn("leave every other sentence as it is", revise[2]["content"])
+        self.assertEqual(r["review"]["revisions"], 1)
+        self.assertEqual(len(r["review"]["rounds"]), 2)
+        self.assertEqual(r["review"]["open"], [])
+
+    def test_gives_up_after_two_rewrites(self):
+        r, c = self.gen(response(self.good), reviewed(issue()), response(self.fixed), reviewed(issue()),
+                        response(self.fixed2), reviewed(issue()))
+        self.assertEqual(r["status"], "NEEDS EDIT")
+        self.assertEqual(r["review"]["revisions"], wp.MAX_REVISIONS)
+        self.assertEqual(r["review"]["sent_back"], 2)
+        self.assertEqual(len(r["review"]["open"]), 1)
+        self.assertTrue(r["failures"][0].startswith("review: section 1"))
+        self.assertTrue(r["review"]["complete"])  # reviewed, and the review did not pass it
+        self.assertEqual(c.responses, [])
+
+    def test_rewrite_that_changes_nothing_does_not_clear_a_finding(self):
+        # A second reviewer might simply miss it; silence on identical text is not a fix.
+        r, c = self.gen(response(self.good), reviewed(issue()), response(copy.deepcopy(self.good)), reviewed())
+        self.assertEqual(r["status"], "NEEDS EDIT")
+        self.assertEqual(len(c.requests), 3)  # no second review of the same words
+        self.assertEqual(len(r["review"]["open"]), 1)
+        self.assertIn("changed nothing", r["failures"][-1])
+
+    def test_second_review_is_told_what_the_rewrite_was_meant_to_fix(self):
+        r, c = self.gen(response(self.good), reviewed(issue()), response(self.fixed), reviewed())
+        first, second = (c.requests[i]["messages"][0]["content"][1]["text"] for i in (1, 3))
+        self.assertNotIn("<earlier_findings>", first)
+        self.assertIn("<earlier_findings>", second)
+        self.assertIn("Headline 1 says the company said so.", second)
+        self.assertNotIn("TechCrunch reported the company saying", second)  # the finding, not the suggested fix
+
+    def test_failed_optional_rewrite_keeps_the_text_that_already_passed(self):
+        minor = issue(severity="minor", kind="unsupported")
+        broken = copy.deepcopy(self.fixed)
+        broken["direction"] = "down"
+        broken2 = copy.deepcopy(broken)
+        broken2["picks"][0]["why"] = "Another."
+        for tail in ([response(stop="max_tokens", text='{"title": "x')], [response(broken), response(broken2)],
+                     [response(self.fixed), reviewed(issue()), response(self.fixed2), reviewed(issue())]):
+            r, c = self.gen(response(self.good), reviewed(minor), *tail)
+            self.assertEqual(r["status"], "DRAFT", tail)
+            self.assertEqual(r["post"], self.good)
+            self.assertEqual(r["review"]["notes"], [minor])
+            self.assertTrue(r["review"]["complete"])
+            self.assertEqual(r["review"]["text_sha"], wp.text_sha(self.good))
+            self.assertIn("stopped", r["review"])
+
+    def test_api_error_in_the_review_keeps_the_paid_draft(self):
+        class Boom(FakeClient):
+            def create(self, **kwargs):
+                if not self.responses:
+                    raise RuntimeError("overloaded")
+                return super().create(**kwargs)
+        r = wp.generate(self.f, Boom([response(self.good)]), log=self.quiet)
+        self.assertEqual(r["status"], "NEEDS EDIT")
+        self.assertEqual(r["post"], self.good)
+        self.assertIn("RuntimeError: overloaded", r["failures"][0])
+        self.assertEqual(len(r["calls"]), 1)
+        with self.assertRaises(wp.CallFailed):  # nothing to keep when the draft call itself fails
+            wp.generate(self.f, Boom([]), log=self.quiet)
+
+    def test_list_like_paragraph_earns_one_rewrite_then_becomes_a_note(self):
+        dense = issue(severity="minor", kind="density")
+        again = issue(severity="minor", kind="density", passage="TechCrunch carried the headline")
+        r, c = self.gen(response(self.good), reviewed(dense), response(self.fixed), reviewed(again))
+        self.assertEqual(r["status"], "DRAFT")
+        self.assertEqual(r["review"]["revisions"], 1)
+        self.assertEqual(r["review"]["notes"], [again])
+        self.assertEqual(c.responses, [])
+
+    def test_other_minor_findings_go_back_while_a_rewrite_is_left(self):
+        minor = issue(severity="minor", kind="unsupported")
+        again = issue(severity="minor", kind="hedge", passage="TechCrunch carried the headline")
+        r, c = self.gen(response(self.good), reviewed(minor), response(self.fixed), reviewed(again),
+                        response(self.fixed2), reviewed(again))
+        self.assertEqual(r["status"], "DRAFT")  # a minor finding never blocks a draft
+        self.assertEqual(r["review"]["revisions"], wp.MAX_REVISIONS)
+        self.assertEqual(r["review"]["notes"], [again])
+        self.assertEqual(c.responses, [])
+
+    def test_sensitive_passage_is_a_note_not_a_rewrite(self):
+        human = issue(severity="human", kind="sensitive", problem="A lawsuit over a death; worded as alleged.",
+                      fix="Keep or cut: your call.")
+        r, c = self.gen(response(self.good), reviewed(human))
+        self.assertEqual(r["status"], "DRAFT")
+        self.assertEqual(len(c.requests), 2)
+        self.assertEqual(r["review"]["notes"], [human])
+        md = wp.render_markdown(wp.make_record("2026-W48", r, self.f, 2.0, "t", dt.datetime(2026, 12, 2)))
+        self.assertIn("## For the editor", md)
+        self.assertIn("sensitive, your call", md)
+        self.assertIn("1 note(s) for the editor", md)
+
+    def test_rewrite_the_validator_rejects_goes_straight_back(self):
+        broken = copy.deepcopy(self.fixed)
+        broken["direction"] = "down"
+        r, c = self.gen(response(self.good), reviewed(issue()), response(broken), response(self.fixed),
+                        reviewed())
+        self.assertEqual([x["step"] for x in r["calls"]], ["draft", "review", "revise", "revise", "review"])
+        self.assertIn("direction", c.requests[3]["messages"][2]["content"])
+        self.assertNotIn("The editor's findings", c.requests[3]["messages"][2]["content"])
+        self.assertEqual(r["status"], "DRAFT")
+
+    def test_unreviewed_final_text_is_not_a_draft(self):
+        broken = copy.deepcopy(self.fixed)
+        broken["direction"] = "down"
+        broken2 = copy.deepcopy(broken)
+        broken2["picks"][0]["why"] = "Another."
+        r, _ = self.gen(response(self.good), reviewed(issue()), response(broken), response(broken2))
+        self.assertEqual(r["status"], "NEEDS EDIT")
+        self.assertFalse(r["review"]["complete"])
+        self.assertTrue(any(x.startswith("direction:") for x in r["failures"]))
+        self.assertTrue(any("not reviewed again" in x for x in r["failures"]))
+
+    def test_review_that_does_not_finish_blocks_the_draft(self):
+        r, _ = self.gen(response(self.good), response(stop="refusal", text=""))
+        self.assertEqual(r["status"], "NEEDS EDIT")
+        self.assertEqual(r["post"], self.good)  # the draft is kept for a person
+        self.assertIn("did not complete", r["failures"][0])
+        self.assertFalse(r["review"]["complete"])
+
+    def test_spend_cap_in_the_review_keeps_the_draft(self):
+        r, c = self.gen(response(self.good, out=7000), reviewed(), spend_cap=0.35)
+        self.assertEqual(len(c.requests), 1)
+        self.assertEqual(r["status"], "NEEDS EDIT")
+        self.assertEqual(r["post"], self.good)
+        self.assertIn("cap", r["failures"][0])
+
+    def test_passage_not_in_the_draft_is_marked(self):
+        r, _ = self.gen(response(self.good), reviewed(issue(severity="human", passage="words not in the note")))
+        self.assertIs(r["review"]["notes"][0]["passage_found"], False)
+
+    def test_saved_draft_that_predates_a_check_gets_both_lists_in_one_rewrite(self):
+        old = copy.deepcopy(self.good)
+        old["sections"][2]["body"] = old["sections"][2]["body"].replace(
+            "among days with at least 10 headlines Friday had the lowest", "Friday had the lowest")
+        c = FakeClient([reviewed(issue()), response(self.fixed), reviewed()])
+        run, attempts = wp.Run(c, log=self.quiet), [{"attempt": 1, "failures": []}]
+        post, failures, rev = wp.review_and_revise(old, self.f, run, attempts)
+        self.assertEqual((post, failures), (self.fixed, []))
+        ask = c.requests[1]["messages"][2]["content"]
+        self.assertIn("The automatic checker rejected these", ask)
+        self.assertIn("The editor's findings", ask)
+        self.assertEqual(attempts[-1], {"attempt": 2, "step": "revise", "failures": []})
+
+    def test_review_of_a_saved_draft_rechecks_what_the_last_review_left(self):
+        left = issue(severity="minor", kind="hedge")
+        c = FakeClient([reviewed()])
+        wp.review_and_revise(self.good, self.f, wp.Run(c, log=self.quiet), [], earlier=[left])
+        self.assertIn(left["problem"], c.requests[0]["messages"][0]["content"][1]["text"])
+
+    def test_apply_review_adds_to_the_saved_record(self):
+        record = fake_record("2026-W48", self.f, self.good, dt.datetime(2026, 12, 1, 17, 0))
+        was = record["provenance"]["generated_at"]
+        c = FakeClient([reviewed(issue()), response(self.fixed), reviewed()])
+        run, attempts = wp.Run(c, log=self.quiet), list(record["attempts"])
+        post, failures, rev = wp.review_and_revise(record["post"], record["facts"], run, attempts)
+        record = wp.apply_review(record, post, failures, attempts, rev, run, dt.datetime(2026, 12, 2, 20, 0))
+        prov = record["provenance"]
+        self.assertEqual(record["status"], "DRAFT")
+        self.assertEqual(record["post"], self.fixed)
+        self.assertEqual([x["attempt"] for x in prov["calls"]], [1, 2, 3, 4])
+        self.assertAlmostEqual(prov["total_cost_usd"], 0.1 + run.spent)
+        self.assertEqual(prov["generated_at"], was)
+        self.assertIn("revised_at", prov)
+        self.assertIn("1 rewrite(s)", wp.render_markdown(record))
+
+
+class Check(unittest.TestCase):
+    """--check: what stops a saved draft from being merged."""
+
+    def setUp(self):
+        self.f = fixture_facts()
+        self.hs = [h for h in fixture_headlines()]
+        r = wp.generate(self.f, FakeClient([response(good_post(self.f)), reviewed()]), log=lambda *_: None)
+        self.record = wp.make_record("2026-W48", r, self.f, 2.0, "t", dt.datetime(2026, 12, 2))
+
+    def test_reviewed_draft_passes(self):
+        self.assertEqual(wp.check_problems(self.record, self.f, self.hs), [])
+
+    def test_unreviewed_draft_does_not(self):
+        self.record["review"] = None
+        self.assertIn("not reviewed", wp.check_problems(self.record, self.f, self.hs)[0])
+
+    def test_open_finding_does_not(self):
+        self.record["review"]["open"] = [issue()]
+        self.assertIn("did not pass", wp.check_problems(self.record, self.f, self.hs)[0])
+
+    def test_older_review_version_does_not(self):
+        self.record["review"]["version"] = "weekly-review-0+abc"
+        self.assertIn("current is", wp.check_problems(self.record, self.f, self.hs)[0])
+
+    def test_hand_edit_that_breaks_a_rule_does_not(self):
+        self.record["post"]["direction"] = "down"
+        self.assertTrue(wp.check_problems(self.record, self.f, self.hs)[0].startswith("validator: direction"))
+
+    def test_edit_after_the_review_does_not(self):
+        # Wording no validator rule covers: only the review could judge it, and it never saw it.
+        body = self.record["post"]["sections"][1]["body"]
+        self.record["post"]["sections"][1]["body"] = body.replace("a suit from artists", "a damning suit from artists")
+        self.assertEqual(wp.validate(self.record["post"], self.f), [])
+        self.assertIn("edited after its review", wp.check_problems(self.record, self.f, self.hs)[0])
+
+    def test_markdown_says_why_there_is_no_review(self):
+        bad = good_post(self.f)
+        bad["direction"] = "down"
+        r = wp.generate(self.f, FakeClient([response(bad), response(bad)]), log=lambda *_: None)
+        md = wp.render_markdown(wp.make_record("2026-W48", r, self.f, 2.0, "t", dt.datetime(2026, 12, 2)))
+        self.assertIn("Review: not run (the validator rejected the draft", md)
+
+    def test_older_prompt_is_fine_once_validated_and_reviewed(self):
+        self.record["provenance"]["prompt_version"] = "weekly-pilot-3+0000"
+        self.assertEqual(wp.check_problems(self.record, self.f, self.hs), [])
+
+
+class Publish(unittest.TestCase):
+    """scripts/publish_weekly.py: the only thing that sets "published"."""
+
+    def setUp(self):
+        import publish_weekly
+        self.pw = publish_weekly
+        f = fixture_facts()
+        self.record = fake_record("2026-W48", f, good_post(f), dt.datetime(2026, 12, 2, tzinfo=dt.timezone.utc))
+        self.day = dt.date(2026, 12, 8)
+
+    def test_a_new_record_is_not_published(self):
+        self.assertIs(self.record["published"], False)
+        self.assertEqual(wp.status_line(self.record), wp.DRAFT_LINE)
+
+    def test_publishing_changes_only_the_publication_fields(self):
+        out = self.pw.set_published(self.record, True, self.day)
+        self.assertIs(out["published"], True)
+        self.assertEqual(out["published_on"], "2026-12-08")
+        self.assertEqual(list(out)[:5], ["week", "status", "label", "published", "published_on"])
+        self.assertEqual(out["label"], "Published on 2026-12-08 at https://sentimentindex.ai/weekly/2026-W48. "
+                                       "Drafted by Claude from the week's data and checked by an automatic review.")
+        for k in self.record:
+            if k not in ("published", "label"):
+                self.assertEqual(out[k], self.record[k], k)
+        self.assertEqual(wp.text_sha(out["post"]), wp.text_sha(self.record["post"]))
+        self.assertIs(self.record["published"], False)  # the input is left alone
+        md = wp.render_markdown(out)
+        self.assertEqual(md.splitlines()[0], out["label"])
+        self.assertNotIn("DRAFT — not published", md)
+
+    def test_publishing_again_keeps_the_first_date(self):
+        once = self.pw.set_published(self.record, True, self.day)
+        twice = self.pw.set_published(once, True, dt.date(2027, 1, 1))
+        self.assertEqual(twice["published_on"], "2026-12-08")
+
+    def test_taking_down_restores_the_draft_record(self):
+        up = self.pw.set_published(self.record, True, self.day)
+        down = self.pw.set_published(up, False, self.day)
+        self.assertEqual(down, self.record)
+        self.assertEqual(list(down), list(self.record))
+
+    def test_decide(self):
+        d = self.pw.decide
+        live = {"published": True}
+        self.assertEqual(d({}, [], publish=True), "publish")
+        self.assertEqual(d({}, [], publish=False), "ready")
+        self.assertEqual(d({}, ["week count: 1 -> 2"], publish=True), "not ready")
+        self.assertEqual(d(live, [], publish=True), "keep")
+        self.assertEqual(d(live, ["week count: 1 -> 2"], publish=False), "take down")
 
 
 if __name__ == "__main__":

@@ -4,12 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
 import { PERSON, SCORER_MODEL_ID, SCORER_NAME, vdUrl } from "@/lib/site";
+import { useSiteFlags } from "./SiteFlags";
 
 interface MethodologyFooterProps {
-  totalHeadlines: number;
-  daysTracked: number;
-  firstDate: string;
-  lastDate: string;
+  /**
+   * The dataset's size and span. Pages built without the daily series (the
+   * weekly notes, which read only local files) leave all four out, and the
+   * footer drops the two figures that need them.
+   */
+  totalHeadlines?: number;
+  daysTracked?: number;
+  firstDate?: string;
+  lastDate?: string;
   /**
    * Credit Veteran Design in the bottom line. Off by default: the dashboard
    * and the day and month pages are the neutral data surfaces and carry no
@@ -36,20 +42,25 @@ export function MethodologyFooter({
   credit = false,
 }: MethodologyFooterProps) {
   const onMethodology = usePathname() === "/methodology";
-  const spansYears = firstDate.slice(0, 4) !== lastDate.slice(0, 4);
+  const { weeklyNotes } = useSiteFlags();
   const META = [
     { label: "Model", value: SCORER_MODEL_ID },
     { label: "Scale", value: "−1.0 to +1.0" },
     { label: "Updates", value: "several times a day" },
     { label: "Fallback", value: "lexical scorer" },
-    { label: "Headlines", value: totalHeadlines.toLocaleString() },
-    {
-      label: "Coverage",
-      // Once the dataset spans a year boundary, a bare "Jan 1" on the start
-      // reads as the end date's year and understates the range.
-      value: `${daysTracked} days · ${formatShortDate(firstDate, spansYears)} – ${formatShortDate(lastDate, true)}`,
-    },
   ];
+  if (totalHeadlines !== undefined && daysTracked !== undefined && firstDate && lastDate) {
+    const spansYears = firstDate.slice(0, 4) !== lastDate.slice(0, 4);
+    META.push(
+      { label: "Headlines", value: totalHeadlines.toLocaleString() },
+      {
+        label: "Coverage",
+        // Once the dataset spans a year boundary, a bare "Jan 1" on the start
+        // reads as the end date's year and understates the range.
+        value: `${daysTracked} days · ${formatShortDate(firstDate, spansYears)} – ${formatShortDate(lastDate, true)}`,
+      }
+    );
+  }
   return (
     <footer className="animate-in delay-5 pt-20 pb-12">
       <div
@@ -122,6 +133,14 @@ export function MethodologyFooter({
             About
           </Link>
           {" · "}
+          {weeklyNotes && (
+            <>
+              <Link href="/weekly" className={FOOT_LINK}>
+                Weekly notes
+              </Link>
+              {" · "}
+            </>
+          )}
           <a
             href="https://github.com/bradshroyer/aisentimentindex"
             className={FOOT_LINK}

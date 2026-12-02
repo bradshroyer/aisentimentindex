@@ -23,6 +23,7 @@ import {
 import { themeStats } from "@/lib/themes";
 import type { DailyScore } from "@/lib/types";
 import { SITE_URL, pageMeta } from "@/lib/site";
+import { notesInMonth } from "@/lib/weekly";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MethodologyFooter } from "@/components/MethodologyFooter";
 import {
@@ -40,6 +41,7 @@ import {
   scoreTint,
   type Crumb,
 } from "@/components/content";
+import { WeeklyNoteList } from "@/components/weekly";
 
 // Monthly recap: one indexable page per calendar month, built entirely from
 // data the site already has — the month's daily_scores rows, its headlines,
@@ -167,6 +169,8 @@ export default async function MonthPage({ params }: Props) {
   const summary = monthSummary(m, prev);
   const themes = themeStats(headlines);
   const events = SPIKE_ANNOTATIONS.filter((a) => a.date.startsWith(month));
+  // Published weekly notes for weeks that touch this month, oldest first.
+  const weeklyNotes = notesInMonth(month).reverse();
 
   const byScore = [...headlines].sort((a, b) => b.score - a.score);
   const topPositive = byScore.slice(0, TOP_HEADLINES).filter((h) => h.score > 0.05);
@@ -272,6 +276,22 @@ export default async function MonthPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+          </section>
+        )}
+
+        {weeklyNotes.length > 0 && (
+          <section className="animate-in delay-3">
+            <SectionLabel>Week by week</SectionLabel>
+            <SectionHeading>Weekly notes</SectionHeading>
+            <WeeklyNoteList notes={weeklyNotes} compact />
+            <p className="mt-3 text-[11px] font-mono text-text-tertiary leading-relaxed">
+              One note a week on what the coverage contained, drafted by Claude from that week&rsquo;s data.
+              Weeks run Monday to Sunday, so the first and last may reach into the neighbouring month.{" "}
+              <Link href="/weekly" className={LINK_CLASS}>
+                All weekly notes
+              </Link>
+              .
+            </p>
           </section>
         )}
 

@@ -6,6 +6,7 @@ import { addDays } from "@/lib/bucketing";
 import { formatMagnitude, formatScore, longDate, monthLabel, shortDate, toneClass, weekday } from "@/lib/format";
 import { MIN_HEADLINES_FOR_MONTH_SOURCE } from "@/lib/recaps";
 import { periodStats } from "@/lib/stats";
+import { publishedNotes } from "@/lib/weekly";
 
 // "This week" on the homepage: a server component handed to the client
 // Dashboard as a slot, so it adds HTML (and crawlable links into the day
@@ -15,6 +16,8 @@ import { periodStats } from "@/lib/stats";
 
 const DAYS = 7;
 const RECENT_LINKS = 10;
+/** The latest weekly note is named here while its week ended this recently. */
+const NOTE_FRESH_DAYS = 14;
 const LINK = "text-text-primary hover:text-accent transition-colors underline decoration-border underline-offset-2";
 
 export function ThisWeek({ dailyScores, todayUtc }: { dailyScores: DailyScore[]; todayUtc: string }) {
@@ -40,6 +43,8 @@ export function ThisWeek({ dailyScores, todayUtc }: { dailyScores: DailyScore[];
   const recent = dailyScores.filter((d) => d.date <= through && d.count > 0).slice(-RECENT_LINKS).reverse();
   const year = through.slice(0, 4);
   const month = through.slice(0, 7);
+  const notes = publishedNotes();
+  const latestNote = notes[0] && notes[0].end >= addDays(through, -NOTE_FRESH_DAYS) ? notes[0] : null;
 
   let comparison = "";
   if (prev !== null) {
@@ -90,7 +95,16 @@ export function ThisWeek({ dailyScores, todayUtc }: { dailyScores: DailyScore[];
         ))}
       </ul>
 
-      <p className="mt-4 text-xs text-text-secondary leading-relaxed">
+      {latestNote && (
+        <p className="mt-4 text-xs text-text-secondary leading-relaxed">
+          Weekly note, {shortDate(latestNote.start)} &ndash; {shortDate(latestNote.end)}:{" "}
+          <Link prefetch={false} href={`/weekly/${latestNote.week}`} className={LINK}>
+            {latestNote.title}
+          </Link>
+        </p>
+      )}
+
+      <p className={`${latestNote ? "mt-2" : "mt-4"} text-xs text-text-secondary leading-relaxed`}>
         More:{" "}
         <Link prefetch={false} href={`/monthly/${month}`} className={LINK}>
           {monthLabel(month)}
@@ -100,6 +114,14 @@ export function ThisWeek({ dailyScores, todayUtc }: { dailyScores: DailyScore[];
           {year} in review
         </Link>
         {" · "}
+        {notes.length > 0 && (
+          <>
+            <Link href="/weekly" className={LINK}>
+              Weekly notes
+            </Link>
+            {" · "}
+          </>
+        )}
         <Link href="/findings" className={LINK}>
           Findings
         </Link>
