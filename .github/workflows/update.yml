@@ -40,6 +40,7 @@ jobs:
       # var), and never fails the run — a missed ping only means the usual
       # cache delay.
       - name: Refresh the site
+        id: refresh
         continue-on-error: true
         env:
           REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
@@ -51,6 +52,75 @@ jobs:
           curl --fail --silent --show-error --max-time 30 \
             -X POST https://sentimentindex.ai/api/revalidate \
             -H "Authorization: Bearer $REVALIDATE_SECRET"
+          echo "revalidated=true" >> "$GITHUB_OUTPUT"
+
+      # IndexNow (Bing, Yandex, Seznam, Naver): tell search engines the pages
+      # that change daily have new content. Only after a revalidate actually
+      # happened (otherwise a crawler would fetch the stale cached page), and
+      # at most once per UTC day: a cache entry keyed on the date marks the
+      # day as done, so the first successful run of the day pings and the
+      # rest skip. Scheduled runs drift by hours, so this is sturdier than
+      # pinning the ping to one cron slot. Never fails the run.
+      # The key is public by design; it must match public/<key>.txt.
+      - name: Check whether IndexNow already ran today
+        id: indexnow-day
+        if: steps.refresh.outputs.revalidated == 'true'
+        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: Look up today's IndexNow marker
+        id: indexnow-marker
+        if: steps.refresh.outputs.revalidated == 'true'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-done
+          key: indexnow-${{ steps.indexnow-day.outputs.day }}
+          lookup-only: true
+
+      - name: Ping IndexNow
+        id: indexnow
+        if: steps.refresh.outputs.revalidated == 'true' && steps.indexnow-marker.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: d1837097397fbb6a2a5cd791b956ec2d
+        run: |
+          site=https://sentimentindex.ai
+          month=$(date -u +%Y-%m)
+          yesterday=$(date -u -d yesterday +%F)
+          body=$(cat <<EOF
+          {
+            "host": "sentimentindex.ai",
+            "key": "$INDEXNOW_KEY",
+            "keyLocation": "$site/$INDEXNOW_KEY.txt",
+            "urlList": [
+              "$site/",
+              "$site/leaderboard",
+              "$site/monthly/$month",
+              "$site/day/$yesterday"
+            ]
+          }
+          EOF
+          )
+          echo "$body"
+          status=$(curl --silent --show-error --max-time 30 -o /tmp/indexnow.out -w '%{http_code}' \
+            -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data "$body")
+          echo "IndexNow HTTP $status"
+          cat /tmp/indexnow.out 2>/dev/null; echo
+          # 200 = accepted, 202 = accepted while the key file is being checked.
+          if [ "$status" != "200" ] && [ "$status" != "202" ]; then
+            exit 1
+          fi
+          touch .indexnow-done
+
+      - name: Record today's IndexNow ping
+        if: steps.indexnow.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow-done
+          key: indexnow-${{ steps.indexnow-day.outputs.day }}
 
       # Open a GitHub issue on failure so the dashboard doesn't silently go
       # stale. Deduplicates by label so repeated failures append a comment
