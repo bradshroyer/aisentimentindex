@@ -14,7 +14,7 @@ import {
 } from "@/lib/site";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
 
-const HOME_TITLE = `${SITE_NAME}: How ${ACTIVE_SOURCE_COUNT} Major News Outlets Cover AI, Scored Daily`;
+const HOME_TITLE = `${SITE_NAME}: How ${ACTIVE_SOURCE_COUNT} News Outlets Cover AI, Daily`;
 const HOME_DESCRIPTION = `A daily index of media sentiment toward AI. Claude scores every AI headline from ${ACTIVE_SOURCE_COUNT} outlets — NYT, TechCrunch, The Verge, Wired, Bloomberg, BBC and more — on a −1 to +1 scale, updated several times a day.`;
 
 export const metadata: Metadata = {
