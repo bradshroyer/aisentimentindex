@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "status": "PROPOSED 2026-12-02 - not approved, nothing in the database uses it yet. Read by scripts/tag_topics.py (the tagging prompt and the output schema are built from this file).",
+  "version": 2,
+  "status": "APPROVED 2026-12-02: the 17 proposed topics with robots and self-driving split out of science into robotics (18 topics + other), and the 30 companies. Read by scripts/tag_topics.py (the tagging prompt and the output schema are built from this file). Changing a slug or definition changes the prompt, so existing tags need a --force retag.",
   "topics": [
     {
       "slug": "products",
@@ -79,8 +79,13 @@
     },
     {
       "slug": "science",
-      "label": "Science, research & robotics",
-      "definition": "research findings about how AI works, AI used for scientific discovery, benchmarks, robots and autonomous machines"
+      "label": "Science & research",
+      "definition": "research findings about how AI works, AI used for scientific discovery, benchmarks"
+    },
+    {
+      "slug": "robotics",
+      "label": "Robots & self-driving",
+      "definition": "robots and humanoids, drones and other autonomous machines, self-driving cars and robotaxis, including research on them"
     },
     {
       "slug": "society",

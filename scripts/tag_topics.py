@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
 """Tag headlines with topics and companies. Tag-only: never touches scores.
 
-PILOT STATUS (2026-12): the topic list in data/topics.json is a proposal and
-migration 009 has not been applied, so --apply cannot run yet. Dry runs work.
-
 One small Claude call per headline returns 1-2 topics from the fixed list in
 data/topics.json, the companies from the fixed list that the story is about,
 and up to three other companies as free text. The only columns this script
@@ -32,7 +29,9 @@ a different --batch command until those results are used or the file is
 deleted. (Same pattern as rescore.py.)
 
 An estimate of the spend is printed before any call is made; --budget stops
-the run if the estimate, or the running total, goes over it.
+the run if the estimate goes over it, and direct calls also stop once the
+running total reaches it. It cannot stop a --batch run: once batches are
+submitted, their cost is committed.
 
 --force --apply first saves the tags it is about to overwrite to
 tag-backup-<timestamp>.csv in the repo root (git-ignored). A first pass has
@@ -62,7 +61,7 @@ TAXONOMY_PATH = ROOT / "data" / "topics.json"
 EXPORT_CSV = ROOT / "data" / "export" / "headlines.csv"
 BATCH_STATE = ROOT / ".tag_batches.json"
 
-# Opus 5.5 at low effort: the pilot's recommendation, pending approval. On 200
+# Opus 5.5 at low effort, approved 2026-12-02. On 200
 # headlines spread over every month and outlet (2026-12), tagged twice per
 # configuration:
 #                     same topics   same main topic   vs Opus:      $ per headline
@@ -210,7 +209,8 @@ def row_update(result: dict) -> dict:
         "companies_other": result["companies_other"],
         "tagged_by": result["model"],
     }
-    assert set(update) == set(TAG_COLUMNS) and not set(update) & set(SCORE_COLUMNS)
+    if set(update) != set(TAG_COLUMNS) or set(update) & set(SCORE_COLUMNS):
+        raise RuntimeError(f"refusing to write columns {sorted(update)}")
     return update
 
 
@@ -237,10 +237,14 @@ topics — the slug from the list below where a reader browsing by subject would
 Where two topics compete:
 - A lawsuit or ruling is courts; add a second topic for what the case is about (creative, harms, ...).
 - A government making rules for AI, or investigating an AI company, is policy. A government or company using AI is adoption; military and intelligence use is geopolitics.
+- A dispute between a government and an AI company is geopolitics when it has a military, intelligence or foreign-government angle; add policy only when a law or rule is at stake.
 - Export controls and country-versus-country competition are geopolitics; add infrastructure only when the story is about the chip business itself.
-- A funding round, valuation, earnings report or share-price move is markets, whatever the company makes. Add infrastructure only when the story is about the build-out itself.
+- A funding round, valuation, revenue figure, earnings report, IPO or share-price move is markets, whatever the company makes. Add infrastructure only when the story is about the build-out itself.
+- Industry is AI companies' strategy, people, partnerships and business model. An acquisition is industry; add markets when its price or financing is the news.
+- A company outside the AI industry hiring for AI, reorganising around it or putting it to work is adoption, not industry.
 - A new product or feature is products even when the story is mostly a company announcement; industry is for what happens inside and between companies (people, deals, strategy).
-- AI that deceives, attacks or injures people is harms; a model's own dangerous behaviour or capabilities, and warnings about where AI is heading, are safety; hacking, data collection and surveillance are security-privacy.
+- Robots, drones and self-driving vehicles are robotics, not science, even in research stories; military drones and autonomous weapons are geopolitics.
+- Harmful output from a deployed AI reaching users or the public (a chatbot giving dangerous advice or spouting slurs, a deepfake, a scam) is harms; lab findings, a model's dangerous capabilities or behaviour in testing, and warnings about where AI is heading are safety; hacking, data collection and surveillance are security-privacy.
 - A newsletter, podcast or roundup takes the topic of its main AI item.
 
 companies — every company from this list that is a main subject of the story: the company itself, its products (in brackets) or its executives acting for it. Leave out passing mentions: companies named only for comparison or background, in a photo caption, or as the maker of a model or chip inside someone else's product. Leave out the outlet that published the story. Empty list if none.

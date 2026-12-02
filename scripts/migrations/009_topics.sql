@@ -1,8 +1,7 @@
 -- Migration 009: model-assigned topic and company tags per headline.
 --
--- NOT YET APPLIED (written 2026-12-02 with the topic-tags pilot). Do not run
--- until the topic list in data/topics.json is approved; nothing reads or
--- writes these columns before then.
+-- Written 2026-12-02 with the topic-tags pilot; the topic list in
+-- data/topics.json was approved the same day (18 topics + other).
 --
 -- scripts/tag_topics.py fills them in a tag-only pass: it never updates
 -- score, score_raw, about_ai, rationale or scored_by, and daily_scores is
