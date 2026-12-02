@@ -520,16 +520,17 @@ def run_batches(claude, rows: list[dict], model: str, effort: str, spend: Spend,
     else:
         # Batch requests run concurrently, so cache hits between them are
         # best-effort. Writing the shared prompt to the 1-hour cache first
-        # gives them something to hit. If it does not cache (prompt under the
-        # model's minimum), send the batch without cache markers.
+        # gives them something to hit. If it does not cache, stop (as
+        # rescore.py does): uncached, a full pass costs several times the
+        # estimate printed above.
         warm = claude.messages.create(
             **tag_request(text_for(rows[0]), model, cache_ttl="1h", effort=effort))
         spend.add(warm, long_cache=True)
         cached = bool((warm.usage.cache_creation_input_tokens or 0)
                       + (warm.usage.cache_read_input_tokens or 0))
         if not cached:
-            print("  note: the tagging prompt did not cache on this model; "
-                  "submitting without cache markers")
+            raise SystemExit("The tagging prompt did not cache; not submitting batches. "
+                             "Uncached, the pass would cost several times the estimate.")
         batch_ids = []
         for i in range(0, len(rows), BATCH_CHUNK):
             chunk = rows[i: i + BATCH_CHUNK]
