@@ -389,7 +389,9 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUt
             n++;
           }
         }
-        return n > 0 ? sum / n : null;
+        // An outlet seen on only a few days of a window is noise, not a
+        // leader: require it on at least a third of that window's days.
+        return n > 0 && n >= Math.ceil(window.length / 3) ? sum / n : null;
       };
       let biggestShift = 0;
       const allSources = new Set<string>();
