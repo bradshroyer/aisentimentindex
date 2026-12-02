@@ -1,0 +1,104 @@
+name: Audit published weekly notes
+
+# A weekly note at /weekly/<week> shows figures frozen when it was drafted.
+# The site can't compare them with the database at render time, so this does
+# it once a day: scripts/publish_weekly.py with no arguments rebuilds each
+# published note's facts from the live data and exits 1 when one no longer
+# matches (a dedupe, rescore or reaggregate, a headline ingested late) or no
+# longer passes the validator or its review. Read-only: it changes nothing
+# and takes nothing down. It opens an issue saying which notes and why.
+
+on:
+  schedule:
+    - cron: '37 4 * * *'  # 04:37 UTC daily (off the hour: GitHub delays runs queued at :00)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10  # a normal run takes well under a minute
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Reads with the public anon key, as the site does. If that repo secret
+      # is ever missing, the service-role key stands in (reads return the same
+      # rows; this job only ever runs main's code, on a schedule or by hand).
+      # One retry, a minute later, so a network blip doesn't open an issue.
+      - name: Check published notes against the live data
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -o pipefail
+          python scripts/publish_weekly.py 2>&1 | tee audit.log && exit 0
+          echo "First attempt failed; trying once more in 60s."
+          sleep 60
+          python scripts/publish_weekly.py 2>&1 | tee audit.log
+
+      # One open issue at a time, found by label: a later failing run adds a
+      # comment instead of a new issue. Close it once the notes are fixed.
+      - name: Open an issue on drift
+        if: failure()
+        uses: actions/github-script@v7
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          script: |
+            const fs = require('fs');
+            const label = 'weekly-notes-drift';
+            let log = '';
+            try { log = fs.readFileSync('audit.log', 'utf8'); } catch (e) {}
+            const drifted = log.includes('NO LONGER PASSES');
+            // The failing notes and their reasons; the passing ones are noise here.
+            const lines = log.split('\n').filter((l) => !/published, still passes$/.test(l));
+            const shown = lines.slice(-80).join('\n').trim() || '(the audit printed nothing)';
+            const what = drifted
+              ? 'One or more published weekly notes no longer match the live data, so the site is showing figures or headlines that have changed.'
+              : 'The audit of the published weekly notes did not finish (see the output), so nothing was checked.';
+            const fix = drifted
+              ? [
+                  'For each note listed, either:',
+                  '',
+                  '- draft the week again (`python3 scripts/weekly_post.py WEEK --reason "data changed"`), then publish it (`python3 scripts/publish_weekly.py WEEK --apply`) and commit `data/weekly/`; or',
+                  '- take it down until then: `python3 scripts/publish_weekly.py --apply`, then commit `data/weekly/`.',
+                ].join('\n')
+              : 'Run `python3 scripts/publish_weekly.py` locally to see whether the notes pass.';
+            const body = `${what}\n\nRun: ${process.env.RUN_URL}\n\n\`\`\`\n${shown}\n\`\`\`\n\n${fix}`;
+
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: label,
+              per_page: 1,
+            });
+
+            if (existing.data.length > 0) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.data[0].number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: 'Published weekly notes need attention',
+                body,
+                labels: [label],
+              });
+            }
