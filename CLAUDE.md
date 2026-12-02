@@ -188,6 +188,8 @@ the run.
 - `export_data.py` — dump both tables to `data/export/` (JSON + CSV); run weekly by
   `.github/workflows/export.yml`, which commits the output. This is the backup for
   `headlines` (RSS has no backfill) and the public dataset linked from /methodology.
+  Exports `topics`, `companies`, `tagged_by` (`;`-joined in the CSV), not `companies_other`;
+  columns are documented in `data/export/README.md`.
 - `rescore.py` — re-run Claude over `scored_by='vader'` fallback rows (default) or every
   row not on the current model (`--all`), then re-aggregate. Dry run by default; `--apply` to
   write (saves the overwritten scores to a git-ignored `rescore-backup-*.csv` first). `--batch`
