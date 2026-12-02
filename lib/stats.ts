@@ -6,6 +6,7 @@ import {
   type SourceRow,
 } from "./recaps";
 import { computeLeaderboards, type LeaderboardRow } from "./leaderboard";
+import { addDays } from "./bucketing";
 
 // Longer-range statistics for the year page, findings and launch copy. Pure
 // functions over `daily_scores`, built on the same aggregation as the monthly
@@ -218,4 +219,70 @@ export function equalWeightSeries(
 /** Monthly series over the RSS-only era: May 2026 through `through`. */
 export function rssEraSeries(dailyScores: DailyScore[], through: string): MonthPoint[] {
   return monthlySeries(dailyScores, { from: `${FIRST_RSS_ONLY_MONTH}-01`, to: through });
+}
+
+// ── Year over year, and whether the collection switch explains it ──
+// The launch finding is "every outlet is lower in 2026 than in 2025". 2025 is
+// all backfill and most of 2026 is RSS, so the published comparison mixes a
+// change in coverage with a change in method. Two same-method checks go with
+// it, both computable from daily_scores (scripts/check_claims.py runs the
+// article-level versions):
+// - before live collection: the same calendar weeks of each year, up to the
+//   day before RSS ingest began, when headlines are (all but 5) backfill;
+// - live RSS only: early vs late in the RSS-only era.
+
+/** The RSS-only check's two windows (fixed, so the claim stays dated). */
+export const RSS_CHECK_EARLY: Bounds = { from: "2026-05-01", to: "2026-07-31" };
+export const RSS_CHECK_LATE: Bounds = { from: "2026-09-01", to: "2026-11-30" };
+
+export interface OutletDirection {
+  /** Outlets with at least EQUAL_WEIGHT_MIN_HEADLINES in both periods. */
+  compared: number;
+  lower: number;
+  higher: number;
+  changes: OutletChange[];
+}
+
+/** How many outlets read lower (and higher) in `after` than in `before`. */
+export function outletDirection(dailyScores: DailyScore[], before: Bounds, after: Bounds): OutletDirection {
+  const changes = outletChanges(dailyScores, before, after);
+  return {
+    compared: changes.length,
+    lower: changes.filter((c) => c.delta < 0).length,
+    higher: changes.filter((c) => c.delta > 0).length,
+    changes,
+  };
+}
+
+export interface MethodCheck {
+  key: "published" | "pre-rss" | "rss-only";
+  before: PeriodStats;
+  after: PeriodStats;
+  outlets: OutletDirection;
+}
+
+/**
+ * The year-over-year comparison and its two same-method checks, for a year
+ * whose previous year ended before live collection began (today: 2026 vs
+ * 2025). Null for any other year, or when `through` is too early to have
+ * data in every window. `through` is the last complete day.
+ */
+export function yearOverYearChecks(dailyScores: DailyScore[], year: number, through: string): MethodCheck[] | null {
+  if (`${year - 1}-12-31` >= RSS_INGEST_START || `${year}-12-31` < RSS_INGEST_START) return null;
+  const checks: MethodCheck[] = [];
+  const add = (key: MethodCheck["key"], before: Bounds, after: Bounds) => {
+    if (after.to > through) after = clip(after, through);
+    if (after.from > after.to) return;
+    checks.push({
+      key,
+      before: periodStats(dailyScores, before),
+      after: periodStats(dailyScores, after),
+      outlets: outletDirection(dailyScores, before, after),
+    });
+  };
+  add("published", yearBounds(year - 1), clip(yearBounds(year), through));
+  const dayBefore = addDays(RSS_INGEST_START, -1);
+  add("pre-rss", { from: `${year - 1}-01-01`, to: `${year - 1}${dayBefore.slice(4)}` }, { from: `${year}-01-01`, to: dayBefore });
+  if (through >= RSS_CHECK_LATE.to) add("rss-only", RSS_CHECK_EARLY, RSS_CHECK_LATE);
+  return checks.length > 0 && checks[0].after.count > 0 ? checks : null;
 }

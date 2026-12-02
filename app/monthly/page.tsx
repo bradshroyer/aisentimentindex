@@ -3,7 +3,6 @@ import Link from "next/link";
 import { getDailyScores } from "@/lib/data";
 import { SPIKE_ANNOTATIONS } from "@/lib/annotations";
 import {
-  MONTHS_SHORT,
   formatScore,
   longDate,
   monthLabel,
@@ -18,6 +17,7 @@ import { MethodologyFooter } from "@/components/MethodologyFooter";
 import {
   Breadcrumbs,
   JsonLd,
+  MonthBars,
   SectionHeading,
   SectionLabel,
   breadcrumbJsonLd,
@@ -42,55 +42,6 @@ export const metadata: Metadata = {
 };
 
 const CRUMBS: Crumb[] = [{ label: "Dashboard", href: "/" }, { label: "Monthly" }];
-
-/**
- * Every month as a bar diverging from zero, oldest → newest. Plain links and
- * CSS — no chart library — so it renders in the static HTML.
- */
-function MonthBars({ months }: { months: MonthSummary[] }) {
-  const maxAbs = Math.max(0.1, ...months.map((m) => Math.abs(m.mean))) * 1.1;
-  return (
-    <div className="rounded-xl border border-border bg-card card-glow px-3 pt-4 pb-3 sm:px-5">
-      <div className="relative flex items-stretch gap-[3px] sm:gap-1.5 h-36">
-        <span className="absolute left-0 right-0 top-1/2 h-px bg-chart-zero" aria-hidden="true" />
-        {months.map((m) => {
-          const pct = (Math.abs(m.mean) / maxAbs) * 50;
-          return (
-            <Link prefetch={false}
-              key={m.month}
-              href={`/monthly/${m.month}`}
-              title={`${monthLabel(m.month)}: ${formatScore(m.mean)} across ${m.count.toLocaleString("en-US")} headlines`}
-              aria-label={`${monthLabel(m.month)}: ${formatScore(m.mean)}`}
-              className="group relative flex-1 min-w-0"
-            >
-              <span
-                className={`absolute inset-x-0 transition-opacity group-hover:opacity-100 ${
-                  m.mean >= 0
-                    ? "bottom-1/2 bg-positive rounded-t-sm"
-                    : "top-1/2 bg-negative rounded-b-sm"
-                } ${m.partial ? "opacity-40" : "opacity-70"}`}
-                style={{ height: `${Math.max(pct, 1)}%` }}
-              />
-            </Link>
-          );
-        })}
-      </div>
-      <div className="flex gap-[3px] sm:gap-1.5 mt-2" aria-hidden="true">
-        {months.map((m) => {
-          const mm = parseInt(m.month.slice(5), 10);
-          return (
-            <span
-              key={m.month}
-              className="flex-1 min-w-0 text-center text-[9px] font-mono text-text-tertiary overflow-hidden"
-            >
-              {mm === 1 ? `’${m.month.slice(2, 4)}` : MONTHS_SHORT[mm][0]}
-            </span>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
 
 export default async function MonthlyIndexPage() {
   const dailyScores = await getDailyScores();

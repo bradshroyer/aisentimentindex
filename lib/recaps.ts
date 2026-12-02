@@ -1,4 +1,5 @@
 import type { DailyScore } from "./types";
+import type { OutletDirection, PeriodStats } from "./stats";
 import {
   formatMagnitude,
   formatScore,
@@ -266,6 +267,114 @@ export function monthSummary(m: MonthSummary, prev: MonthSummary | null): string
     const [top, bottom] = extremes;
     out.push(
       `Among outlets with at least ${MIN_HEADLINES_FOR_MONTH_SOURCE} headlines, ${top.source} was the most positive (${formatScore(top.mean)}) and ${bottom.source} the most critical (${formatScore(bottom.mean)}).`
+    );
+  }
+
+  return out;
+}
+
+// ── Years ──
+
+/** An outlet needs this many headlines in a year before the year's prose names it. */
+export const MIN_HEADLINES_FOR_YEAR_SOURCE = 30;
+
+export interface YearInput {
+  year: number;
+  /** The year, cut off at the last complete day. */
+  stats: PeriodStats;
+  /** True while the year is still in progress. */
+  partial: boolean;
+  months: MonthSummary[];
+  /** The whole previous year, if the index has it. */
+  prev: PeriodStats | null;
+  /** Per-outlet direction, previous year → this one. */
+  outlets: OutletDirection | null;
+}
+
+/** "2026" or "2026 so far". */
+export function yearLabel(year: number, partial: boolean): string {
+  return partial ? `${year} so far` : String(year);
+}
+
+/**
+ * The outlet-by-outlet comparison with the previous year as one sentence:
+ * "Every one of the 13 outlets covered AI more critically in 2026 so far than
+ * in 2025." Null when there is nothing to compare.
+ */
+export function outletDirectionSentence(
+  o: OutletDirection,
+  label: string,
+  prevLabel: string
+): string | null {
+  if (o.compared === 0) return null;
+  const { compared, lower, higher } = o;
+  const than = `in ${label} than in ${prevLabel}`;
+  if (lower === compared) return `Every one of the ${compared} outlets covered AI more critically ${than}.`;
+  if (higher === compared) return `Every one of the ${compared} outlets covered AI more positively ${than}.`;
+  if (lower > higher) return `${lower} of the ${compared} outlets covered AI more critically ${than}.`;
+  if (higher > lower) return `${higher} of the ${compared} outlets covered AI more positively ${than}.`;
+  return `The outlets split: ${lower} of ${compared} covered AI more critically ${than} and ${higher} more positively.`;
+}
+
+/** Sentences describing one calendar year, compared with the year before it. */
+export function yearSummary(y: YearInput): string[] {
+  const out: string[] = [];
+  const { stats, prev } = y;
+  if (stats.headlineWeighted === null) return out;
+  const label = yearLabel(y.year, y.partial);
+  const prevLabel = String(y.year - 1);
+  const mean = stats.headlineWeighted;
+  const outlets = plural(stats.outlets.length, "outlet");
+
+  if (prev && y.outlets) {
+    const lead = outletDirectionSentence(y.outlets, label, prevLabel);
+    if (lead) out.push(lead);
+  }
+
+  out.push(
+    y.partial
+      ? `Through ${longDate(stats.to)}, ${plural(stats.count, "headline")} about AI from ${outlets} have averaged ${formatScore(mean)} on the index's −1 to +1 scale — ${toneWords(mean)}.`
+      : `In ${y.year}, ${plural(stats.count, "headline")} about AI from ${outlets} averaged ${formatScore(mean)} on the index's −1 to +1 scale — ${toneWords(mean)}.`
+  );
+
+  if (prev && prev.headlineWeighted !== null) {
+    const delta = mean - prev.headlineWeighted;
+    out.push(
+      compare(
+        delta,
+        `That is essentially unchanged from ${prevLabel} (${formatScore(prev.headlineWeighted)}).`,
+        `That is ${formatMagnitude(delta)} higher than ${prevLabel} (${formatScore(prev.headlineWeighted)}).`,
+        `That is ${formatMagnitude(delta)} lower than ${prevLabel} (${formatScore(prev.headlineWeighted)}).`
+      )
+    );
+  }
+
+  if (stats.dayAveraged !== null && stats.equalWeight !== null) {
+    out.push(
+      `Counting every day once instead of every headline gives ${formatScore(stats.dayAveraged)}; counting every outlet once gives ${formatScore(stats.equalWeight)}.`
+    );
+  }
+
+  const complete = y.months.filter((m) => !m.partial && m.count >= MIN_HEADLINES_FOR_DAY_CALLOUT);
+  if (complete.length >= 2) {
+    let hi = complete[0];
+    let lo = complete[0];
+    for (const m of complete) {
+      if (m.mean > hi.mean) hi = m;
+      if (m.mean < lo.mean) lo = m;
+    }
+    if (hi.month !== lo.month) {
+      out.push(
+        `The most positive full month was ${monthLabel(hi.month)} (${formatScore(hi.mean)}); the most critical was ${monthLabel(lo.month)} (${formatScore(lo.mean)}).`
+      );
+    }
+  }
+
+  const extremes = outletExtremes(stats.outlets, MIN_HEADLINES_FOR_YEAR_SOURCE);
+  if (extremes) {
+    const [top, bottom] = extremes;
+    out.push(
+      `Among outlets with at least ${MIN_HEADLINES_FOR_YEAR_SOURCE} headlines, ${top.source} was the most positive (${formatScore(top.mean)} across ${top.count.toLocaleString("en-US")}) and ${bottom.source} the most critical (${formatScore(bottom.mean)} across ${bottom.count.toLocaleString("en-US")}).`
     );
   }
 

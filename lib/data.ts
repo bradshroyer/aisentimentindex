@@ -170,6 +170,51 @@ export async function fetchDayHeadlines(date: string): Promise<Headline[]> {
   }
 }
 
+/**
+ * The `n` highest- and lowest-scored headlines dated in [since, until], with
+ * `rationale`, for pages that quote a long period's strongest readings (the
+ * year page). Two ordered, limited queries rather than paging through every
+ * headline in the range. Ties go to the most recent.
+ */
+export async function fetchExtremeHeadlines(
+  since: string,
+  until: string,
+  n: number
+): Promise<{ positive: Headline[]; negative: Headline[] }> {
+  const supabase = getSupabase();
+  if (!supabase) {
+    const all = loadHeadlinesFromFile().filter((h) => h.date >= since && h.date <= until);
+    const byScore = [...all].sort((a, b) => b.score - a.score);
+    return { positive: byScore.slice(0, n), negative: byScore.slice(-n).reverse() };
+  }
+
+  const query = async (ascending: boolean, columns: string) => {
+    const { data, error } = await supabase
+      .from("headlines")
+      .select(columns)
+      .gte("date", since)
+      .lte("date", until)
+      .in("source", SOURCES as string[])
+      .not("about_ai", "is", false)
+      .order("score", { ascending })
+      .order("timestamp", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(n);
+    if (error) throw error;
+    return ((data ?? []) as unknown as Headline[]).map(normalizeHeadline);
+  };
+
+  const both = (columns: string) => Promise.all([query(false, columns), query(true, columns)]);
+  try {
+    const [positive, negative] = await both(DAY_HEADLINE_COLUMNS);
+    return { positive, negative };
+  } catch (err) {
+    if ((err as { code?: string } | null)?.code !== UNDEFINED_COLUMN) throw err;
+    const [positive, negative] = await both(HEADLINE_COLUMNS);
+    return { positive, negative };
+  }
+}
+
 // --- Local file fallback for dev without Supabase ---
 
 type DailyScoreRaw = {
