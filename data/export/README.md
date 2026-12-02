@@ -60,11 +60,12 @@ Order Pausing Ban" is positive. Title and summary are scored together.
 - **One model's judgment.** Each score is a single LLM reading. Aggregates are more
   trustworthy than any individual row.
 - **Two collection eras.** Headlines dated 2025-01-01 to 2026-04-22 come from a
-  one-off backfill through a news-search API (NewsAPI.ai), which searched each
-  outlet's whole website for AI terms. Live collection from each outlet's
-  technology RSS feed began 2026-03-25 and is the only source from 2026-04-23. The
-  two overlap from 2026-03-25 to 2026-04-22; 5 RSS rows are dated a little earlier
-  (old items still in a feed). The methods pick somewhat different stories, and
+  backfill through a news-search API (NewsAPI.ai), run in March and April 2026,
+  which searched each outlet's whole website for AI terms. Live collection from
+  each outlet's RSS feed (its technology section where it has one) began
+  2026-03-25 and is the only source from 2026-04-23. The two overlap from
+  2026-03-25 to 2026-04-22; 5 RSS rows are dated a little earlier (old items still
+  in a feed). The methods pick somewhat different stories, and
   backfill rows were scored on a longer excerpt (title + first 500 characters of
   the body, against the feed's short description for RSS). Where both collected
   headlines from the same outlet on the same day (204 outlet-days), RSS read 0.034

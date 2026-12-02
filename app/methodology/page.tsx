@@ -60,7 +60,7 @@ const COLLECTION_ERAS = [
   {
     label: "Live RSS only",
     span: "From Apr 23, 2026",
-    detail: "Each outlet’s technology feed",
+    detail: "Each outlet’s own RSS feed",
   },
 ];
 
@@ -481,7 +481,8 @@ export default function MethodologyPage() {
             Headlines dated January 1, 2025 through April 22, 2026 were
             collected after the fact, in March and April 2026, from a
             news-search API (NewsAPI.ai). Live collection from each
-            outlet&rsquo;s technology RSS feed began on March 25, 2026, and has
+            outlet&rsquo;s RSS feed (its technology section where it has one)
+            began on March 25, 2026, and has
             been the only source since April 23; May 2026 is the first month
             collected entirely live. Of the{" "}
             <span className="text-text-primary">30,919</span> headlines in the
@@ -513,22 +514,23 @@ export default function MethodologyPage() {
               them. They pick different stories: the backfill searched each
               outlet&rsquo;s whole website (nytimes.com, bbc.com,
               bloomberg.com and so on) for AI terms, while RSS sees only what
-              the outlet&rsquo;s technology feed carries. And the scorer reads
+              the outlet&rsquo;s feed carries. And the scorer reads
               different text: backfill headlines were scored on the title plus
               the first 500 characters of the article, RSS headlines on the
               title plus the feed&rsquo;s short description. The model and the
               prompt are the same.
             </p>
             <p>
-              While both were running, there were 204 outlet-days on which both
-              methods collected headlines from the same outlet (738 from the
-              backfill, 1,096 from RSS; a story is stored once, so the two sets
-              never share a headline). Compared within each outlet and day,
-              RSS headlines read{" "}
+              From March 8, the earliest date on an RSS-collected headline,
+              to April 22, when the backfill ends, there were 204 outlet-days
+              on which both methods collected headlines from the same outlet
+              (738 from the backfill, 1,096 from RSS; about 230 stories were
+              stored under both methods, with slightly different titles).
+              Compared within each outlet and day, RSS headlines read{" "}
               <span className="text-text-primary">0.034 higher</span>{" "}
               on average, with a 95% interval of −0.004 to +0.073 &mdash; small,
-              and not clearly different from zero. The raw averages for those
-              weeks (+0.05 backfill, +0.11 RSS) overstate the gap, mostly
+              and not clearly different from zero. The raw averages over the
+              same span (+0.05 backfill, +0.11 RSS) overstate the gap, mostly
               because Bloomberg, which reads positive, makes up more of the RSS
               sample.
             </p>

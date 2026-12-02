@@ -3,7 +3,7 @@
 
 Run weekly by .github/workflows/export.yml, which commits the output. The
 headlines table is the irreplaceable asset (RSS feeds keep about a week of
-history and the one-off backfill is no longer run), so the committed export
+history and the backfill is no longer run), so the committed export
 doubles as the only backup. Read-only; safe to run anytime:
 
     python scripts/export_data.py
@@ -35,7 +35,7 @@ def collection_method(timestamp: Optional[str]) -> str:
     """How a headline was collected: "backfill" or "rss".
 
     The database has no column for this; it is read off the timestamp's
-    precision. The one-off NewsAPI.ai backfill (headlines dated 2025-01-01 to
+    precision. The NewsAPI.ai backfill (headlines dated 2025-01-01 to
     2026-04-22) stored each article's publish time at whole-second precision.
     Live RSS ingest (since 2026-03-25) stores the ingest time from
     datetime.now(), which has microseconds; Postgres drops trailing zeros, so
