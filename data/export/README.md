@@ -1,9 +1,13 @@
 # AI Sentiment Index — dataset
 
 Every headline behind [sentimentindex.ai](https://sentimentindex.ai) and the daily
-index computed from them. Coverage starts 2025-01-01. This folder is regenerated
-weekly by [`scripts/export_data.py`](../../scripts/export_data.py); for the live
-series use the [API](https://sentimentindex.ai/data).
+index computed from them. Coverage starts 2025-01-01, but live collection only
+began on 2026-03-25: earlier headlines were collected after the fact from a
+news-search API (see "Two collection eras" under
+[Things to know](#things-to-know-before-using-it) and the `collection` column).
+This folder is regenerated weekly by
+[`scripts/export_data.py`](../../scripts/export_data.py); for the live series use
+the [API](https://sentimentindex.ai/data).
 
 | File | Rows | What |
 |---|---|---|
@@ -16,17 +20,18 @@ series use the [API](https://sentimentindex.ai/data).
 | Field | Type | Meaning |
 |---|---|---|
 | `id` | int | Stable row id |
-| `date` | YYYY-MM-DD | Publication date (UTC) from the feed; ingest date if the feed gave none |
-| `timestamp` | ISO 8601 | When the pipeline ingested the row (UTC) — not the publication time |
+| `date` | YYYY-MM-DD | Publication date (UTC) from the RSS feed or the news-search API; ingest date if the feed gave none |
+| `timestamp` | ISO 8601 | Depends on `collection`. `backfill` rows: the article's publish time from the news-search API (UTC, whole seconds). `rss` rows: when the pipeline ingested the row (UTC, fractional seconds), not the publication time |
 | `source` | string | Outlet name |
-| `title` | string | Headline as published in the outlet's RSS feed |
-| `summary` | string / null | Feed summary, when the feed provided one |
+| `title` | string | Headline as published (from the RSS feed, or from the news-search API for `backfill` rows) |
+| `summary` | string / null | `rss` rows: the feed's description, when it provided one. `backfill` rows: the first 500 characters of the article body |
 | `url` | string / null | Link to the article |
 | `score` | float, −1.0 … +1.0 | Stance toward AI: −1 anti-AI, +1 pro-AI. **This is the index input.** |
 | `score_raw` | float, −1.0 … +1.0 | VADER compound score for the same text, kept for comparison |
 | `scored_by` | string / null | Model that produced `score` (e.g. `claude-opus-5-5`; `claude-haiku-5-5` for a headline the primary model's safety filter declines); `vader` for lexicon fallback rows |
 | `about_ai` | bool / null | `false` = the scorer judged AI incidental to the story; these rows are **excluded from the index**. `null` = not judged, counted as relevant |
 | `rationale` | string / null | One-line reason for the score from the scoring model; `null` for rows scored before December 2026's rescore reaches them and for `vader` fallback rows |
+| `collection` | `backfill` / `rss` | How the headline was collected (see below). **Derived at export, not stored in the database:** `backfill` if `timestamp` has whole seconds (matches `^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\+00:00\|Z)$`), otherwise `rss` |
 
 `score` measures *stance toward AI*, not the tone of the words: "Anthropic Wins Court
 Order Pausing Ban" is positive. Title and summary are scored together.
@@ -54,8 +59,22 @@ Order Pausing Ban" is positive. Title and summary are scored together.
   with `about_ai = false`.
 - **One model's judgment.** Each score is a single LLM reading. Aggregates are more
   trustworthy than any individual row.
-- **No backfill.** RSS feeds keep about a week of history; a missed ingestion window
-  is gone for good, so a few days are thinner than their neighbours.
+- **Two collection eras.** Headlines dated 2025-01-01 to 2026-04-22 come from a
+  one-off backfill through a news-search API (NewsAPI.ai), which searched each
+  outlet's whole website for AI terms. Live collection from each outlet's
+  technology RSS feed began 2026-03-25 and is the only source from 2026-04-23. The
+  two overlap from 2026-03-25 to 2026-04-22; 5 RSS rows are dated a little earlier
+  (old items still in a feed). The methods pick somewhat different stories, and
+  backfill rows were scored on a longer excerpt (title + first 500 characters of
+  the body, against the feed's short description for RSS). Where both collected
+  headlines from the same outlet on the same day (204 outlet-days), RSS read 0.034
+  higher on average (95% interval −0.004 to +0.073). In the 2026-12-01 export,
+  17,577 of 30,919 on-topic rows (19,566 of 33,637 in all) are `backfill`. Filter
+  on `collection` to compare like with like. Details:
+  <https://sentimentindex.ai/methodology#collection-eras>
+- **Gaps can't be recovered.** The backfill is no longer run, and RSS feeds keep
+  about a week of history, so a missed ingestion window is gone for good and a few
+  days are thinner than their neighbours.
 - **Rescoring.** When the scoring model changes, the full history is rescored so
   the series has no seam. `scored_by` tells you which model produced each row.
 

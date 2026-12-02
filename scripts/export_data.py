@@ -2,15 +2,18 @@
 """Export Supabase tables to data/export/ — backup and public dataset.
 
 Run weekly by .github/workflows/export.yml, which commits the output. The
-headlines table is the irreplaceable asset (RSS has no backfill), so the
-committed export doubles as the only backup. Read-only; safe to run anytime:
+headlines table is the irreplaceable asset (RSS feeds keep about a week of
+history and the one-off backfill is no longer run), so the committed export
+doubles as the only backup. Read-only; safe to run anytime:
 
     python scripts/export_data.py
 """
 
 import csv
 import json
+import re
 from pathlib import Path
+from typing import Optional
 
 from fetch_and_build import RSS_FEEDS, get_supabase
 
@@ -21,8 +24,27 @@ EXPORT_DIR = Path(__file__).resolve().parent.parent / "data" / "export"
 HEADLINE_COLUMNS = [
     "id", "date", "timestamp", "source", "title", "summary", "url",
     "score", "score_raw", "scored_by", "about_ai", "rationale",
+    "collection",  # derived, not stored; see collection_method()
 ]
 DAILY_COLUMNS = ["date", "mean", "count", "pos", "neg", "neu", "sources", "by_source"]
+
+_WHOLE_SECOND_UTC = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\+00:00|Z)$")
+
+
+def collection_method(timestamp: Optional[str]) -> str:
+    """How a headline was collected: "backfill" or "rss".
+
+    The database has no column for this; it is read off the timestamp's
+    precision. The one-off NewsAPI.ai backfill (headlines dated 2025-01-01 to
+    2026-04-22) stored each article's publish time at whole-second precision.
+    Live RSS ingest (since 2026-03-25) stores the ingest time from
+    datetime.now(), which has microseconds; Postgres drops trailing zeros, so
+    any fractional part (3 to 6 digits) means RSS. Only an ingest landing on
+    exactly .000000 would be misread, about one row in a million.
+    """
+    if timestamp and _WHOLE_SECOND_UTC.match(timestamp):
+        return "backfill"
+    return "rss"
 
 
 def fetch_all(sb, table: str, order_col: str) -> list[dict]:
@@ -80,6 +102,8 @@ def main():
     skipped = len(all_headlines) - len(headlines)
     if skipped:
         print(f"Left out {skipped} headlines from retired outlets")
+    for h in headlines:
+        h["collection"] = collection_method(h.get("timestamp"))
     dump_json(EXPORT_DIR / "headlines.json", headlines, HEADLINE_COLUMNS)
     dump_csv(EXPORT_DIR / "headlines.csv", headlines, HEADLINE_COLUMNS)
     print(f"Exported {len(headlines)} headlines")

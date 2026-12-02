@@ -19,8 +19,9 @@ import {
   type Plugin,
 } from "chart.js";
 import { Chart } from "react-chartjs-2";
+import Link from "next/link";
 import type { BucketPoint, Granularity } from "@/lib/bucketing";
-import { bucketLongLabel } from "@/lib/bucketing";
+import { bucketEnd, bucketLongLabel } from "@/lib/bucketing";
 import { annotationsByBucket, type SpikeAnnotation } from "@/lib/annotations";
 import { shortDate } from "@/lib/format";
 
@@ -93,6 +94,83 @@ const eventMarkersPlugin: Plugin<"bar" | "line"> = {
   },
 };
 
+// ── Collection eras ──
+// Headlines dated before LIVE_RSS_START were collected after the fact from a
+// news-search API; live RSS collection began that day, and backfilled rows
+// kept arriving alongside it through BACKFILL_END (see /methodology
+// #collection-eras). When the visible range spans the start of live RSS, the
+// backfill era gets a faint wash and the boundary a thin dashed line, both
+// under the data. As with the event rail, no text sits on the plot: the note
+// under the chart and the tooltip say what it means.
+
+const LIVE_RSS_START = "2026-03-25";
+const BACKFILL_END = "2026-04-22";
+
+interface CollectionErasOptions {
+  /** Fractional x index of the start of live RSS; null when out of view. */
+  cutover: number | null;
+  color: string;
+}
+
+const DAY_MS = 86_400_000;
+const dayNumber = (d: string) => Date.parse(d + "T00:00:00Z") / DAY_MS;
+
+/**
+ * Where the start of live RSS falls on the category axis, as a fractional
+ * index: bucket i spans [i − 0.5, i + 0.5], so a cutover k days into an
+ * L-day bucket sits at i − 0.5 + k/L. Null unless the range spans it.
+ */
+function cutoverIndex(data: BucketPoint[], g: Granularity): number | null {
+  const i = data.findIndex((d) => bucketEnd(d.date, g) >= LIVE_RSS_START);
+  if (i < 0) return null;
+  const start = data[i].date;
+  if (start >= LIVE_RSS_START) return i > 0 ? i - 0.5 : null;
+  const k = dayNumber(LIVE_RSS_START) - dayNumber(start);
+  const len = dayNumber(bucketEnd(start, g)) - dayNumber(start) + 1;
+  return i - 0.5 + k / len;
+}
+
+/** Tooltip line naming how a bucket's headlines were collected. */
+function collectionLabel(key: string, g: Granularity): string | null {
+  if (bucketEnd(key, g) < LIVE_RSS_START) return "Backfilled (news-search API)";
+  if (key <= BACKFILL_END) return "Backfill + live RSS";
+  return null;
+}
+
+declare module "chart.js" {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  interface PluginOptionsByType<TType extends ChartType> {
+    collectionEras?: CollectionErasOptions;
+  }
+}
+
+const collectionErasPlugin: Plugin<"bar" | "line"> = {
+  id: "collectionEras",
+  beforeDatasetsDraw(chart, _args, opts) {
+    const options = opts as unknown as CollectionErasOptions | undefined;
+    if (options?.cutover == null) return;
+    const { ctx, chartArea, scales } = chart;
+    const xScale = scales.x;
+    if (!xScale) return;
+    const x = xScale.getPixelForValue(options.cutover);
+    if (!Number.isFinite(x) || x <= chartArea.left || x > chartArea.right) return;
+
+    ctx.save();
+    ctx.fillStyle = options.color;
+    ctx.globalAlpha = 0.07;
+    ctx.fillRect(chartArea.left, chartArea.top, x - chartArea.left, chartArea.bottom - chartArea.top);
+    ctx.globalAlpha = 0.6;
+    ctx.strokeStyle = options.color;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(Math.round(x) + 0.5, chartArea.top);
+    ctx.lineTo(Math.round(x) + 0.5, chartArea.bottom);
+    ctx.stroke();
+    ctx.restore();
+  },
+};
+
 ChartJS.register(
   CategoryScale,
   LinearScale,
@@ -104,7 +182,8 @@ ChartJS.register(
   Filler,
   Tooltip,
   Legend,
-  eventMarkersPlugin
+  eventMarkersPlugin,
+  collectionErasPlugin
 );
 
 interface SentimentChartProps {
@@ -330,6 +409,11 @@ export function SentimentChart({
   const markerDown = getCSSVar("--color-negative");
   const markerMixed = getCSSVar("--color-text-secondary");
 
+  const cutover = useMemo(() => cutoverIndex(data, granularity), [data, granularity]);
+  const eraColor = getCSSVar("--color-text-tertiary");
+  // Any visible bucket before live RSS — with or without the cutover in view.
+  const showsBackfill = data.length > 0 && data[0].date < LIVE_RSS_START;
+
   const options: ChartOptions<"bar" | "line"> = useMemo(
     () => ({
       responsive: true,
@@ -358,6 +442,7 @@ export function SentimentChart({
           downColor: markerDown,
           mixedColor: markerMixed,
         },
+        collectionEras: { cutover, color: eraColor },
         legend: {
           display: true,
           position: "top" as const,
@@ -383,6 +468,8 @@ export function SentimentChart({
           cornerRadius: 6,
           titleFont: { family: sansFont, size: 12 },
           bodyFont: { family: monoFont, size: 11 },
+          footerColor: tooltipBody,
+          footerFont: { family: monoFont, size: 10, weight: "normal" as const },
           padding: 10,
           filter: (item) => !item.dataset.label?.startsWith("__band"),
           callbacks: {
@@ -442,6 +529,11 @@ export function SentimentChart({
               }
               return `${item.dataset.label}: ${item.parsed.y}`;
             },
+            footer: (items) => {
+              if (items.length === 0) return "";
+              const key = data[items[0].dataIndex]?.date;
+              return (key && collectionLabel(key, granularity)) || "";
+            },
           },
         },
       },
@@ -490,7 +582,7 @@ export function SentimentChart({
         },
       },
     }),
-    [data, granularity, isDark, isDay, nouns.prev, nouns.volume, selectedDate, onDateSelect, events, markerUp, markerDown, markerMixed, gridColor, zeroLineColor, tickColor, legendColor, tooltipBg, tooltipTitle, tooltipBody, tooltipBorder, monoFont, sansFont]
+    [data, granularity, isDark, isDay, nouns.prev, nouns.volume, selectedDate, onDateSelect, events, markerUp, markerDown, markerMixed, cutover, eraColor, gridColor, zeroLineColor, tickColor, legendColor, tooltipBg, tooltipTitle, tooltipBody, tooltipBorder, monoFont, sansFont]
   );
 
   const selectedLabel = selectedDate
@@ -542,6 +634,20 @@ export function SentimentChart({
                 <span className="text-positive" aria-hidden="true">▲</span>
                 <span className="text-negative" aria-hidden="true">▼</span>{" "}
                 mark notable days
+              </>
+            )}
+            {showsBackfill && (
+              <>
+                {" "}&middot;{" "}
+                {cutover !== null ? "shaded: " : ""}
+                <Link
+                  href="/methodology#collection-eras"
+                  prefetch={false}
+                  className="underline decoration-border underline-offset-2 hover:text-text-primary"
+                >
+                  backfilled
+                </Link>{" "}
+                before live RSS began Mar 25, 2026
               </>
             )}
           </span>

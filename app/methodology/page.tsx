@@ -10,7 +10,7 @@ const activeSources = sources.filter((s) => (s as { active?: boolean }).active !
 
 export const revalidate = 21600;
 
-const DESCRIPTION = `How the AI Sentiment Index works: ${SCORER_NAME} scores every AI headline from ${ACTIVE_SOURCE_COUNT} outlets for its stance toward AI on a −1.0 to +1.0 scale, with a lexicon fallback, a 6-hour pipeline, and honest limitations.`;
+const DESCRIPTION = `How the AI Sentiment Index works: ${SCORER_NAME} scores every AI headline from ${ACTIVE_SOURCE_COUNT} outlets for its stance toward AI on a −1.0 to +1.0 scale, with a lexicon fallback, a pipeline that runs several times a day, two collection eras, and honest limitations.`;
 
 export const metadata: Metadata = {
   title: "Methodology",
@@ -30,16 +30,38 @@ const TOC_SECTIONS = [
   { n: "02", id: "model-choice", label: "Model choice" },
   { n: "03", id: "pipeline", label: "Pipeline" },
   { n: "04", id: "sources", label: "Sources" },
-  { n: "05", id: "data", label: "Data" },
-  { n: "06", id: "limitations", label: "Limitations" },
+  { n: "05", id: "collection-eras", label: "Collection eras" },
+  { n: "06", id: "data", label: "Data" },
+  { n: "07", id: "limitations", label: "Limitations" },
 ];
 
 const PIPELINE = [
   { step: "RSS feeds", detail: `${ACTIVE_SOURCE_COUNT} outlets` },
-  { step: "GitHub Actions", detail: "cron · every 6h" },
+  { step: "GitHub Actions", detail: "cron · several times a day" },
   { step: "Claude scoring", detail: "title + summary" },
   { step: "Supabase", detail: "headlines · daily_scores" },
   { step: "Next.js ISR", detail: "revalidates every 6h" },
+];
+
+// Dates and counts in the collection-eras section come from the 2026-12-01
+// export (scripts/export_data.py derives `collection` per row) and the
+// current model's scores.
+const COLLECTION_ERAS = [
+  {
+    label: "Backfill only",
+    span: "Jan 1, 2025 – Mar 24, 2026",
+    detail: "Collected afterwards from a news-search API",
+  },
+  {
+    label: "Both methods",
+    span: "Mar 25 – Apr 22, 2026",
+    detail: "Live RSS begins alongside the backfill",
+  },
+  {
+    label: "Live RSS only",
+    span: "From Apr 23, 2026",
+    detail: "Each outlet’s technology feed",
+  },
 ];
 
 const FAILURE_MODES = [
@@ -82,9 +104,25 @@ const LIMITATIONS = [
     title: "RSS is a moving window",
     body: (
       <>
-        Feeds retain roughly a week of history, and there is no backfill
-        source. If ingestion stalls for longer than that, the missed headlines
-        are permanently lost.
+        Feeds retain roughly a week of history, and the backfill that
+        supplied the early history is no longer run. If ingestion stalls for
+        longer than that, the missed headlines are permanently lost.
+      </>
+    ),
+  },
+  {
+    title: "Two collection methods",
+    body: (
+      <>
+        Headlines before late March 2026 were collected differently from those
+        after, so comparisons across that switch are approximate. See{" "}
+        <a
+          href="#collection-eras"
+          className="text-text-primary hover:text-accent transition-colors underline decoration-border underline-offset-2"
+        >
+          collection eras
+        </a>
+        .
       </>
     ),
   },
@@ -356,14 +394,14 @@ export default function MethodologyPage() {
             From feed to chart
           </h2>
           <p className="text-sm text-text-secondary leading-relaxed">
-            A GitHub Actions cron runs every six hours. It pulls{" "}
+            A GitHub Actions cron runs several times a day. It pulls{" "}
             {ACTIVE_SOURCE_COUNT} RSS feeds, keeps headlines that match an AI
             keyword filter, dedupes against everything already stored, and
             scores only what is new &mdash; dropping any the scorer judges
             not really about AI. Headlines and daily aggregates &mdash;
             mean, counts, per-source breakdowns &mdash; are upserted into two
-            Supabase tables, and the Next.js frontend re-renders on the same
-            six-hour cadence via incremental static regeneration.
+            Supabase tables, and the Next.js frontend picks up new data within
+            six hours via incremental static regeneration.
           </p>
 
           <div className="rounded-xl border border-border bg-card card-glow p-5 my-5">
@@ -432,15 +470,104 @@ export default function MethodologyPage() {
           </p>
         </section>
 
-        {/* 05 — Data */}
+        {/* 05 — Collection eras */}
+        <section id="collection-eras" className="animate-in delay-5 scroll-mt-10">
+          <SectionLabel>05 &middot; Collection eras</SectionLabel>
+          <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
+            Two ways the headlines were collected
+          </h2>
+          <p className="text-sm text-text-secondary leading-relaxed">
+            The series starts on January 1, 2025, but live collection did not.
+            Headlines dated January 1, 2025 through April 22, 2026 were
+            collected after the fact, in March and April 2026, from a
+            news-search API (NewsAPI.ai). Live collection from each
+            outlet&rsquo;s technology RSS feed began on March 25, 2026, and has
+            been the only source since April 23; May 2026 is the first month
+            collected entirely live. Of the{" "}
+            <span className="text-text-primary">30,919</span> headlines in the
+            index as of December 1, 2026,{" "}
+            <span className="text-text-primary">17,577 (57%)</span> came from
+            the backfill.
+          </p>
+
+          <ol className="grid sm:grid-cols-3 gap-3 my-5">
+            {COLLECTION_ERAS.map((e) => (
+              <li
+                key={e.label}
+                className="rounded-xl border border-border bg-card card-glow p-4"
+              >
+                <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-text-primary mb-1.5">
+                  {e.label}
+                </p>
+                <p className="text-sm text-text-primary leading-snug">{e.span}</p>
+                <p className="text-xs text-text-tertiary leading-relaxed mt-1">
+                  {e.detail}
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="space-y-4 text-sm text-text-secondary leading-relaxed">
+            <p>
+              The two methods differ in two ways, and the data cannot separate
+              them. They pick different stories: the backfill searched each
+              outlet&rsquo;s whole website (nytimes.com, bbc.com,
+              bloomberg.com and so on) for AI terms, while RSS sees only what
+              the outlet&rsquo;s technology feed carries. And the scorer reads
+              different text: backfill headlines were scored on the title plus
+              the first 500 characters of the article, RSS headlines on the
+              title plus the feed&rsquo;s short description. The model and the
+              prompt are the same.
+            </p>
+            <p>
+              While both were running, there were 204 outlet-days on which both
+              methods collected headlines from the same outlet (738 from the
+              backfill, 1,096 from RSS; a story is stored once, so the two sets
+              never share a headline). Compared within each outlet and day,
+              RSS headlines read{" "}
+              <span className="text-text-primary">0.034 higher</span>{" "}
+              on average, with a 95% interval of −0.004 to +0.073 &mdash; small,
+              and not clearly different from zero. The raw averages for those
+              weeks (+0.05 backfill, +0.11 RSS) overstate the gap, mostly
+              because Bloomberg, which reads positive, makes up more of the RSS
+              sample.
+            </p>
+            <p>
+              All of 2025 comes from the backfill and most of 2026 from live
+              RSS, so a change between the two years mixes a change in coverage
+              with a change in method. If the gap above is real, it lifts the
+              RSS readings: it would make 2026 look more positive next to 2025,
+              not less. Within the backfill alone, the headline-weighted
+              average was +0.171 for January 1 &ndash; April 22, 2025 and
+              +0.049 for the same weeks of 2026. Treat comparisons across
+              spring 2026 as approximate all the same. The chart shades the
+              backfill era when the range reaches back that far, and the{" "}
+              <a
+                href="https://github.com/bradshroyer/aisentimentindex/tree/main/data/export"
+                className="text-text-primary hover:text-accent transition-colors underline decoration-border underline-offset-2"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                dataset
+              </a>{" "}
+              marks each headline&rsquo;s method in a <Mono>collection</Mono>{" "}
+              column, so you can compare like with like. These figures use the
+              current model&rsquo;s scores; a future rescore would move them
+              slightly.
+            </p>
+          </div>
+        </section>
+
+        {/* 06 — Data */}
         <section id="data" className="animate-in delay-5 scroll-mt-10">
-          <SectionLabel>05 &middot; Data</SectionLabel>
+          <SectionLabel>06 &middot; Data</SectionLabel>
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
             Take the data
           </h2>
           <p className="text-sm text-text-secondary leading-relaxed">
             The full dataset &mdash; every scored headline and every daily
-            aggregate since January 2025 &mdash; is exported weekly to the
+            aggregate since January 2025, with a column marking how each
+            headline was collected &mdash; is exported weekly to the
             repository as JSON and CSV, free to use with attribution:{" "}
             <a
               href="https://github.com/bradshroyer/aisentimentindex/tree/main/data/export"
@@ -464,9 +591,9 @@ export default function MethodologyPage() {
           </p>
         </section>
 
-        {/* 06 — Limitations */}
+        {/* 07 — Limitations */}
         <section id="limitations" className="animate-in delay-5 scroll-mt-10">
-          <SectionLabel>06 &middot; Limitations</SectionLabel>
+          <SectionLabel>07 &middot; Limitations</SectionLabel>
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
             Honest limitations
           </h2>
