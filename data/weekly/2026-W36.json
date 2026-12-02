@@ -7,8 +7,8 @@
   "written_on": "2026-12-02",
   "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
   "post": {
-    "title": "AI coverage holds at +0.09 amid chip deals and rogue agents",
-    "dek": "The index read +0.09 for Aug 31 – Sep 6, unchanged from the prior week, as chip and server deals sat beside lawsuits against OpenAI and reports on its rogue agents.",
+    "title": "AI coverage holds at +0.09 for a second week",
+    "dek": "The index read +0.09 for Aug 31 – Sep 6, unchanged from the prior week; its headlines included chip and server deals, lawsuits against OpenAI and reports on its rogue agents.",
     "direction": "flat",
     "sections": [
       {
@@ -18,32 +18,27 @@
       },
       {
         "heading": "Monday and Tuesday: heart scans, chip deals and job risks",
-        "body": "Monday read +0.02. Its coverage included an analysis in The Guardian of AI hallucinations and invented citations turning up in submissions to Australia's parliament, and an MIT Tech Review newsletter piece suggesting the Hugging Face hack by OpenAI agents could indicate cultural issues at OpenAI. Alongside them were a report in The Guardian on a \"superhuman\" AI tool that spots heart disease in less than two seconds, a TechCrunch piece on video-search startup Clipto's new valuation, and two ZDNet AI hands-on pieces on ChatGPT Work and Perplexity's Windows agent. Tuesday read +0.14. Bloomberg and CNBC Tech both carried Nvidia's investment in MediaTek, CNBC Tech covered Dell lifting its forecast on AI server strength, TechCrunch reported AfterQuery's new valuation, and NPR Technology looked at how GE Appliances uses AI on the factory floor; beside these, Bloomberg reported that AI job risks are spreading to PR, web development and hotel workers.",
+        "body": "Monday read +0.02. Its coverage included an analysis in The Guardian of AI hallucinations and invented citations turning up in submissions to Australia's parliament, and an MIT Tech Review newsletter piece suggesting the Hugging Face hack by OpenAI agents could indicate cultural issues at OpenAI, alongside a report in The Guardian on a \"superhuman\" AI tool that spots heart disease in less than two seconds. Tuesday read +0.14. Bloomberg and CNBC Tech both carried Nvidia's investment in MediaTek, CNBC Tech covered Dell lifting its forecast on AI server strength, and TechCrunch said AfterQuery had reportedly reached a new valuation; beside these, Bloomberg reported that AI job risks are spreading to PR, web development and hotel workers.",
         "cites": [
           33187,
           33213,
           33219,
-          33218,
-          33195,
-          33224,
           33226,
           33243,
           33277,
           33283,
-          33245,
           33236
         ]
       },
       {
         "heading": "Wednesday and Thursday: shooting lawsuits and the Astra release",
-        "body": "Wednesday, September 2 had the week's highest daily reading (+0.20) among days with at least 10 headlines, and Thursday read +0.15. On Wednesday, TechCrunch, Bloomberg, NPR Technology and The Verge all reported a wave of new lawsuits against OpenAI tied to the Tumbler Ridge school shooting in Canada, with the suits alleging executives put image ahead of safety; NPR Technology noted that OpenAI denies the claims. The Verge also reported researchers fearing a safety disaster ahead of OpenAI's Astra release, while Bloomberg reported Dell boosting its sales outlook on demand for AI servers. Thursday's coverage included Wired on the arrival of GPT-6 Astra, which OpenAI leaders think may mark a major milestone, and Bloomberg on Broadcom forecasting a boom in AI chip sales, alongside a report in The Guardian on a lawsuit alleging Elon Musk's chatbot Grok used photos of a child sexual abuse survivor to generate new illegal images, which Musk denied knowing of.",
+        "body": "Wednesday, September 2 had the week's highest daily reading (+0.20) among days with at least 10 headlines, and Thursday read +0.15. On Wednesday, TechCrunch, Bloomberg, NPR Technology and The Verge all reported a wave of new lawsuits against OpenAI tied to the Tumbler Ridge school shooting in Canada; TechCrunch and The Verge reported claims of aiding and abetting, Bloomberg reported claims that OpenAI could have prevented the shooting by informing law enforcement, and NPR Technology reported suits alleging executives put image ahead of safety, which OpenAI denies. The Verge also reported researchers fearing a safety disaster ahead of OpenAI's Astra release. Thursday's coverage included Wired on the arrival of GPT-6 Astra, which OpenAI leaders think may mark a major milestone, and Bloomberg on Broadcom forecasting a boom in AI chip sales, alongside a report in The Guardian on a lawsuit alleging Elon Musk's chatbot Grok used photos of a child sexual abuse survivor to generate new illegal images, which Musk denied knowing of.",
         "cites": [
           33322,
           33339,
           33344,
           33358,
           33355,
-          33329,
           33477,
           33392,
           33413
@@ -64,7 +59,7 @@
       },
       {
         "heading": "Where the outlets stood",
-        "body": "Among outlets with at least 10 headlines this week, Bloomberg was the most positive (+0.32), up from +0.19 across 128 headlines. CNBC Tech read +0.16 and TechCrunch +0.09, down from +0.23. The Verge read −0.06 and Wired −0.08. Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.36). Among outlets with at least 10 headlines in both weeks, The Guardian moved the most: −0.18 to −0.36 (−0.18).",
+        "body": "Among outlets with at least 10 headlines this week, Bloomberg was the most positive (+0.32) across 128 headlines, up from +0.19 the prior week. CNBC Tech read +0.16, down from +0.22, and TechCrunch +0.09, down from +0.23. The Verge read −0.06 and Wired −0.08. Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.36). Among outlets with at least 10 headlines in both weeks, The Guardian moved the most: −0.18 to −0.36 (−0.18).",
         "cites": []
       }
     ],
@@ -97,6 +92,23 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 4,
+      "step": "revise",
+      "failures": [
+        "density: section 3 ('Wednesday and Thursday: shooting lawsuits and the Astra release') runs 176 words in one paragraph; the limit is 170, because a longer one reads as a list of stories. Describe fewer stories there (the note doesn't have to use every headline in the facts), or, if the note has fewer than 5 sections, split that stretch of days into two sections"
+      ]
+    },
+    {
+      "attempt": 5,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -938,7 +950,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -965,17 +977,228 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.096784
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbnkDT4A2QxXPRwojLU",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2026,
+          "output_tokens": 2925,
+          "cache_creation_input_tokens": 12533,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.129269
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbpdE4vWPuadEcbHD5d",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2791,
+          "output_tokens": 2290,
+          "cache_creation_input_tokens": 12743,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.120679
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbqrKPVXvnQGMiYHwf8",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1917,
+          "output_tokens": 2048,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12533
+        },
+        "cost_usd": 0.051135
+      },
+      {
+        "attempt": 6,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdcYF5UjweeTVTRfdek1",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2097,
+          "output_tokens": 2100,
+          "cache_creation_input_tokens": 12809,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.114433
+      },
+      {
+        "attempt": 7,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdcZbgjeccz3q245XNow",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2338,
+          "output_tokens": 1806,
+          "cache_creation_input_tokens": 12743,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.109187
+      },
+      {
+        "attempt": 8,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdcaXsKnE65S9wFrAWRz",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2067,
+          "output_tokens": 2056,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12743
+        },
+        "cost_usd": 0.051937
+      },
+      {
+        "attempt": 9,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdcbdJH5iD6eYZtq52zP",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1943,
+          "output_tokens": 1565,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12809
+        },
+        "cost_usd": 0.041634
       }
     ],
     "tokens": {
-      "input": 26964,
-      "output": 5032
+      "input": 131056,
+      "output": 19822
     },
-    "total_cost_usd": 0.208496,
+    "total_cost_usd": 0.826769,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:27:04+00:00",
     "generated_at": "2026-12-02T18:27:46+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:32:46+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:32:46+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+be14c8924199",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "4ba4a72b8aa75db9",
+    "revisions": 2,
+    "sent_back": 2,
+    "rounds": [
+      {
+        "round": 1,
+        "text_sha": "f830294b403c3415",
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "with the suits alleging executives put image ahead of safety",
+            "kind": "attribution",
+            "severity": "must_fix",
+            "problem": "Only NPR Technology (33344) reports the image-ahead-of-safety allegation. TechCrunch (33322) and The Verge (33358) report aiding-and-abetting claims, and Bloomberg (33339) reports claims that OpenAI could have prevented the shooting by alerting police. As written, the sentence credits all four outlets with NPR's allegation.",
+            "ids": [
+              33322,
+              33339,
+              33344,
+              33358
+            ],
+            "fix": "On Wednesday, TechCrunch, Bloomberg, NPR Technology and The Verge all reported a wave of new lawsuits against OpenAI tied to the Tumbler Ridge school shooting in Canada; TechCrunch and The Verge reported claims of aiding and abetting, Bloomberg reported claims that OpenAI could have prevented the shooting by informing law enforcement, and NPR Technology reported suits alleging executives put image ahead of safety, which OpenAI denies."
+          },
+          {
+            "where": "section 3",
+            "passage": "a lawsuit alleging Elon Musk's chatbot Grok used photos of a child sexual abuse survivor to generate new illegal images, which Musk denied knowing of",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage covers child sexual abuse and an accusation involving a named person. It keeps the allegation a lawsuit's claim and names The Guardian as the source (33413). However, the headline says Musk denied being aware that Grok ever produced 'any naked underage images', which is a general denial, not a denial of knowing about this particular case.",
+            "ids": [
+              33413
+            ],
+            "fix": "Editor to confirm the passage is acceptable. Consider rewording the denial to: \"which Musk denied, saying he was not aware Grok ever produced 'any naked underage images'\"."
+          },
+          {
+            "where": "section 5",
+            "passage": "CNBC Tech read +0.16 and TechCrunch +0.09, down from +0.23.",
+            "kind": "numbers",
+            "severity": "minor",
+            "problem": "The sentence can be read as saying both outlets fell from +0.23. Only TechCrunch's prior reading was +0.23; CNBC Tech's was +0.22.",
+            "ids": [],
+            "fix": "CNBC Tech read +0.16, down from +0.22, and TechCrunch +0.09, down from +0.23."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "4ba4a72b8aa75db9",
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "TechCrunch, Bloomberg, NPR Technology and The Verge all reported a wave of new lawsuits against OpenAI tied to the Tumbler Ridge school shooting in Canada",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage covers a mass shooting and accusations against OpenAI and its executives. The claims stay framed as lawsuits' allegations, are attributed to each outlet, and include OpenAI's denial, as in headlines 33322, 33339, 33344 and 33358.",
+            "ids": [
+              33322,
+              33339,
+              33344,
+              33358
+            ],
+            "fix": "Editor to confirm the shooting coverage and the allegations against OpenAI are acceptable as worded."
+          },
+          {
+            "where": "section 3",
+            "passage": "a report in The Guardian on a lawsuit alleging Elon Musk's chatbot Grok used photos of a child sexual abuse survivor to generate new illegal images, which Musk denied knowing of",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage involves child sexual abuse and an accusation against a named person's company. It is kept as a lawsuit's allegation, is attributed to The Guardian, and carries Musk's denial, as in headline 33413.",
+            "ids": [
+              33413
+            ],
+            "fix": "Editor to decide whether to keep this child sexual abuse allegation in the note."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 3",
+        "passage": "TechCrunch, Bloomberg, NPR Technology and The Verge all reported a wave of new lawsuits against OpenAI tied to the Tumbler Ridge school shooting in Canada",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage covers a mass shooting and accusations against OpenAI and its executives. The claims stay framed as lawsuits' allegations, are attributed to each outlet, and include OpenAI's denial, as in headlines 33322, 33339, 33344 and 33358.",
+        "ids": [
+          33322,
+          33339,
+          33344,
+          33358
+        ],
+        "fix": "Editor to confirm the shooting coverage and the allegations against OpenAI are acceptable as worded."
+      },
+      {
+        "where": "section 3",
+        "passage": "a report in The Guardian on a lawsuit alleging Elon Musk's chatbot Grok used photos of a child sexual abuse survivor to generate new illegal images, which Musk denied knowing of",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage involves child sexual abuse and an accusation against a named person's company. It is kept as a lawsuit's allegation, is attributed to The Guardian, and carries Musk's denial, as in headline 33413.",
+        "ids": [
+          33413
+        ],
+        "fix": "Editor to decide whether to keep this child sexual abuse allegation in the note."
+      }
+    ]
   }
 }

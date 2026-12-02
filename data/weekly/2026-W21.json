@@ -7,7 +7,7 @@
   "written_on": "2026-12-02",
   "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
   "post": {
-    "title": "Index edges up as AI earnings run beside job and slop stories",
+    "title": "Index edges up in a week of AI earnings, job cuts and slop stories",
     "dek": "The week of May 18 – May 24, 2026 read +0.17, up 0.04 from the prior week, with a midweek run of positive days and a softer weekend.",
     "direction": "up",
     "sections": [
@@ -18,15 +18,12 @@
       },
       {
         "heading": "Monday and Tuesday: a court verdict, Google's Gemini and AI slop",
-        "body": "Monday read +0.16. Its coverage included Bloomberg on Kioxia shares \"Awash in Buy Orders After AI-Driven Profit Surge\" and The Guardian on a jury handing Sam Altman and OpenAI victory over Elon Musk, alongside CNBC Tech on Meta layoffs that \"stress harsh AI reality\" and two Ars Technica pieces, one on bug bounty programs \"bombarded with AI slop\" and one on fake AI citations sinking a lawsuit. Tuesday, May 19 had the week's highest daily reading, at +0.22. CNBC Tech explained why Anthropic was No. 1 on its Disruptor 50 list and reported Blackstone partnering with Google on an AI infrastructure company powered by TPU chips, while NYT Technology ran two Google pieces, one arguing Gemini has \"leapfrogged ChatGPT\" and one on an AI-powered overhaul of the search box. The same day carried Bloomberg's \"College Kids Don't Want Your AI\" and The Guardian on a Facebook page posting hateful AI content traced to entrepreneurs in Sri Lanka and Pakistan.",
+        "body": "Monday read +0.16. Its coverage included The Guardian on a jury handing Sam Altman and OpenAI victory over Elon Musk, alongside CNBC Tech on Meta layoffs that \"stress harsh AI reality\" and Ars Technica on bug bounty businesses \"bombarded with AI slop\". Tuesday, May 19 had the week's highest daily reading, at +0.22. CNBC Tech explained why Anthropic was No. 1 on its Disruptor 50 list, while NYT Technology ran two Google pieces, one arguing Gemini has \"leapfrogged ChatGPT\" and one on an AI-powered overhaul of the search box. The same day carried Bloomberg's \"College Kids Don't Want Your AI\" and The Guardian on a Facebook page posting hateful AI content that research suggests might be linked to entrepreneurs in Sri Lanka and Pakistan.",
         "cites": [
-          25928,
           26040,
           25951,
           25945,
-          25999,
           26031,
-          26036,
           26101,
           26102,
           26054,
@@ -35,14 +32,13 @@
       },
       {
         "heading": "Wednesday and Thursday: Anthropic, Nvidia and backlash",
-        "body": "Wednesday read +0.17 and Thursday +0.21. Anthropic's path to a profitable quarter ran in Bloomberg on Wednesday and TechCrunch on Thursday. Wednesday also brought The Guardian on Nvidia revenue that \"blows past Wall Street expectations\" and TechCrunch on OpenAI's claim to have disproved a geometry conjecture, now backed by the mathematicians who exposed an earlier claim, beside The Guardian on a study finding chatbots made up fake scandals and invented candidates before the Scottish election, and ZDNet AI on red flags for AI-assisted payment scams. Thursday's coverage included CNBC Tech on SoftBank shares rising after Nvidia's earnings, alongside Wired on 4chan communities making nonconsensual explicit deepfakes and The Verge on graduates booing executives who praise AI at commencements.",
+        "body": "Wednesday read +0.17 and Thursday +0.21. Anthropic's path to a profitable quarter ran in Bloomberg on Wednesday and TechCrunch on Thursday. Wednesday also brought The Guardian on Nvidia revenue that \"blows past Wall Street expectations\" and TechCrunch on OpenAI's claim to have disproved a geometry conjecture, now backed by the mathematicians who exposed an earlier claim, beside The Guardian on a study finding chatbots made up fake scandals and invented candidates before the Scottish election. Thursday's coverage included CNBC Tech on SoftBank shares rising after Nvidia's earnings, alongside Wired on 4chan communities making nonconsensual explicit deepfakes and The Verge on graduates booing executives who praise AI at commencements.",
         "cites": [
           26207,
           26266,
           26286,
           26231,
           26197,
-          26243,
           26257,
           26288,
           26352
@@ -50,7 +46,7 @@
       },
       {
         "heading": "Friday into the weekend: funding, job cuts and chatbot exploits",
-        "body": "Friday read +0.05, Saturday +0.08, and Sunday, May 24 had the week's lowest daily reading, at −0.13. Friday's coverage included Bloomberg on Anthropic set to close a funding round at a valuation above $900 billion, alongside The Guardian on the Standard Chartered chief apologising for \"lower-value human capital\" comments amid AI job cuts, The Verge on AI song remixes, and TechCrunch on AI used to reconstruct dead pilots' cockpit voices, prompting the NTSB to block docket access. Saturday paired TechCrunch on Berlin startup Peec more than doubling revenue with Bloomberg on Nvidia's chief urging Super Micro to tighten compliance after detentions in Taiwan. Sunday carried The Verge on hackers exploiting chatbot personalities and Fox News Tech on Figure AI's humanoid robots in a nonstop package-sorting test.",
+        "body": "Friday read +0.05, Saturday +0.08, and Sunday, May 24 had the week's lowest daily reading, at −0.13. Friday's coverage included Bloomberg, citing people familiar with the matter, on Anthropic being set to close a funding round that may put it ahead of rival OpenAI in valuation, alongside The Guardian on the Standard Chartered chief apologising for \"lower-value human capital\" comments amid AI job cuts, The Verge on AI song remixes, and TechCrunch on AI used to reconstruct dead pilots' cockpit voices, prompting the NTSB to temporarily block docket access. Saturday paired TechCrunch on Berlin startup Peec, which sources say more than doubled annualized revenue, with Bloomberg on Nvidia's chief urging Super Micro to tighten compliance after detentions in Taiwan. Sunday carried The Verge on hackers exploiting chatbot personalities and Fox News Tech on Figure AI's humanoid robots in a nonstop package-sorting test.",
         "cites": [
           26418,
           26408,
@@ -87,6 +83,11 @@
   "attempts": [
     {
       "attempt": 1,
+      "failures": []
+    },
+    {
+      "attempt": 2,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -931,7 +932,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -945,17 +946,177 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.113556
+      },
+      {
+        "attempt": 2,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbZuSDCVWCqexs81S7w",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2011,
+          "output_tokens": 2602,
+          "cache_creation_input_tokens": 12438,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.122274
+      },
+      {
+        "attempt": 3,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbbY3tyYFRRNAtzF8ho",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2820,
+          "output_tokens": 2590,
+          "cache_creation_input_tokens": 12648,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.12632
+      },
+      {
+        "attempt": 4,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdbcx44aaCeemrJpnXa4",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1914,
+          "output_tokens": 1451,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12438
+        },
+        "cost_usd": 0.039164
       }
     ],
     "tokens": {
-      "input": 12334,
-      "output": 3211
+      "input": 56603,
+      "output": 9854
     },
-    "total_cost_usd": 0.113556,
+    "total_cost_usd": 0.401314,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:23:39+00:00",
     "generated_at": "2026-12-02T18:24:12+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:19:56+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:19:56+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "725fc06b51a6acff",
+    "revisions": 1,
+    "sent_back": 7,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "title",
+            "passage": "Index edges up as AI earnings run beside job and slop stories",
+            "kind": "causal",
+            "severity": "must_fix",
+            "problem": "The \"as\" ties the week's rise to particular stories. The headlines are the week's extremes, not an explanation of why the reading moved.",
+            "ids": [],
+            "fix": "Index edges up in a week of AI earnings, job cuts and slop stories"
+          },
+          {
+            "where": "section 2",
+            "passage": "a Facebook page posting hateful AI content traced to entrepreneurs in Sri Lanka and Pakistan",
+            "kind": "hedge",
+            "severity": "must_fix",
+            "problem": "Headline 26071 says only that the answer \"might lie in south Asia\". The research found entrepreneurs there making such content, but the note states as fact that this page was traced to them.",
+            "ids": [
+              26071
+            ],
+            "fix": "a Facebook page posting hateful AI content that research suggests might be linked to entrepreneurs in Sri Lanka and Pakistan"
+          },
+          {
+            "where": "section 2",
+            "passage": "Monday read +0.16. Its coverage included Bloomberg on Kioxia shares",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "This paragraph strings 11 headlines together across two days, so it reads as a list.",
+            "ids": [
+              25928,
+              26040,
+              25951,
+              25945,
+              25999,
+              26031,
+              26036,
+              26101,
+              26102,
+              26054,
+              26071
+            ],
+            "fix": "Split Monday and Tuesday into separate paragraphs, or cut some stories."
+          },
+          {
+            "where": "section 3",
+            "passage": "Wednesday also brought The Guardian on Nvidia revenue",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "This paragraph strings nine headlines together, so it reads as a list.",
+            "ids": [
+              26207,
+              26266,
+              26286,
+              26231,
+              26197,
+              26243,
+              26257,
+              26288,
+              26352
+            ],
+            "fix": "Trim a story or two, or split Wednesday and Thursday into separate paragraphs."
+          },
+          {
+            "where": "section 4",
+            "passage": "Bloomberg on Anthropic set to close a funding round at a valuation above $900 billion",
+            "kind": "hedge",
+            "severity": "must_fix",
+            "problem": "Headline 26418 reports the round's terms according to people familiar with the matter, and says the round \"may top\" $30 billion. The note presents it as settled.",
+            "ids": [
+              26418
+            ],
+            "fix": "Bloomberg, citing people familiar with the matter, on Anthropic being set to close a funding round that may top $30 billion at a valuation above $900 billion"
+          },
+          {
+            "where": "section 4",
+            "passage": "TechCrunch on Berlin startup Peec more than doubling revenue",
+            "kind": "hedge",
+            "severity": "must_fix",
+            "problem": "Headline 26441 attributes the revenue growth to \"sources say\". The note states it as fact.",
+            "ids": [
+              26441
+            ],
+            "fix": "TechCrunch on Berlin startup Peec, which sources say more than doubled annualized revenue"
+          },
+          {
+            "where": "section 4",
+            "passage": "prompting the NTSB to block docket access",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "Headline 26435 says the NTSB blocked access to its docket only temporarily.",
+            "ids": [
+              26435
+            ],
+            "fix": "prompting the NTSB to temporarily block docket access"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": []
+      }
+    ],
+    "open": [],
+    "notes": []
   }
 }

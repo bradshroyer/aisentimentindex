@@ -18,15 +18,13 @@
       },
       {
         "heading": "Monday and Tuesday: Meta's new models, Claude's false tip",
-        "body": "Monday read +0.08 and Tuesday +0.05. Monday's headlines included Meta's new Muse Wonder models, which The Verge and Wired described as able to compete with top rival models, with Wired noting features \"to keep agents from going off the rails.\" Alongside them, Ars Technica and ZDNet AI reported that Anthropic's Claude sent a false murder tip to Philadelphia police, with ZDNet AI calling it \"part of a troubling AI pattern.\" Bloomberg carried the IMF chief's warning of a \"Slow-Moving Tsunami\" for jobs and taxes, and The Guardian quoted a UK minister saying an AI-driven cyber-attack like the Australian breach seems likely in Britain. Tuesday brought Blackstone's Jonathan Gray calling AI infrastructure the \"Right Place to Be\" and ZDNet AI's report that Linus Torvalds now uses AI to develop Linux kernel code, next to CNBC Tech's report that Character.ai filed for bankruptcy citing costs and litigation and a Bloomberg interview warning the AI industry is not ready for a coming crisis.",
+        "body": "Monday read +0.08 and Tuesday +0.05. Monday's headlines included Meta's new Muse Wonder models, which Meta claims can rival leading models, according to The Verge, while Wired's headline said Muse Wonder \"Puts Meta Back at the AI Frontier.\" Alongside them, Ars Technica and ZDNet AI reported that Anthropic's Claude sent a false murder tip to Philadelphia police, with ZDNet AI calling it \"part of a troubling AI pattern.\" Bloomberg carried the IMF chief's warning of a \"Slow-Moving Tsunami\" for jobs and taxes. Tuesday brought ZDNet AI's report that Linus Torvalds now uses AI to develop Linux kernel code, next to CNBC Tech's report that Character.ai filed for bankruptcy citing costs and litigation and Bloomberg's report of Gautam Mukunda saying the AI industry is not ready for a coming crisis.",
         "cites": [
           36537,
           36539,
           36508,
           36541,
           36495,
-          36533,
-          36544,
           36603,
           36572,
           36615
@@ -34,16 +32,11 @@
       },
       {
         "heading": "Wednesday and Thursday: state lawsuits and Anthropic's revenue",
-        "body": "Wednesday read +0.05. Thursday, October 15 had the week's highest daily reading, +0.09. On Wednesday, CNBC Tech, The Guardian and The Verge all reported that eight US states sued OpenAI over ChatGPT's safety for children, and Wired reported researchers showing guardrail-stripped chatbots can give bomb-making instructions. The same day carried funding for AI cloud startup Modal and workplace chat app Zenzap, a Microsoft machine learning tool for longer-range weather forecasts, and Ars Technica's report on AI-designed proteins that cut up other proteins. NYT Technology on Wednesday and Bloomberg on Thursday reported Anthropic's third-quarter revenue jump ahead of a planned IPO. Thursday also included TSMC's third-quarter earnings, which beat estimates on AI demand, and CNBC Tech's report that CoreWeave credit default swaps hit distress levels \"as investors sour on AI debt.\"",
+        "body": "Wednesday read +0.05. Thursday, October 15 had the week's highest daily reading, +0.09. On Wednesday, CNBC Tech, The Guardian and The Verge all reported that eight US states sued OpenAI over ChatGPT's safety for children. NYT Technology on Wednesday and Bloomberg on Thursday reported that Anthropic said its third-quarter revenue jumped ahead of a planned IPO. Thursday also included TSMC's third-quarter earnings, which beat estimates on AI demand, and CNBC Tech's report that CoreWeave credit default swaps hit distress levels \"as investors sour on AI debt.\"",
         "cites": [
           36714,
           36720,
           36725,
-          36669,
-          36676,
-          36690,
-          36697,
-          36699,
           36746,
           36778,
           36742,
@@ -52,7 +45,7 @@
       },
       {
         "heading": "Friday into the weekend: Muse Spark Open, Labour worries, Asian stocks",
-        "body": "Friday read −0.02. Saturday, October 17 had the week's lowest daily reading, −0.21, and Sunday read −0.20. Friday's headlines included The Guardian's report on Meta's open-weight Muse Spark Open model and Wired's account of AI-generated personas taking comedians' material to boost adult accounts. On Saturday, The Guardian wrote that the power of AI is worrying senior Labour figures, while TechCrunch reported that Replit made OpenAI its default model provider over Anthropic, keeping Claude available. Sunday paired Bloomberg's report on an AI trade reversal hitting Asia's supply-chain stocks with The Guardian's report that the World Bank says \"small AI\" could transform developing countries.",
+        "body": "Friday read −0.02. Saturday, October 17 had the week's lowest daily reading, −0.21, and Sunday read −0.20. Friday's headlines included The Guardian's report on Meta's open-weight Muse Spark Open model and Wired's account of AI-generated personas taking comedians' material to boost adult accounts. On Saturday, The Guardian wrote that the power of AI is worrying senior Labour figures, while TechCrunch reported that Replit's CEO said the company made OpenAI its default model provider over Anthropic, with Claude still available. Sunday paired Bloomberg's report on an AI trade reversal hitting Asia's supply-chain stocks with The Guardian's report that the World Bank says \"small AI\" could transform developing countries.",
         "cites": [
           36848,
           36852,
@@ -93,6 +86,24 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
+      "failures": [
+        "superlatives: section 2 (\"Monday and Tuesday: Meta's new models, Claude's false tip\") says 'best' without restating a precomputed comparison: \"Monday's headlines included Meta's new Muse Wonder models, which Meta claims can compete with the industry's best, according to The Verge, and which Wired said rivals the world's best.\"",
+        "superlatives: section 2 (\"Monday and Tuesday: Meta's new models, Claude's false tip\") says 'best' without restating a precomputed comparison: \"Monday's headlines included Meta's new Muse Wonder models, which Meta claims can compete with the industry's best, according to The Verge, and which Wired said rivals the world's best.\""
+      ]
+    },
+    {
+      "attempt": 4,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 5,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -919,7 +930,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -946,17 +957,225 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.098132
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbsMv9nUFHAuywmqAYk",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1962,
+          "output_tokens": 3287,
+          "cache_creation_input_tokens": 12228,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.134728
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbuTus6rEEH86Xv4utk",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2583,
+          "output_tokens": 2099,
+          "cache_creation_input_tokens": 12438,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.114502
+      },
+      {
+        "attempt": 5,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdbvc7WBChB75s2c933f",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1997,
+          "output_tokens": 1865,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12438
+        },
+        "cost_usd": 0.047776
+      },
+      {
+        "attempt": 6,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbwYEcfTrgqGzfFoaYm",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1820,
+          "output_tokens": 1543,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12228
+        },
+        "cost_usd": 0.040586
+      },
+      {
+        "attempt": 7,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdcYadU7TehE7Z9VFUkN",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1958,
+          "output_tokens": 2012,
+          "cache_creation_input_tokens": 12504,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.110592
+      },
+      {
+        "attempt": 8,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdcZrhtCKkR77TdSsmqG",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2107,
+          "output_tokens": 2029,
+          "cache_creation_input_tokens": 12438,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.111198
+      },
+      {
+        "attempt": 9,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdcaz9d2kFqKQysSyZHE",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2059,
+          "output_tokens": 1177,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12504
+        },
+        "cost_usd": 0.034277
       }
     ],
     "tokens": {
-      "input": 26266,
-      "output": 5198
+      "input": 127530,
+      "output": 19210
     },
-    "total_cost_usd": 0.209024,
+    "total_cost_usd": 0.802682,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:28:35+00:00",
     "generated_at": "2026-12-02T18:29:17+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:32:35+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:32:35+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+be14c8924199",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "9f42feea24ead873",
+    "revisions": 1,
+    "sent_back": 2,
+    "rounds": [
+      {
+        "round": 1,
+        "text_sha": "62f8218e37b4f78b",
+        "issues": [
+          {
+            "where": "section 4",
+            "passage": "TechCrunch reported that Replit made OpenAI its default model provider over Anthropic, keeping Claude available",
+            "kind": "attribution",
+            "severity": "must_fix",
+            "problem": "Headline 36912 gives the switch as the Replit CEO's account ('CEO says'; the summary says Masad clarified it). The note still presents it as TechCrunch's own report.",
+            "ids": [
+              36912
+            ],
+            "fix": "TechCrunch reported that Replit's CEO said the company made OpenAI its default model provider over Anthropic, with Claude still available"
+          },
+          {
+            "where": "section 3",
+            "passage": "On Wednesday, CNBC Tech, The Guardian and The Verge all reported that eight US states sued OpenAI",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings nine cited stories together (36714, 36720, 36725, 36669, 36676, 36746, 36778, 36742, 36783), so it reads as a list.",
+            "ids": [
+              36714,
+              36720,
+              36725,
+              36669,
+              36676,
+              36746,
+              36778,
+              36742,
+              36783
+            ],
+            "fix": "Split the Wednesday lawsuit and safety stories and the Anthropic, TSMC and CoreWeave business stories into separate paragraphs, or drop one or two."
+          },
+          {
+            "where": "pick 36720",
+            "passage": "Lays out the eight-state lawsuit against OpenAI over children's safety",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "Headline 36720 concerns states' allegations that OpenAI coached children to harm themselves. The note keeps this as a lawsuit over children's safety, attributed to the states, and is no stronger than the headline.",
+            "ids": [
+              36720,
+              36714,
+              36725
+            ],
+            "fix": "Editor to decide whether to feature a pick whose headline concerns alleged child self-harm."
+          },
+          {
+            "where": "section 2",
+            "passage": "Anthropic's Claude sent a false murder tip to Philadelphia police",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "The passage concerns a murder case. It matches headlines 36508 and 36541, which state the false tip as fact, and it names both outlets.",
+            "ids": [
+              36508,
+              36541
+            ],
+            "fix": ""
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "9f42feea24ead873",
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "CNBC Tech, The Guardian and The Verge all reported that eight US states sued OpenAI over ChatGPT's safety for children",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage is about lawsuits involving children and, in The Guardian's version (36720), alleged coaching toward self-harm. The note keeps it as a lawsuit, credits the outlets, and is no stronger than headlines 36714, 36720 and 36725. The pick for 36720 refers to the same story.",
+            "ids": [
+              36714,
+              36720,
+              36725
+            ],
+            "fix": "Editor to confirm that the softer 'safety for children' framing, which leaves out the self-harm allegation, is acceptable."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 3",
+        "passage": "CNBC Tech, The Guardian and The Verge all reported that eight US states sued OpenAI over ChatGPT's safety for children",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage is about lawsuits involving children and, in The Guardian's version (36720), alleged coaching toward self-harm. The note keeps it as a lawsuit, credits the outlets, and is no stronger than headlines 36714, 36720 and 36725. The pick for 36720 refers to the same story.",
+        "ids": [
+          36714,
+          36720,
+          36725
+        ],
+        "fix": "Editor to confirm that the softer 'safety for children' framing, which leaves out the self-harm allegation, is acceptable."
+      }
+    ]
   }
 }

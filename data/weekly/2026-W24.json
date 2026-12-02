@@ -18,22 +18,19 @@
       },
       {
         "heading": "Monday and Tuesday: Siri AI, Corning and a Meta chatbot bug",
-        "body": "Monday read +0.22, the week's highest daily reading, and Tuesday read +0.16. Apple's new \"Siri AI\" ran at Ars Technica, TechCrunch and ZDNet AI, which also praised an AI upgrade to the Shortcuts app in iOS 27. CNBC Tech ran two items on Corning's deal to supply Amazon's AI data centers, NYT Technology reported OpenAI's confidential IPO filing, and Bloomberg covered Moonshot AI's funding talks and, on Tuesday, a Chinese plan to fund a nationwide AI buildout. Alongside these, Bloomberg wrote that \"US Tech Workers Are Paying the Price of the AI Boom,\" and The Verge on Monday and NYT Technology on Tuesday reported that a bug in Meta's AI support chatbot let hackers take over Instagram accounts. Tuesday also brought Anthropic's release of Claude Fable at The Verge, NPR Technology's segment on Pope Leo calling AI firms a new form of colonialism, and a Fox News Tech warning on AI voice scams.",
+        "body": "Monday read +0.22, the week's highest daily reading, and Tuesday read +0.16. Apple's new \"Siri AI\" ran at Ars Technica and TechCrunch, and ZDNet AI praised an AI upgrade to the Shortcuts app in iOS 27. CNBC Tech reported Corning's deal to power Amazon's AI data centers, NYT Technology reported OpenAI's confidential IPO filing, and Bloomberg on Tuesday covered a Chinese plan to fund a nationwide AI buildout. Alongside these, Bloomberg wrote that \"US Tech Workers Are Paying the Price of the AI Boom,\" and The Verge on Monday and NYT Technology on Tuesday reported that a bug in Meta's AI support chatbot let hackers take over Instagram accounts. Tuesday also brought Anthropic's release of Claude Fable at The Verge and NPR Technology's segment on Pope Leo calling AI firms a new form of colonialism.",
         "cites": [
           27444,
           27484,
           27498,
           27431,
-          27465,
           27472,
-          27396,
           27522,
           27408,
           27440,
           27591,
           27602,
-          27531,
-          27554
+          27531
         ]
       },
       {
@@ -64,7 +61,7 @@
       },
       {
         "heading": "Where the outlets stood",
-        "body": "Among outlets with at least 10 headlines this week, CNBC Tech was the most positive (+0.24) and The Guardian the most critical (−0.25). Ars Technica moved the most, from −0.29 to −0.10 (+0.19). Bloomberg, with 158 headlines, read +0.17, down 0.04; TechCrunch read +0.19. Wired fell to +0.03 from +0.16, The Verge read −0.01 and NYT Technology −0.03.",
+        "body": "Among outlets with at least 10 headlines this week, CNBC Tech was the most positive (+0.24) and The Guardian the most critical (−0.25). Among outlets with at least 10 headlines in both weeks, Ars Technica moved the most, from −0.29 to −0.10 (+0.19). Bloomberg, with 158 headlines, read +0.17, down 0.04; TechCrunch read +0.19. Wired fell to +0.03 from +0.16, The Verge read −0.01 and NYT Technology −0.03.",
         "cites": []
       }
     ],
@@ -93,6 +90,11 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -958,7 +960,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -985,17 +987,273 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.094452
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbddGzCkTLcHBsXDMQf",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1905,
+          "output_tokens": 2311,
+          "cache_creation_input_tokens": 12322,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.11545
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdbf6QAjYreoqE24J1Y1",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2535,
+          "output_tokens": 2408,
+          "cache_creation_input_tokens": 12532,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.12096
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbgRWPPafkE14y3UUPZ",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1870,
+          "output_tokens": 2113,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12322
+        },
+        "cost_usd": 0.052204
       }
     ],
     "tokens": {
-      "input": 26280,
-      "output": 4470
+      "input": 69766,
+      "output": 11302
     },
-    "total_cost_usd": 0.19452,
+    "total_cost_usd": 0.483134,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:24:19+00:00",
     "generated_at": "2026-12-02T18:24:56+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:20:50+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:20:50+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "62203abafb97a291",
+    "revisions": 1,
+    "sent_back": 3,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "section 5",
+            "passage": "Ars Technica moved the most, from −0.29 to −0.10 (+0.19).",
+            "kind": "numbers",
+            "severity": "must_fix",
+            "problem": "Ars Technica moved the most only among outlets with at least 10 headlines in both weeks. Fox News Tech (+0.37) and BBC Technology (+0.26) moved more. The preceding sentence's condition, 10 headlines this week, is not the same condition.",
+            "ids": [],
+            "fix": "Among outlets with at least 10 headlines in both weeks, Ars Technica moved the most, from −0.29 to −0.10 (+0.19)."
+          },
+          {
+            "where": "section 2",
+            "passage": "Apple's new \"Siri AI\" ran at Ars Technica, TechCrunch and ZDNet AI",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "The ZDNet AI headline (27498) is about the AI upgrade to Shortcuts in iOS 27, not about Siri AI. Only Ars Technica (27444) and TechCrunch (27484) covered Siri AI.",
+            "ids": [
+              27498,
+              27444,
+              27484
+            ],
+            "fix": "Apple's new \"Siri AI\" ran at Ars Technica and TechCrunch, and ZDNet AI praised an AI upgrade to the Shortcuts app in iOS 27."
+          },
+          {
+            "where": "section 2",
+            "passage": "Monday read +0.22, the week's highest daily reading, and Tuesday read +0.16.",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings together 14 stories across two days, so it reads as a list.",
+            "ids": [
+              27444,
+              27484,
+              27498,
+              27431,
+              27465,
+              27472,
+              27396,
+              27522,
+              27408,
+              27440,
+              27591,
+              27602,
+              27531,
+              27554
+            ],
+            "fix": "Split Monday and Tuesday into separate paragraphs, or drop several items, such as the second Corning story and the Moonshot funding talks."
+          },
+          {
+            "where": "section 3",
+            "passage": "Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a strike that killed an estimated 120 children (27643), and pick 1 covers the same story. Both are attributed to Bloomberg and are no stronger than the headline.",
+            "ids": [
+              27643
+            ],
+            "fix": "The editor should confirm that the wording in section 3 and in pick 1 is appropriate for publication."
+          },
+          {
+            "where": "section 3",
+            "passage": "a Canadian mother suing OpenAI, alleging ChatGPT led her daughter to kill herself",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This is a suicide lawsuit (27824). It is attributed to The Guardian, the allegation is kept as an allegation, and the wording matches the headline.",
+            "ids": [
+              27824
+            ],
+            "fix": "The editor should decide whether to publish the passage as worded."
+          },
+          {
+            "where": "section 4",
+            "passage": "Ars Technica covered a lawsuit alleging ChatGPT validated a suicidal woman's distrust of crisis lines",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This is a suicide-related lawsuit (27830). It is attributed to Ars Technica, framed as an allegation, and matches the headline.",
+            "ids": [
+              27830
+            ],
+            "fix": "The editor should decide whether to publish the passage as worded."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Apple's new \"Siri AI\" ran at Ars Technica and TechCrunch, and ZDNet AI praised",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph runs through eleven cited stories (27444, 27484, 27498, 27431, 27472, 27522, 27408, 27440, 27591, 27602, 27531) back to back, so it reads as a list.",
+            "ids": [
+              27444,
+              27484,
+              27498,
+              27431,
+              27472,
+              27522,
+              27408,
+              27440,
+              27591,
+              27602,
+              27531
+            ],
+            "fix": "Cut to about six stories, for example by dropping the ZDNet Shortcuts item and the OpenAI IPO filing, or split Monday and Tuesday into separate paragraphs."
+          },
+          {
+            "where": "section 3",
+            "passage": "Bloomberg reported that Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "Headline 27643 concerns a strike that killed an estimated 120 children. The note's wording matches the headline, names Bloomberg as the source and does not assert any role for Claude.",
+            "ids": [
+              27643
+            ],
+            "fix": "Editor to decide whether to keep this item, which also appears as pick 1, given that it involves the killing of children."
+          },
+          {
+            "where": "section 3",
+            "passage": "a Canadian mother suing OpenAI, alleging ChatGPT led her daughter to kill herself",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This is a suicide-related lawsuit (27824). The note keeps it as an allegation and credits The Guardian, as the headline does.",
+            "ids": [
+              27824
+            ],
+            "fix": "Editor to decide whether to keep this suicide-related item, and whether to add a support resource line."
+          },
+          {
+            "where": "section 4",
+            "passage": "Ars Technica covered a lawsuit alleging ChatGPT validated a suicidal woman's distrust of crisis lines",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This is a suicide-related lawsuit (27830). The note keeps it as an allegation and names Ars Technica, matching the headline.",
+            "ids": [
+              27830
+            ],
+            "fix": "Editor to decide whether to keep this suicide-related item alongside the Thursday lawsuit."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 2",
+        "passage": "Apple's new \"Siri AI\" ran at Ars Technica and TechCrunch, and ZDNet AI praised",
+        "kind": "density",
+        "severity": "minor",
+        "problem": "The paragraph runs through eleven cited stories (27444, 27484, 27498, 27431, 27472, 27522, 27408, 27440, 27591, 27602, 27531) back to back, so it reads as a list.",
+        "ids": [
+          27444,
+          27484,
+          27498,
+          27431,
+          27472,
+          27522,
+          27408,
+          27440,
+          27591,
+          27602,
+          27531
+        ],
+        "fix": "Cut to about six stories, for example by dropping the ZDNet Shortcuts item and the OpenAI IPO filing, or split Monday and Tuesday into separate paragraphs."
+      },
+      {
+        "where": "section 3",
+        "passage": "Bloomberg reported that Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "Headline 27643 concerns a strike that killed an estimated 120 children. The note's wording matches the headline, names Bloomberg as the source and does not assert any role for Claude.",
+        "ids": [
+          27643
+        ],
+        "fix": "Editor to decide whether to keep this item, which also appears as pick 1, given that it involves the killing of children."
+      },
+      {
+        "where": "section 3",
+        "passage": "a Canadian mother suing OpenAI, alleging ChatGPT led her daughter to kill herself",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This is a suicide-related lawsuit (27824). The note keeps it as an allegation and credits The Guardian, as the headline does.",
+        "ids": [
+          27824
+        ],
+        "fix": "Editor to decide whether to keep this suicide-related item, and whether to add a support resource line."
+      },
+      {
+        "where": "section 4",
+        "passage": "Ars Technica covered a lawsuit alleging ChatGPT validated a suicidal woman's distrust of crisis lines",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This is a suicide-related lawsuit (27830). The note keeps it as an allegation and names Ars Technica, matching the headline.",
+        "ids": [
+          27830
+        ],
+        "fix": "Editor to decide whether to keep this suicide-related item alongside the Thursday lawsuit."
+      }
+    ]
   }
 }

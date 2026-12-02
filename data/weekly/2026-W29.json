@@ -18,7 +18,7 @@
       },
       {
         "heading": "Apple v OpenAI, a new Siri and New York's data centre pause",
-        "body": "Monday read +0.02 and Tuesday −0.03. Monday's headlines included Apple's lawsuit accusing OpenAI of stealing trade secrets, which The Verge and Ars Technica both carried, alongside upbeat hands-on looks at Apple's AI-powered Siri from The Verge and Wired, joined on Tuesday by ZDNet AI's \"7 ways the new Siri is dramatically better\". Bloomberg had TSMC's quarterly sales jump as a sign AI computing demand remains intact, while The Guardian told of New York nurses replaced by AI, with their union warning about quality of care. On Tuesday, CNBC Tech, TechCrunch, The Guardian and Ars Technica all ran New York's one-year pause on new large data centres ordered by Gov. Kathy Hochul. Beside that sat Bloomberg on Nebius selling AI computing capacity to Reflection AI, The Guardian on Anthony Albanese promising fast-track approvals for datacentres, CNBC Tech on employees suing Meta over AI-assisted layoffs, and Wired on a study calling YouTube and X \"Gateways\" to nudify apps.",
+        "body": "Monday read +0.02 and Tuesday −0.03. Monday's headlines included Apple's lawsuit accusing OpenAI of stealing trade secrets, which The Verge and Ars Technica both carried, alongside a hands-on look at Apple's AI-powered Siri from The Verge and Wired on Siri becoming Apple's \"Everything Tool\". Also on Monday, Bloomberg had TSMC's quarterly sales jump as a sign AI computing demand remains intact, while The Guardian told of New York nurses replaced by AI, with their union warning about quality of care. On Tuesday, CNBC Tech, TechCrunch, The Guardian and Ars Technica all ran New York's one-year pause on new large data centres ordered by Gov. Kathy Hochul. Beside that sat CNBC Tech on employees suing Meta, alleging discrimination in using AI to make layoffs.",
         "cites": [
           29967,
           29992,
@@ -26,15 +26,11 @@
           30014,
           30018,
           30031,
-          30047,
-          30062,
           30075,
           30076,
           30078,
           30088,
-          30089,
-          30096,
-          30097
+          30089
         ]
       },
       {
@@ -71,7 +67,7 @@
     "picks": [
       {
         "id": 30075,
-        "why": "Ars Technica frames New York's data centre moratorium as a possible blueprint for others, a story four outlets carried this week."
+        "why": "Ars Technica frames New York's data centre moratorium as a possible blueprint for others, a story several outlets carried on Tuesday."
       },
       {
         "id": 29992,
@@ -93,6 +89,16 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 4,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -911,7 +917,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -938,17 +944,165 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.098624
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbhXQdDNiT3ojd1M3Ep",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1906,
+          "output_tokens": 2221,
+          "cache_creation_input_tokens": 11922,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.111654
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbixtaQJA3ydctJXrGN",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2370,
+          "output_tokens": 2412,
+          "cache_creation_input_tokens": 12132,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.11838
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbkGdxKDU1hTmesz8W2",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1869,
+          "output_tokens": 1728,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11922
+        },
+        "cost_usd": 0.04442
+      },
+      {
+        "attempt": 6,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdcUru92PNbpsLRyR5ij",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2183,
+          "output_tokens": 1749,
+          "cache_creation_input_tokens": 12198,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.104702
+      },
+      {
+        "attempt": 7,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdcW293dXJsfoJ9QkdnZ",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2190,
+          "output_tokens": 2180,
+          "cache_creation_input_tokens": 12132,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.11302
+      },
+      {
+        "attempt": 8,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdcXDFZ3euinQRUgAomw",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2102,
+          "output_tokens": 1368,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12198
+        },
+        "cost_usd": 0.038208
       }
     ],
     "tokens": {
-      "input": 25423,
-      "output": 4876
+      "input": 110547,
+      "output": 16534
     },
-    "total_cost_usd": 0.199212,
+    "total_cost_usd": 0.729596,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:24:59+00:00",
     "generated_at": "2026-12-02T18:25:39+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:31:45+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:31:45+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+be14c8924199",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "adbfc1f9025505f3",
+    "revisions": 1,
+    "sent_back": 2,
+    "rounds": [
+      {
+        "round": 1,
+        "text_sha": "b2ff74c6bb8ab30a",
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Monday's headlines included Apple's lawsuit accusing OpenAI of stealing trade secrets",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph still strings about nine stories across Monday and Tuesday into one run, so it reads as a list: the Apple lawsuit, three Siri pieces, TSMC, the nurses, the New York pause, the Meta suit and the nudify study.",
+            "ids": [
+              29967,
+              29992,
+              30012,
+              30014,
+              30018,
+              30031,
+              30075,
+              30076,
+              30078,
+              30088,
+              30089,
+              30096,
+              30097
+            ],
+            "fix": "Split it into a Monday paragraph (Apple v OpenAI, the Siri pieces, TSMC, the nurses) and a Tuesday paragraph (New York's pause, the Meta suit, the nudify study), or drop one or two of the lesser stories."
+          },
+          {
+            "where": "pick 30075",
+            "passage": "a story four outlets carried this week",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "Four outlets carried the New York pause among the selected headlines (30075, 30078, 30088, 30089). The selection holds only the week's extremes, though, so the facts can't show how many outlets carried the story over the whole week.",
+            "ids": [
+              30075,
+              30078,
+              30088,
+              30089
+            ],
+            "fix": "Ars Technica frames New York's data centre moratorium as a possible blueprint for others, a story several outlets carried on Tuesday."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "adbfc1f9025505f3",
+        "issues": []
+      }
+    ],
+    "open": [],
+    "notes": []
   }
 }

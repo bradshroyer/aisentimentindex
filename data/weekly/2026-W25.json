@@ -18,7 +18,7 @@
       },
       {
         "heading": "Anthropic access order, Cursor and Fin deals",
-        "body": "Monday read +0.06 and Tuesday +0.15, the week's highest daily reading. Monday's coverage included a US government order under which Anthropic shut off access to Mythos and Fable 5, in reports from Bloomberg, ZDNet AI and TechCrunch, which argued the ban \"was never about an AI jailbreak.\" The same day, Bloomberg and CNBC Tech had Salesforce agreeing to buy AI customer service firm Fin, TechCrunch had Sarvam becoming India's newest AI unicorn, and TechCrunch also warned that \"The AI layoff wave is becoming a powder keg.\" Tuesday's coverage included SpaceX buying the AI coding startup Cursor, in reports from The Verge, CNBC Tech and NYT Technology; Qualcomm's CEO saying AI agents will replace apps; and botanists in The Guardian saying AI could help save vital plants. Alongside those, Ars Technica described a critical Copilot vulnerability that let hackers steal users' 2FA codes.",
+        "body": "Monday read +0.06 and Tuesday +0.15, the week's highest daily reading among days with at least 10 headlines. Monday's coverage included a US government order under which Anthropic shut off access to Mythos and Fable 5, in reports from Bloomberg, ZDNet AI and TechCrunch, which argued the ban \"was never about an AI jailbreak.\" The same day, Bloomberg and CNBC Tech had Salesforce agreeing to buy AI customer service firm Fin, TechCrunch had Sarvam becoming India's newest AI unicorn, and TechCrunch also warned that \"The AI layoff wave is becoming a powder keg.\" Tuesday's coverage included SpaceX buying the AI coding startup Cursor, in reports from The Verge, CNBC Tech and NYT Technology; Qualcomm's CEO saying AI agents will replace apps; and botanists in The Guardian saying AI could help save vital plants. Alongside those, Ars Technica described a critical Copilot vulnerability that let hackers steal users' 2FA codes.",
         "cites": [
           27948,
           27949,
@@ -38,14 +38,10 @@
       },
       {
         "heading": "Bank deployments, bubble warnings and jobs",
-        "body": "Wednesday read +0.08 and Thursday +0.10. Wednesday's coverage included HSBC expecting large gains from Google AI tools, world model maker Odyssey reaching a new valuation backed by Amazon, and Amazon founder Bezos telling BBC Technology that AI will create more jobs for humans. Beside them were Man Group's warning of a \"violent\" correction in AI credit markets, a Stuart Russell column in The Guardian on unsafe AI, Ars Technica's view that \"Dangerous\" AI models are coming, a Pew Research survey in TechCrunch finding few Americans expect a positive impact from AI, and The Verge on Anthropic being \"hit by export rules nobody understands.\" Thursday included Swiss startup Prem raising a Series A round, and Yann LeCun in CNBC Tech calling xAI a failure and warning of a \"big bubble explosion.\"",
+        "body": "Wednesday read +0.08 and Thursday +0.10. Wednesday's coverage included HSBC expecting large gains from Google AI tools and Amazon founder Bezos saying, in BBC Technology, that AI will create more jobs for humans. Beside them were a Pew Research survey in TechCrunch finding few Americans expect a positive impact from AI, and The Verge on Anthropic being \"hit by export rules nobody understands.\" Thursday included Swiss startup Prem raising a Series A round, and Yann LeCun in CNBC Tech calling xAI a failure and warning of a \"big bubble explosion.\"",
         "cites": [
           28100,
-          28181,
           28135,
-          28103,
-          28131,
-          28168,
           28182,
           28187,
           28213,
@@ -54,7 +50,7 @@
       },
       {
         "heading": "Export controls, Siri and a literary prize",
-        "body": "Friday read +0.04 and Saturday −0.01, the week's lowest daily reading. Friday's coverage included Bloomberg on the Commerce Department order against Anthropic and the legal questions it raises, next to TechCrunch on Ambani's Reliance weaving AI into telecom services. Saturday paired Wired's hands-on review calling the new Siri AI \"conversational, omnipresent, and actually helpful\" with The Guardian on Granta ending its publication of Commonwealth short story prize winners after an AI controversy.",
+        "body": "Friday read +0.04 and Saturday −0.01, the week's lowest daily reading among days with at least 10 headlines. Friday's coverage included Bloomberg on the Commerce Department order against Anthropic and the legal questions it raises, next to TechCrunch on Ambani's Reliance weaving AI into telecom services. Saturday paired Wired's hands-on review calling the new Siri AI \"conversational, omnipresent, and actually helpful\" with The Guardian on Granta ending its publication of Commonwealth short story prize winners after an AI controversy.",
         "cites": [
           28316,
           28319,
@@ -64,7 +60,7 @@
       },
       {
         "heading": "Where the outlets stood",
-        "body": "Among outlets with at least 10 headlines, TechCrunch was the most positive at +0.16 and The Guardian the most critical at −0.18. CNBC Tech moved the most, from +0.24 to +0.07 (−0.17). Bloomberg, with 125 headlines, read +0.14. Wired read −0.10, The Verge −0.04 and Ars Technica −0.04.",
+        "body": "Among outlets with at least 10 headlines, TechCrunch was the most positive at +0.16 and The Guardian the most critical at −0.18. Among outlets with at least 10 headlines in both weeks, CNBC Tech moved the most, from +0.24 to +0.07 (−0.17). Bloomberg, with 125 headlines, read +0.14. Wired read −0.10, The Verge −0.04 and Ars Technica −0.04.",
         "cites": []
       }
     ],
@@ -94,6 +90,11 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -932,7 +933,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -959,17 +960,183 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.098324
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdbe5rPU2U2c4KATco18",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1736,
+          "output_tokens": 2033,
+          "cache_creation_input_tokens": 12045,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.107829
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbfNtcCZ3puEtSvXhJD",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2667,
+          "output_tokens": 1871,
+          "cache_creation_input_tokens": 12255,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.109363
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbgMghwrVLzgxjnvSm1",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1662,
+          "output_tokens": 1427,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12045
+        },
+        "cost_usd": 0.037597
       }
     ],
     "tokens": {
-      "input": 25871,
-      "output": 4653
+      "input": 68281,
+      "output": 9984
     },
-    "total_cost_usd": 0.196544,
+    "total_cost_usd": 0.451333,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:24:29+00:00",
     "generated_at": "2026-12-02T18:25:08+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:20:42+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:20:42+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "9d95d8376ef3f972",
+    "revisions": 1,
+    "sent_back": 4,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "Amazon founder Bezos telling BBC Technology that AI will create more jobs for humans",
+            "kind": "attribution",
+            "severity": "must_fix",
+            "problem": "Headline 28135 reports what Bezos says. It does not say he spoke to BBC Technology, so 'telling BBC Technology' credits the outlet with an interview the facts don't show.",
+            "ids": [
+              28135
+            ],
+            "fix": "Amazon founder Bezos saying, in BBC Technology, that AI will create more jobs for humans"
+          },
+          {
+            "where": "section 3",
+            "passage": "Wednesday's coverage included HSBC expecting large gains from Google AI tools",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings ten stories together (28100, 28181, 28135, 28103, 28131, 28168, 28182, 28187, 28213, 28219), so it reads as a list.",
+            "ids": [
+              28100,
+              28181,
+              28135,
+              28103,
+              28131,
+              28168,
+              28182,
+              28187,
+              28213,
+              28219
+            ],
+            "fix": "Cut Wednesday to a handful of representative stories, for example HSBC, Bezos, the Pew survey and the Anthropic export rules, plus Thursday's two."
+          },
+          {
+            "where": "section 4",
+            "passage": "Saturday −0.01, the week's lowest daily reading",
+            "kind": "numbers",
+            "severity": "must_fix",
+            "problem": "Sunday read −0.06, which is lower than Saturday. Saturday is the lowest only among days with at least 10 headlines, and the sentence drops that condition.",
+            "ids": [],
+            "fix": "Saturday −0.01, the week's lowest daily reading among days with at least 10 headlines"
+          },
+          {
+            "where": "section 5",
+            "passage": "CNBC Tech moved the most, from +0.24 to +0.07 (−0.17).",
+            "kind": "numbers",
+            "severity": "must_fix",
+            "problem": "MIT Tech Review (+0.18) and BBC Technology (−0.18) both moved more than CNBC Tech. CNBC Tech moved the most only among outlets with at least 10 headlines in both weeks, and this sentence doesn't carry that condition.",
+            "ids": [],
+            "fix": "Among outlets with at least 10 headlines in both weeks, CNBC Tech moved the most, from +0.24 to +0.07 (−0.17)."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Monday's coverage included a US government order under which Anthropic shut off access to Mythos and Fable 5",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "This one paragraph covers eight separate stories from 14 cited headlines across two days: the Anthropic order, Fin, Sarvam, the layoff piece, Cursor, Qualcomm, the botanists and the Copilot flaw. It reads close to a list.",
+            "ids": [
+              27948,
+              27949,
+              27962,
+              27995,
+              27942,
+              27951,
+              27953,
+              27955,
+              28041,
+              28061,
+              28064,
+              28010,
+              28014,
+              28021
+            ],
+            "fix": "Split Monday and Tuesday into separate paragraphs, or drop one or two of the secondary stories, such as Sarvam or Qualcomm, so each day's coverage reads as prose."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 2",
+        "passage": "Monday's coverage included a US government order under which Anthropic shut off access to Mythos and Fable 5",
+        "kind": "density",
+        "severity": "minor",
+        "problem": "This one paragraph covers eight separate stories from 14 cited headlines across two days: the Anthropic order, Fin, Sarvam, the layoff piece, Cursor, Qualcomm, the botanists and the Copilot flaw. It reads close to a list.",
+        "ids": [
+          27948,
+          27949,
+          27962,
+          27995,
+          27942,
+          27951,
+          27953,
+          27955,
+          28041,
+          28061,
+          28064,
+          28010,
+          28014,
+          28021
+        ],
+        "fix": "Split Monday and Tuesday into separate paragraphs, or drop one or two of the secondary stories, such as Sarvam or Qualcomm, so each day's coverage reads as prose."
+      }
+    ]
   }
 }

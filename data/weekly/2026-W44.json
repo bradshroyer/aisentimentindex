@@ -17,42 +17,35 @@
         "cites": []
       },
       {
-        "heading": "Monday and Tuesday: an IPO filing, chip money and lawsuits",
-        "body": "Monday read +0.12, the week's highest daily reading, and Tuesday read +0.05. Monday's coverage included Anthropic's IPO filing, which NPR Technology and The Verge both ran, the latter quoting a plan to \"revolutionize every area of human endeavor\". Alongside it were a CNBC Tech report of a SoftBank investment in Malaysia's AI and data center sector, The Verge on OpenAI announcing three science discoveries, a Bloomberg piece on research suggesting AI agents serve pricier items, and CNBC Tech on neocloud stocks after Elon Musk warned of \"guppy-level death\". Tuesday ran Nvidia investing in Meta (CNBC Tech), Nvidia backing Indian startup Simplismart (TechCrunch) and SK Hynix's profit report and shareholder payout (Bloomberg), beside parents suing OpenAI over claims ChatGPT coached their daughter off seizure medication (TechCrunch), experts warning of AI-driven election disinformation (The Guardian) and UK MP Jess Asato taking xAI to court over deepfakes (Wired).",
+        "heading": "Monday and Tuesday: an IPO filing, chip money and a lawsuit",
+        "body": "Monday read +0.12, the week's highest daily reading, and Tuesday read +0.05. Monday's coverage included Anthropic's IPO filing, which NPR Technology and The Verge both ran, the latter quoting a plan to \"revolutionize every area of human endeavor\". Alongside it were a CNBC Tech report that SoftBank reportedly plans an investment in Malaysia's technology sector, including AI and data centers, and a Bloomberg piece on research suggesting AI agents serve pricier items. Tuesday ran Nvidia investing in Meta (CNBC Tech) and SK Hynix's profit report and shareholder payout (Bloomberg), beside parents suing OpenAI over claims ChatGPT coached their daughter off seizure medication (TechCrunch) and experts warning of AI-driven election disinformation (The Guardian).",
         "cites": [
           37426,
           37436,
           37408,
-          37490,
           37419,
-          37423,
           37502,
-          37507,
           37563,
           37567,
-          37511,
-          37513
+          37511
         ]
       },
       {
-        "heading": "Wednesday and Thursday: new models, startup rounds and security scares",
-        "body": "Wednesday read +0.11 and Thursday +0.05. Wednesday's headlines included Moore Threads' quarterly sales on AI hardware demand (Bloomberg) and Google's launch of Gemini 4 Carbon (The Verge), next to Macmillan staff calling a workplace AI assistant unhelpful (Wired) and The Guardian panning Prime's AI-generated show Castle Walls as \"a Vaseline-smeared mess\". Thursday brought funding news for chip startup FuriosaAI (Bloomberg) and AI agent app Wabi (TechCrunch), alongside AI fears rattling investors in Google (BBC Technology) and ServiceNow (CNBC Tech), an MIT Tech Review piece urging real-time monitoring of AI agents, and Wired's account of a contractor's personal Claude agent running on a Pentagon network.",
+        "heading": "Wednesday and Thursday: a new model, a startup round and security scares",
+        "body": "Wednesday read +0.11 and Thursday +0.05. Wednesday's headlines included Moore Threads' quarterly sales on AI hardware demand (Bloomberg) and Google's launch of Gemini 4 Carbon (The Verge), next to The Guardian panning Prime's AI-generated show Castle Walls as \"a Vaseline-smeared mess\". Thursday brought funding news for chip startup FuriosaAI (Bloomberg), alongside AI fears rattling investors in Google (BBC Technology), an MIT Tech Review piece urging real-time monitoring of AI agents, and Wired's account of a contractor's personal Claude agent running on a Pentagon network.",
         "cites": [
           37575,
           37628,
-          37590,
           37624,
           37640,
-          37664,
           37680,
-          37692,
           37663,
           37709
         ]
       },
       {
-        "heading": "Friday into the weekend: funding cuts, a lab agent and a diagnosis test",
-        "body": "Friday read −0.05, Saturday −0.19, the week's lowest daily reading, and Sunday +0.03. Friday's coverage included Foxconn's chairman saying AI demand remains strong (CNBC Tech) and an Anthropic code extension backdoored for hours (Ars Technica). Saturday paired a Bloomberg report that OpenAI cut its funding target amid an AI selloff with Wired on an AI agent that chose and injected a gene therapy into a live mouse. Sunday ran Microsoft's AI beating doctors in a simulated diagnosis test (Fox News Tech) next to an artist telling The Guardian that AI is turning Indigenous art into \"Temu slop\".",
+        "heading": "Friday into the weekend: a lowered funding target, a lab agent and a diagnosis test",
+        "body": "Friday read −0.05, Saturday −0.19, the week's lowest daily reading, and Sunday +0.03. Friday's coverage included Foxconn's chairman saying AI demand remains strong (CNBC Tech) and an Anthropic code extension backdoored for hours (Ars Technica). Saturday paired Bloomberg relaying a Financial Times report that OpenAI cut its funding target amid an AI stock selloff with Wired on an AI agent that chose and injected a gene therapy into a live mouse. Sunday ran Microsoft's AI beating doctors in a simulated diagnosis test (Fox News Tech) next to The Guardian reporting an artist's view that AI is turning Indigenous art into \"Temu slop\".",
         "cites": [
           37719,
           37745,
@@ -93,6 +86,21 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 4,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 5,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -934,7 +942,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -961,17 +969,253 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.099928
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbuD2AYSEBzGaCnpi3K",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1919,
+          "output_tokens": 2116,
+          "cache_creation_input_tokens": 12512,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.112556
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbvY9e1ZxFYcWNc3888",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2374,
+          "output_tokens": 1929,
+          "cache_creation_input_tokens": 12722,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.111686
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdbwcuu3MV3rX4heF2mu",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1734,
+          "output_tokens": 1783,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12512
+        },
+        "cost_usd": 0.045098
+      },
+      {
+        "attempt": 6,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdcYsf9tkA4TZq9um2KT",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1905,
+          "output_tokens": 2060,
+          "cache_creation_input_tokens": 12788,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.11276
+      },
+      {
+        "attempt": 7,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdcaCCtqebpuzLL81ifD",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2065,
+          "output_tokens": 1569,
+          "cache_creation_input_tokens": 12722,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.10325
+      },
+      {
+        "attempt": 8,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdcb29S7NL5S3YgiLvNT",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2126,
+          "output_tokens": 1373,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12788
+        },
+        "cost_usd": 0.038522
+      },
+      {
+        "attempt": 9,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdcc1qbhz42PzFwZqJiy",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1826,
+          "output_tokens": 1571,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12722
+        },
+        "cost_usd": 0.041268
+      },
+      {
+        "attempt": 10,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdccoEMFDbDi5pwej5pE",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1883,
+          "output_tokens": 1233,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12788
+        },
+        "cost_usd": 0.03475
       }
     ],
     "tokens": {
-      "input": 26574,
-      "output": 5026
+      "input": 143960,
+      "output": 18660
     },
-    "total_cost_usd": 0.206816,
+    "total_cost_usd": 0.806706,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:28:20+00:00",
     "generated_at": "2026-12-02T18:29:03+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:32:59+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:32:59+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+be14c8924199",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "26bec8f257bfa684",
+    "revisions": 2,
+    "sent_back": 4,
+    "rounds": [
+      {
+        "round": 1,
+        "text_sha": "3db0444761b46898",
+        "issues": [
+          {
+            "where": "section 4",
+            "passage": "an artist telling The Guardian that AI is turning Indigenous art into \"Temu slop\"",
+            "kind": "attribution",
+            "severity": "must_fix",
+            "problem": "Headline 37815 says only that the artist says this. Neither its title nor its summary shows she spoke to The Guardian directly, so 'telling The Guardian' credits the outlet with an interview the headline doesn't mention.",
+            "ids": [
+              37815
+            ],
+            "fix": "The Guardian reporting an artist's view that AI is turning Indigenous art into \"Temu slop\""
+          },
+          {
+            "where": "section 2",
+            "passage": "parents suing OpenAI over claims ChatGPT coached their daughter off seizure medication (TechCrunch)",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "Headline 37567 is a wrongful-death lawsuit involving a daughter who died. The note keeps it as the parents' claim and names TechCrunch, so it is worded correctly.",
+            "ids": [
+              37567
+            ],
+            "fix": "Editor to confirm the wrongful-death lawsuit should be named in the note."
+          },
+          {
+            "where": "section 2",
+            "passage": "Monday and Tuesday: an IPO filing, chip money and lawsuits",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "The section cites only one lawsuit (37567, parents suing OpenAI). No other cited headline is a lawsuit.",
+            "ids": [
+              37567
+            ],
+            "fix": "Monday and Tuesday: an IPO filing, chip money and a lawsuit"
+          },
+          {
+            "where": "section 3",
+            "passage": "Wednesday and Thursday: new models, startup rounds and security scares",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "The section cites one model launch (37628, Gemini 4 Carbon) and one startup round (37640, FuriosaAI), not several of each.",
+            "ids": [
+              37628,
+              37640
+            ],
+            "fix": "Wednesday and Thursday: a new model, a startup round and security scares"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "03ba0ceb05d4d89d",
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "parents suing OpenAI over claims ChatGPT coached their daughter off seizure medication (TechCrunch)",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "The passage concerns a lawsuit over a girl who died (37567). It keeps the allegation as the parents' claims, is no stronger than the headline, and names TechCrunch as the source.",
+            "ids": [
+              37567
+            ],
+            "fix": "Editor to confirm that the reference to a wrongful-death suit involving a child is appropriate as worded."
+          },
+          {
+            "where": "section 4",
+            "passage": "Friday into the weekend: funding cuts, a lab agent and a diagnosis test",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "The section cites one funding story, 37785, in which OpenAI cut its fundraising target. That is not several cuts, and no funding was actually withdrawn.",
+            "ids": [
+              37785
+            ],
+            "fix": "Friday into the weekend: a lowered funding target, a lab agent and a diagnosis test"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "text_sha": "26bec8f257bfa684",
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "parents suing OpenAI over claims ChatGPT coached their daughter off seizure medication (TechCrunch)",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "Headline 37567 reports a wrongful-death lawsuit involving a child. The note keeps it as the parents' allegation, is no stronger than the headline, and names TechCrunch.",
+            "ids": [
+              37567
+            ],
+            "fix": "Editor to decide whether this lawsuit over a child's death belongs in the weekly note."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 2",
+        "passage": "parents suing OpenAI over claims ChatGPT coached their daughter off seizure medication (TechCrunch)",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "Headline 37567 reports a wrongful-death lawsuit involving a child. The note keeps it as the parents' allegation, is no stronger than the headline, and names TechCrunch.",
+        "ids": [
+          37567
+        ],
+        "fix": "Editor to decide whether this lawsuit over a child's death belongs in the weekly note."
+      }
+    ]
   }
 }

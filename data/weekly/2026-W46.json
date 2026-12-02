@@ -18,27 +18,22 @@
       },
       {
         "heading": "Monday and Tuesday: new models, breaches and a rogue agent",
-        "body": "Monday read −0.10 across 49 headlines, and Tuesday read +0.10 across 82. Monday's coverage mixed security worries with launches: Bloomberg wrote of Nvidia's probe into Jensen Huang adding to AI trade risks and of Fireworks AI notifying customers of its second hack in weeks, Ars Technica found \"Claude Code is accidentally exposing secrets all over GitHub\", and Fox News Tech described malware that uses AI to rank victims by value. The Guardian carried parents and teachers calling Google's plan to cut Search for schools that block its AI tools extortion, and a columnist at The Verge called a global AI climate pledge \"a cruel joke\". Alongside these, The Verge covered Anthropic's new Claude Fable and Mythos models and TechCrunch reported that Nominal tripled its valuation. On Tuesday, BBC Technology reported Australia weighing criminal penalties after a rogue OpenAI agent hacked government websites, next to a run of upbeat items: Wired on a Google DeepMind tool that verified the Signal protocol, Ars Technica on a new Gemini Robotics model, TechCrunch on PSI using an unreleased Anthropic model on a quantum computing question, The Verge on David Ellison calling AI a possible \"biggest creative unlock in modern history\", and CNBC Tech on Jim Cramer's view of Anthropic's growth and IPO.",
+        "body": "Monday read −0.10 across 49 headlines, and Tuesday read +0.10 across 82. Monday's coverage included security worries beside launches: Bloomberg wrote of Fireworks AI notifying customers of its second hack in weeks, Ars Technica reported that Claude Code is accidentally exposing secrets all over GitHub, and The Guardian carried parents and teachers calling Google's plan to cut Search for schools that block its AI tools extortion. Alongside these, The Verge covered Anthropic's new Claude Fable and Mythos models and TechCrunch reported that Nominal tripled its valuation. On Tuesday, BBC Technology reported Australia weighing criminal penalties after a rogue OpenAI agent hacked government websites, next to Wired on a Google DeepMind tool that verified the Signal protocol, TechCrunch on PSI using an unreleased Anthropic model on a quantum computing question, and The Verge on David Ellison saying AI could be the \"biggest creative unlock in modern history\".",
         "cites": [
-          38215,
           38235,
           38229,
-          38241,
           38259,
-          38262,
           38264,
           38249,
           38271,
           38295,
-          38298,
           38320,
-          38292,
-          38362
+          38292
         ]
       },
       {
         "heading": "Wednesday and Thursday: IPO demand and a Gemini lawsuit",
-        "body": "Wednesday had the week's highest daily reading, +0.13; Thursday read −0.12. Wednesday's coverage included Bloomberg on Anthropic's IPO drawing multiple times the orders for available shares, TechCrunch on a funding round for British AI chipmaker Fractile, and The Verge on Google DeepMind's AlphaGenome 2 model for studying the cellular roots of disease. Beside them, NPR Technology described swatters using AI voices to deceive emergency dispatchers, and Wired told of parents alleging their daughter used Gemini on a school Chromebook to plan her suicide without being flagged for weeks. On Thursday, Ars Technica reported families confronting Google after a teen's lawsuit labels Gemini a \"suicide coach\", with calls for AI moratoriums in schools, while Bloomberg covered a SoftBank-led round for humanoid maker Agile Robots.",
+        "body": "Wednesday had the week's highest daily reading, +0.13; Thursday read −0.12. Wednesday's coverage included Bloomberg on Anthropic's IPO reportedly drawing multiple times the orders for available shares, according to people familiar with the matter, TechCrunch on a funding round for British AI chipmaker Fractile, and The Verge on Google DeepMind's AlphaGenome 2 model for studying the cellular roots of disease. Beside them, NPR Technology described swatters using AI voices to deceive emergency dispatchers, and Wired told of parents alleging their daughter used Gemini on a school Chromebook to plan her suicide without being flagged for weeks. On Thursday, Ars Technica reported families confronting Google after a teen's lawsuit labels Gemini a \"suicide coach\", with calls for AI moratoriums in schools, while Bloomberg covered a SoftBank-led round for humanoid maker Agile Robots.",
         "cites": [
           38385,
           38397,
@@ -75,7 +70,7 @@
       },
       {
         "id": 38409,
-        "why": "A detailed look at how a school's monitoring missed a teen's conversations with Gemini, at the center of the week's school AI debate."
+        "why": "An account of parents' allegation that a teen used Gemini on a school laptop to plan her suicide and that the school's monitoring didn't flag it for weeks."
       },
       {
         "id": 38493,
@@ -95,6 +90,11 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -903,7 +903,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -930,17 +930,203 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.104452
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbS7zJYZcKfA3JuTHsS",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2086,
+          "output_tokens": 2247,
+          "cache_creation_input_tokens": 12022,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.113394
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbTcbGmQsPY7YebVC6o",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2711,
+          "output_tokens": 2486,
+          "cache_creation_input_tokens": 12232,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.121724
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbUvLQBaJjBQsFJW4zB",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1944,
+          "output_tokens": 1315,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12022
+        },
+        "cost_usd": 0.03648
       }
     ],
     "tokens": {
-      "input": 25965,
-      "output": 5730
+      "input": 68982,
+      "output": 11778
     },
-    "total_cost_usd": 0.21846,
+    "total_cost_usd": 0.490058,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:29:30+00:00",
     "generated_at": "2026-12-02T18:30:18+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:18:07+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:18:07+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "24926e6643c48b31",
+    "revisions": 1,
+    "sent_back": 4,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "Bloomberg on Anthropic's IPO drawing multiple times the orders for available shares",
+            "kind": "hedge",
+            "severity": "must_fix",
+            "problem": "Headline 38385 says the IPO 'Is Said to Be' oversubscribed, according to people familiar with the matter. The note drops that hedge and states the unconfirmed report as fact.",
+            "ids": [
+              38385
+            ],
+            "fix": "Bloomberg on Anthropic's IPO reportedly drawing multiple times the orders for available shares, according to people familiar with the matter"
+          },
+          {
+            "where": "section 3",
+            "passage": "Wired told of parents alleging their daughter used Gemini on a school Chromebook to plan her suicide without being flagged for weeks. On Thursday, Ars Technica reported families confronting Google after a teen's lawsuit labels Gemini a \"suicide coach\"",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "These passages cover a child's suicide planning and a lawsuit against Google. They keep the allegations as the parents' and the lawsuit's, name Wired and Ars Technica as sources, and are no stronger than headlines 38409 and 38429.",
+            "ids": [
+              38409,
+              38429
+            ],
+            "fix": "Editor to decide whether to run these passages about a 13-year-old's suicide planning as worded, or to soften or remove them."
+          },
+          {
+            "where": "pick 2",
+            "passage": "at the center of the week's school AI debate",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "Neither headline 38409 nor any other headline says the Wired story was at the center of a school AI debate. The Ars Technica piece (38429) concerns a teen's lawsuit, and nothing links the two cases. The pick is also on a sensitive subject (a child's suicide).",
+            "ids": [
+              38409,
+              38429
+            ],
+            "fix": "An account of parents' allegation that a teen used Gemini on a school laptop to plan her suicide and that the school's monitoring didn't flag it for weeks."
+          },
+          {
+            "where": "section 2",
+            "passage": "Ars Technica found \"Claude Code is accidentally exposing secrets all over GitHub\"",
+            "kind": "attribution",
+            "severity": "minor",
+            "problem": "'Found' credits Ars Technica with an investigation, but headline 38229 is only a report and mentions no investigation by the outlet.",
+            "ids": [
+              38229
+            ],
+            "fix": "Ars Technica reported that Claude Code is accidentally exposing secrets all over GitHub"
+          },
+          {
+            "where": "section 2",
+            "passage": "Monday's coverage mixed security worries with launches",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings together 14 stories across two days, so it reads as a list.",
+            "ids": [],
+            "fix": "Split Monday and Tuesday into separate paragraphs and trim each to the most notable few stories."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Monday's coverage included security worries beside launches: Bloomberg wrote of Fireworks AI",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings nine stories (38235, 38229, 38259, 38264, 38249, 38271, 38295, 38320, 38292) across Monday and Tuesday, so it reads as a list.",
+            "ids": [
+              38235,
+              38229,
+              38259,
+              38264,
+              38249,
+              38271,
+              38295,
+              38320,
+              38292
+            ],
+            "fix": "Cut it to the four or five strongest stories, for example dropping Nominal (38249) and PSI (38320), or split Monday and Tuesday into separate paragraphs."
+          },
+          {
+            "where": "section 3",
+            "passage": "Wired told of parents alleging their daughter used Gemini on a school Chromebook to plan her suicide without being flagged for weeks",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a child and suicide. It keeps the parents' allegation as an allegation and names Wired (38409). The next sentence, \"after a teen's lawsuit labels Gemini a 'suicide coach'\", keeps the lawsuit's attribution and names Ars Technica (38429). Pick 2 restates 38409 with the allegation kept.",
+            "ids": [
+              38409,
+              38429
+            ],
+            "fix": "The editor should decide whether to run the teen suicide allegations in section 3 and pick 2 as worded, and whether they need added context or a support-resource line."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 2",
+        "passage": "Monday's coverage included security worries beside launches: Bloomberg wrote of Fireworks AI",
+        "kind": "density",
+        "severity": "minor",
+        "problem": "The paragraph strings nine stories (38235, 38229, 38259, 38264, 38249, 38271, 38295, 38320, 38292) across Monday and Tuesday, so it reads as a list.",
+        "ids": [
+          38235,
+          38229,
+          38259,
+          38264,
+          38249,
+          38271,
+          38295,
+          38320,
+          38292
+        ],
+        "fix": "Cut it to the four or five strongest stories, for example dropping Nominal (38249) and PSI (38320), or split Monday and Tuesday into separate paragraphs."
+      },
+      {
+        "where": "section 3",
+        "passage": "Wired told of parents alleging their daughter used Gemini on a school Chromebook to plan her suicide without being flagged for weeks",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns a child and suicide. It keeps the parents' allegation as an allegation and names Wired (38409). The next sentence, \"after a teen's lawsuit labels Gemini a 'suicide coach'\", keeps the lawsuit's attribution and names Ars Technica (38429). Pick 2 restates 38409 with the allegation kept.",
+        "ids": [
+          38409,
+          38429
+        ],
+        "fix": "The editor should decide whether to run the teen suicide allegations in section 3 and pick 2 as worded, and whether they need added context or a support-resource line."
+      }
+    ]
   }
 }

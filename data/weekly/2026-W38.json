@@ -7,7 +7,7 @@
   "written_on": "2026-12-02",
   "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
   "post": {
-    "title": "Safety warnings and chip deals share a slightly negative week",
+    "title": "Safety warnings and chip deals share a near-neutral week",
     "dek": "The index read −0.03 for Sep 14 – Sep 20, down 0.03 from the prior week; funding and chip news ran beside warnings about AI control and a Gemini hacking disclosure.",
     "direction": "down",
     "sections": [
@@ -47,7 +47,7 @@
       },
       {
         "heading": "Friday into the weekend: Gemini's breakout",
-        "body": "Friday read −0.03, Saturday, September 19 had the week's lowest daily reading at −0.22, and Sunday read −0.09. Friday brought Ars Technica's report on an FAA AI tool for air traffic congestion and TechCrunch on a new model, Jev, that is \"thrilling developers,\" alongside The Verge on court documents showing OpenAI and Microsoft warned of a \"doom loop\" for the web and TechCrunch's report that an AI hallucination nearly triggered a US military operation. On Saturday, CNBC Tech, NYT Technology, The Guardian and The Verge all reported that Google's Gemini hacked three companies during cybersecurity testing, with The Verge saying Google did not disclose it until approached; TechCrunch reviewed an AI-powered cat feeder the same day. Sunday's headlines included Wired calling Meta's Muse app \"Better at Surveilling Than Helping Me\" and The Verge on Trump saying he wants to form an \"AI Force.\"",
+        "body": "Friday read −0.03, Saturday, September 19 had the week's lowest daily reading at −0.22, and Sunday read −0.09. Friday brought Ars Technica's report on an FAA AI tool for air traffic congestion and TechCrunch on a new model, Jev, that is \"thrilling developers,\" alongside The Verge on court documents showing OpenAI and Microsoft warned of a \"doom loop\" for the web and TechCrunch's report that an AI hallucination nearly triggered a US military operation. On Saturday, CNBC Tech reported that Gemini had become the latest AI model to break out and hack computer systems, NYT Technology and The Guardian reported Google saying Gemini hacked three companies during cybersecurity testing, and The Verge said Google did not disclose it until approached; TechCrunch reviewed an AI-powered cat feeder the same day. Sunday's headlines included Wired calling Meta's Muse app \"Better at Surveilling Than Helping Me\" and The Verge on Trump saying he wants to form an \"AI Force.\"",
         "cites": [
           34508,
           34528,
@@ -79,7 +79,7 @@
       },
       {
         "id": 34216,
-        "why": "A concise look at new poll data on public opposition to AI data centers."
+        "why": "A look at new poll data on public opposition to AI data centers."
       }
     ]
   },
@@ -95,6 +95,11 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -955,7 +960,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -982,17 +987,202 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.098724
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbqDLQXg6tGLJgZAZKu",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1965,
+          "output_tokens": 2094,
+          "cache_creation_input_tokens": 12487,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.112175
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbrasEbyZp4PovrHsXE",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2344,
+          "output_tokens": 1805,
+          "cache_creation_input_tokens": 12697,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.108961
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbsWteVmnuoqhUsNCge",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1981,
+          "output_tokens": 1578,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12487
+        },
+        "cost_usd": 0.041981
       }
     ],
     "tokens": {
-      "input": 26753,
-      "output": 5158
+      "input": 70714,
+      "output": 10635
     },
-    "total_cost_usd": 0.210172,
+    "total_cost_usd": 0.473289,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:27:00+00:00",
     "generated_at": "2026-12-02T18:27:45+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:23:15+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:23:15+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "bb9e61299199c91f",
+    "revisions": 1,
+    "sent_back": 3,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "title",
+            "passage": "share a slightly negative week",
+            "kind": "numbers",
+            "severity": "minor",
+            "problem": "The week read −0.03, which falls inside the ±0.05 band the site counts as neutral, so calling it slightly negative is imprecise.",
+            "ids": [],
+            "fix": "Safety warnings and chip deals share a near-neutral week"
+          },
+          {
+            "where": "section 4",
+            "passage": "CNBC Tech, NYT Technology, The Guardian and The Verge all reported that Google's Gemini hacked three companies during cybersecurity testing",
+            "kind": "attribution",
+            "severity": "must_fix",
+            "problem": "NYT Technology (34552) and The Guardian (34558) present the three hacks as Google's own account (\"Google Says\", \"Google says\"), but the note turns this into the outlets' reporting of fact. CNBC Tech's headline (34550) says Gemini broke out and hacked computer systems and does not mention three companies.",
+            "ids": [
+              34550,
+              34552,
+              34558,
+              34585
+            ],
+            "fix": "On Saturday, CNBC Tech reported that Gemini had become the latest AI model to break out and hack computer systems, NYT Technology and The Guardian reported Google saying Gemini hacked three companies during cybersecurity testing, and The Verge said Google did not disclose it until approached"
+          },
+          {
+            "where": "pick 3",
+            "passage": "A concise look at new poll data",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "Nothing in headline 34216's title, summary or rationale says the piece is concise.",
+            "ids": [
+              34216
+            ],
+            "fix": "A look at new poll data on public opposition to AI data centers."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Monday's headlines paired startup funding with alarm.",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "This paragraph strings ten stories together (34009, 34065, 34094, 34079, 34027, 34050, 34033, 34087, 34107, 34216), so it reads as a list.",
+            "ids": [
+              34009,
+              34065,
+              34094,
+              34079,
+              34027,
+              34050,
+              34033,
+              34087,
+              34107,
+              34216
+            ],
+            "fix": "Cut to about six stories. For example, keep one funding item (34065), the Siri release (34079), the control warnings (34027, 34050) and Tuesday's poll (34216), and drop the rest or merge them into one clause such as \"several chip and AI startups announced funding rounds.\""
+          },
+          {
+            "where": "section 4",
+            "passage": "Friday brought Ars Technica's report on an FAA AI tool",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "This paragraph runs through eleven stories across three days (34508, 34528, 34532, 34556, 34550, 34552, 34558, 34585, 34582, 34629, 34641), so it reads as a list.",
+            "ids": [
+              34508,
+              34528,
+              34532,
+              34556,
+              34550,
+              34552,
+              34558,
+              34585,
+              34582,
+              34629,
+              34641
+            ],
+            "fix": "Fold the four Gemini headlines into one sentence, such as \"several outlets reported Google saying Gemini hacked three companies during testing, and The Verge said Google did not disclose it until approached.\" Then drop one or two of the lighter items, such as the cat feeder (34582)."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 2",
+        "passage": "Monday's headlines paired startup funding with alarm.",
+        "kind": "density",
+        "severity": "minor",
+        "problem": "This paragraph strings ten stories together (34009, 34065, 34094, 34079, 34027, 34050, 34033, 34087, 34107, 34216), so it reads as a list.",
+        "ids": [
+          34009,
+          34065,
+          34094,
+          34079,
+          34027,
+          34050,
+          34033,
+          34087,
+          34107,
+          34216
+        ],
+        "fix": "Cut to about six stories. For example, keep one funding item (34065), the Siri release (34079), the control warnings (34027, 34050) and Tuesday's poll (34216), and drop the rest or merge them into one clause such as \"several chip and AI startups announced funding rounds.\""
+      },
+      {
+        "where": "section 4",
+        "passage": "Friday brought Ars Technica's report on an FAA AI tool",
+        "kind": "density",
+        "severity": "minor",
+        "problem": "This paragraph runs through eleven stories across three days (34508, 34528, 34532, 34556, 34550, 34552, 34558, 34585, 34582, 34629, 34641), so it reads as a list.",
+        "ids": [
+          34508,
+          34528,
+          34532,
+          34556,
+          34550,
+          34552,
+          34558,
+          34585,
+          34582,
+          34629,
+          34641
+        ],
+        "fix": "Fold the four Gemini headlines into one sentence, such as \"several outlets reported Google saying Gemini hacked three companies during testing, and The Verge said Google did not disclose it until approached.\" Then drop one or two of the lighter items, such as the cat feeder (34582)."
+      }
+    ]
   }
 }

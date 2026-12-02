@@ -8,7 +8,7 @@
   "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
   "post": {
     "title": "AI headlines hold steady through chips, layoffs and a Friday selloff",
-    "dek": "The index read +0.09 for Jun 22 – Jun 28, 2026, unchanged from the prior week, with positive readings most days and a negative Tuesday and Friday.",
+    "dek": "The index read +0.09 for Jun 22 – Jun 28, 2026, unchanged from the prior week, with positive readings most days, a neutral Tuesday and a negative Friday.",
     "direction": "flat",
     "sections": [
       {
@@ -18,19 +18,16 @@
       },
       {
         "heading": "Monday and Tuesday: funding rounds, security warnings and Oracle job cuts",
-        "body": "Monday read +0.14. Its coverage included AI-services startup Baseten reaching a $13 billion valuation (Bloomberg), SpaceX signing a computing power deal with open-source AI startup Reflection (CNBC Tech), and Google investing in A24 to build AI movie tools (The Verge). Beside those, The Guardian carried a Five Eyes statement warning that AI models able to \"take down governments and business\" are months away, plus a critical review of Cory Doctorow's book on AI's economic costs, while The Verge described AI-generated listing images misleading renters. Tuesday read −0.04. Bloomberg and CNBC Tech both reported that Oracle cut thousands of roles over the past year, with some jobs replaced by AI, and TechCrunch kept a running list of 2026 tech layoffs where employers cited AI. Ars Technica interviewed Doctorow on how to burst the AI bubble, and The Verge found Sony's AI Camera Assistant \"exactly as bad as it looks.\" On the same day Bloomberg reported Abu Dhabi's MGX raising a large AI fund.",
+        "body": "Monday read +0.14. Its coverage included AI-services startup Baseten reaching a $13 billion valuation (Bloomberg) and SpaceX signing a computing power deal with open-source AI startup Reflection (CNBC Tech). Beside those, The Guardian reported a rare Five Eyes statement in which signals agencies warned that AI models capable of taking down governments and businesses are months away, plus a review of Cory Doctorow's polemic on AI's economic costs. Tuesday read −0.04. Bloomberg and CNBC Tech both reported that Oracle cut thousands of roles over the past year, with some jobs replaced by AI, and TechCrunch kept a running list of 2026 tech layoffs where employers cited AI. Ars Technica ran Doctorow on how to burst the AI bubble. On the same day Bloomberg reported Abu Dhabi's MGX raising a large AI fund.",
         "cites": [
           28420,
           28435,
-          28444,
           28411,
           28403,
-          28465,
           28486,
           28496,
           28474,
           28508,
-          28530,
           28511
         ]
       },
@@ -51,7 +48,7 @@
       },
       {
         "heading": "Friday into the weekend: a tech stock rout, a drone rescue and a BIS warning",
-        "body": "Friday, June 26, 2026 had the week's lowest daily reading, at −0.12. Its coverage included CNBC Tech's report of SoftBank and SK Hynix sliding in an Asian tech selloff amid concern over the rising cost of AI infrastructure, alongside TechCrunch's report that OpenAI hired Uber's India chief to lead its push into India. Saturday read +0.17 and Sunday +0.13. On Saturday The Guardian carried two items on an AI-powered drone that found two hikers lost in Kosciuszko national park within five hours, while The Verge asked why Apple was charging more for \"Big Tech's AI obsession.\" Sunday's coverage paired TechCrunch's interview with an Indian payments chief who expects AI to be heavily involved in digital payment growth with Bloomberg's report that the Bank for International Settlements listed an AI bust among threats to global prosperity.",
+        "body": "Friday, June 26, 2026 had the week's lowest daily reading, at −0.12. Its coverage included CNBC Tech's report of SoftBank and SK Hynix sliding in an Asian tech selloff amid concern over the rising cost of AI infrastructure, alongside TechCrunch's report that OpenAI hired Uber's India chief to lead its push into India. Saturday read +0.17 and Sunday +0.13. On Saturday The Guardian carried two items on an AI-powered drone that found two hikers lost in Kosciuszko national park within five hours, while The Verge asked why Apple was charging more for \"Big Tech's AI obsession.\" Sunday's coverage paired TechCrunch's report that an Indian payments chief expects AI to be heavily involved in digital payment growth with Bloomberg's report that the Bank for International Settlements listed an AI bust among threats to global prosperity.",
         "cites": [
           28800,
           28870,
@@ -94,6 +91,16 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 4,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -895,7 +902,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -922,17 +929,174 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.102092
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbeGwtgaFqJ5mZDP2LF",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1988,
+          "output_tokens": 2277,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12421
+        },
+        "cost_usd": 0.055976
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdbfn2tA331K25HheQTq",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2463,
+          "output_tokens": 2262,
+          "cache_creation_input_tokens": 12631,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.118247
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdbgzxo7H68WTrRa9GpV",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1897,
+          "output_tokens": 1573,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12421
+        },
+        "cost_usd": 0.041532
+      },
+      {
+        "attempt": 6,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdcUqJtxtuw6reAW2hvH",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2052,
+          "output_tokens": 1772,
+          "cache_creation_input_tokens": 12697,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.107133
+      },
+      {
+        "attempt": 7,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdcW2AHTaKuF87GTLks5",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2052,
+          "output_tokens": 1733,
+          "cache_creation_input_tokens": 12631,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.106023
+      },
+      {
+        "attempt": 8,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdcWvQ3QiQGncSuZviYT",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2105,
+          "output_tokens": 1257,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12697
+        },
+        "cost_usd": 0.036099
       }
     ],
     "tokens": {
-      "input": 26769,
-      "output": 5185
+      "input": 114824,
+      "output": 16059
     },
-    "total_cost_usd": 0.210776,
+    "total_cost_usd": 0.675786,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:24:11+00:00",
     "generated_at": "2026-12-02T18:24:55+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:31:40+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:31:40+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+be14c8924199",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "41b0da6733fbbbc7",
+    "revisions": 1,
+    "sent_back": 1,
+    "rounds": [
+      {
+        "round": 1,
+        "text_sha": "d0407dc7f12f2200",
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "warning that AI models able to \"take down governments and business\" are months away",
+            "kind": "attribution",
+            "severity": "must_fix",
+            "problem": "The quoted words are The Guardian's headline wording for 28411, not the Five Eyes statement's own words. The summary paraphrases the agencies as warning of models 'capable of taking down governments and businesses'. Placing the headline wording in quotation marks inside 'a Five Eyes statement warning that…' presents it as a quotation from the agencies.",
+            "ids": [
+              28411
+            ],
+            "fix": "The Guardian reported a rare Five Eyes statement in which signals agencies warned that AI models capable of taking down governments and businesses are months away"
+          },
+          {
+            "where": "section 3",
+            "passage": "Bloomberg reported that cases involving child predators are exploding as AI floods the internet with images while investigator budgets fall behind",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage is about child sexual abuse. It matches headline 28615's title and summary, is no stronger than the headline, and is credited to Bloomberg.",
+            "ids": [
+              28615
+            ],
+            "fix": "Editor to confirm that the child-abuse story should run in this paragraph and with this wording."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "41b0da6733fbbbc7",
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "Bloomberg reported that cases involving child predators are exploding as AI floods the internet with images while investigator budgets fall behind",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns child sexual abuse. It matches the title and summary of 28615, is no stronger than the headline and names Bloomberg as the source.",
+            "ids": [
+              28615
+            ],
+            "fix": "Editor to confirm this item should run in the note alongside lighter Wednesday stories."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 3",
+        "passage": "Bloomberg reported that cases involving child predators are exploding as AI floods the internet with images while investigator budgets fall behind",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns child sexual abuse. It matches the title and summary of 28615, is no stronger than the headline and names Bloomberg as the source.",
+        "ids": [
+          28615
+        ],
+        "fix": "Editor to confirm this item should run in the note alongside lighter Wednesday stories."
+      }
+    ]
   }
 }

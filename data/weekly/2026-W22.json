@@ -18,18 +18,15 @@
       },
       {
         "heading": "Monday and Tuesday: layoffs, the pope and booing graduates",
-        "body": "Monday read −0.11, the week's lowest daily reading, and Tuesday read +0.03. Monday's coverage included a Bloomberg piece on an AI rally rewarding momentum investors, alongside a Bloomberg report on a selloff in a Japanese cable firm framed as a reality check on that rally. The Guardian reported Pope Leo denouncing the \"culture of power\" driving AI's rise, and TechCrunch looked at ClickUp replacing hundreds of employees with AI agents. Tuesday brought a Bloomberg report of Qualcomm agreeing to supply AI data center chips to ByteDance, next to a run of job and trust worries: MIT Tech Review on a \"looming crisis in entry-level work\", The Guardian on students who booed pro-AI graduation speakers, and two Wired pieces, one from a fact-checker who found AI wrong more often than people assume and one on federal authorities flagging a new category of threat as hostility toward AI grows. TechCrunch reported DuckDuckGo installs rising as users rejected Google's AI Search overhaul.",
+        "body": "Monday read −0.11, the week's lowest daily reading, and Tuesday read +0.03. Monday's coverage included a Bloomberg piece on an AI rally rewarding momentum investors, alongside a Bloomberg report on a selloff in a Japanese cable firm framed as a reality check on that rally. The Guardian reported Pope Leo denouncing the \"culture of power\" driving AI's rise, and TechCrunch looked at ClickUp replacing hundreds of employees with AI agents. Tuesday brought a Bloomberg report, citing people familiar with the matter, that Qualcomm had agreed to supply AI data center chips to ByteDance, next to The Guardian on students who booed pro-AI graduation speakers and a Wired piece on federal authorities flagging a new category of threat as hostility toward AI grows.",
         "cites": [
           26465,
           26488,
           26472,
           26476,
           26492,
-          26509,
           26517,
-          26523,
-          26525,
-          26554
+          26525
         ]
       },
       {
@@ -48,18 +45,14 @@
       },
       {
         "heading": "Friday into the weekend: Dell, internships and defense warnings",
-        "body": "Friday read +0.17, Saturday −0.04 and Sunday +0.00. Friday's coverage included CNBC Tech on Dell shares soaring as AI server revenue grew, TechCrunch on Glean tripling its annual revenue, a ZDNet AI reviewer praising Gemini in Android Auto and The Guardian on director Gareth Edwards endorsing generative AI in film-making, beside a Bloomberg piece on students struggling to find summer internships as companies plan for fewer entry-level roles. On Saturday, Bloomberg reported panelists at a Singapore defense forum ranking AI's dangers above nuclear weapons and, separately, SoftBank's planned investment in French AI data centers, while The Verge reported AI-generated fake Black personas used to sell Shein goods. Sunday paired an NPR Technology piece on open-weight models without safeguards with ZDNet AI's Android Auto review running again.",
+        "body": "Friday read +0.17, Saturday −0.04 and Sunday +0.00. Friday's coverage included CNBC Tech on Dell shares soaring as AI server revenue grew and TechCrunch on Glean tripling its annual revenue, beside a Bloomberg piece on students struggling to find summer internships as companies plan for fewer entry-level roles. On Saturday, Bloomberg reported panelists at a Singapore defense forum ranking AI's dangers above nuclear weapons and, separately, SoftBank's planned investment in French AI data centers. Sunday's coverage included an NPR Technology piece on open-weight models without safeguards.",
         "cites": [
           26779,
           26752,
-          26792,
-          26819,
           26757,
           26825,
           26832,
-          26831,
-          26839,
-          26844
+          26839
         ]
       },
       {
@@ -71,7 +64,7 @@
     "picks": [
       {
         "id": 26525,
-        "why": "Wired's documents describe federal authorities flagging a new threat category tied to growing hostility toward AI."
+        "why": "Documents obtained by Wired show federal authorities flagging a new threat category tied to growing hostility toward AI."
       },
       {
         "id": 26509,
@@ -94,6 +87,11 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -909,7 +907,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -936,17 +934,146 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.098684
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbZuNW5J3AXo8CuAm7x",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1938,
+          "output_tokens": 1891,
+          "cache_creation_input_tokens": 12166,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.106402
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbbDpnXaGrB5QAFD5A4",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2500,
+          "output_tokens": 2037,
+          "cache_creation_input_tokens": 12376,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.11262
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbcMgLidKE6m78vX6zU",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1725,
+          "output_tokens": 1126,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12166
+        },
+        "cost_usd": 0.031853
       }
     ],
     "tokens": {
-      "input": 26078,
-      "output": 4958
+      "input": 68949,
+      "output": 10012
     },
-    "total_cost_usd": 0.203472,
+    "total_cost_usd": 0.454347,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:23:40+00:00",
     "generated_at": "2026-12-02T18:24:25+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:19:45+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:19:45+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "956403b522ec4d40",
+    "revisions": 1,
+    "sent_back": 4,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "a Bloomberg report of Qualcomm agreeing to supply AI data center chips to ByteDance",
+            "kind": "hedge",
+            "severity": "minor",
+            "problem": "Headline 26492's summary says the deal was reached 'according to people familiar with the matter', and the rationale says 'reportedly'. The note drops the anonymous sourcing. Because the claim is still credited to a Bloomberg report, this is minor.",
+            "ids": [
+              26492
+            ],
+            "fix": "a Bloomberg report, citing people familiar with the matter, that Qualcomm had agreed to supply AI data center chips to ByteDance"
+          },
+          {
+            "where": "section 2",
+            "passage": "Monday's coverage included a Bloomberg piece on an AI rally",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings ten headlines (26465, 26488, 26472, 26476, 26492, 26509, 26517, 26523, 26525, 26554) together, so it reads as a list.",
+            "ids": [
+              26465,
+              26488,
+              26472,
+              26476,
+              26492,
+              26509,
+              26517,
+              26523,
+              26525,
+              26554
+            ],
+            "fix": "Keep the most telling four to six stories, such as the pope, ClickUp, the cable selloff, the booed speakers and the Wired threat documents, and drop or fold in the rest."
+          },
+          {
+            "where": "section 4",
+            "passage": "Friday's coverage included CNBC Tech on Dell shares soaring",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings ten headlines (26779, 26752, 26792, 26819, 26757, 26825, 26832, 26831, 26839, 26844) together, so it reads as a list.",
+            "ids": [
+              26779,
+              26752,
+              26792,
+              26819,
+              26757,
+              26825,
+              26832,
+              26831,
+              26839,
+              26844
+            ],
+            "fix": "Trim to the main stories, such as Dell, internships, the Singapore forum, SoftBank and the open-weight models, and drop the repeated ZDNet review and one or two others."
+          },
+          {
+            "where": "pick 1",
+            "passage": "Wired's documents describe federal authorities",
+            "kind": "attribution",
+            "severity": "minor",
+            "problem": "Headline 26525 says the documents were obtained by WIRED. They are federal law-enforcement documents, not Wired's own.",
+            "ids": [
+              26525
+            ],
+            "fix": "Documents obtained by Wired show federal authorities flagging a new threat category tied to growing hostility toward AI."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": []
+      }
+    ],
+    "open": [],
+    "notes": []
   }
 }

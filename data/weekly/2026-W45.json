@@ -8,7 +8,7 @@
   "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
   "post": {
     "title": "Midterm week: election results, lawsuits and OpenAI's valuation",
-    "dek": "The index read −0.03 for the week, down 0.07 from the prior week's +0.04, with readings negative from Wednesday on.",
+    "dek": "The index read −0.03 for the week, down 0.07 from the prior week's +0.04, with readings at or below neutral from Wednesday on.",
     "direction": "down",
     "sections": [
       {
@@ -17,29 +17,24 @@
         "cites": []
       },
       {
-        "heading": "Monday and Tuesday: deals, funding and AI misuse",
-        "body": "Monday read +0.07 and Tuesday +0.09, the week's highest daily reading. Monday's coverage included OpenAI signing deals in the UAE (Bloomberg), South Korea's budget investment in semiconductors, physical AI and data centers (CNBC Tech), and 42AI emerging from stealth with a world model it says can \"predict human behavior\" (TechCrunch). Alongside those ran Bloomberg on North Korean hackers using AI for crypto heists, NPR Technology on chatbots getting voting facts wrong, Wired's finding of some 400 apps hiding sexually abusive deepfake features, and an opinion piece in The Guardian calling to block \"reckless AI IPOs.\" Tuesday brought AMD's earnings beat on AI chip sales (CNBC Tech), Fal doubling its valuation (TechCrunch) and OpenAI saying ChatGPT is catching up to Google in search (The Verge), beside a report in The Guardian of a CPS prosecutor citing an imaginary case after an AI search.",
+        "heading": "Monday and Tuesday: deals, chips and AI misuse",
+        "body": "Monday read +0.07 and Tuesday +0.09, the week's highest daily reading. Monday's coverage included OpenAI signing deals in the UAE (Bloomberg), alongside Wired's finding of some 400 apps hiding sexually abusive deepfake features and NPR Technology on chatbots getting voting facts wrong. Tuesday brought AMD's earnings beat on AI chip sales (CNBC Tech) and OpenAI saying ChatGPT is catching up to Google in search (The Verge), beside a report in The Guardian of a CPS prosecutor citing an imaginary case after an AI search.",
         "cites": [
           37821,
-          37829,
-          37852,
-          37822,
-          37846,
           37865,
-          37857,
+          37846,
           37944,
-          37918,
           37928,
           37890
         ]
       },
       {
         "heading": "Wednesday and Thursday: ballots, lawsuits and chip stocks",
-        "body": "Wednesday read −0.08 and Thursday −0.02. Ars Technica wrote that Big Tech called voters' AI backlash \"anti-Trump\" rather than \"anti-tech,\" and The Guardian reported that voters approved nearly every datacenter moratorium on the ballot. ZDNet AI wrote about deployment engineers earning executive-level pay. On Thursday, Bloomberg and Ars Technica both covered a lawsuit alleging ChatGPT helped plan a poisoning, NYT Technology reported parents suing Google over AI safety risks on school Chromebooks, and CNBC Tech described chip stocks and neoclouds plunging amid slowdown concerns after the midterms. The same day, Bloomberg reported a sales jump at Nvidia partner Hon Hai tied to AI demand.",
+        "body": "Wednesday read −0.08 and Thursday −0.02. Ars Technica wrote that Big Tech called voters' AI backlash \"anti-Trump\" rather than \"anti-tech,\" and ZDNet AI wrote about deployment engineers earning executive-level pay. On Thursday, The Guardian reported that voters approved nearly every datacenter moratorium on the ballot; Bloomberg and Ars Technica both covered a lawsuit alleging ChatGPT helped plan a poisoning, NYT Technology reported parents suing Google over AI safety risks on school Chromebooks, and CNBC Tech described chip stocks and neoclouds plunging amid slowdown concerns after the midterms. The same day, Bloomberg reported a sales jump at Nvidia partner Hon Hai tied to AI demand.",
         "cites": [
           37986,
-          38004,
           37983,
+          38004,
           38015,
           38069,
           38037,
@@ -49,7 +44,7 @@
       },
       {
         "heading": "Friday into the weekend: election fallout and OpenAI's raise",
-        "body": "Friday read −0.17, the week's lowest daily reading; Saturday read −0.16 and Sunday −0.07. Friday's coverage included The Verge's \"Big Tech lost big in the 2026 election,\" alongside TechCrunch and The Verge both reporting OpenAI's new funding at a $1.25 trillion valuation, and ZDNet AI on a Thinking Machines model leading western open-weight AI. Saturday brought Bloomberg on data center protests spreading across Europe and CNBC Tech on solo small business owners using AI. Sunday paired Bloomberg on DeepSeek's agent platform adoption and Wired's hands-on test of an AI recipe tool with CNBC Tech on risks from AI agents working together inside corporations.",
+        "body": "Friday read −0.17, the week's lowest daily reading; Saturday read −0.16 and Sunday −0.07. Friday's coverage included The Verge's \"Big Tech lost big in the 2026 election,\" alongside TechCrunch reporting that OpenAI reportedly raised another $11 billion in a round not yet closed, with The Verge citing Bloomberg for the raise and valuation, and ZDNet AI on a Thinking Machines model leading western open-weight AI. Saturday brought Bloomberg on data center protests spreading across Europe and CNBC Tech on solo small business owners using AI. Sunday paired Bloomberg on DeepSeek's agent platform adoption and Wired's hands-on test of an AI recipe tool with CNBC Tech on risks from AI agents working together inside corporations.",
         "cites": [
           38140,
           38157,
@@ -71,7 +66,7 @@
     "picks": [
       {
         "id": 38004,
-        "why": "It sets out the ballot results on datacenter moratoriums that several outlets returned to through the week."
+        "why": "It sets out the ballot results on datacenter moratoriums behind the week's election coverage."
       },
       {
         "id": 37865,
@@ -93,6 +88,11 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -934,7 +934,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -961,13 +961,55 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.091296
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbuYcPbHckRR4TqQuAE",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1893,
+          "output_tokens": 2540,
+          "cache_creation_input_tokens": 12239,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.119567
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbwBfcT9XtNDabKFGC1",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2519,
+          "output_tokens": 2410,
+          "cache_creation_input_tokens": 12449,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.120521
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbxXs5e1EQtEAKRnzqh",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1743,
+          "output_tokens": 1694,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12239
+        },
+        "cost_usd": 0.0433
       }
     ],
     "tokens": {
-      "input": 26038,
-      "output": 4686
+      "input": 69120,
+      "output": 11330
     },
-    "total_cost_usd": 0.197872,
+    "total_cost_usd": 0.48126,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:59:59+00:00",
@@ -981,6 +1023,206 @@
         "reason": "review: causal title (coverage 'turns' the index) and dek ('as funding and chip news sat beside'); an unlisted superlative in a pick"
       }
     ],
-    "week_spend_usd": 0.402728
+    "week_spend_usd": 0.686116,
+    "revised_at": "2026-12-02T21:24:25+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:24:25+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "dd4a8bd2b385d797",
+    "revisions": 1,
+    "sent_back": 5,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "dek",
+            "passage": "with readings negative from Wednesday on",
+            "kind": "numbers",
+            "severity": "minor",
+            "problem": "Thursday read −0.02, which is inside the ±0.05 neutral band, so not every day from Wednesday on was negative.",
+            "ids": [],
+            "fix": "with readings at or below neutral from Wednesday on"
+          },
+          {
+            "where": "section 2",
+            "passage": "Monday's coverage included OpenAI signing deals in the UAE (Bloomberg), South Korea's budget investment",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings together 11 stories across two days, so it reads as a list.",
+            "ids": [
+              37821,
+              37829,
+              37852,
+              37822,
+              37846,
+              37865,
+              37857,
+              37944,
+              37918,
+              37928,
+              37890
+            ],
+            "fix": "Cut it to the four or five most telling stories, or split Monday and Tuesday into separate paragraphs."
+          },
+          {
+            "where": "section 3",
+            "passage": "and The Guardian reported that voters approved nearly every datacenter moratorium on the ballot",
+            "kind": "wrong_day_or_outlet",
+            "severity": "must_fix",
+            "problem": "Headline 38004 ran on Thursday, Nov 5. The sentence groups it with Wednesday's stories, before the paragraph turns to \"On Thursday\".",
+            "ids": [
+              38004
+            ],
+            "fix": "Move it into the Thursday sentence: \"On Thursday, The Guardian reported that voters approved nearly every datacenter moratorium on the ballot; Bloomberg and Ars Technica both covered…\""
+          },
+          {
+            "where": "section 3",
+            "passage": "Bloomberg and Ars Technica both covered a lawsuit alleging ChatGPT helped plan a poisoning",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This is an alleged attempted murder, an accusation against a named man's wife in 38015 and 38069. The note keeps it an allegation, attributes it to the lawsuit, and is no stronger than the headlines.",
+            "ids": [
+              38015,
+              38069
+            ],
+            "fix": "Editor to decide whether to keep the poisoning lawsuit in the note as worded."
+          },
+          {
+            "where": "section 3",
+            "passage": "NYT Technology reported parents suing Google over AI safety risks on school Chromebooks",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "The underlying story (38037) involves a student's alleged suicide plans and harms to children. The note stays at the headline's level, frames it as a suit, and names NYT Technology.",
+            "ids": [
+              38037
+            ],
+            "fix": "Editor to decide whether to keep this child-safety and suicide-related lawsuit as worded."
+          },
+          {
+            "where": "section 4",
+            "passage": "TechCrunch and The Verge both reporting OpenAI's new funding at a $1.25 trillion valuation",
+            "kind": "hedge",
+            "severity": "must_fix",
+            "problem": "TechCrunch says OpenAI \"reportedly\" raised the money, in a round that hasn't closed (38157). The Verge attributes the figure to Bloomberg (38166). The note presents the raise as established.",
+            "ids": [
+              38157,
+              38166
+            ],
+            "fix": "TechCrunch and The Verge both relaying reports, citing Bloomberg, that OpenAI raised another $11 billion at a $1.25 trillion valuation in a round not yet closed"
+          },
+          {
+            "where": "pick 1",
+            "passage": "that several outlets returned to through the week",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "Only Ars Technica (37986, a day earlier) mentions votes on data centers, and The Verge (38140) refers to them generally. No cited headline returns to the moratorium results through the week.",
+            "ids": [
+              38004,
+              37986,
+              38140
+            ],
+            "fix": "It sets out the ballot results on datacenter moratoriums behind the week's election coverage."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "Bloomberg and Ars Technica both covered a lawsuit alleging ChatGPT helped plan a poisoning",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns an alleged attempted killing (38015, 38069). It keeps the claim as the lawsuit's allegation, names both outlets and is no stronger than the headlines.",
+            "ids": [
+              38015,
+              38069
+            ],
+            "fix": "The editor should confirm the note may mention an alleged poisoning plot in this way."
+          },
+          {
+            "where": "section 3",
+            "passage": "NYT Technology reported parents suing Google over AI safety risks on school Chromebooks",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "The underlying story (38037) is a lawsuit claiming a student made plans to end her life after chatting with Google's AI. That involves a child and suicide. The note's wording is milder than the headline, keeps it as a lawsuit and names the outlet.",
+            "ids": [
+              38037
+            ],
+            "fix": "The editor should confirm the reference to this child-safety and suicide lawsuit is acceptable as worded."
+          },
+          {
+            "where": "section 4",
+            "passage": "Friday's coverage included The Verge's \"Big Tech lost big in the 2026 election,\"",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings nine headlines together (38140, 38157, 38166, 38143, 38185, 38172, 38193, 38207, 38198), so it reads as a list.",
+            "ids": [
+              38140,
+              38157,
+              38166,
+              38143,
+              38185,
+              38172,
+              38193,
+              38207,
+              38198
+            ],
+            "fix": "Trim to the Friday election and OpenAI-raise stories plus one item each for Saturday and Sunday, dropping, for example, the Thinking Machines and recipe-tool items."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 3",
+        "passage": "Bloomberg and Ars Technica both covered a lawsuit alleging ChatGPT helped plan a poisoning",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns an alleged attempted killing (38015, 38069). It keeps the claim as the lawsuit's allegation, names both outlets and is no stronger than the headlines.",
+        "ids": [
+          38015,
+          38069
+        ],
+        "fix": "The editor should confirm the note may mention an alleged poisoning plot in this way."
+      },
+      {
+        "where": "section 3",
+        "passage": "NYT Technology reported parents suing Google over AI safety risks on school Chromebooks",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "The underlying story (38037) is a lawsuit claiming a student made plans to end her life after chatting with Google's AI. That involves a child and suicide. The note's wording is milder than the headline, keeps it as a lawsuit and names the outlet.",
+        "ids": [
+          38037
+        ],
+        "fix": "The editor should confirm the reference to this child-safety and suicide lawsuit is acceptable as worded."
+      },
+      {
+        "where": "section 4",
+        "passage": "Friday's coverage included The Verge's \"Big Tech lost big in the 2026 election,\"",
+        "kind": "density",
+        "severity": "minor",
+        "problem": "The paragraph strings nine headlines together (38140, 38157, 38166, 38143, 38185, 38172, 38193, 38207, 38198), so it reads as a list.",
+        "ids": [
+          38140,
+          38157,
+          38166,
+          38143,
+          38185,
+          38172,
+          38193,
+          38207,
+          38198
+        ],
+        "fix": "Trim to the Friday election and OpenAI-raise stories plus one item each for Saturday and Sunday, dropping, for example, the Thinking Machines and recipe-tool items."
+      }
+    ]
   }
 }

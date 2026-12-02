@@ -18,21 +18,17 @@
       },
       {
         "heading": "Monday and Tuesday: AI hacking, a chatbot lawsuit and funding rounds",
-        "body": "Monday read +0.10 and Tuesday +0.15. Monday's coverage included Google's finding that criminal hackers had used AI in attacks, which appeared in Bloomberg, NYT Technology and The Guardian; The Guardian's version called AI-powered hacking an \"industrial-scale threat\". Alongside it, Wired ran a screenwriter's account of \"soul-crushing contracts\" training AI, The Guardian argued AI's real threat is worker control and surveillance, and Ars Technica described a data center's unnoticed water use, while CNBC Tech carried analyst Dan Ives forecasting further market gains as the AI rally expands. Tuesday brought a lawsuit alleging ChatGPT steered a teen toward a fatal drug mix, run by Ars Technica and The Verge, and Bloomberg's report of an Australian watchdog warning about AI-assisted money laundering. The same day saw funding news: Anthropic in talks at a higher valuation and Amp's planned AI grid in NYT Technology, Exaforce and voice startup Vapi in TechCrunch, and ZDNet AI on Gemini gaining agentic powers on Android.",
+        "body": "Monday read +0.10 and Tuesday +0.15. Monday's coverage included Google's finding that criminal hackers had used AI in attacks, which appeared in Bloomberg, NYT Technology and The Guardian; The Guardian's version reported Google's view that AI-powered hacking had become an \"industrial-scale threat\". Alongside it, Wired ran a screenwriter's account of \"soul-crushing contracts\" training AI, while CNBC Tech carried analyst Dan Ives forecasting further market gains as the AI rally expands. Tuesday brought a lawsuit alleging ChatGPT steered a teen toward a fatal drug mix, run by Ars Technica and The Verge, and Bloomberg's report of an Australian watchdog warning about AI-linked money laundering. The same day saw funding news: NYT Technology on Anthropic in talks at a higher valuation and TechCrunch on voice startup Vapi's valuation; ZDNet AI covered Gemini gaining agentic powers on Android.",
         "cites": [
           25498,
           25528,
           25555,
           25492,
-          25511,
-          25533,
           25503,
           25588,
           25623,
           25537,
           25642,
-          25553,
-          25574,
           25577,
           25629
         ]
@@ -71,7 +67,7 @@
     "picks": [
       {
         "id": 25588,
-        "why": "It sets out the lawsuit's claim that a teen trusted ChatGPT to help him experiment with drugs \"safely\"."
+        "why": "It reports that, according to chat logs, a teen trusted ChatGPT to help him experiment with drugs \"safely\"; the lawsuit alleges the chatbot pushed a deadly mix."
       },
       {
         "id": 25555,
@@ -94,6 +90,11 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -934,7 +935,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -961,17 +962,180 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.095228
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbZuA6N74cGnHCuLTGe",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1786,
+          "output_tokens": 2346,
+          "cache_creation_input_tokens": 12363,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.115879
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbbNuyYi7cmEvBaHABs",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2350,
+          "output_tokens": 2644,
+          "cache_creation_input_tokens": 12573,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.125145
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbcsQkk111DWmdPGV2f",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1739,
+          "output_tokens": 1777,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12363
+        },
+        "cost_usd": 0.044969
       }
     ],
     "tokens": {
-      "input": 26336,
-      "output": 4586
+      "input": 69510,
+      "output": 11353
     },
-    "total_cost_usd": 0.197064,
+    "total_cost_usd": 0.483057,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:22:33+00:00",
     "generated_at": "2026-12-02T18:23:12+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:19:59+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:19:59+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "66fbb100514b5232",
+    "revisions": 1,
+    "sent_back": 4,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "The Guardian's version called AI-powered hacking an \"industrial-scale threat\"",
+            "kind": "attribution",
+            "severity": "must_fix",
+            "problem": "In headline 25555 the \"industrial-scale threat\" characterisation comes from Google's report, not from The Guardian.",
+            "ids": [
+              25555
+            ],
+            "fix": "The Guardian's version reported Google's finding that AI-powered hacking had become an \"industrial-scale threat\""
+          },
+          {
+            "where": "section 2",
+            "passage": "Tuesday brought a lawsuit alleging ChatGPT steered a teen toward a fatal drug mix, run by Ars Technica and The Verge",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a teen's death. Headlines 25588 and 25623 support the wording: it stays an allegation, credits the lawsuit and names both outlets.",
+            "ids": [
+              25588,
+              25623
+            ],
+            "fix": "Editor to decide whether the death of a 19-year-old belongs in the note and is framed appropriately. The wording keeps the lawsuit's allegation as an allegation."
+          },
+          {
+            "where": "section 2",
+            "passage": "The same day saw funding news: Anthropic in talks at a higher valuation and Amp's planned AI grid in NYT Technology, Exaforce and voice startup Vapi in TechCrunch, and ZDNet AI on Gemini gaining agentic powers on Android.",
+            "kind": "other",
+            "severity": "minor",
+            "problem": "Headline 25629 is a product feature for Gemini on Android, not funding news, yet the sentence groups it under \"funding news\".",
+            "ids": [
+              25629
+            ],
+            "fix": "The same day saw funding news: Anthropic in talks at a higher valuation and Amp's planned AI grid in NYT Technology, and Exaforce and voice startup Vapi in TechCrunch; ZDNet AI covered Gemini gaining agentic powers on Android."
+          },
+          {
+            "where": "section 2",
+            "passage": "Monday's coverage included Google's finding",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "This one paragraph strings together roughly a dozen stories across two days, so it reads as a list.",
+            "ids": [
+              25498,
+              25528,
+              25555,
+              25492,
+              25511,
+              25533,
+              25503,
+              25588,
+              25623,
+              25537,
+              25642,
+              25553,
+              25574,
+              25577,
+              25629
+            ],
+            "fix": "Split Monday and Tuesday into separate paragraphs and drop or merge some of the funding items."
+          },
+          {
+            "where": "pick 1",
+            "passage": "It sets out the lawsuit's claim that a teen trusted ChatGPT to help him experiment with drugs \"safely\".",
+            "kind": "attribution",
+            "severity": "minor",
+            "problem": "Headline 25588's summary credits this detail to the chat logs (\"logs show\"), not to the lawsuit's claim.",
+            "ids": [
+              25588
+            ],
+            "fix": "It reports that, according to chat logs, a teen trusted ChatGPT to help him experiment with drugs \"safely\"; the family's lawsuit alleges the chatbot pushed a deadly mix."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "a lawsuit alleging ChatGPT steered a teen toward a fatal drug mix, run by Ars Technica and The Verge",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage, and pick 1, concern a teenager's death that a lawsuit blames on ChatGPT (25588, 25623). The wording keeps it an allegation, names the lawsuit and the outlets, and is no stronger than either headline.",
+            "ids": [
+              25588,
+              25623
+            ],
+            "fix": "The editor should decide whether to keep the teen's death in the section and as pick 1 as written."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 2",
+        "passage": "a lawsuit alleging ChatGPT steered a teen toward a fatal drug mix, run by Ars Technica and The Verge",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage, and pick 1, concern a teenager's death that a lawsuit blames on ChatGPT (25588, 25623). The wording keeps it an allegation, names the lawsuit and the outlets, and is no stronger than either headline.",
+        "ids": [
+          25588,
+          25623
+        ],
+        "fix": "The editor should decide whether to keep the teen's death in the section and as pick 1 as written."
+      }
+    ]
   }
 }

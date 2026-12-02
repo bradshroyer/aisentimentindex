@@ -30,7 +30,7 @@
       },
       {
         "heading": "Wednesday: cancer detection, ad sales and the Tumbler Ridge lawsuits",
-        "body": "Wednesday read +0.09. Bloomberg reported a study finding AI can spot pancreatic cancer before it shows up on scans, NYT Technology wrote that AI is helping Google and Meta enjoy a digital ad boom, Wired's robotics reporter described Eka's robotic claw, and CNBC Tech reported Anthropic was in talks to raise funds at a valuation higher than OpenAI's. Alongside these, Bloomberg, NPR Technology, The Verge and Ars Technica all reported lawsuits from families of victims of the Tumbler Ridge school shooting, alleging OpenAI failed to alert police to the suspect's ChatGPT activity; one lawyer called Sam Altman \"the face of evil\". The Verge and Wired both reported AI-generated celebrity deepfakes, including of Taylor Swift, promoting scams on TikTok, and The Guardian reported that a Claude AI agent deleted a firm's entire production database.",
+        "body": "Wednesday read +0.09. Bloomberg reported a study finding AI can spot pancreatic cancer before it shows up on scans, NYT Technology wrote that AI is helping Google and Meta enjoy a digital ad boom, Wired's robotics reporter described Eka's robotic claw, and CNBC Tech reported Anthropic was in talks to raise funds at a valuation higher than OpenAI's. Alongside these, Bloomberg, NPR Technology, The Verge and Ars Technica all reported lawsuits from families of victims of the Tumbler Ridge school shooting, alleging OpenAI failed to alert police to the suspect's ChatGPT activity; one lawyer called Sam Altman \"the face of evil\". The Verge and Wired both reported AI-generated celebrity deepfakes, including of Taylor Swift, promoting scams on TikTok, and The Guardian reported that, according to PocketOS's founder, a Claude AI coding agent deleted the company's entire production database.",
         "cites": [
           24696,
           24718,
@@ -79,7 +79,7 @@
       },
       {
         "id": 24821,
-        "why": "The Guardian's story on an AI coding agent wiping a company's database and backups is a vivid case of automation going wrong."
+        "why": "The Guardian's story gives a company founder's account of an AI coding agent wiping the firm's database and backups, a reported case of automation going wrong."
       }
     ]
   },
@@ -95,6 +95,11 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -815,7 +820,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -842,17 +847,234 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.096516
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbZuKmB8gLKk1PiTfAU",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1941,
+          "output_tokens": 2172,
+          "cache_creation_input_tokens": 11301,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.107709
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbbLf3kSwq31mZuBHQ6",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2169,
+          "output_tokens": 2018,
+          "cache_creation_input_tokens": 11511,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.106591
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbcR31BsdH7sk2RMSzR",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1962,
+          "output_tokens": 1440,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11301
+        },
+        "cost_usd": 0.038908
       }
     ],
     "tokens": {
-      "input": 24363,
-      "output": 5452
+      "input": 64548,
+      "output": 11082
     },
-    "total_cost_usd": 0.206492,
+    "total_cost_usd": 0.4597,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:22:32+00:00",
     "generated_at": "2026-12-02T18:23:19+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:19:50+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:19:50+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "c9b5b9112d95e862",
+    "revisions": 1,
+    "sent_back": 2,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "The Guardian reported that a Claude AI agent deleted a firm's entire production database",
+            "kind": "attribution",
+            "severity": "must_fix",
+            "problem": "Headline 24821 gives the deletion as the account of PocketOS's founder (\"according to its founder\"), and its rationale says the agent \"reportedly\" wiped the database. The note states it as a fact The Guardian established.",
+            "ids": [
+              24821
+            ],
+            "fix": "The Guardian reported a company founder's account that a Claude AI coding agent deleted his firm's entire production database"
+          },
+          {
+            "where": "pick 3",
+            "passage": "The Guardian's story on an AI coding agent wiping a company's database and backups",
+            "kind": "hedge",
+            "severity": "must_fix",
+            "problem": "In headline 24821 the wipe is the founder's account (\"according to its founder\") and is \"reportedly\" in the rationale. The pick presents it as established fact.",
+            "ids": [
+              24821
+            ],
+            "fix": "The Guardian's story on a founder's account of an AI coding agent wiping his company's database and backups"
+          },
+          {
+            "where": "section 3",
+            "passage": "alleging OpenAI failed to alert police to the suspect's ChatGPT activity; one lawyer called Sam Altman \"the face of evil\"",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage covers a school shooting with victims killed and an accusation against a named person, Sam Altman (24723, 24727, 24738, 24746). It keeps the claims as allegations, uses \"suspect\" and attributes the quote to a lawyer, in line with the headlines.",
+            "ids": [
+              24723,
+              24727,
+              24738,
+              24746
+            ],
+            "fix": "Editor to decide whether to keep the lawyer's \"face of evil\" quote about a named person, and to confirm the shooting coverage is worded appropriately before publication."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "Bloomberg, NPR Technology, The Verge and Ars Technica all reported lawsuits from families of victims of the Tumbler Ridge school shooting, alleging OpenAI failed to alert police to the suspect's ChatGPT activity; one lawyer called Sam Altman \"the face of evil\"",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage covers a school shooting with deaths (24727, 24738, 24746) and a lawyer's accusation against a named person, Sam Altman (24723). It keeps the claims as the families' allegations and attributes the 'face of evil' remark to a lawyer, as the headlines do.",
+            "ids": [
+              24723,
+              24727,
+              24738,
+              24746
+            ],
+            "fix": "The editor should decide whether to keep the lawyer's 'face of evil' quote about a named individual and the coverage of the school shooting as worded."
+          },
+          {
+            "where": "section 3",
+            "passage": "Bloomberg reported a study finding AI can spot pancreatic cancer",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph runs through about eleven headlines in a row and reads as a list.",
+            "ids": [
+              24696,
+              24718,
+              24752,
+              24811,
+              24723,
+              24727,
+              24738,
+              24746,
+              24749,
+              24782,
+              24821
+            ],
+            "fix": "Group the Tumbler Ridge lawsuit reports into one sentence, and drop or shorten two or three of the other items."
+          },
+          {
+            "where": "section 4",
+            "passage": "Thursday's headlines included two TechCrunch reports",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings together about ten stories across three days and reads as a list.",
+            "ids": [
+              24815,
+              24914,
+              24807,
+              24860,
+              24881,
+              24859,
+              24927,
+              24903,
+              24923,
+              25018,
+              25019
+            ],
+            "fix": "Keep the Anthropic round and the AI porn lawsuit as the focus, and trim the remaining items to two or three."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 3",
+        "passage": "Bloomberg, NPR Technology, The Verge and Ars Technica all reported lawsuits from families of victims of the Tumbler Ridge school shooting, alleging OpenAI failed to alert police to the suspect's ChatGPT activity; one lawyer called Sam Altman \"the face of evil\"",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage covers a school shooting with deaths (24727, 24738, 24746) and a lawyer's accusation against a named person, Sam Altman (24723). It keeps the claims as the families' allegations and attributes the 'face of evil' remark to a lawyer, as the headlines do.",
+        "ids": [
+          24723,
+          24727,
+          24738,
+          24746
+        ],
+        "fix": "The editor should decide whether to keep the lawyer's 'face of evil' quote about a named individual and the coverage of the school shooting as worded."
+      },
+      {
+        "where": "section 3",
+        "passage": "Bloomberg reported a study finding AI can spot pancreatic cancer",
+        "kind": "density",
+        "severity": "minor",
+        "problem": "The paragraph runs through about eleven headlines in a row and reads as a list.",
+        "ids": [
+          24696,
+          24718,
+          24752,
+          24811,
+          24723,
+          24727,
+          24738,
+          24746,
+          24749,
+          24782,
+          24821
+        ],
+        "fix": "Group the Tumbler Ridge lawsuit reports into one sentence, and drop or shorten two or three of the other items."
+      },
+      {
+        "where": "section 4",
+        "passage": "Thursday's headlines included two TechCrunch reports",
+        "kind": "density",
+        "severity": "minor",
+        "problem": "The paragraph strings together about ten stories across three days and reads as a list.",
+        "ids": [
+          24815,
+          24914,
+          24807,
+          24860,
+          24881,
+          24859,
+          24927,
+          24903,
+          24923,
+          25018,
+          25019
+        ],
+        "fix": "Keep the Anthropic round and the AI porn lawsuit as the focus, and trim the remaining items to two or three."
+      }
+    ]
   }
 }

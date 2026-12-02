@@ -18,34 +18,27 @@
       },
       {
         "heading": "Monday and Tuesday: jobs, datacentres and a legal threat",
-        "body": "Monday read −0.07 and Tuesday +0.01. Monday's headlines included Bloomberg on AI job cuts reaching Ireland's technology sector and a TechCrunch running list of tech layoffs that \"name-checked AI\", alongside two pieces from The Guardian on a Lanarkshire AI datacentre, one reporting it has \"no prospect of meeting renewables promise\" and one quoting villagers calling it \"smoke and mirrors\". Ars Technica ran an account of a \"Secret Claude tracker\" that drew accusations of spying against Anthropic, while Bloomberg featured Runway opening hubs in London, Tokyo and Paris. Tuesday brought TechCrunch on AI law startup Norm reaching a unicorn valuation and a ZDNet AI writer making ChatGPT a go-to finance app, beside ZDNet AI on a \"fully agentic ransomware attack\" and Bloomberg on British Columbia weighing legal action against OpenAI over threats made on ChatGPT before a mass shooting.",
+        "body": "Monday read −0.07 and Tuesday +0.01. Monday's headlines included Bloomberg on AI job cuts reaching Ireland's technology sector and two pieces from The Guardian on a Lanarkshire AI datacentre, one reporting it has \"no prospect of meeting renewables promise\" and one on fears in the Scottish village chosen for the site, headlined \"It's smoke and mirrors\", alongside Bloomberg on Runway opening hubs in London, Tokyo and Paris. Tuesday brought TechCrunch on AI law startup Norm reaching a unicorn valuation, beside ZDNet AI on what could be a fully agentic ransomware attack and Bloomberg on British Columbia weighing legal action against OpenAI over threats made on ChatGPT before a mass shooting.",
         "cites": [
           29477,
-          29512,
           29479,
           29482,
-          29506,
           29507,
           29566,
-          29604,
           29577,
           29582
         ]
       },
       {
         "heading": "Wednesday and Thursday: SambaNova, new models and pollution fears",
-        "body": "Wednesday and Thursday each read +0.20. On Wednesday, Bloomberg, CNBC Tech and TechCrunch all ran SambaNova's funding round at an $11 billion valuation, and ZDNet AI wrote up Claude Cowork saving hours on a Gmail inbox and OpenAI's GPT-Live-1 voice model that \"won't interrupt you\". The same day, Ars Technica described how hackers can use popular AI tools to assemble botnets, and Wired interviewed former DeepMind executive Verity Harding, who warned the AI arms race could end in disaster. Thursday's headlines included Bloomberg on a startup that used its own AI agent to raise money, CNBC Tech on OpenAI's newest models, which Altman said are more token efficient on agentic coding, and TechCrunch on a funding round for open source tool Ollama. Alongside them, Wired reported fossil-fuel power for data centers spreading across Texas through a regulatory loophole, and NPR Technology reported an expanded class action against SpaceXAI and Stability AI over deepfake child sexual abuse material.",
+        "body": "Wednesday and Thursday each read +0.20. On Wednesday, Bloomberg, CNBC Tech and TechCrunch all ran SambaNova's funding round at an $11 billion valuation. The same day, Ars Technica described how hackers can use popular AI tools to assemble botnets, and Wired interviewed former DeepMind executive Verity Harding, who warned the AI arms race could end in disaster. Thursday's headlines included CNBC Tech on OpenAI's newest models, which Altman said are more token efficient on agentic coding. Alongside it, Wired reported fossil-fuel power for data centers spreading across Texas through a regulatory loophole, and NPR Technology reported an expanded class action against SpaceXAI and Stability AI over deepfake child sexual abuse material.",
         "cites": [
           29620,
           29623,
           29626,
-          29658,
-          29694,
           29617,
           29631,
-          29742,
           29743,
-          29748,
           29759,
           29778
         ]
@@ -94,6 +87,11 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -911,7 +909,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -938,17 +936,216 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.098116
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbhXQ8TEFDaZi3C3XSv",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2024,
+          "output_tokens": 2355,
+          "cache_creation_input_tokens": 12088,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.115636
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbizZ3TK8PBp6zdEUtV",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2454,
+          "output_tokens": 2453,
+          "cache_creation_input_tokens": 12298,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.120366
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbkJHRt9L8i82qvHKUw",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1798,
+          "output_tokens": 1540,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12088
+        },
+        "cost_usd": 0.04041
       }
     ],
     "tokens": {
-      "input": 25977,
-      "output": 5095
+      "input": 68727,
+      "output": 11443
     },
-    "total_cost_usd": 0.205808,
+    "total_cost_usd": 0.48222,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:25:11+00:00",
     "generated_at": "2026-12-02T18:25:53+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:21:37+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:21:37+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "109f53bc327188bc",
+    "revisions": 1,
+    "sent_back": 4,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "one quoting villagers calling it \"smoke and mirrors\"",
+            "kind": "attribution",
+            "severity": "minor",
+            "problem": "Headline 29482 carries \"It's smoke and mirrors\" as a quotation but does not say who said it. Its summary refers only to suspicions growing in Lanarkshire.",
+            "ids": [
+              29482
+            ],
+            "fix": "one on fears in the Scottish village chosen for the site, headlined \"It's smoke and mirrors\""
+          },
+          {
+            "where": "section 2",
+            "passage": "ZDNet AI on a \"fully agentic ransomware attack\"",
+            "kind": "hedge",
+            "severity": "minor",
+            "problem": "Headline 29577's summary says JadePuffer \"could be\" the first ransomware attack driven by AI from start to finish, and its rationale says an AI agent \"may have\" run it. The note drops that hedge.",
+            "ids": [
+              29577
+            ],
+            "fix": "ZDNet AI on what could be a fully agentic ransomware attack"
+          },
+          {
+            "where": "section 2",
+            "passage": "Monday's headlines included Bloomberg on AI job cuts",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings ten stories together across two days, so it reads as a list.",
+            "ids": [
+              29477,
+              29512,
+              29479,
+              29482,
+              29506,
+              29507,
+              29566,
+              29604,
+              29577,
+              29582
+            ],
+            "fix": "Cut to the four or five most telling stories, or split Monday and Tuesday into separate paragraphs."
+          },
+          {
+            "where": "section 3",
+            "passage": "On Wednesday, Bloomberg, CNBC Tech and TechCrunch all ran SambaNova's funding round",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings twelve stories together across two days, so it reads as a list.",
+            "ids": [
+              29620,
+              29623,
+              29626,
+              29658,
+              29694,
+              29617,
+              29631,
+              29742,
+              29743,
+              29748,
+              29759,
+              29778
+            ],
+            "fix": "Group the three SambaNova headlines as one story and drop several minor items, or split Wednesday and Thursday into separate paragraphs."
+          },
+          {
+            "where": "section 2",
+            "passage": "Bloomberg on British Columbia weighing legal action against OpenAI over threats made on ChatGPT before a mass shooting",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a mass shooting (headline 29582). It matches the headline: the action is still being weighed, and Bloomberg is named as the source.",
+            "ids": [
+              29582
+            ],
+            "fix": "Editor should confirm the mass-shooting reference is acceptable as worded before publication."
+          },
+          {
+            "where": "section 3",
+            "passage": "NPR Technology reported an expanded class action against SpaceXAI and Stability AI over deepfake child sexual abuse material",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns child sexual abuse material (headline 29778). It is framed as a lawsuit, so the claims stay allegations, and NPR Technology is named as the source.",
+            "ids": [
+              29778
+            ],
+            "fix": "Editor should decide whether the wording is acceptable. One option is to make the allegation explicit, e.g. \"in which plaintiffs allege the companies' tools were used to make sexual images of them as children\"."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Bloomberg on British Columbia weighing legal action against OpenAI over threats made on ChatGPT before a mass shooting",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a mass shooting. It matches headline 29582: British Columbia is exploring, not taking, legal action, and Bloomberg is named as the source.",
+            "ids": [
+              29582
+            ],
+            "fix": "Editor should confirm that mentioning the Tumbler Ridge shooting in this context is appropriate before publishing."
+          },
+          {
+            "where": "section 3",
+            "passage": "NPR Technology reported an expanded class action against SpaceXAI and Stability AI over deepfake child sexual abuse material",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns child sexual abuse material and claims against named companies. It stays within headline 29778: it is framed as a lawsuit, so the claims remain allegations, and NPR Technology is named as the source.",
+            "ids": [
+              29778
+            ],
+            "fix": "Editor should decide whether to keep the passage as worded, or add that plaintiffs allege the companies' tools were used to make the images."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 2",
+        "passage": "Bloomberg on British Columbia weighing legal action against OpenAI over threats made on ChatGPT before a mass shooting",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns a mass shooting. It matches headline 29582: British Columbia is exploring, not taking, legal action, and Bloomberg is named as the source.",
+        "ids": [
+          29582
+        ],
+        "fix": "Editor should confirm that mentioning the Tumbler Ridge shooting in this context is appropriate before publishing."
+      },
+      {
+        "where": "section 3",
+        "passage": "NPR Technology reported an expanded class action against SpaceXAI and Stability AI over deepfake child sexual abuse material",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns child sexual abuse material and claims against named companies. It stays within headline 29778: it is framed as a lawsuit, so the claims remain allegations, and NPR Technology is named as the source.",
+        "ids": [
+          29778
+        ],
+        "fix": "Editor should decide whether to keep the passage as worded, or add that plaintiffs allege the companies' tools were used to make the images."
+      }
+    ]
   }
 }

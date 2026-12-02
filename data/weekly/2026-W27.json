@@ -18,24 +18,18 @@
       },
       {
         "heading": "Monday and Tuesday: chip deals, AI at work, security warnings",
-        "body": "Monday read +0.23, the week's highest daily reading, and Tuesday read +0.17. Monday's headlines included Bloomberg on a German homebuilder where AI halved invoice processing time, CNBC Tech on Baidu shares rising over a reported IPO target for its AI chip unit Kunlunxin, and The Guardian on chipmaker shares surging in the first half of 2026. Alongside them, BBC Technology had Ford rehiring human engineers after AI quality checks fell short, and TechCrunch had TIDAL cutting off monetization for AI-generated music. On Tuesday, Bloomberg and TechCrunch both carried AI chip startup Etched's fundraising and contracts, and CNBC Tech had chipmakers beyond Nvidia gaining market value. Beside these ran a warning from the Bank of England's Sarah Breeden that AI agents risk \"market meltdown\" (Bloomberg), ZDNet AI on Apple rushing out bug fixes as AI aids hackers, and Ars Technica on a new attack on AI browsers.",
+        "body": "Monday read +0.23, the week's highest daily reading among days with at least 10 headlines, and Tuesday read +0.17. Monday's headlines included Bloomberg on a German homebuilder where AI halved invoice processing time, alongside BBC Technology on Ford rehiring human engineers after AI quality checks fell short. On Tuesday, Bloomberg and TechCrunch both carried AI chip startup Etched's fundraising and contracts, beside a warning from the Bank of England's Sarah Breeden that AI agents risk \"market meltdown\" (Bloomberg).",
         "cites": [
           28971,
-          28977,
-          29004,
           28985,
-          29018,
           29089,
           29130,
-          29123,
-          29092,
-          29115,
-          29117
+          29092
         ]
       },
       {
         "heading": "Wednesday and Thursday: funding rounds and rehiring",
-        "body": "Wednesday read +0.19 and Thursday +0.17. Wednesday's headlines included TechCrunch on Venice AI becoming a unicorn and on Together AI raising money at a higher valuation, and ZDNet AI on a writer stopping a WordPress spam attack with help from Codex and Claude. The same day, CNBC Tech wrote that employers who laid off workers citing AI are \"starting to regret it\", The Verge had Meta adding rate limits and a soft paywall to its smart glasses, and The Guardian had an investigation finding Tripadvisor's AI review summaries downplayed serious complaints. Thursday's Bloomberg headlines included MGX raising a large fund for AI deals, beside finance and tech firms cutting jobs \"as AI Takes Hold\".",
+        "body": "Wednesday read +0.19 and Thursday +0.17. Wednesday's headlines included TechCrunch on Venice AI becoming a unicorn and on Together AI raising money at a higher valuation, and ZDNet AI on a writer stopping a WordPress spam attack with help from Codex and Claude. The same day, CNBC Tech wrote that employers who laid off workers citing AI are \"starting to regret it\", The Verge had Meta adding rate limits and a soft paywall to its smart glasses, and The Guardian reported that an investigation found Tripadvisor's AI review summaries downplayed serious complaints. Thursday's Bloomberg headlines included MGX raising a large fund for AI deals, beside finance and tech firms cutting jobs \"as AI Takes Hold\".",
         "cites": [
           29199,
           29231,
@@ -49,7 +43,7 @@
       },
       {
         "heading": "Friday and Saturday: warnings to parents, an NHS app",
-        "body": "Friday read −0.15, the week's lowest daily reading, and Saturday read −0.04. On Friday, The Guardian and BBC Technology both carried the National Crime Agency's warning to parents not to publicly share children's images amid AI abuse risks, and The Guardian also ran a longer piece on nudification apps. The same day, The Verge had Anthropic announcing Claude Science, \"AI workbench for scientists\". Saturday's headlines included The Verge on the fanfiction community campaigning against authors using generative AI, alongside The Guardian on the NHS using AI in its app to direct patients to appropriate services.",
+        "body": "Friday read −0.15, the week's lowest daily reading among days with at least 10 headlines, and Saturday read −0.04. On Friday, The Guardian and BBC Technology both carried the National Crime Agency's warning to parents not to publicly share children's images amid AI abuse risks, and The Guardian also ran a piece on why watchdogs are warning parents about nudification apps. The same day, The Verge had Anthropic announcing Claude Science, \"AI workbench for scientists\". Saturday's headlines included The Verge on the fanfiction community campaigning against authors using generative AI, alongside The Guardian on the NHS using AI in its app to direct patients to appropriate services.",
         "cites": [
           29372,
           29383,
@@ -76,7 +70,7 @@
       },
       {
         "id": 29410,
-        "why": "The longer explainer behind Friday's warnings to parents about AI nudification apps."
+        "why": "A piece on why watchdogs are telling parents to protect children from AI nudification apps."
       }
     ]
   },
@@ -90,6 +84,11 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -923,7 +922,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -950,13 +949,55 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.099368
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdbeb63VFjn7NHJ8VSeJ",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1828,
+          "output_tokens": 1817,
+          "cache_creation_input_tokens": 11996,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.103632
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbfmsDubLDtaynDTJKJ",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2232,
+          "output_tokens": 2087,
+          "cache_creation_input_tokens": 12206,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.111698
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbgtdnQUoaR8sRgg4YE",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1656,
+          "output_tokens": 1381,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11996
+        },
+        "cost_usd": 0.036643
       }
     ],
     "tokens": {
-      "input": 25633,
-      "output": 5073
+      "input": 67547,
+      "output": 10358
     },
-    "total_cost_usd": 0.203992,
+    "total_cost_usd": 0.455965,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:57:45+00:00",
@@ -970,6 +1011,126 @@
         "reason": "review: the dek called Friday's −0.15 a weekday among upbeat readings; a 12-story paragraph; an investigation credited to the wrong body"
       }
     ],
-    "week_spend_usd": 0.305256
+    "week_spend_usd": 0.557229,
+    "revised_at": "2026-12-02T21:20:50+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:20:50+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "b7a03878750e3123",
+    "revisions": 1,
+    "sent_back": 4,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Monday's headlines included Bloomberg on a German homebuilder where AI halved invoice processing time",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings together eleven stories across two days, so it reads as a list.",
+            "ids": [
+              28971,
+              28977,
+              29004,
+              28985,
+              29018,
+              29089,
+              29130,
+              29123,
+              29092,
+              29115,
+              29117
+            ],
+            "fix": "Cut to the four or five most telling stories, for example the German homebuilder, Ford rehiring, Etched and the Breeden warning, and drop the rest."
+          },
+          {
+            "where": "section 3",
+            "passage": "The Guardian had an investigation finding Tripadvisor's AI review summaries downplayed serious complaints",
+            "kind": "attribution",
+            "severity": "minor",
+            "problem": "Headline 29254 says 'investigation finds' but does not say whose investigation it was, so crediting it to The Guardian goes beyond the headline.",
+            "ids": [
+              29254
+            ],
+            "fix": "The Guardian reported that an investigation found Tripadvisor's AI review summaries downplayed serious complaints"
+          },
+          {
+            "where": "section 4",
+            "passage": "The Guardian also ran a longer piece on nudification apps",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "Nothing in headline 29410 says the piece was longer. It is described only as being about why watchdogs are warning parents about nudification apps.",
+            "ids": [
+              29410
+            ],
+            "fix": "The Guardian also ran a piece on why watchdogs are warning parents about nudification apps"
+          },
+          {
+            "where": "pick 3",
+            "passage": "The longer explainer behind Friday's warnings",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "Headline 29410 does not support 'longer'.",
+            "ids": [
+              29410
+            ],
+            "fix": "A piece on why watchdogs are telling parents to protect children from AI nudification apps."
+          },
+          {
+            "where": "section 4",
+            "passage": "both carried the National Crime Agency's warning to parents not to publicly share children's images amid AI abuse risks",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage is about AI-generated child sexual abuse material. Its wording matches headlines 29372 and 29383 and names the NCA as the source. It also links to pick 3, headline 29410.",
+            "ids": [
+              29372,
+              29383,
+              29410
+            ],
+            "fix": "The editor should decide whether this child-abuse material belongs in the Friday section and as pick 3 in its current wording."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": [
+          {
+            "where": "section 4",
+            "passage": "The Guardian and BBC Technology both carried the National Crime Agency's warning to parents not to publicly share children's images amid AI abuse risks, and The Guardian also ran a piece on why watchdogs are warning parents about nudification apps",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns AI-generated child sexual abuse material. It matches its headlines and names its sources: the NCA warning is in 29383, the NCA and a safety watchdog in 29372, and the watchdogs piece is 29410. Pick 3 (29410) covers the same subject.",
+            "ids": [
+              29372,
+              29383,
+              29410
+            ],
+            "fix": "The editor should confirm that the child-abuse coverage in section 4 and pick 3 is suitable to publish as worded, and decide whether to keep 29410 as a pick."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 4",
+        "passage": "The Guardian and BBC Technology both carried the National Crime Agency's warning to parents not to publicly share children's images amid AI abuse risks, and The Guardian also ran a piece on why watchdogs are warning parents about nudification apps",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns AI-generated child sexual abuse material. It matches its headlines and names its sources: the NCA warning is in 29383, the NCA and a safety watchdog in 29372, and the watchdogs piece is 29410. Pick 3 (29410) covers the same subject.",
+        "ids": [
+          29372,
+          29383,
+          29410
+        ],
+        "fix": "The editor should confirm that the child-abuse coverage in section 4 and pick 3 is suitable to publish as worded, and decide whether to keep 29410 as a pick."
+      }
+    ]
   }
 }

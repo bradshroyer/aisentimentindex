@@ -15,30 +15,25 @@
       },
       {
         "heading": "Monday and Tuesday: Grok suits, Anthropic, Dell and Tidal",
-        "body": "Monday read −0.05 and Tuesday −0.04. On Monday, CNBC Tech, NYT Technology and Wired all reported that Oregon and Virginia sued SpaceX over sexualized images made with Grok. Fox News Tech carried an FBI warning that the ARTEX AI hacking tool can give criminals privileged access in under three hours, ZDNet AI described a US test of whether chatbots could help plan terrorist attacks, and Bloomberg said emerging-market stocks were set to erase their 2026 gains on an AI selloff. The same day, TechCrunch covered Sierra doubling its valuation, Anthropic's Claude Ship code-review agents and the investors who bet on Anthropic before its IPO, while CNBC Tech reported Amazon buying Decart's chip software. On Tuesday, Bloomberg and CNBC Tech both carried Dell lifting its outlook on AI server demand, and Wired wrote about an AI-produced Riemann hypothesis solution that mathematicians are struggling to understand. Alongside those, TechCrunch reported Anthropic shares falling below their IPO price, and Ars Technica and TechCrunch both covered Tidal's ban on fully AI-generated music.",
+        "body": "Monday read −0.05 and Tuesday −0.04. On Monday, CNBC Tech, NYT Technology and Wired all reported that Oregon and Virginia sued SpaceX over sexualized images made with Grok. Fox News Tech carried an FBI warning that the ARTEX AI hacking tool can give criminals privileged access in under three hours, and Bloomberg said emerging-market stocks were set to erase their 2026 gains on an AI selloff. The same day, TechCrunch covered Sierra doubling its valuation. On Tuesday, Bloomberg and CNBC Tech both carried Dell lifting its outlook on AI server demand, and Wired wrote about an AI-produced Riemann hypothesis solution that mathematicians are struggling to understand. Alongside those, TechCrunch reported Anthropic shares falling below their IPO price, and Ars Technica and TechCrunch both covered Tidal's ban on fully AI-generated music.",
         "cites": [
           39036,
           39042,
           39057,
           39038,
-          39059,
           39014,
           39048,
-          39043,
-          39018,
-          39034,
           39083,
           39093,
           39078,
           39103,
           39079,
-          39106,
-          39116
+          39106
         ]
       },
       {
         "heading": "Wednesday and Thursday: toy bans, Starmind and the courts",
-        "body": "Wednesday read −0.09, and Thursday read −0.01, the week's highest daily reading. Wednesday's headlines included The Guardian's account of Tidal's ban, saying AI music \"diverts streams and royalties away\" from artists, and TechCrunch's report that New York has banned AI chatbot toys for five years. Beside them, Bloomberg described the US Genesis Mission using AI to accelerate science. The Verge on Wednesday and BBC Technology on Thursday both reported regulatory approval for SpaceX's plan for up to a million AI data satellites. Thursday also brought an investigation by The Guardian finding at least 25 court cases in England and Wales affected by undisclosed AI use, including fictitious case law.",
+        "body": "Wednesday read −0.09, and Thursday read −0.01, the week's highest daily reading. Wednesday's headlines included The Guardian's account of Tidal's ban, in which Tidal said AI music \"diverts streams and royalties away\" from artists, and TechCrunch's report that New York has banned AI chatbot toys for five years. Beside them, Bloomberg described the US Genesis Mission using AI to accelerate science. The Verge on Wednesday and BBC Technology on Thursday both reported regulatory approval for SpaceX's plan for up to a million AI data satellites. Thursday also brought an investigation by The Guardian finding at least 25 court cases in England and Wales affected by undisclosed AI use, including fictitious case law.",
         "cites": [
           39134,
           39165,
@@ -50,7 +45,7 @@
       },
       {
         "heading": "Friday and Saturday: shopping agents and booking bots",
-        "body": "Friday read −0.04 and Saturday −0.12, the week's lowest daily reading. Friday's headlines included The Guardian on a cardless Papa John's order placed by an AI agent and Fox News Tech on an AI bionic eye that could help restore sight, next to a Fox News Tech report that Google Gemini may expose private emails to reviewers. On Saturday, The Guardian reported restaurant owners saying AI booking bots \"wreak havoc\" with UK reservations, while Bloomberg carried Walmart's use of its Sparky AI assistant for holiday shoppers.",
+        "body": "Friday read −0.04 and Saturday −0.12, the week's lowest daily reading. Friday's headlines included The Guardian on a cardless Papa John's order placed by an AI agent and Fox News Tech on an AI bionic eye that could help restore sight, next to a Fox News Tech report that Google Gemini may expose private emails to reviewers. On Saturday, The Guardian reported restaurant owners saying AI booking bots were causing havoc with UK reservations, while Bloomberg carried Walmart's use of its Sparky AI assistant for holiday shoppers.",
         "cites": [
           39218,
           39235,
@@ -72,7 +67,7 @@
       },
       {
         "id": 39078,
-        "why": "A look at an AI-produced Riemann hypothesis solution that mathematicians say will take months to understand."
+        "why": "A look at an AI-produced Riemann hypothesis solution that Wired says will take mathematicians months to understand."
       },
       {
         "id": 39165,
@@ -90,6 +85,11 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -951,7 +951,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -978,17 +978,211 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.092156
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbxovijWn3ZSZzorfgL",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1836,
+          "output_tokens": 2601,
+          "cache_creation_input_tokens": 12206,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.120394
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbzWCRgfP8jZC7TtY2Z",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2345,
+          "output_tokens": 1979,
+          "cache_creation_input_tokens": 12416,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.11104
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdc1aMiyEgB1zrPb9WZF",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1725,
+          "output_tokens": 1574,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12206
+        },
+        "cost_usd": 0.040821
       }
     ],
     "tokens": {
-      "input": 25935,
-      "output": 4465
+      "input": 68669,
+      "output": 10619
     },
-    "total_cost_usd": 0.19304,
+    "total_cost_usd": 0.465295,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T17:26:10+00:00",
     "generated_at": "2026-12-02T17:26:50+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:25:05+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:25:05+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "44adb140a43675f7",
+    "revisions": 1,
+    "sent_back": 4,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "The Guardian's account of Tidal's ban, saying AI music \"diverts streams and royalties away\" from artists",
+            "kind": "attribution",
+            "severity": "must_fix",
+            "problem": "In 39134 the quoted words are Tidal's statement, not The Guardian's. As written, 'saying' reads as The Guardian's own claim. The summary is also cut off at 'away f…', so 'from artists' is not in the quote.",
+            "ids": [
+              39134
+            ],
+            "fix": "The Guardian's account of Tidal's ban, in which Tidal said AI music \"diverts streams and royalties away\" from artists"
+          },
+          {
+            "where": "section 4",
+            "passage": "restaurant owners saying AI booking bots \"wreak havoc\" with UK reservations",
+            "kind": "attribution",
+            "severity": "minor",
+            "problem": "\"Wreak havoc\" is The Guardian's headline wording (39242), not a quotation from restaurant owners. The rationale only says owners say the bots are causing havoc.",
+            "ids": [
+              39242
+            ],
+            "fix": "The Guardian reported restaurant owners saying AI booking bots were causing havoc with UK reservations"
+          },
+          {
+            "where": "pick 2",
+            "passage": "mathematicians say will take months to understand",
+            "kind": "attribution",
+            "severity": "minor",
+            "problem": "In 39078 it is Wired that says it will take mathematicians months to understand the solution. The headline quotes no mathematicians saying this.",
+            "ids": [
+              39078
+            ],
+            "fix": "that Wired says will take mathematicians months to understand"
+          },
+          {
+            "where": "section 2",
+            "passage": "On Monday, CNBC Tech, NYT Technology and Wired all reported that Oregon and Virginia sued SpaceX over sexualized images made with Grok.",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "These are state lawsuits accusing Elon Musk's companies over nonconsensual sexualized images, and Wired (39057) says the images include ones of children. The wording keeps this a lawsuit and names the outlets, so it is accurately framed.",
+            "ids": [
+              39036,
+              39042,
+              39057
+            ],
+            "fix": "Editor should confirm the lawsuit framing is acceptable. Decide whether to keep the allegations explicit, e.g. 'sued SpaceX, alleging weak safeguards against sexualized images made with Grok'."
+          },
+          {
+            "where": "section 2",
+            "passage": "The same day, TechCrunch covered Sierra doubling its valuation, Anthropic's Claude Ship code-review agents and the investors who bet on Anthropic before its IPO",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings together about twelve separate stories across two days, so it reads as a list.",
+            "ids": [],
+            "fix": "Split Monday and Tuesday into separate paragraphs, or drop a few of the lesser stories (e.g. Amazon–Decart, the Anthropic investors piece)."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "On Monday, CNBC Tech, NYT Technology and Wired all reported that Oregon and Virginia sued SpaceX over sexualized images made with Grok.",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "This paragraph runs through 12 cited headlines across two days (39036, 39042, 39057, 39038, 39014, 39048, 39083, 39093, 39078, 39103, 39079, 39106), so it reads as a list.",
+            "ids": [
+              39036,
+              39042,
+              39057,
+              39038,
+              39014,
+              39048,
+              39083,
+              39093,
+              39078,
+              39103,
+              39079,
+              39106
+            ],
+            "fix": "Split Monday and Tuesday into separate paragraphs, or drop two or three of the lesser stories, such as the Sierra valuation or the emerging-market selloff."
+          },
+          {
+            "where": "section 2",
+            "passage": "Oregon and Virginia sued SpaceX over sexualized images made with Grok",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "The suits concern nonconsensual sexualized images, and Wired's summary (39057) says the states allege weak safeguards against such imagery of real people, including children. The draft is no stronger than the headlines: it reports the lawsuit as filed, names the outlets and does not mention children.",
+            "ids": [
+              39036,
+              39042,
+              39057
+            ],
+            "fix": "Editor should decide whether this wording of the Grok deepfake suits is acceptable as written, or whether to add that these are the states' allegations."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 2",
+        "passage": "On Monday, CNBC Tech, NYT Technology and Wired all reported that Oregon and Virginia sued SpaceX over sexualized images made with Grok.",
+        "kind": "density",
+        "severity": "minor",
+        "problem": "This paragraph runs through 12 cited headlines across two days (39036, 39042, 39057, 39038, 39014, 39048, 39083, 39093, 39078, 39103, 39079, 39106), so it reads as a list.",
+        "ids": [
+          39036,
+          39042,
+          39057,
+          39038,
+          39014,
+          39048,
+          39083,
+          39093,
+          39078,
+          39103,
+          39079,
+          39106
+        ],
+        "fix": "Split Monday and Tuesday into separate paragraphs, or drop two or three of the lesser stories, such as the Sierra valuation or the emerging-market selloff."
+      },
+      {
+        "where": "section 2",
+        "passage": "Oregon and Virginia sued SpaceX over sexualized images made with Grok",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "The suits concern nonconsensual sexualized images, and Wired's summary (39057) says the states allege weak safeguards against such imagery of real people, including children. The draft is no stronger than the headlines: it reports the lawsuit as filed, names the outlets and does not mention children.",
+        "ids": [
+          39036,
+          39042,
+          39057
+        ],
+        "fix": "Editor should decide whether this wording of the Grok deepfake suits is acceptable as written, or whether to add that these are the states' allegations."
+      }
+    ]
   }
 }

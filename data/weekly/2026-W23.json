@@ -18,7 +18,7 @@
       },
       {
         "heading": "Monday and Tuesday: Florida's lawsuit and Anthropic's filing",
-        "body": "Monday read +0.14 and Tuesday +0.24, the week's highest daily reading. Monday's coverage included Florida's lawsuit against OpenAI and Sam Altman, which BBC Technology, Bloomberg, CNBC Tech, NYT Technology, Ars Technica and TechCrunch all carried; the BBC Technology summary said the attorney general alleges a \"web of deceit\", and TechCrunch noted the case partly concerns a shooting at Florida State University. The same day, NPR Technology and NYT Technology covered Anthropic filing preliminary paperwork to go public. TechCrunch and The Verge described hackers tricking Meta's AI support chatbot into handing over Instagram accounts, a story BBC Technology picked up on Tuesday. Alongside these were Bloomberg on LG Electronics shares rising on a robotics push, CNBC Tech on Runway's London expansion, Ars Technica on an OpenAI model solving a math problem that \"stumped humans for 80 years\", The Guardian on Nvidia's laptop \"superchip\", and TechCrunch on a weather startup beating government forecasts. Tuesday also included Bloomberg's interview with HPE's CEO on an AI revenue forecast.",
+        "body": "Monday read +0.14 and Tuesday +0.24, the week's highest daily reading. Monday's coverage included Florida's lawsuit against OpenAI and Sam Altman, which BBC Technology, Bloomberg, CNBC Tech, NYT Technology, Ars Technica and TechCrunch all carried; the BBC Technology summary said the attorney general alleges a \"web of deceit\", and TechCrunch noted the case partly concerns a shooting at Florida State University. The same day, NPR Technology and NYT Technology covered Anthropic filing preliminary paperwork to go public. TechCrunch and The Verge described hackers tricking Meta's AI support chatbot into handing over Instagram accounts, a story BBC Technology picked up on Tuesday. Alongside these were Ars Technica on an OpenAI model solving a math problem that \"stumped humans for 80 years\" and The Guardian on Nvidia's laptop \"superchip\". Tuesday also included Bloomberg's interview with HPE's CEO on an AI revenue forecast.",
         "cites": [
           26884,
           26886,
@@ -31,11 +31,8 @@
           26912,
           26941,
           26957,
-          26858,
-          26862,
           26865,
           26880,
-          26914,
           26984
         ]
       },
@@ -64,7 +61,7 @@
       },
       {
         "heading": "Where the outlets stood",
-        "body": "Among outlets with at least 10 headlines, TechCrunch was the most positive at +0.23, and Ars Technica was the most critical at −0.29. Bloomberg, with 227 headlines, averaged +0.21. The Guardian read −0.28, against −0.08 the prior week. Wired moved the most, from −0.08 to +0.16, a change of +0.24. CNBC Tech read +0.17, down from +0.34, while The Verge sat at +0.04 and BBC Technology at −0.12.",
+        "body": "Among outlets with at least 10 headlines, TechCrunch was the most positive at +0.23, and Ars Technica was the most critical at −0.29. Bloomberg, with 227 headlines, averaged +0.21. The Guardian read −0.28, against −0.08 the prior week. Among outlets with at least 10 headlines in both weeks, Wired moved the most, from −0.08 to +0.16, a change of +0.24. CNBC Tech read +0.17, down from +0.34, while The Verge sat at +0.04 and BBC Technology at −0.12.",
         "cites": []
       }
     ],
@@ -94,6 +91,11 @@
     },
     {
       "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
       "failures": []
     }
   ],
@@ -923,7 +925,7 @@
       "cache_write": 5.0,
       "cache_read": 0.2
     },
-    "spend_cap_usd": 0.75,
+    "spend_cap_usd": 2.0,
     "calls": [
       {
         "attempt": 1,
@@ -950,17 +952,213 @@
           "cache_read_input_tokens": 0
         },
         "cost_usd": 0.09224
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbdNUFBp7V6tB64smyK",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1868,
+          "output_tokens": 1992,
+          "cache_creation_input_tokens": 12031,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.107467
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbegefZiLhFX59ZQHBN",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2361,
+          "output_tokens": 1761,
+          "cache_creation_input_tokens": 12241,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.105869
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbfnAa45S33nkP8ofKb",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1812,
+          "output_tokens": 2265,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12031
+        },
+        "cost_usd": 0.054954
       }
     ],
     "tokens": {
-      "input": 25676,
-      "output": 4490
+      "input": 68020,
+      "output": 10508
     },
-    "total_cost_usd": 0.192504,
+    "total_cost_usd": 0.460794,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
     "data_fetched_at": "2026-12-02T18:23:31+00:00",
     "generated_at": "2026-12-02T18:24:07+00:00",
-    "script": "scripts/weekly_post.py"
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:20:42+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:20:42+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "4b42ff187a866c7a",
+    "revisions": 1,
+    "sent_back": 2,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "section 5",
+            "passage": "Wired moved the most, from −0.08 to +0.16, a change of +0.24.",
+            "kind": "numbers",
+            "severity": "must_fix",
+            "problem": "The outlets table shows NYT Technology moving further, from +0.14 to −0.11 (−0.25), on fewer than 10 headlines. Wired's lead holds only among outlets with at least 10 headlines in both weeks, and the sentence drops that condition.",
+            "ids": [],
+            "fix": "Among outlets with at least 10 headlines in both weeks, Wired moved the most, from −0.08 to +0.16, a change of +0.24."
+          },
+          {
+            "where": "section 2",
+            "passage": "Monday's coverage included Florida's lawsuit against OpenAI and Sam Altman",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "The lawsuit coverage involves mass shootings and killings and an accusation against a named person, Sam Altman (26884, 26926, 26938). The draft keeps the claims as the Florida attorney general's allegations and names its sources.",
+            "ids": [
+              26884,
+              26886,
+              26902,
+              26911,
+              26926,
+              26938
+            ],
+            "fix": "Editor to confirm that the shooting and lawsuit wording, and the naming of Sam Altman, are appropriate before publication."
+          },
+          {
+            "where": "section 4",
+            "passage": "Ars Technica on a school shooting survivor suing an AI gun detection firm whose system failed to spot a weapon",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a school shooting and likely involves a child. It follows the headline title for 27379, and the rationale frames the detection failure as alleged.",
+            "ids": [
+              27379
+            ],
+            "fix": "Editor to decide whether to write 'whose system allegedly failed to spot a weapon' to match the lawsuit framing, and to confirm the wording on a school shooting."
+          },
+          {
+            "where": "section 2",
+            "passage": "Alongside these were Bloomberg on LG Electronics shares rising on a robotics push, CNBC Tech on Runway's London expansion",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings together about nine separate stories (Florida lawsuit, Anthropic IPO, Meta hack, LG, Runway, OpenAI math, Nvidia chip, Windborne, HPE), so it reads as a list.",
+            "ids": [
+              26858,
+              26862,
+              26865,
+              26880,
+              26914
+            ],
+            "fix": "Trim the 'Alongside these' sentence to two or three of the stories, or move some of them to a separate paragraph."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Monday's coverage included Florida's lawsuit against OpenAI and Sam Altman, which BBC Technology, Bloomberg, CNBC Tech, NYT Technology, Ars Technica and TechCrunch all carried; the BBC Technology summary said the attorney general alleges a \"web of deceit\", and TechCrunch noted the case partly concerns a shooting at Florida State University.",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "The passage concerns a lawsuit tying ChatGPT to mass shootings and accusing a named person, Sam Altman. It keeps the claims as the Florida attorney general's allegations, which matches 26884 and 26938, and names its sources.",
+            "ids": [
+              26884,
+              26886,
+              26902,
+              26911,
+              26926,
+              26938
+            ],
+            "fix": "Editor to confirm that the wording about the shooting and the allegations against Sam Altman is acceptable as written before publication."
+          },
+          {
+            "where": "pick 1",
+            "passage": "Ars Technica's account of Florida's lawsuit sets out the state's allegations against OpenAI and Sam Altman directly.",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "The pick links to 26926, whose headline refers to 'ChatGPT-linked murders' and quotes the Florida AG accusing Altman of 'utter disregard' for human lives. The pick's own wording keeps these as the state's allegations.",
+            "ids": [
+              26926
+            ],
+            "fix": "Editor to decide whether to feature a headline about killings and accusations against a named CEO as a pick."
+          },
+          {
+            "where": "section 4",
+            "passage": "Ars Technica on a school shooting survivor suing an AI gun detection firm whose system failed to spot a weapon",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "The passage concerns a school shooting. Its wording follows the title of 27379 and names Ars Technica; pick 3 also refers to it and carries the rationale's 'allegedly'.",
+            "ids": [
+              27379
+            ],
+            "fix": "Editor to confirm the school-shooting passage and pick 3. Consider 'whose system, the suit says, failed to spot a weapon' to match the lawsuit framing."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 2",
+        "passage": "Monday's coverage included Florida's lawsuit against OpenAI and Sam Altman, which BBC Technology, Bloomberg, CNBC Tech, NYT Technology, Ars Technica and TechCrunch all carried; the BBC Technology summary said the attorney general alleges a \"web of deceit\", and TechCrunch noted the case partly concerns a shooting at Florida State University.",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "The passage concerns a lawsuit tying ChatGPT to mass shootings and accusing a named person, Sam Altman. It keeps the claims as the Florida attorney general's allegations, which matches 26884 and 26938, and names its sources.",
+        "ids": [
+          26884,
+          26886,
+          26902,
+          26911,
+          26926,
+          26938
+        ],
+        "fix": "Editor to confirm that the wording about the shooting and the allegations against Sam Altman is acceptable as written before publication."
+      },
+      {
+        "where": "pick 1",
+        "passage": "Ars Technica's account of Florida's lawsuit sets out the state's allegations against OpenAI and Sam Altman directly.",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "The pick links to 26926, whose headline refers to 'ChatGPT-linked murders' and quotes the Florida AG accusing Altman of 'utter disregard' for human lives. The pick's own wording keeps these as the state's allegations.",
+        "ids": [
+          26926
+        ],
+        "fix": "Editor to decide whether to feature a headline about killings and accusations against a named CEO as a pick."
+      },
+      {
+        "where": "section 4",
+        "passage": "Ars Technica on a school shooting survivor suing an AI gun detection firm whose system failed to spot a weapon",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "The passage concerns a school shooting. Its wording follows the title of 27379 and names Ars Technica; pick 3 also refers to it and carries the rationale's 'allegedly'.",
+        "ids": [
+          27379
+        ],
+        "fix": "Editor to confirm the school-shooting passage and pick 3. Consider 'whose system, the suit says, failed to spot a weapon' to match the lawsuit framing."
+      }
+    ]
   }
 }
