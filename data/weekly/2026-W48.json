@@ -4,87 +4,79 @@
   "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
   "published": false,
   "post": {
-    "title": "AI coverage tilts negative as lawsuits, bans and selloffs dominate",
-    "dek": "The index read −0.06 this week, down 0.07 from the prior week, as critical stories on Grok, AI toys, AI music and market jitters outweighed upbeat earnings and funding news.",
+    "title": "Grok lawsuits, Tidal's AI music ban and Dell's AI demand",
+    "dek": "The index read −0.06 for Nov 23 – Nov 29, 2026, down 0.06 from the prior week's +0.00, with headlines split between AI deals and AI restrictions.",
     "direction": "down",
     "sections": [
       {
         "heading": "The week's reading",
-        "body": "Across 241 on-topic headlines, the index averaged −0.06, compared with +0.01 the week before (from 403 headlines), a change of −0.07. Of this week's headlines, 92 were scored positive, 136 negative and 13 neutral, putting the negative share at 56% against 38% positive. Market coverage set part of the tone, with Bloomberg reporting emerging-market stocks on track to erase this year's gains amid an AI selloff. This week's reading (−0.06) is the lowest since 2026-W31 (week of July 27, 2026), which read the same −0.06; the 16 weeks in between all read higher.",
-        "cites": [
-          39014
-        ]
+        "body": "Across 236 on-topic headlines, the index read −0.06 for the week, down 0.06 from +0.00 the week before. Of those headlines, 39% scored positive and 56% scored negative, with 12 neutral.",
+        "cites": []
       },
       {
-        "heading": "What pulled it down",
-        "body": "Several stories drew critical coverage from multiple outlets. CNBC Tech, NYT Technology and Wired all reported that Oregon and Virginia sued SpaceX over Grok-generated sexualized images, each scored −0.70. Bloomberg covered market worries, with emerging-market stocks set to give up their gains for the year and Asian chipmakers hit by doubts over the durability of the AI boom. AI toys drew scrutiny: child safety groups urged Amazon and eBay to stop selling them, and New York banned AI chatbot toys, per TechCrunch and The Guardian. Tidal's ban on fully AI-generated music ran in Ars Technica, TechCrunch and The Guardian. TechCrunch also reported Anthropic shares falling below their IPO price, while Fox News Tech relayed an FBI warning about an AI hacking tool and ZDNet AI described US tests that exposed gaps in chatbot safeguards.",
+        "heading": "Monday and Tuesday: Grok suits, Anthropic, Dell and Tidal",
+        "body": "Monday read −0.05 and Tuesday −0.04. On Monday, CNBC Tech, NYT Technology and Wired all reported that Oregon and Virginia sued SpaceX over sexualized images made with Grok. Fox News Tech carried an FBI warning that the ARTEX AI hacking tool can give criminals privileged access in under three hours, ZDNet AI described a US test of whether chatbots could help plan terrorist attacks, and Bloomberg said emerging-market stocks were set to erase their 2026 gains on an AI selloff. The same day, TechCrunch covered Sierra doubling its valuation, Anthropic's Claude Ship code-review agents and the investors who bet on Anthropic before its IPO, while CNBC Tech reported Amazon buying Decart's chip software. On Tuesday, Bloomberg and CNBC Tech both carried Dell lifting its outlook on AI server demand, and Wired wrote about an AI-produced Riemann hypothesis solution that mathematicians are struggling to understand. Alongside those, TechCrunch reported Anthropic shares falling below their IPO price, and Ars Technica and TechCrunch both covered Tidal's ban on fully AI-generated music.",
         "cites": [
           39036,
           39042,
           39057,
+          39038,
+          39059,
           39014,
-          39125,
-          39050,
-          39165,
-          39168,
+          39048,
+          39043,
+          39018,
+          39034,
+          39083,
+          39093,
+          39078,
+          39103,
           39079,
           39106,
+          39116
+        ]
+      },
+      {
+        "heading": "Wednesday and Thursday: toy bans, Starmind and the courts",
+        "body": "Wednesday read −0.09, and Thursday read −0.01, the week's highest daily reading. Wednesday's headlines included The Guardian's account of Tidal's ban, saying AI music \"diverts streams and royalties away\" from artists, and TechCrunch's report that New York has banned AI chatbot toys for five years. Beside them, Bloomberg described the US Genesis Mission using AI to accelerate science. The Verge on Wednesday and BBC Technology on Thursday both reported regulatory approval for SpaceX's plan for up to a million AI data satellites. Thursday also brought an investigation by The Guardian finding at least 25 court cases in England and Wales affected by undisclosed AI use, including fictitious case law.",
+        "cites": [
           39134,
-          39103,
-          39038,
-          39059
-        ]
-      },
-      {
-        "heading": "What pushed back",
-        "body": "Business and research stories supplied the positive side. Bloomberg and CNBC Tech covered Dell raising its sales forecast again on AI server demand, each scored +0.70. TechCrunch reported Sierra doubling its valuation, investors explaining their bets on Anthropic, and the launch of Claude Ship for AI agents reviewing code. Wired described an AI-produced solution to the Riemann hypothesis that mathematicians are still working to understand. The Verge reported FCC approval for SpaceX's data center satellites, Bloomberg covered the US Genesis Mission, Fox News Tech wrote about an AI bionic eye, and The Guardian reported a UK cardless purchase made by an AI agent.",
-        "cites": [
-          39083,
-          39088,
-          39093,
-          39048,
-          39018,
-          39043,
-          39078,
-          39172,
+          39165,
           39150,
+          39172,
+          39179,
+          39204
+        ]
+      },
+      {
+        "heading": "Friday and Saturday: shopping agents and booking bots",
+        "body": "Friday read −0.04 and Saturday −0.12, the week's lowest daily reading. Friday's headlines included The Guardian on a cardless Papa John's order placed by an AI agent and Fox News Tech on an AI bionic eye that could help restore sight, next to a Fox News Tech report that Google Gemini may expose private emails to reviewers. On Saturday, The Guardian reported restaurant owners saying AI booking bots \"wreak havoc\" with UK reservations, while Bloomberg carried Walmart's use of its Sparky AI assistant for holiday shoppers.",
+        "cites": [
+          39218,
           39235,
-          39218
+          39236,
+          39242,
+          39245
         ]
       },
       {
-        "heading": "Day by day",
-        "body": "Each day from Monday to Saturday read below zero. Monday read −0.05 on 51 headlines, with the Grok lawsuits among its critical stories, and Tuesday −0.04 on 57, when Dell's forecast offset part of the Tidal and Anthropic share news. Wednesday, with 59 headlines, dipped to −0.09 as Bloomberg covered the Asian chipmaker slide and The Guardian reported New York's AI toy ban. Thursday returned to −0.04 on 22 headlines and Friday read −0.05 on 31. Saturday, November 28, 2026 had the week's lowest daily reading (−0.15) among days with at least 10 headlines, from 12 headlines.",
-        "cites": [
-          39036,
-          39083,
-          39103,
-          39125,
-          39168
-        ]
-      },
-      {
-        "heading": "Outlets",
-        "body": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive (+0.07), with stories such as Sierra's new funding. Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.31), including its coverage of New York's AI toy ban. Among outlets with at least 10 headlines in both weeks, CNBC Tech moved the most: +0.18 to −0.12 (−0.31); its week included the Grok lawsuit story. Bloomberg, with 90 headlines, read +0.02. NYT Technology read −0.40 on 5 headlines, down from +0.21, while Wired moved the other way, from −0.24 to +0.07.",
-        "cites": [
-          39048,
-          39168,
-          39036
-        ]
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive at +0.07 across 28 headlines, and The Guardian was the most critical at −0.30 across 31. Bloomberg, with 88 headlines, read +0.03. Among outlets with at least 10 headlines in both weeks, CNBC Tech moved the most: +0.16 to −0.11 (−0.27). BBC Technology read −0.09, down 0.21 from +0.12. NYT Technology read −0.40 on 5 headlines.",
+        "cites": []
       }
     ],
     "picks": [
       {
+        "id": 39204,
+        "why": "An investigation tallying court cases in England and Wales affected by undisclosed AI use, with concrete examples of fictitious case law."
+      },
+      {
         "id": 39078,
-        "why": "Wired's account of an AI-produced Riemann hypothesis solution shows a capability claim paired with the difficulty humans face in checking it."
+        "why": "A look at an AI-produced Riemann hypothesis solution that mathematicians say will take months to understand."
       },
       {
-        "id": 39134,
-        "why": "The Guardian's Tidal story explains the platform's reasoning, including its claim that AI music diverts streams and royalties from artists."
-      },
-      {
-        "id": 39103,
-        "why": "TechCrunch's report on Anthropic trading below its IPO price captures the market unease that ran through much of the week's coverage."
+        "id": 39165,
+        "why": "Explains New York's five-year ban on AI chatbot toys and the safety research behind it."
       }
     ]
   },
@@ -93,12 +85,7 @@
     {
       "attempt": 1,
       "failures": [
-        "citations: section 1 (\"The week's reading\") cites no headline",
-        "citations: section 4 ('Day by day') cites no headline",
-        "citations: section 5 ('Outlets') cites no headline",
-        "low-volume: dek mentions Nov 29, a day with under 10 headlines",
-        "quotes: section 2 ('What pulled it down') quotes 'set to erase 2026 gains on AI selloff', which is not in the title or summary of a headline it cites",
-        "superlatives: section 5 ('Outlets') says 'largest' without restating a precomputed comparison: 'Bloomberg, the largest contributor by volume with 90 headlines, read +0.02.'"
+        "outlets: section 3 ('Wednesday and Thursday: toy bans, Starmind and the courts') writes 'Guardian'; use the site's name 'The Guardian'"
       ]
     },
     {
@@ -115,28 +102,29 @@
     "data_through": "2026-12-02",
     "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
     "index": {
-      "count": 241,
+      "count": 236,
       "pos": 92,
-      "neg": 136,
-      "neu": 13,
-      "mean": -0.062,
+      "neg": 132,
+      "neu": 12,
+      "mean": -0.0564,
       "mean_display": "−0.06",
-      "pos_share_display": "38%",
+      "pos_share_display": "39%",
       "neg_share_display": "56%"
     },
     "prior_week": {
       "week": "2026-W47",
       "start": "2026-11-16",
       "end": "2026-11-22",
-      "count": 403,
-      "mean": 0.0095,
-      "mean_display": "+0.01"
+      "count": 379,
+      "mean": 0.004,
+      "mean_display": "+0.00"
     },
     "change": {
       "flat_band": "0.02",
-      "delta": -0.0716,
-      "delta_display": "−0.07",
-      "magnitude_display": "0.07",
+      "delta": -0.06,
+      "delta_raw": -0.0603,
+      "delta_display": "−0.06",
+      "magnitude_display": "0.06",
       "direction": "down"
     },
     "days": [
@@ -168,48 +156,48 @@
         "date": "2026-11-25",
         "weekday": "Wednesday",
         "label": "Wed Nov 25",
-        "count": 59,
+        "count": 57,
         "low_volume": false,
-        "mean": -0.089,
+        "mean": -0.0877,
         "mean_display": "−0.09",
         "pos": 21,
-        "neg": 32,
-        "neu": 6
+        "neg": 31,
+        "neu": 5
       },
       {
         "date": "2026-11-26",
         "weekday": "Thursday",
         "label": "Thu Nov 26",
-        "count": 22,
+        "count": 21,
         "low_volume": false,
-        "mean": -0.0364,
-        "mean_display": "−0.04",
+        "mean": -0.0143,
+        "mean_display": "−0.01",
         "pos": 10,
-        "neg": 12,
+        "neg": 11,
         "neu": 0
       },
       {
         "date": "2026-11-27",
         "weekday": "Friday",
         "label": "Fri Nov 27",
-        "count": 31,
+        "count": 30,
         "low_volume": false,
-        "mean": -0.0516,
-        "mean_display": "−0.05",
+        "mean": -0.04,
+        "mean_display": "−0.04",
         "pos": 10,
-        "neg": 21,
+        "neg": 20,
         "neu": 0
       },
       {
         "date": "2026-11-28",
         "weekday": "Saturday",
         "label": "Sat Nov 28",
-        "count": 12,
+        "count": 11,
         "low_volume": false,
-        "mean": -0.1542,
-        "mean_display": "−0.15",
+        "mean": -0.1227,
+        "mean_display": "−0.12",
         "pos": 3,
-        "neg": 9,
+        "neg": 8,
         "neu": 0
       },
       {
@@ -235,12 +223,12 @@
         "count": 28,
         "mean": 0.0679,
         "mean_display": "+0.07",
-        "prior_count": 58,
-        "prior_mean": 0.1138,
+        "prior_count": 55,
+        "prior_mean": 0.1073,
         "prior_mean_display": "+0.11",
-        "delta": -0.0459,
-        "delta_display": "−0.05",
-        "magnitude_display": "0.05"
+        "delta": -0.04,
+        "delta_display": "−0.04",
+        "magnitude_display": "0.04"
       },
       {
         "source": "Wired",
@@ -250,7 +238,7 @@
         "prior_count": 17,
         "prior_mean": -0.2412,
         "prior_mean_display": "−0.24",
-        "delta": 0.3079,
+        "delta": 0.31,
         "delta_display": "+0.31",
         "magnitude_display": "0.31"
       },
@@ -262,9 +250,9 @@
         "prior_count": 20,
         "prior_mean": 0.0825,
         "prior_mean_display": "+0.08",
-        "delta": -0.0159,
-        "delta_display": "−0.02",
-        "magnitude_display": "0.02"
+        "delta": -0.01,
+        "delta_display": "−0.01",
+        "magnitude_display": "0.01"
       },
       {
         "source": "NPR Technology",
@@ -274,19 +262,19 @@
         "prior_count": 15,
         "prior_mean": -0.1433,
         "prior_mean_display": "−0.14",
-        "delta": 0.1933,
+        "delta": 0.19,
         "delta_display": "+0.19",
         "magnitude_display": "0.19"
       },
       {
         "source": "Bloomberg",
-        "count": 90,
-        "mean": 0.02,
-        "mean_display": "+0.02",
-        "prior_count": 124,
-        "prior_mean": 0.0008,
-        "prior_mean_display": "+0.00",
-        "delta": 0.0192,
+        "count": 88,
+        "mean": 0.0256,
+        "mean_display": "+0.03",
+        "prior_count": 119,
+        "prior_mean": 0.0143,
+        "prior_mean_display": "+0.01",
+        "delta": 0.02,
         "delta_display": "+0.02",
         "magnitude_display": "0.02"
       },
@@ -298,7 +286,7 @@
         "prior_count": 19,
         "prior_mean": 0.0105,
         "prior_mean_display": "+0.01",
-        "delta": -0.0439,
+        "delta": -0.04,
         "delta_display": "−0.04",
         "magnitude_display": "0.04"
       },
@@ -310,7 +298,7 @@
         "prior_count": 11,
         "prior_mean": -0.2409,
         "prior_mean_display": "−0.24",
-        "delta": 0.1909,
+        "delta": 0.19,
         "delta_display": "+0.19",
         "magnitude_display": "0.19"
       },
@@ -319,24 +307,24 @@
         "count": 10,
         "mean": -0.095,
         "mean_display": "−0.09",
-        "prior_count": 21,
-        "prior_mean": 0.1667,
-        "prior_mean_display": "+0.17",
-        "delta": -0.2617,
-        "delta_display": "−0.26",
-        "magnitude_display": "0.26"
+        "prior_count": 16,
+        "prior_mean": 0.1187,
+        "prior_mean_display": "+0.12",
+        "delta": -0.21,
+        "delta_display": "−0.21",
+        "magnitude_display": "0.21"
       },
       {
         "source": "CNBC Tech",
-        "count": 26,
-        "mean": -0.125,
-        "mean_display": "−0.12",
-        "prior_count": 45,
-        "prior_mean": 0.1845,
-        "prior_mean_display": "+0.18",
-        "delta": -0.3095,
-        "delta_display": "−0.31",
-        "magnitude_display": "0.31"
+        "count": 25,
+        "mean": -0.114,
+        "mean_display": "−0.11",
+        "prior_count": 41,
+        "prior_mean": 0.1622,
+        "prior_mean_display": "+0.16",
+        "delta": -0.27,
+        "delta_display": "−0.27",
+        "magnitude_display": "0.27"
       },
       {
         "source": "MIT Tech Review",
@@ -346,7 +334,7 @@
         "prior_count": 7,
         "prior_mean": 0.0857,
         "prior_mean_display": "+0.09",
-        "delta": -0.2301,
+        "delta": -0.23,
         "delta_display": "−0.23",
         "magnitude_display": "0.23"
       },
@@ -358,40 +346,55 @@
         "prior_count": 6,
         "prior_mean": -0.15,
         "prior_mean_display": "−0.15",
-        "delta": -0.0444,
+        "delta": -0.04,
         "delta_display": "−0.04",
         "magnitude_display": "0.04"
       },
       {
         "source": "The Guardian",
-        "count": 33,
-        "mean": -0.3061,
-        "mean_display": "−0.31",
-        "prior_count": 43,
-        "prior_mean": -0.2523,
-        "prior_mean_display": "−0.25",
-        "delta": -0.0538,
-        "delta_display": "−0.05",
-        "magnitude_display": "0.05"
+        "count": 31,
+        "mean": -0.3,
+        "mean_display": "−0.30",
+        "prior_count": 37,
+        "prior_mean": -0.2716,
+        "prior_mean_display": "−0.27",
+        "delta": -0.03,
+        "delta_display": "−0.03",
+        "magnitude_display": "0.03"
       },
       {
         "source": "NYT Technology",
         "count": 5,
         "mean": -0.4,
         "mean_display": "−0.40",
-        "prior_count": 17,
-        "prior_mean": 0.2088,
-        "prior_mean_display": "+0.21",
-        "delta": -0.6088,
-        "delta_display": "−0.61",
-        "magnitude_display": "0.61"
+        "prior_count": 16,
+        "prior_mean": 0.1719,
+        "prior_mean_display": "+0.17",
+        "delta": -0.57,
+        "delta_display": "−0.57",
+        "magnitude_display": "0.57"
       }
     ],
     "outlet_threshold": 3,
     "comparisons": [
       {
+        "id": "highest_day",
+        "claim": "Thursday, November 26, 2026 had the week's highest daily reading (−0.01) among days with at least 10 headlines.",
+        "terms": [
+          "highest"
+        ],
+        "subjects": [
+          "Thursday",
+          "Nov 26",
+          "November 26"
+        ],
+        "values": [
+          "−0.01"
+        ]
+      },
+      {
         "id": "lowest_day",
-        "claim": "Saturday, November 28, 2026 had the week's lowest daily reading (−0.15) among days with at least 10 headlines.",
+        "claim": "Saturday, November 28, 2026 had the week's lowest daily reading (−0.12) among days with at least 10 headlines.",
         "terms": [
           "lowest"
         ],
@@ -401,7 +404,7 @@
           "November 28"
         ],
         "values": [
-          "−0.15"
+          "−0.12"
         ]
       },
       {
@@ -419,7 +422,7 @@
       },
       {
         "id": "most_critical_outlet",
-        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.31).",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.30).",
         "terms": [
           "most critical"
         ],
@@ -427,12 +430,12 @@
           "The Guardian"
         ],
         "values": [
-          "−0.31"
+          "−0.30"
         ]
       },
       {
         "id": "biggest_outlet_move",
-        "claim": "Among outlets with at least 10 headlines in both weeks, CNBC Tech moved the most: +0.18 to −0.12 (−0.31).",
+        "claim": "Among outlets with at least 10 headlines in both weeks, CNBC Tech moved the most: +0.16 to −0.11 (−0.27).",
         "terms": [
           "biggest"
         ],
@@ -440,8 +443,8 @@
           "CNBC Tech"
         ],
         "values": [
-          "−0.31",
-          "0.31"
+          "−0.27",
+          "0.27"
         ]
       },
       {
@@ -575,19 +578,6 @@
         "low_volume_day": false
       },
       {
-        "id": 39050,
-        "date": "2026-11-23",
-        "weekday": "Monday",
-        "source": "The Guardian",
-        "title": "Child safety groups urge Amazon and eBay to stop selling AI toys until proved safe",
-        "summary": "Advocates from across the world voice concern over privacy issues and inappropriate communication to childrenMore than 150 child safety groups and experts across six continents have urged Amazon and eBay to stop selling AI toys this Christmas until they are proved to be safe.In a letter sent to Amazon's president, Andy Jassy, and eBay's president, Jamie Iannone, the coalition called for the online retailers to stop the sale of AI toys and offer refunds to customers who have already bought one. Continue reading...",
-        "url": "https://www.theguardian.com/technology/2026/nov/23/child-safety-groups-urge-amazon-ebay-stop-selling-ai-toys-until-proved-safe",
-        "score": -0.6,
-        "score_display": "−0.60",
-        "rationale": "Over 150 child safety groups demand retailers halt AI toy sales over privacy and inappropriate communication, pressuring AI products.",
-        "low_volume_day": false
-      },
-      {
         "id": 39057,
         "date": "2026-11-23",
         "weekday": "Monday",
@@ -653,19 +643,6 @@
         "low_volume_day": false
       },
       {
-        "id": 39088,
-        "date": "2026-11-24",
-        "weekday": "Tuesday",
-        "source": "Bloomberg",
-        "title": "Dell Ups Annual Sales Forecast Again on Rising AI Server Demand",
-        "summary": "Dell Technologies boosted its fiscal year revenue sales outlook for the third time as the rapid build-out of AI data centers fuels surging server sales.  Revenue in the fiscal year ending in January will be about $202 billion, including $78 billion in AI server sales, compared with a September forecast of $192 billion, the Texas-based company said Tuesday in a statement. Analysts polled by Bloomberg had expected sales of $193.5 billion.  Dell said its board has also boosted the company's share buyback plan by $25 billion. Woo Jin Ho, Bloomberg Intelligence Senior Analyst for Hardware and Networking expects to see the impact of the midterm election on Dell's data centers in mid -2027.  (Source: Bloomberg)",
-        "url": "https://www.bloomberg.com/news/videos/2026-11-24/dell-ups-annual-sales-forecast-again-video",
-        "score": 0.7,
-        "score_display": "+0.70",
-        "rationale": "Dell raised its revenue outlook a third time, citing surging AI server sales, showing strong demand for AI infrastructure.",
-        "low_volume_day": false
-      },
-      {
         "id": 39093,
         "date": "2026-11-24",
         "weekday": "Tuesday",
@@ -676,19 +653,6 @@
         "score": 0.7,
         "score_display": "+0.70",
         "rationale": "AI server demand more than doubled Dell's quarterly sales, showing strong commercial appetite for AI infrastructure.",
-        "low_volume_day": false
-      },
-      {
-        "id": 39094,
-        "date": "2026-11-24",
-        "weekday": "Tuesday",
-        "source": "CNBC Tech",
-        "title": "How Meta is using Instagram to get an ad boost from its Muse personal AI agent",
-        "summary": "Meta doesn't serve ads in its Muse personal agent, but the tool is already boosting the company's ad business, a senior executive told CNBC.",
-        "url": "https://www.cnbc.com/2026/11/24/meta-instagram-muse-ad-revenue.html",
-        "score": 0.5,
-        "score_display": "+0.50",
-        "rationale": "A Meta executive says its ad-free Muse personal agent is already lifting the company's ad business, showing commercial payoff from AI.",
         "low_volume_day": false
       },
       {
@@ -731,19 +695,6 @@
         "low_volume_day": false
       },
       {
-        "id": 39125,
-        "date": "2026-11-25",
-        "weekday": "Wednesday",
-        "source": "Bloomberg",
-        "title": "Asian Stocks Resume Slide as AI Concerns Hit Chipmakers",
-        "summary": "Stocks sold off as doubts over the durability of the artificial intelligence boom drove investors out of technology shares. MSCI's gauge of Asia Pacific equities fell 2.1%, led by a 6.3% slide in South Korea and a 4.8% drop in Taiwan, the region's two key barometers of the AI trade. Bloomberg's Winnie Hsu reports. (Source: Bloomberg)",
-        "url": "https://www.bloomberg.com/news/videos/2026-11-25/asian-stocks-resume-slide-as-ai-concerns-hit-chipmakers-video",
-        "score": -0.6,
-        "score_display": "−0.60",
-        "rationale": "Doubts about how long the AI boom can last drove investors out of chipmakers, sinking AI-linked Asian markets.",
-        "low_volume_day": false
-      },
-      {
         "id": 39134,
         "date": "2026-11-25",
         "weekday": "Wednesday",
@@ -783,19 +734,6 @@
         "low_volume_day": false
       },
       {
-        "id": 39168,
-        "date": "2026-11-25",
-        "weekday": "Wednesday",
-        "source": "The Guardian",
-        "title": "New York bans AI toys, including those using internet to talk to children",
-        "summary": "The state attorney general says she would 'not hesitate to enforce' the five-year ban signed by Governor Kathy HochulThe New York governor, Kathy Hochul, signed legislation on Wednesday that places a five-year ban on the manufacture and sale of toys powered by AI chatbots, including talking stuffed animals, dolls and robots that use the internet to hold conversations with children.The recently re-elected governor, who has also placed a one-year moratorium AI datacenter construction in the state, said that parents shopping for children's toys \"should not have to worry that dangerous chatbots disguised as toys could expose their children to inappropriate conversations, manipulate their feelings or put their privacy at risk\". Continue reading...",
-        "url": "https://www.theguardian.com/us-news/2026/nov/25/new-york-bans-ai-toys",
-        "score": -0.7,
-        "score_display": "−0.70",
-        "rationale": "New York imposes a five-year ban on chatbot-powered toys, citing child safety and privacy risks, restricting AI products.",
-        "low_volume_day": false
-      },
-      {
         "id": 39172,
         "date": "2026-11-25",
         "weekday": "Wednesday",
@@ -806,6 +744,32 @@
         "score": 0.6,
         "score_display": "+0.60",
         "rationale": "Regulators approved up to a million AI chip-equipped satellites, clearing a first path for orbital AI data centers.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39179,
+        "date": "2026-11-26",
+        "weekday": "Thursday",
+        "source": "BBC Technology",
+        "title": "Musk's plan to send a million SpaceX data satellites into space approved",
+        "summary": "The Starmind constellation aims to be the most cost and energy-efficient way to meet the growing demand for AI computing power.",
+        "url": "https://www.bbc.co.uk/news/articles/cwp836l8n1jgo?at_medium=RSS&at_campaign=rss",
+        "score": 0.5,
+        "score_display": "+0.50",
+        "rationale": "Regulatory approval clears a satellite constellation meant to supply cheaper, more energy-efficient AI computing capacity.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39204,
+        "date": "2026-11-26",
+        "weekday": "Thursday",
+        "source": "The Guardian",
+        "title": "Dozens of court cases in England and Wales affected by undisclosed AI use in 2026",
+        "summary": "Exclusive: Investigation finds at least 25 cases affected by AI-generated witness statements, fictitious case law and nonexistent statutes Undisclosed AI use has affected more than two dozen court cases this year, prompting judges to complain about AI-generated witness statements, fictitious case law and nonexistent statutes, an investigation has revealed.Proceedings where judges have been forced to deal with lawyers, police officers and claimants misusing the technology in 2026 include a high court dispute between tax lawyers marred by what the judge called \"unacceptable\" use of \"generative AI hallucinations\" and references to nonexistent cases. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/nov/26/dozens-of-court-cases-in-england-and-wales-affected-by-undisclosed-ai-use-in-2026",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "At least 25 court cases were disrupted by undisclosed AI use producing fake case law and statutes, drawing judicial complaints.",
         "low_volume_day": false
       },
       {
@@ -833,44 +797,88 @@
         "score_display": "+0.70",
         "rationale": "AI trained on a blind man's brain responses produced more predictable visual signals using less current, possibly aiding sight restoration.",
         "low_volume_day": false
+      },
+      {
+        "id": 39236,
+        "date": "2026-11-27",
+        "weekday": "Friday",
+        "source": "Fox News Tech",
+        "title": "Google Gemini may expose private emails to reviewers",
+        "summary": "A researcher claims Google Gemini pulled private Gmail billing details into chats, and Google confirms some connected-app data may face human review.",
+        "url": "https://www.foxnews.com/tech/google-gemini-expose-private-emails-reviewers",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Gemini allegedly surfaced private Gmail billing details, and Google confirms connected-app data may face human review, raising privacy concerns.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39242,
+        "date": "2026-11-28",
+        "weekday": "Saturday",
+        "source": "The Guardian",
+        "title": "'I told it to never call me again': AI bots wreak havoc with UK restaurant bookings",
+        "summary": "Meta claims its Muse assistant will make users' lives easier, but business owners say AI is driving them to go analogueRestaurant owners are battling a horde of AI bots and returning to using the telephone instead of online booking as new virtual assistants launch in the UK - but sometimes even that isn't enough to stop them.This week, Mark Zuckerberg's Meta launched its Muse AI assistant in the UK and is encouraging users to let it shop and make restaurant reservations. The bot is given access to the user's email if they give it permission, and it can make restaurant bookings and go shopping on the user's behalf. Continue reading...",
+        "url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Restaurant owners say AI booking bots are causing havoc, pushing them back to phone reservations as Meta launches Muse.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39245,
+        "date": "2026-11-28",
+        "weekday": "Saturday",
+        "source": "Bloomberg",
+        "title": "Walmart Leans on Value and AI for Holidays",
+        "summary": "Walmart says shoppers remain resilient but are being thoughtful about holiday spending, seeking value on everything from meals and toys to fashion and beauty. On Bloomberg This Weekend, Walmart Chief Merchandising Officer Julie Barber tells host Lisa Mateo how the retailer is using its Sparky AI assistant to help customers research gifts, plan meals and shop more conveniently. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-11-28/walmart-leans-on-value-and-ai-for-holidays-video",
+        "score": 0.4,
+        "score_display": "+0.40",
+        "rationale": "Walmart is deploying its Sparky AI assistant to help holiday shoppers research gifts and plan meals, showing retail adoption.",
+        "low_volume_day": false
       }
     ],
-    "headline_selection": "Up to 14 most negative and 14 most positive headlines of the week (at most 3 per outlet per side), from 241 on-topic headlines.",
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 236 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
     "allowed_numbers": [
       "+0.00",
       "+0.01",
       "+0.02",
+      "+0.03",
       "+0.05",
       "+0.07",
       "+0.08",
       "+0.09",
       "+0.11",
+      "+0.12",
+      "+0.16",
       "+0.17",
-      "+0.18",
       "+0.19",
-      "+0.21",
       "+0.31",
+      "+0.40",
       "+0.50",
       "+0.60",
       "+0.70",
       "+0.75",
       "0",
+      "0.01",
       "0.02",
+      "0.03",
       "0.04",
       "0.05",
-      "0.07",
+      "0.06",
       "0.19",
+      "0.21",
       "0.23",
-      "0.26",
+      "0.27",
       "0.31",
-      "0.61",
+      "0.57",
       "1",
       "10",
       "11",
+      "119",
       "12",
-      "124",
       "13",
-      "136",
+      "132",
       "15",
       "16",
       "17",
@@ -878,56 +886,56 @@
       "2",
       "20",
       "21",
-      "22",
+      "236",
       "24",
-      "241",
+      "25",
       "26",
       "28",
       "3",
+      "30",
       "31",
       "32",
-      "33",
-      "38%",
+      "37",
+      "379",
+      "39%",
       "4",
-      "403",
-      "43",
-      "45",
+      "41",
       "48",
       "5",
       "51",
+      "55",
       "56%",
       "57",
-      "58",
-      "59",
       "6",
       "7",
+      "8",
+      "88",
       "9",
-      "90",
       "92",
-      "−0.02",
+      "−0.01",
       "−0.03",
       "−0.04",
       "−0.05",
       "−0.06",
-      "−0.07",
       "−0.09",
+      "−0.11",
       "−0.12",
       "−0.14",
       "−0.15",
       "−0.19",
+      "−0.21",
       "−0.23",
       "−0.24",
-      "−0.25",
-      "−0.26",
-      "−0.31",
+      "−0.27",
+      "−0.30",
       "−0.40",
+      "−0.57",
       "−0.60",
-      "−0.61",
       "−0.70"
     ],
     "consistency": {
-      "headlines_fetched": 241,
-      "daily_scores_count": 241,
+      "headlines_fetched": 236,
+      "daily_scores_count": 236,
       "per_day_match": true
     }
   },
@@ -936,7 +944,7 @@
     "requested_model": "claude-opus-5-5",
     "effort": "medium",
     "max_tokens": 8000,
-    "prompt_version": "weekly-pilot-1+bb783f83f7c0",
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
     "prices_per_mtok_usd": {
       "input": 4.0,
       "output": 20.0,
@@ -948,77 +956,39 @@
       {
         "attempt": 1,
         "model": "claude-opus-5-5",
-        "request_id": "req_011Chd8H7UPxQSqNWrU3z6X3",
+        "request_id": "req_011ChdHpBQhV8L4F3MiLUw7i",
         "stop_reason": "end_turn",
         "usage": {
-          "input_tokens": 11462,
-          "output_tokens": 2489,
+          "input_tokens": 12106,
+          "output_tokens": 2623,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 0
         },
-        "cost_usd": 0.095628
+        "cost_usd": 0.100884
       },
       {
         "attempt": 2,
         "model": "claude-opus-5-5",
-        "request_id": "req_011Chd8JkJUXLBDERBoncd2j",
+        "request_id": "req_011ChdHqs7ursBCVxAeaUBwp",
         "stop_reason": "end_turn",
         "usage": {
-          "input_tokens": 13260,
-          "output_tokens": 2234,
+          "input_tokens": 13829,
+          "output_tokens": 1842,
           "cache_creation_input_tokens": 0,
           "cache_read_input_tokens": 0
         },
-        "cost_usd": 0.09772
+        "cost_usd": 0.092156
       }
     ],
     "tokens": {
-      "input": 24722,
-      "output": 4723
+      "input": 25935,
+      "output": 4465
     },
-    "total_cost_usd": 0.193348,
+    "total_cost_usd": 0.19304,
     "cost_note": "Computed from each response's usage at list prices, retry included.",
     "data_as_of": "2026-12-02",
-    "data_fetched_at": "2026-12-02T15:21:09+00:00",
-    "generated_at": "2026-12-02T15:21:50+00:00",
-    "script": "scripts/weekly_post.py",
-    "earlier_runs": [
-      {
-        "generated_at": "2026-12-02T15:20:20+00:00",
-        "status": "NEEDS EDIT",
-        "prompt_version": "weekly-pilot-1+2755c14f32e7",
-        "calls": [
-          {
-            "attempt": 1,
-            "model": "claude-opus-5-5",
-            "request_id": "req_011Chd8AUYiZdnSZVyBVj8mM",
-            "stop_reason": "end_turn",
-            "usage": {
-              "input_tokens": 11436,
-              "output_tokens": 2224,
-              "cache_creation_input_tokens": 0,
-              "cache_read_input_tokens": 0
-            },
-            "cost_usd": 0.090224
-          },
-          {
-            "attempt": 2,
-            "model": "claude-opus-5-5",
-            "request_id": "req_011Chd8ByiBktmDwPy1EjvGC",
-            "stop_reason": "end_turn",
-            "usage": {
-              "input_tokens": 13088,
-              "output_tokens": 2364,
-              "cache_creation_input_tokens": 0,
-              "cache_read_input_tokens": 0
-            },
-            "cost_usd": 0.099632
-          }
-        ],
-        "total_cost_usd": 0.189856,
-        "reason": "validator bug: it rejected the reference date ('July 27') that the precomputed 'lowest since' comparison itself names, so the retry paraphrased the date and failed the superlative check; the validator was fixed and the week rerun"
-      }
-    ],
-    "week_spend_usd": 0.383204
+    "data_fetched_at": "2026-12-02T17:26:10+00:00",
+    "generated_at": "2026-12-02T17:26:50+00:00",
+    "script": "scripts/weekly_post.py"
   }
 }

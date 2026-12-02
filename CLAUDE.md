@@ -150,6 +150,11 @@ the run.
   dated within `URL_DEDUP_DAYS`), keeping the RSS row, then the lowest id. Dry run by default;
   `--apply` backs the rows up to a git-ignored `dedupe-backup-*.csv` first. Run
   `reaggregate.py --apply` after. 1,178 rows removed on 2026-12-02.
+- `weekly_post.py` — weekly-note pilot (not published anywhere yet). It freezes a week's facts, has Opus
+  draft a cited note and validates it into `data/weekly/` (~$0.10–0.20 a week). The facts go stale
+  whenever the data under them changes (dedupe, rescore, reaggregate), so run `--check WEEK` before
+  merging a note: it rebuilds the facts and lists every visible difference. Regenerate on drift.
+  The validator also rejects causal claims about the index ("X lifted the week").
 - `schema.sql` — Supabase table definitions + RLS policies
 - `migrations/` — incremental SQL migrations applied via Supabase SQL editor
 

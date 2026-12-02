@@ -222,6 +222,54 @@ class BuildFacts(unittest.TestCase):
         self.assertEqual(len(tc_pos), wp.PER_OUTLET_PER_SIDE)
         self.assertTrue(next(h for h in self.f["headlines"] if h["id"] == 4)["low_volume_day"])
 
+    def test_deltas_add_up_on_the_page(self):
+        # W48 pilot: TechCrunch +0.0679 vs +0.1138. The raw difference (−0.0459)
+        # shows −0.05; a reader subtracting +0.11 from +0.07 gets −0.04.
+        self.assertEqual(wp.shown_delta(0.0679, 0.1138), -0.04)
+        self.assertEqual(wp.format_score(wp.shown_delta(0.0679, 0.1138)), f"{M}0.04")
+        for o in self.f["outlets"]:
+            if o.get("prior_mean_display"):
+                cur, prior = (int(x.replace(M, "-").replace(".", "")) for x in
+                              (o["mean_display"], o["prior_mean_display"]))
+                self.assertEqual(o["delta_display"], wp.format_score((cur - prior) / 100), o["source"])
+
+    def test_week_direction_uses_shown_values(self):
+        # Live W47 after the dedupe: +0.0040 vs −0.0136. Raw change 0.0176; shown
+        # +0.00 vs −0.01, so the page says up 0.01, which is flat.
+        daily = fixture_daily()
+        for r in daily:
+            if "2026-11-16" <= r["date"] <= "2026-11-22":
+                r["mean"] = -0.0136
+            if "2026-11-23" <= r["date"] <= "2026-11-29":
+                r["mean"] = 0.004
+        f = wp.build_facts("2026-W48", daily, [], SOURCES, [], TODAY)
+        self.assertEqual(f["change"]["delta_display"], "+0.01")
+        self.assertEqual(f["change"]["direction"], "flat")
+        for r in daily:
+            if "2026-11-23" <= r["date"] <= "2026-11-29":
+                r["mean"] = 0.006  # shows +0.01: up 0.02, no longer flat
+        f = wp.build_facts("2026-W48", daily, [], SOURCES, [], TODAY)
+        self.assertEqual(f["change"]["direction"], "up")
+
+    def test_every_solid_day_gets_a_headline_per_side(self):
+        rows = [hl(100 + i, "2026-11-23", f"Outlet {i}", -0.9, f"Big story {i}") for i in range(20)]
+        rows.append(hl(200, "2026-11-24", "Outlet 0", -0.2, "A milder Tuesday story"))
+        rows.append(hl(201, "2026-11-29", "Outlet 1", -0.3, "A Sunday story"))
+        plain = [h["id"] for h in wp._select_headlines(rows)]
+        self.assertNotIn(200, plain)  # crowded out by Monday's big story
+        ids = [h["id"] for h in wp._select_headlines(rows, ("2026-11-23", "2026-11-24"))]
+        self.assertIn(200, ids)
+        self.assertNotIn(201, ids)  # Sunday wasn't passed as a solid day
+        self.assertEqual(len(ids), wp.HEADLINES_PER_SIDE)
+
+    def test_per_day_pick_respects_the_outlet_cap(self):
+        rows = [hl(300 + i, "2026-11-23", "TechCrunch", -0.9, f"TC story {i}") for i in range(3)]
+        rows.append(hl(310, "2026-11-24", "TechCrunch", -0.5, "Fourth TechCrunch story"))
+        rows.append(hl(311, "2026-11-24", "Wired", -0.2, "Wired Tuesday story"))
+        ids = [h["id"] for h in wp._select_headlines(rows, ("2026-11-23", "2026-11-24"))]
+        self.assertEqual(sum(1 for i in ids if 300 <= i <= 310), wp.PER_OUTLET_PER_SIDE)
+        self.assertIn(311, ids)
+
     def test_allowed_numbers(self):
         a = set(self.f["allowed_numbers"])
         for v in ("+0.10", f"{M}0.05", "+0.20", "146", "13", "0.02", self.f["index"]["mean_display"],
@@ -252,6 +300,8 @@ class BuildFacts(unittest.TestCase):
     def test_prompt_view_has_no_raw_floats_or_urls(self):
         v = wp.prompt_view(self.f)
         self.assertNotIn("mean", v["index"])
+        self.assertNotIn("delta", v["change"])
+        self.assertNotIn("delta_raw", v["change"])
         self.assertNotIn("score", v["headlines"][0])
         self.assertNotIn("url", v["headlines"][0])
         self.assertIn("score_display", v["headlines"][0])
@@ -271,7 +321,7 @@ def good_post(f):
                f"from {pw['mean_display']} the week before.",
         "direction": ch["direction"],
         "sections": [
-            {"heading": "Money moved the mood",
+            {"heading": "Funding news",
              "body": ("TechCrunch reported that “OpenAI raises $40 billion in new funding round”, and the "
                       "summary put the company's value at $300 billion. Among outlets with at least 10 "
                       "headlines this week, TechCrunch was the most positive (+0.21). " + FILLER * 3),
@@ -343,6 +393,57 @@ class Validate(unittest.TestCase):
         p = copy.deepcopy(self.post)
         p["sections"][2]["cites"] = []
         self.assertFails(p, "citations", "cites no headline")
+
+    def test_causal_title_dek_and_heading(self):
+        for field, text, word in (("title", "Funding news lifts the week", "lifts"),
+                                  ("dek", "Lawsuits outweighed funding news.", "outweighed")):
+            p = copy.deepcopy(self.post)
+            p[field] = text
+            self.assertFails(p, "causal", word)
+        p = copy.deepcopy(self.post)
+        p["sections"][1]["heading"] = "What pulled it down"
+        self.assertFails(p, "causal", "pulled")
+
+    def test_causal_body(self):
+        for sentence, word in (("Dell's forecast lifted Tuesday's reading.", "lifted Tuesday"),
+                               ("Its lawsuit offset part of the funding news.", "offset"),
+                               ("Market coverage set part of the tone.", "set part of the tone"),
+                               (f"Wednesday read {M}0.05 as Bloomberg reported a chip slide.",
+                                "as Bloomberg reported")):
+            p = copy.deepcopy(self.post)
+            p["sections"][2]["body"] += " " + sentence
+            self.assertFails(p, "causal", word)
+
+    def test_story_verbs_are_not_causal(self):
+        p = copy.deepcopy(self.post)
+        p["sections"][1]["body"] += (" The Guardian reported that artists pushed for new rules. "
+                                     "Bloomberg covered the chip slide, which drove shares lower.")
+        self.assertEqual(self.failures(p), [])
+
+    def test_numbers_only_section_may_go_uncited(self):
+        p = copy.deepcopy(self.post)
+        p["sections"].insert(0, {"heading": "The week's reading", "cites": [], "body": (
+            f"The index read {self.f['index']['mean_display']} for the week, up "
+            f"{self.f['change']['magnitude_display']} from {self.f['prior_week']['mean_display']}. "
+            "Wednesday had the week's highest daily reading (+0.20).")})
+        for s in p["sections"][1:]:
+            s["body"] = s["body"].replace(FILLER * 3, FILLER * 2)
+        self.assertEqual(self.failures(p), [])
+
+    def test_uncited_section_must_not_describe_stories(self):
+        for extra in (" Coverage ran from lawsuits to funding rounds.", " Bloomberg reported a slide.",
+                      " “Artists sue AI firm over training data”."):
+            p = copy.deepcopy(self.post)
+            p["sections"][2]["cites"] = []
+            p["sections"][2]["body"] = "Wednesday had the week's highest daily reading (+0.20)." + extra
+            self.assertFails(p, "citations", "cites no headline")
+
+    def test_some_section_must_cite(self):
+        p = copy.deepcopy(self.post)
+        for s in p["sections"]:
+            s["cites"] = []
+            s["body"] = "Wednesday had the week's highest daily reading (+0.20). " + FILLER * 4
+        self.assertFails(p, "citations", "no section cites")
 
     def test_unknown_citation(self):
         p = copy.deepcopy(self.post)
@@ -429,6 +530,44 @@ class Validate(unittest.TestCase):
         p = copy.deepcopy(self.post)
         p["picks"][2]["id"] = 4242
         self.assertFails(p, "picks", "4242")
+
+
+# ── Drift check ──
+
+class Drift(unittest.TestCase):
+    def setUp(self):
+        self.f = fixture_facts()
+        self.record = {"week": "2026-W48", "facts": self.f, "post": good_post(self.f)}
+
+    def test_unchanged_data_passes(self):
+        self.assertEqual(wp.drift(self.record, fixture_facts(), fixture_headlines()), [])
+
+    def test_rescored_day_and_deleted_headline(self):
+        daily = fixture_daily()
+        for r in daily:
+            if r["date"] == "2026-11-25":
+                r["mean"], r["count"] = 0.17, 23
+        hs = [h for h in fixture_headlines() if h["id"] != 2]
+        live = wp.build_facts("2026-W48", daily, hs, SOURCES, [], TODAY)
+        out = wp.drift(self.record, live, hs)
+        self.assertTrue(any(x.startswith("Wed Nov 25 mean_display: +0.20 -> +0.17") for x in out), out)
+        self.assertTrue(any(x.startswith("Wed Nov 25 count") for x in out), out)
+        self.assertTrue(any("headline 2 " in x and "no longer on the site" in x for x in out), out)
+        self.assertTrue(any(x.startswith("comparison no longer holds") for x in out), out)
+
+    def test_rescored_cited_headline(self):
+        hs = fixture_headlines()
+        next(h for h in hs if h["id"] == 1)["score"] = 0.3
+        out = wp.drift(self.record, fixture_facts(), hs)
+        self.assertEqual(out, ["headline 1 score: +0.60 -> +0.30"])
+
+    def test_invisible_change_passes(self):
+        daily = fixture_daily()
+        for r in daily:
+            if r["date"] == "2026-11-25":
+                r["mean"] = 0.2004  # still shows +0.20
+        live = wp.build_facts("2026-W48", daily, fixture_headlines(), SOURCES, [], TODAY)
+        self.assertEqual(wp.drift(self.record, live, fixture_headlines()), [])
 
 
 # ── Generation, with a fake client ──
