@@ -90,7 +90,9 @@ passes `gateProblems()`: status `DRAFT`, a completed review with nothing open, a
 `review.text_sha` that still matches the text (a hand edit after the review hides the
 note). `scripts/publish_weekly.py` is the only thing that sets `published`, and only for
 a note that passes everything `weekly_post.py WEEK --check` checks against the live data.
-Publishing is a commit. The page cannot see the database, so after a dedupe, rescore or
+Publishing is a commit; the 31 notes for 2026-W18 to W48 were published on 2026-12-02. The
+Tuesday scheduled task that drafts each new note also runs the publish step when the draft
+passes, so merging its PR is what puts that note live. The page cannot see the database, so after a dedupe, rescore or
 reaggregate run `python3 scripts/publish_weekly.py` (audit; `--apply` takes down notes
 that no longer match) and regenerate what it flags. Redrafting a week writes
 `published: false` again.
