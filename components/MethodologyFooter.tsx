@@ -1,15 +1,24 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
-import { SCORER_MODEL_ID, SCORER_NAME } from "@/lib/site";
+import { PERSON, SCORER_MODEL_ID, SCORER_NAME, vdUrl } from "@/lib/site";
 
 interface MethodologyFooterProps {
   totalHeadlines: number;
   daysTracked: number;
   firstDate: string;
   lastDate: string;
+  /**
+   * Credit Veteran Design in the bottom line. Off by default: the dashboard
+   * and the day and month pages are the neutral data surfaces and carry no
+   * VD link. On for /about, /methodology, /data and /findings.
+   */
+  credit?: boolean;
 }
+
+const FOOT_LINK = "text-text-secondary hover:text-accent transition-colors";
 
 function formatShortDate(dateStr: string, withYear = false): string {
   if (!dateStr) return "";
@@ -24,7 +33,9 @@ export function MethodologyFooter({
   daysTracked,
   firstDate,
   lastDate,
+  credit = false,
 }: MethodologyFooterProps) {
+  const onMethodology = usePathname() === "/methodology";
   const spansYears = firstDate.slice(0, 4) !== lastDate.slice(0, 4);
   const META = [
     { label: "Model", value: SCORER_MODEL_ID },
@@ -76,7 +87,7 @@ export function MethodologyFooter({
         ))}
       </div>
 
-      <p className="text-center mb-14">
+      <p className={`text-center mb-14 ${onMethodology ? "hidden" : ""}`}>
         <Link
           href="/methodology"
           className="text-[11px] font-mono text-text-secondary hover:text-accent transition-colors"
@@ -87,23 +98,37 @@ export function MethodologyFooter({
 
       <div className="flex flex-wrap items-center justify-between gap-y-5 gap-x-6 pt-5 border-t border-border/70">
         <p className="text-[11px] font-mono text-text-tertiary">
-          Built by{" "}
-          <a
-            href="https://bradshroyer.dev"
-            className="text-text-secondary hover:text-accent transition-colors"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Brad Shroyer
-          </a>
+          {credit ? (
+            <>
+              Built and run by{" "}
+              <a href={PERSON.url} className={FOOT_LINK} target="_blank" rel="noopener">
+                Brad Shroyer
+              </a>{" "}
+              at{" "}
+              <a href={vdUrl("/", "footer")} className={FOOT_LINK} target="_blank" rel="noopener">
+                Veteran Design
+              </a>
+            </>
+          ) : (
+            <>
+              Built by{" "}
+              <a href={PERSON.url} className={FOOT_LINK} target="_blank" rel="noopener">
+                Brad Shroyer
+              </a>
+            </>
+          )}
+          {" · "}
+          <Link href="/about" className={FOOT_LINK}>
+            About
+          </Link>
           {" · "}
           <a
             href="https://github.com/bradshroyer/aisentimentindex"
-            className="text-text-secondary hover:text-accent transition-colors"
+            className={FOOT_LINK}
             target="_blank"
             rel="noopener noreferrer"
           >
-            View source
+            Source
           </a>
         </p>
 
@@ -112,7 +137,10 @@ export function MethodologyFooter({
             Data source
           </span>
           <span className="text-[11px] font-mono text-text-secondary">
-            RSS · {ACTIVE_SOURCE_COUNT} outlets
+            RSS · {ACTIVE_SOURCE_COUNT} outlets ·{" "}
+            <Link href="/methodology#collection-eras" className={FOOT_LINK}>
+              earlier history backfilled
+            </Link>
           </span>
         </div>
       </div>

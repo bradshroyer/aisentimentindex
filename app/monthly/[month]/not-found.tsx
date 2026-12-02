@@ -6,7 +6,7 @@ import { LINK_CLASS } from "@/components/content";
 // bad month URL gets the site's nav and a single h1 rather than a bare 404.
 export default function MonthNotFound() {
   return (
-    <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main id="content" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <SiteHeader
         className="mb-12"
         ownHeading

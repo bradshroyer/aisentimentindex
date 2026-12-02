@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+import { useState, useRef, useEffect, useCallback, useMemo, useId } from "react";
 
 interface FilterBarProps {
   sources: string[];
@@ -25,6 +25,8 @@ export function FilterBar({
   const [focusIndex, setFocusIndex] = useState(-1);
 
   const allOptions = useMemo(() => ["All", ...sources], [sources]);
+  const id = useId();
+  const optionId = (i: number) => `${id}-opt-${i}`;
 
   // Close on click outside
   useEffect(() => {
@@ -94,23 +96,35 @@ export function FilterBar({
   return (
     <div className="flex flex-col sm:flex-row sm:items-center gap-3">
       <div className="flex items-center gap-2">
-        <label className="text-xs text-text-tertiary font-mono uppercase tracking-widest">
+        <span id={`${id}-label`} className="text-xs text-text-tertiary font-mono uppercase tracking-widest">
           Source
-        </label>
-        <div ref={ref} className="relative">
+        </span>
+        <div
+          ref={ref}
+          className="relative"
+          onBlur={(e) => {
+            // Tabbing (or clicking) out of the control closes the list.
+            if (!ref.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
+          }}
+        >
           <button
+            type="button"
             onClick={() => setOpen(!open)}
             onKeyDown={handleKeyDown}
             aria-expanded={open}
             aria-haspopup="listbox"
+            aria-controls={open ? `${id}-list` : undefined}
+            aria-labelledby={`${id}-label ${id}-value`}
+            aria-activedescendant={open && focusIndex >= 0 ? optionId(focusIndex) : undefined}
             className="flex items-center gap-2 px-3 py-1.5 border border-border rounded-lg text-xs font-mono
-                       bg-card text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20
+                       bg-card text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent
                        focus:border-accent cursor-pointer min-w-[140px]"
           >
-            <span className="flex-1 text-left">
+            <span id={`${id}-value`} className="flex-1 text-left">
               {selectedSource === "All" ? "All Sources" : selectedSource}
             </span>
             <svg
+              aria-hidden="true"
               className={`w-3 h-3 text-text-tertiary transition-transform ${open ? "rotate-180" : ""}`}
               viewBox="0 0 12 12"
               fill="none"
@@ -123,15 +137,26 @@ export function FilterBar({
           {open && (
             <div
               ref={listRef}
+              id={`${id}-list`}
               role="listbox"
-              aria-label="Select source"
+              // Scrollable, so Chrome would otherwise give it a tab stop;
+              // focus stays on the trigger (aria-activedescendant).
+              tabIndex={-1}
+              // Keep focus on the trigger while an option is pressed: Safari
+              // and Firefox don't focus buttons on mousedown, so the blur
+              // handler would otherwise close the list before the click.
+              onMouseDown={(e) => e.preventDefault()}
+              aria-labelledby={`${id}-label`}
               className="absolute z-50 mt-1 w-56 max-h-64 overflow-y-auto bg-white dark:bg-[#1C1917] border border-border
                          rounded-lg shadow-lg py-1"
             >
               {allOptions.map((s, i) => (
                 <button
                   key={s}
+                  id={optionId(i)}
+                  type="button"
                   role="option"
+                  tabIndex={-1}
                   aria-selected={selectedSource === s}
                   onClick={() => selectOption(s)}
                   className={`w-full text-left px-3 py-1.5 text-xs font-mono cursor-pointer transition-colors
@@ -139,7 +164,8 @@ export function FilterBar({
                       ? "bg-accent/10 text-accent"
                       : i === focusIndex
                         ? "bg-surface-alt text-text-primary"
-                        : "text-text-primary hover:bg-surface-alt"}`}
+                        : "text-text-primary hover:bg-surface-alt"}
+                    ${i === focusIndex ? "ring-1 ring-inset ring-accent" : ""}`}
                 >
                   {s === "All" ? "All Sources" : s}
                 </button>
@@ -153,11 +179,13 @@ export function FilterBar({
         {ranges.map((r) => (
           <button
             key={r.label}
+            type="button"
             onClick={() => onRangeChange(r.days)}
+            aria-pressed={selectedRange === r.days}
             className={`px-3 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer btn-glow
               ${
                 selectedRange === r.days
-                  ? "bg-accent text-white"
+                  ? "bg-accent text-on-accent"
                   : "text-text-secondary hover:text-accent"
               }`}
           >

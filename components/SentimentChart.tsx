@@ -192,6 +192,8 @@ interface SentimentChartProps {
   granularity: Granularity;
   selectedDate: string | null;
   onDateSelect: (date: string | null) => void;
+  /** True when the newest point includes today's still-filling day. */
+  latestInProgress?: boolean;
 }
 
 function useIsDark() {
@@ -223,6 +225,7 @@ export function SentimentChart({
   granularity,
   selectedDate,
   onDateSelect,
+  latestInProgress = false,
 }: SentimentChartProps) {
   const isDark = useIsDark();
   const selectedIndex = selectedDate
@@ -595,7 +598,7 @@ export function SentimentChart({
   const last = data[data.length - 1];
   const chartSummary =
     first && last
-      ? `Sentiment toward AI by ${granularity}, ${bucketLongLabel(first.date, granularity)} to ${bucketLongLabel(last.date, granularity)}. Latest value ${last.mean >= 0 ? "+" : "−"}${Math.abs(last.mean).toFixed(2)} across ${last.count} headlines. Select a point to list that ${granularity}'s headlines.`
+      ? `Sentiment toward AI by ${granularity}, ${bucketLongLabel(first.date, granularity)} to ${bucketLongLabel(last.date, granularity)}. Latest value ${last.mean >= 0 ? "+" : "−"}${Math.abs(last.mean).toFixed(2)} across ${last.count} headlines${latestInProgress ? ` so far (this ${granularity} is still being collected)` : ""}. Select a point to list that ${granularity}'s headlines.`
       : "Sentiment toward AI over time. No data in the selected range.";
 
   return (
@@ -617,10 +620,12 @@ export function SentimentChart({
             Showing headlines for{" "}
             <span className="font-medium text-text-primary">{selectedLabel}</span>
             <button
+              type="button"
               onClick={() => onDateSelect(null)}
+              aria-label="Clear day selection"
               className="ml-1 text-text-tertiary hover:text-text-primary cursor-pointer"
             >
-              &times;
+              <span aria-hidden="true">&times;</span>
             </button>
           </span>
         </div>

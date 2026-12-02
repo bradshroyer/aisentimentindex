@@ -150,7 +150,7 @@ export default async function Home() {
   );
 
   return (
-    <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main id="content" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* JSON-LD is built from our own constants and DB dates; `<` is escaped
           so no value can ever close the script tag early. */}
       <script

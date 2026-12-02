@@ -109,7 +109,7 @@ export default async function MonthlyIndexPage() {
   const events = [...SPIKE_ANNOTATIONS].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
-    <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main id="content" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <JsonLd data={breadcrumbJsonLd(SITE_URL, CRUMBS, "/monthly")} />
       <SiteHeader
         className="mb-10"

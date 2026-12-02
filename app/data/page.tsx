@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getDailyScores } from "@/lib/data";
 import { formatScore, longDate } from "@/lib/format";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
-import { SITE_HOST, SITE_URL, pageMeta } from "@/lib/site";
+import { SITE_HOST, SITE_URL, pageMeta, vdUrl } from "@/lib/site";
 import { lastCompleteDay, utcToday } from "@/lib/api";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MethodologyFooter } from "@/components/MethodologyFooter";
@@ -71,9 +71,14 @@ const FIELDS = [
   ["mean_7d / mean_30d", "On /latest: simple average of the last 7 / 30 daily means — the chart's moving-average line."],
 ] as const;
 
-function Code({ children }: { children: React.ReactNode }) {
+function Code({ label, children }: { label: string; children: React.ReactNode }) {
+  // Focusable so keyboard users can scroll a sample that overflows.
   return (
-    <pre className="rounded-lg border border-border bg-surface-alt px-4 py-3 overflow-x-auto text-[12px] leading-relaxed font-mono text-text-primary">
+    <pre
+      tabIndex={0}
+      role="region"
+      aria-label={label}
+      className="rounded-lg border border-border bg-surface-alt px-4 py-3 overflow-x-auto text-[12px] leading-relaxed font-mono text-text-primary">
       <code>{children}</code>
     </pre>
   );
@@ -95,7 +100,7 @@ export default async function DataPage() {
   const year = new Date().getUTCFullYear();
 
   return (
-    <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main id="content" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <JsonLd data={breadcrumbJsonLd(SITE_URL, CRUMBS, "/data")} />
       <SiteHeader
         className="mb-10"
@@ -117,7 +122,7 @@ export default async function DataPage() {
           {latest && (
             <p className="text-sm text-text-secondary leading-relaxed">
               {dailyScores.length.toLocaleString("en-US")} days and{" "}
-              {totalHeadlines.toLocaleString("en-US")} scored headlines so far.
+              {totalHeadlines.toLocaleString("en-US")}{" "}scored headlines so far.
               The last full day&rsquo;s reading is{" "}
               <Link prefetch={false} href={`/day/${latest.date}`} className={LINK_CLASS}>
                 {formatScore(latest.mean)} on {longDate(latest.date)}
@@ -156,12 +161,12 @@ export default async function DataPage() {
           </ul>
 
           <div className="space-y-3 mt-6">
-            <Code>{`curl ${SITE_URL}/api/v1/latest`}</Code>
-            <Code>{`# Python
+            <Code label="Example request with curl">{`curl ${SITE_URL}/api/v1/latest`}</Code>
+            <Code label="Example in Python">{`# Python
 import pandas as pd
 df = pd.read_csv("${SITE_URL}/api/v1/daily.csv", parse_dates=["date"])
 df.set_index("date")["mean"].rolling(7).mean().plot()`}</Code>
-            <Code>{`// JavaScript
+            <Code label="Example in JavaScript">{`// JavaScript
 const { date, mean } = await fetch("${SITE_URL}/api/v1/latest").then((r) => r.json());`}</Code>
           </div>
         </section>
@@ -247,7 +252,7 @@ const { date, mean } = await fetch("${SITE_URL}/api/v1/latest").then((r) => r.js
             the index, a link back is all that is asked:
           </p>
           <div className="mt-4">
-            <Code>{`Shroyer, B. (${year}). AI Sentiment Index: daily media sentiment toward AI.
+            <Code label="Citation">{`Shroyer, B. (${year}). AI Sentiment Index: daily media sentiment toward AI.
 ${SITE_URL}`}</Code>
           </div>
           <p className="text-sm text-text-secondary leading-relaxed mt-4">
@@ -265,6 +270,19 @@ ${SITE_URL}`}</Code>
             .
           </p>
         </section>
+
+        <p className="text-xs text-text-tertiary leading-relaxed">
+          The index is built and run at Veteran Design, which also helps teams{" "}
+          <a
+            href={vdUrl("/ai-integration", "data")}
+            className="text-text-secondary hover:text-accent transition-colors underline decoration-border underline-offset-2"
+            target="_blank"
+            rel="noopener"
+          >
+            put AI into their products
+          </a>
+          .
+        </p>
       </div>
 
       <MethodologyFooter
@@ -272,6 +290,7 @@ ${SITE_URL}`}</Code>
         daysTracked={dailyScores.length}
         firstDate={dailyScores[0]?.date ?? ""}
         lastDate={dailyScores[dailyScores.length - 1]?.date ?? ""}
+        credit
       />
     </main>
   );

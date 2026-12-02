@@ -179,7 +179,7 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
         {/* Source breakdown — diverging bars from zero */}
         {sourceEntries.length > 1 && (
           <div>
-            <h4 className="text-xs font-medium text-text-secondary uppercase tracking-wider mb-2 font-mono">By source</h4>
+            <h2 className="text-xs font-medium text-text-secondary uppercase tracking-wider mb-2 font-mono">By source</h2>
             <div className="grid grid-cols-[minmax(0,7rem)_1fr_auto] gap-x-3 gap-y-0.5 items-center text-xs">
               {sourceEntries.map(([source, stats]) => {
                 const isPos = stats.mean > 0;
@@ -226,7 +226,7 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {topPositive.length > 0 && (
             <div>
-              <h4 className="text-xs font-medium text-text-secondary uppercase tracking-wider mb-2 font-mono">Most positive</h4>
+              <h2 className="text-xs font-medium text-text-secondary uppercase tracking-wider mb-2 font-mono">Most positive</h2>
               <div className="space-y-2">
                 {topPositive.map((h) => (
                   <div key={h.id} className="flex items-start gap-2">
@@ -248,7 +248,7 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
           )}
           {topNegative.length > 0 && (
             <div>
-              <h4 className="text-xs font-medium text-text-secondary uppercase tracking-wider mb-2 font-mono">Most negative</h4>
+              <h2 className="text-xs font-medium text-text-secondary uppercase tracking-wider mb-2 font-mono">Most negative</h2>
               <div className="space-y-2">
                 {topNegative.map((h) => (
                   <div key={h.id} className="flex items-start gap-2">

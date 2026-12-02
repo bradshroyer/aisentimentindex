@@ -145,7 +145,7 @@ export function LeaderboardView({ leaderboards }: Props) {
               title={RANGE_NAMES[r.days]}
               className={`px-3 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer btn-glow ${
                 range === r.days
-                  ? "bg-accent text-white"
+                  ? "bg-accent text-on-accent"
                   : "text-text-secondary hover:text-accent"
               }`}
             >
