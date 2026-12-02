@@ -532,6 +532,207 @@ class Validate(unittest.TestCase):
         self.assertFails(p, "picks", "4242")
 
 
+# ── First RSS-only week: no comparison with the partly backfilled week before ──
+
+def daily_with_w17():
+    """The fixture history plus a loud W17 (+0.37, 31 a day) that must never show."""
+    rows = [day((dt.date(2026, 4, 20) + dt.timedelta(days=i)).isoformat(), 0.37, 31,
+                {"Bloomberg": {"mean": 0.37, "count": 31}}) for i in range(7)]
+    return rows + fixture_daily()
+
+
+def w18_headlines():
+    return [
+        hl(501, "2026-04-27", "Bloomberg", 0.6, "Chipmaker opens a new AI plant"),
+        hl(502, "2026-04-28", "Bloomberg", -0.6, "Court takes up an AI copyright case"),
+        hl(503, "2026-04-30", "Bloomberg", 0.5, "Bank adopts AI assistant for all staff"),
+    ]
+
+
+def w18_facts():
+    return wp.build_facts("2026-W18", daily_with_w17(), w18_headlines(), SOURCES, [], TODAY)
+
+
+def w18_post(f):
+    return {
+        "title": "AI coverage in the first RSS-only week",
+        "dek": f"The index read {f['index']['mean_display']} for {f['week']} across "
+               f"{f['index']['count']} headlines.",
+        "direction": f["change"]["direction"],
+        "sections": [
+            {"heading": "Chips and courts",
+             "body": ("Bloomberg reported a chipmaker opening a new AI plant and a court taking up an AI "
+                      "copyright case. " + FILLER * 4),
+             "cites": [501, 502]},
+            {"heading": "Banks",
+             "body": "Bloomberg reported a bank adopting an AI assistant for all staff. " + FILLER * 4,
+             "cites": [503]},
+        ],
+        "picks": [{"id": 501, "why": "A new plant."}, {"id": 502, "why": "A copyright test."},
+                  {"id": 503, "why": "A wide rollout."}],
+    }
+
+
+class FirstWeek(unittest.TestCase):
+    def setUp(self):
+        self.f = w18_facts()
+
+    def test_w18_has_no_prior_week_comparison(self):
+        f = self.f
+        self.assertEqual(f["start"], wp.COMPARISON_START.isoformat())
+        self.assertEqual(f["prior_week"]["week"], "2026-W17")
+        self.assertIs(f["prior_week"]["comparable"], False)
+        for k in ("count", "mean", "mean_display"):
+            self.assertIsNone(f["prior_week"][k], k)
+        ch = f["change"]
+        for k in ("delta", "delta_raw", "delta_display", "magnitude_display"):
+            self.assertNotIn(k, ch)
+        self.assertEqual(ch["direction"], "flat")
+        self.assertEqual(ch["note"], "no prior-week comparison")
+        self.assertIn("2026-W17", ch["reason"])
+
+    def test_w17_figures_never_reach_the_facts(self):
+        f = self.f
+        self.assertTrue(f["outlets"])
+        for o in f["outlets"]:
+            for k in ("prior_count", "prior_mean", "prior_mean_display", "delta", "delta_display",
+                      "magnitude_display"):
+                self.assertNotIn(k, o, o["source"])
+        self.assertNotIn("biggest_outlet_move", {c["id"] for c in f["comparisons"]})
+        self.assertFalse([c for c in f["comparisons"] if "since" in c["terms"]])
+        a = set(f["allowed_numbers"])
+        for v in ("+0.37", "0.42", f"{M}0.42", "217", "31"):  # W17's reading, the change, its counts
+            self.assertNotIn(v, a)
+        blob = json.dumps(wp.prompt_view(f), ensure_ascii=False)
+        self.assertNotIn("+0.37", blob)
+        self.assertNotIn("217", blob)
+
+    def test_w19_compares_with_w18(self):
+        daily = daily_with_w17()
+        for r in daily:
+            if "2026-05-04" <= r["date"] <= "2026-05-10":
+                r["mean"] = 0.05
+        f = wp.build_facts("2026-W19", daily, [], SOURCES, [], TODAY)
+        self.assertEqual(f["prior_week"]["week"], "2026-W18")
+        self.assertNotIn("comparable", f["prior_week"])
+        self.assertEqual(f["prior_week"]["mean_display"], f"{M}0.05")
+        self.assertEqual(f["change"]["delta_display"], "+0.10")
+        self.assertEqual(f["change"]["direction"], "up")
+        self.assertEqual(f["outlets"][0]["prior_count"], 140)
+
+    def test_missing_prior_data_keeps_its_own_note(self):
+        daily = [r for r in fixture_daily() if not "2026-11-16" <= r["date"] <= "2026-11-22"]
+        f = wp.build_facts("2026-W48", daily, [], SOURCES, [], TODAY)
+        self.assertEqual(f["change"]["note"], "no prior-week data")
+        self.assertEqual(f["prior_week"]["count"], 0)
+        self.assertNotIn("comparable", f["prior_week"])
+
+    def test_note_without_a_comparison_passes(self):
+        self.assertEqual(wp.validate(w18_post(self.f), self.f), [])
+
+    def test_note_must_not_compare_with_an_earlier_week(self):
+        for extra in ("That was up from the week before.", "The index was flat.",
+                      "The index held at that level.", "W17 read differently.",
+                      "The prior week's coverage was thinner."):
+            p = w18_post(self.f)
+            p["sections"][1]["body"] += " " + extra
+            fs = wp.validate(p, self.f)
+            self.assertTrue([x for x in fs if x.startswith("prior-week:")], (extra, fs))
+        p = w18_post(self.f)
+        p["dek"] += " It was little changed, the index showed."
+        self.assertTrue([x for x in wp.validate(p, self.f) if x.startswith("prior-week: dek")])
+
+    def test_prior_week_wording_is_fine_when_there_is_a_comparison(self):
+        f = fixture_facts()
+        p = good_post(f)  # its dek says "the week before"
+        p["sections"][0]["body"] += " The index was not flat."
+        self.assertEqual(wp.validate(p, f), [])
+
+    def test_markdown_omits_the_prior_week(self):
+        record = fake_record("2026-W18", self.f, w18_post(self.f), dt.datetime(2026, 12, 2, 18, 0, 0))
+        md = wp.render_markdown(record)
+        self.assertIn("index −0.05 (no prior-week comparison) · 140 headlines", md)
+        self.assertIn("Week: −0.05 over 140 headlines; no prior-week comparison.", md)
+        self.assertIn("| Bloomberg | −0.05 | 140 | — |", md)
+        self.assertNotIn("W17", md)
+        self.assertNotIn("+0.37", md)
+
+
+# ── Retrospective labelling ──
+
+def fake_record(week, facts, post, generated, status="DRAFT"):
+    result = {"status": status, "post": post, "failures": [], "attempts": [{"attempt": 1, "failures": []}],
+              "calls": [{"attempt": 1, "model": "claude-opus-5-5", "usage": {"input_tokens": 10,
+                                                                             "output_tokens": 5}}],
+              "total_cost_usd": 0.1}
+    return wp.make_record(week, result, facts, 0.75, "2026-12-02T17:00:00+00:00", generated)
+
+
+class Retrospective(unittest.TestCase):
+    END = dt.date(2026, 11, 29)  # Sunday of 2026-W48
+
+    def test_threshold_is_more_than_14_days_after_the_week_ended(self):
+        self.assertEqual(wp.RETROSPECTIVE_AFTER_DAYS, 14)
+        for days in (1, 3, 14):
+            self.assertEqual(wp.retrospective_fields(self.END, self.END + dt.timedelta(days=days)), {}, days)
+        got = wp.retrospective_fields(self.END, self.END + dt.timedelta(days=15))
+        self.assertEqual(got, {"retrospective": True, "written_on": "2026-12-14",
+                               "retrospective_note": "Written on December 14, 2026 from that week's data, "
+                                                     "not at the time."})
+
+    def test_note_written_at_the_time_is_unchanged(self):
+        f = fixture_facts()
+        record = fake_record("2026-W48", f, good_post(f), dt.datetime(2026, 12, 2, 17, 26, 50,
+                                                                      tzinfo=dt.timezone.utc))
+        for k in ("retrospective", "written_on", "retrospective_note"):
+            self.assertNotIn(k, record)
+        self.assertEqual(list(record)[:5], ["week", "status", "label", "published", "post"])
+        self.assertEqual(record["provenance"]["generated_at"], "2026-12-02T17:26:50+00:00")
+        md = wp.render_markdown(record)
+        self.assertEqual(md.splitlines()[:3], [wp.DRAFT_LINE, "", "# " + record["post"]["title"]])
+        self.assertNotIn("Written on", md)
+        self.assertNotIn("not at the time", md)
+
+    def test_backfilled_note_says_so_in_json_and_markdown(self):
+        f = w18_facts()
+        record = fake_record("2026-W18", f, w18_post(f), dt.datetime(2026, 12, 2, 18, 0, 0,
+                                                                     tzinfo=dt.timezone.utc))
+        self.assertIs(record["retrospective"], True)
+        self.assertEqual(record["written_on"], "2026-12-02")
+        self.assertEqual(record["label"], wp.DRAFT_LINE)
+        self.assertIs(record["published"], False)
+        json.dumps(record)  # still plain JSON
+        md = wp.render_markdown(record)
+        self.assertEqual(md.splitlines()[:4], [
+            wp.DRAFT_LINE, "",
+            "Written on December 2, 2026 from that week's data, not at the time.", ""])
+        self.assertEqual(md.splitlines()[4], "# " + record["post"]["title"])
+
+    def test_label_survives_a_needs_edit_draft_with_no_post(self):
+        f = w18_facts()
+        record = fake_record("2026-W18", f, None, dt.datetime(2026, 12, 2, 18, 0, 0), status="NEEDS EDIT")
+        record["failures"] = ["model: stopped early (refusal); no usable draft"]
+        lines = wp.render_markdown(record).splitlines()
+        self.assertEqual(lines[0], wp.DRAFT_LINE)
+        self.assertEqual(lines[2], "Written on December 2, 2026 from that week's data, not at the time.")
+        self.assertIn("NEEDS EDIT", lines[4])
+
+    def test_written_date_is_the_real_one_not_the_week(self):
+        # 15 days after W46 ended (Nov 15) is Nov 30: W46 written on Dec 2 is retrospective,
+        # W47 (ended Nov 22) and W48 (ended Nov 29) written the same day are not.
+        written = dt.date(2026, 12, 2)
+        self.assertTrue(wp.retrospective_fields(wp.week_bounds("2026-W46")[1], written))
+        self.assertEqual(wp.retrospective_fields(wp.week_bounds("2026-W47")[1], written), {})
+        self.assertEqual(wp.retrospective_fields(wp.week_bounds("2026-W48")[1], written), {})
+
+    def test_record_without_the_note_text_still_renders_it(self):
+        f = w18_facts()
+        record = fake_record("2026-W18", f, w18_post(f), dt.datetime(2026, 12, 2, 18, 0, 0))
+        del record["retrospective_note"]
+        self.assertIn("Written on December 2, 2026 from that week's data, not at the time.",
+                      wp.render_markdown(record).splitlines()[2])
+
+
 # ── Drift check ──
 
 class Drift(unittest.TestCase):

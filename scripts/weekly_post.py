@@ -30,6 +30,12 @@ reaggregate; on 2026-12-02 a dedupe made the W47 pilot draft cite deleted rows
 25 minutes after it was written). --check rebuilds the facts and lists every
 visible difference; regenerate rather than merge a draft that fails it.
 
+Backfill: a note drafted more than 14 days after its week ended is labelled
+retrospective ("retrospective": true and "written_on" in the JSON, and a plain
+line under the DRAFT line in the .md), so nobody reads it as written at the
+time. The first week of the RSS-only period (2026-W18) gets no prior-week
+comparison at all: the week before it is partly NewsAPI.ai backfill.
+
 Needs ANTHROPIC_API_KEY plus NEXT_PUBLIC_SUPABASE_URL /
 NEXT_PUBLIC_SUPABASE_ANON_KEY (loaded from .env like the other scripts).
 """
@@ -72,8 +78,11 @@ SUMMARY_PROMPT_CHARS = 300
 WORDS_MIN, WORDS_MAX = 250, 600
 # Weekly comparisons look back only to the first full ISO week after the last
 # NewsAPI.ai backfill rows (2026-04-22), so "since" claims never span the
-# change in collection method.
+# change in collection method. The same line stops the prior-week comparison:
+# W18's note has no change, no prior reading and no outlet changes.
 COMPARISON_START = dt.date(2026, 4, 27)  # Monday of 2026-W18
+# A note drafted more than this many days after its week ended says so.
+RETROSPECTIVE_AFTER_DAYS = 14
 
 MINUS = "−"
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -316,7 +325,10 @@ def build_facts(iso_week: str, daily: list, headlines: list, sources: list,
 
     week_rows = _week_rows(daily, start, end)
     prior_start, prior_end = start - dt.timedelta(days=7), start - dt.timedelta(days=1)
-    prior_rows = _week_rows(daily, prior_start, prior_end)
+    # A prior week from before COMPARISON_START is partly backfill: its rows are
+    # never read, so no reading, count or outlet figure from it reaches the note.
+    comparable = prior_start >= COMPARISON_START
+    prior_rows = _week_rows(daily, prior_start, prior_end) if comparable else []
     cur, prior = _aggregate(week_rows, active), _aggregate(prior_rows, active)
 
     index: dict = {"count": cur["count"], "pos": cur["pos"], "neg": cur["neg"], "neu": cur["neu"]}
@@ -328,9 +340,12 @@ def build_facts(iso_week: str, daily: list, headlines: list, sources: list,
     allowed.update(str(cur[k]) for k in ("count", "pos", "neg", "neu"))
 
     prior_week: dict = {"week": week_id(prior_start), "start": prior_start.isoformat(),
-                        "end": prior_end.isoformat(), "count": prior["count"]}
+                        "end": prior_end.isoformat(), "count": prior["count"] if comparable else None}
     score_fields("mean", prior["mean"] if prior["count"] else None, prior_week)
-    allowed.add(str(prior["count"]))
+    if comparable:
+        allowed.add(str(prior["count"]))
+    else:
+        prior_week["comparable"] = False
 
     change: dict = {"flat_band": format_magnitude(FLAT_BAND)}
     if prior["count"]:
@@ -342,6 +357,15 @@ def build_facts(iso_week: str, daily: list, headlines: list, sources: list,
         change["direction"] = ("flat" if js_round(abs(delta) * 100) < js_round(FLAT_BAND * 100)
                                else ("up" if delta > 0 else "down"))
         allowed.update([change["delta_display"], change["magnitude_display"]])
+    elif not comparable:
+        change["direction"] = "flat"
+        change["note"] = "no prior-week comparison"
+        change["reason"] = (
+            f"{iso_week} has no prior-week comparison: {week_id(prior_start)} falls before "
+            f"{week_id(COMPARISON_START)}, the first week collected from RSS feeds alone (earlier weeks "
+            f"include backfilled headlines gathered another way). There is no prior reading, no change and "
+            f"no outlet change. direction is \"flat\" only because the field needs a value: do not call "
+            f"the index flat, unchanged, up or down, and do not compare this week with any earlier week.")
     else:
         change["direction"] = "flat"
         change["note"] = "no prior-week data"
@@ -355,7 +379,8 @@ def build_facts(iso_week: str, daily: list, headlines: list, sources: list,
         score_fields("mean", s["mean"], o)
         allowed.add(str(s["count"]))
         p = prior["by_source"].get(name)
-        o["prior_count"] = p["count"] if p else 0
+        if comparable:
+            o["prior_count"] = p["count"] if p else 0
         if p and p["count"] >= MIN_OUTLET:
             score_fields("prior_mean", p["mean"], o)
             d = shown_delta(s["mean"], p["mean"])
@@ -748,6 +773,13 @@ INDEX_REF = re.compile(r"[+−]\d\.\d\d|\b(?:index|readings?|read|mood|tone|sent
 STORY_WORDS = re.compile(r"\b(report(?:s|ed|ing)?|cover(?:s|ed|ing)|coverage of|wr(?:ote|ites)|ran|runs|said|says|"
                          r"described|quot(?:ed|ing)|according to|stor(?:y|ies)|article|lawsuit|sued)\b", re.I)
 
+# Used only when the facts carry no prior-week change (the first RSS-only week,
+# or a prior week with no data): the note must not compare with one anyway.
+PRIOR_WEEK_RE = re.compile(r"\b(prior week|previous week|preceding week|week before|week earlier|week prior|"
+                           r"last week|earlier weeks?|week[- ]over[- ]week|week[- ]on[- ]week)\b", re.I)
+FLAT_WORDS = re.compile(r"\b(flat|unchanged|steady|stable|little changed|level with|held at|holds at)\b", re.I)
+INDEX_WORD = re.compile(r"\bindex\b", re.I)
+
 OUTLET_ALIASES = {
     "New York Times": "NYT Technology", "NYT": "NYT Technology", "Guardian": "The Guardian",
     "Verge": "The Verge", "BBC": "BBC Technology", "CNBC": "CNBC Tech", "NPR": "NPR Technology",
@@ -808,6 +840,10 @@ def validate(post: dict, facts: dict, sources_file: Path = SOURCES_FILE) -> list
 
     week_range_re = re.compile(rf"{day_forms(week_start)}\s*(?:–|—|-|to|through)\s*"
                                rf"(?:{day_forms(week_end)}|{week_end.day}\b)(?:,? {week_end.year})?")
+
+    no_prior = "delta_display" not in facts["change"]
+    prior_id_re = re.compile(rf"\b(?:{re.escape(facts['prior_week']['week'])}|"
+                             rf"W{int(facts['prior_week']['week'].split('W')[1])})\b")
 
     sections = post.get("sections") or []
     if not sections:
@@ -933,6 +969,16 @@ def validate(post: dict, facts: dict, sources_file: Path = SOURCES_FILE) -> list
                     fail(f"superlatives: {where} says {word!r} without restating a precomputed comparison: "
                          f"{sentence.strip()!r}")
 
+        # No prior-week change in the facts: the note can't state or imply one.
+        if no_prior:
+            for sentence in _sentences(bare):
+                m = PRIOR_WEEK_RE.search(sentence) or prior_id_re.search(sentence) or (
+                    FLAT_WORDS.search(sentence) if INDEX_WORD.search(sentence) else None)
+                if m:
+                    fail(f"prior-week: {where} says {m.group(0)!r}, but the facts have "
+                         f"{facts['change'].get('note', 'no prior-week data')}. Give this week's readings on "
+                         f"their own, with no change and no earlier week: {sentence.strip()!r}")
+
         # Causal claims: a story never "lifts" or "offsets" a reading.
         framing = where in ("title", "dek")
         lines = bare.split("\n", 1)
@@ -1030,13 +1076,16 @@ def render_markdown(record: dict) -> str:
     facts, post = record["facts"], record.get("post")
     prov = record["provenance"]
     lines = [DRAFT_LINE, ""]
+    if record.get("retrospective"):
+        lines += [record.get("retrospective_note")
+                  or retrospective_note(parse_date(record["written_on"])), ""]
     if record["status"] != "DRAFT":
         lines += [f"> **Status: {record['status']}.** The second draft still failed these checks:", ">"]
         lines += [f"> - {f}" for f in record["failures"]] + [""]
 
     idx, ch, pw = facts["index"], facts["change"], facts["prior_week"]
     if "delta_display" not in ch:
-        change_txt = "no prior-week data"
+        change_txt = ch.get("note", "no prior-week data")
     elif ch["direction"] == "flat":
         change_txt = f"flat: {ch['delta_display']} from {pw['mean_display']} in {pw['week']}"
     else:
@@ -1100,6 +1149,56 @@ def render_markdown(record: dict) -> str:
     if prov.get("earlier_runs"):
         lines.append(f"- Spend on this week including discarded runs: ${prov['week_spend_usd']:.4f}")
     return "\n".join(lines + [""])
+
+
+def retrospective_note(written: dt.date) -> str:
+    return f"Written on {long_date(written)} from that week's data, not at the time."
+
+
+def retrospective_fields(week_end: dt.date, written: dt.date) -> dict:
+    """Record fields for a note drafted more than RETROSPECTIVE_AFTER_DAYS days
+    after its week ended; empty for one written at the time, so those records
+    and their .md stay exactly as before."""
+    if (written - week_end).days <= RETROSPECTIVE_AFTER_DAYS:
+        return {}
+    return {"retrospective": True, "written_on": written.isoformat(),
+            "retrospective_note": retrospective_note(written)}
+
+
+def make_record(week: str, result: dict, facts: dict, spend_cap: float, fetched_at: str,
+                generated: dt.datetime) -> dict:
+    """The JSON written beside the .md. `generated` is the real UTC time of the
+    draft (never --today), so a backfilled note can't pass as contemporaneous."""
+    calls = result["calls"]
+    return {
+        "week": week,
+        "status": result["status"],
+        "label": DRAFT_LINE,
+        "published": False,
+        **retrospective_fields(week_bounds(week)[1], generated.date()),
+        "post": result["post"],
+        "failures": result["failures"],
+        "attempts": result["attempts"],
+        "facts": facts,
+        "provenance": {
+            "model": calls[-1]["model"] if calls else MODEL,
+            "requested_model": MODEL,
+            "effort": EFFORT,
+            "max_tokens": MAX_TOKENS,
+            "prompt_version": f"{PROMPT_VERSION}+{prompt_hash()}",
+            "prices_per_mtok_usd": PRICE_PER_MTOK,
+            "spend_cap_usd": spend_cap,
+            "calls": calls,
+            "tokens": {"input": sum(c["usage"]["input_tokens"] for c in calls),
+                       "output": sum(c["usage"]["output_tokens"] for c in calls)},
+            "total_cost_usd": result["total_cost_usd"],
+            "cost_note": "Computed from each response's usage at list prices, retry included.",
+            "data_as_of": facts["data_through"],
+            "data_fetched_at": fetched_at,
+            "generated_at": generated.isoformat(timespec="seconds"),
+            "script": "scripts/weekly_post.py",
+        },
+    }
 
 
 def write_outputs(record: dict, out_dir: Path) -> tuple:
@@ -1174,35 +1273,8 @@ def main() -> int:
         print(f"Aborted: {e.args[0]}", file=sys.stderr)
         return 3
 
-    calls = result["calls"]
-    record = {
-        "week": args.week,
-        "status": result["status"],
-        "label": DRAFT_LINE,
-        "published": False,
-        "post": result["post"],
-        "failures": result["failures"],
-        "attempts": result["attempts"],
-        "facts": facts,
-        "provenance": {
-            "model": calls[-1]["model"] if calls else MODEL,
-            "requested_model": MODEL,
-            "effort": EFFORT,
-            "max_tokens": MAX_TOKENS,
-            "prompt_version": f"{PROMPT_VERSION}+{prompt_hash()}",
-            "prices_per_mtok_usd": PRICE_PER_MTOK,
-            "spend_cap_usd": args.spend_cap,
-            "calls": calls,
-            "tokens": {"input": sum(c["usage"]["input_tokens"] for c in calls),
-                       "output": sum(c["usage"]["output_tokens"] for c in calls)},
-            "total_cost_usd": result["total_cost_usd"],
-            "cost_note": "Computed from each response's usage at list prices, retry included.",
-            "data_as_of": facts["data_through"],
-            "data_fetched_at": fetched_at,
-            "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-            "script": "scripts/weekly_post.py",
-        },
-    }
+    record = make_record(args.week, result, facts, args.spend_cap, fetched_at,
+                         dt.datetime.now(dt.timezone.utc))
     jp, mp = write_outputs(record, Path(args.out))
     print(f"{result['status']}: wrote {jp} and {mp} (${result['total_cost_usd']:.4f})")
     for f in result["failures"]:
