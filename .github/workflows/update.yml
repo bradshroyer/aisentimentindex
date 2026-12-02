@@ -34,6 +34,28 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/fetch_and_build.py
 
+      # Give the new on-topic headlines their topic and company tags (a
+      # separate tag-only call; scores are untouched). Bounded three ways so
+      # it can never run up a bill: only rows dated in the last 7 days, at
+      # most 300 rows (a normal run has ~15), and a $1 budget (the script
+      # refuses to start if its estimate is over it, and stops calling the
+      # API once spend reaches it). Never fails the run: anything it misses
+      # stays topics = NULL and the next run picks it up. Runs even when the
+      # ingest step exits nonzero (a dark feed fails every run until fixed,
+      # and the other outlets' rows are still written), so a long outage
+      # can't push untagged rows out of the 7-day window.
+      - name: Tag new headlines with topics and companies
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python scripts/tag_topics.py --apply \
+            --since "$(date -u -d '7 days ago' +%F)" --limit 300 --budget 1.00
+
       # Tell the site new data has landed so pages refresh now instead of
       # waiting out the 6h ISR window. Optional: skipped until the
       # REVALIDATE_SECRET repo secret exists (same value as the Vercel env
