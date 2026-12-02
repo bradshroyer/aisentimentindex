@@ -33,11 +33,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      # The script reads with the key in NEXT_PUBLIC_SUPABASE_ANON_KEY. That
-      # repo secret doesn't exist yet, so until it does the service-role key
-      # stands in (reads return the same rows; this job only ever runs main's
-      # code, on a schedule or by hand). One retry, a minute later, so a
-      # network blip doesn't open an issue.
+      # Reads with the public anon key, as the site does. If that repo secret
+      # is ever missing, the service-role key stands in (reads return the same
+      # rows; this job only ever runs main's code, on a schedule or by hand).
+      # One retry, a minute later, so a network blip doesn't open an issue.
       - name: Check published notes against the live data
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}

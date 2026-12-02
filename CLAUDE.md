@@ -98,7 +98,8 @@ reaggregate run `python3 scripts/publish_weekly.py` (audit; `--apply` takes down
 that no longer match) and regenerate what it flags. `.github/workflows/weekly-audit.yml`
 runs the same audit daily and opens (or comments on) an issue labelled
 `weekly-notes-drift`; it is read-only and never takes a note down itself. It reads with the
-service-role key until a `NEXT_PUBLIC_SUPABASE_ANON_KEY` repo secret exists. Redrafting a week writes
+`NEXT_PUBLIC_SUPABASE_ANON_KEY` repo secret (added 2026-12-02), falling back to the
+service-role key if that is missing. Redrafting a week writes
 `published: false` again.
 
 - Everything that lists notes (sitemap, `feed.xml`, `llms.txt`, the monthly pages, the
