@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { Headline, DailyScore } from "@/lib/types";
 import { SOURCES, TIME_RANGES } from "@/lib/types";
 import { fetchHeadlinesRange } from "@/lib/clientData";
+import { formatScore, shortDate, toneClass } from "@/lib/format";
 import {
   getGranularity,
   addDays,
@@ -27,9 +28,15 @@ interface DashboardProps {
   initialHeadlines: Headline[];
   /** Start of the server-rendered headlines window (YYYY-MM-DD). */
   initialSince: string;
+  /**
+   * UTC date (YYYY-MM-DD) when the server rendered the page. Passed in rather
+   * than read from the clock here so the first client render matches the
+   * server HTML. Rows dated on or after it are still being collected.
+   */
+  todayUtc: string;
 }
 
-export function Dashboard({ dailyScores, initialHeadlines, initialSince }: DashboardProps) {
+export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUtc }: DashboardProps) {
   const router = useRouter();
 
   // Deep-link params (?source/?range/?date) are applied in an effect below
@@ -268,23 +275,36 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince }: Dashb
   const totalHeadlines = dailyScores.reduce((sum, d) => sum + d.count, 0);
   const daysTracked = dailyScores.length;
 
-  // The index's current value: the most recent day with data for the
-  // selected source, from all-time scores (not the visible window).
+  // The index's headline value: the most recent *complete* UTC day with data
+  // for the selected source, from all-time scores (not the visible window).
+  // The day in progress starts each morning with a handful of headlines, so
+  // it is shown separately as "so far" rather than as the index value.
   // Plain computation — the React Compiler memoizes it, and wrapping the
   // early-return loop in useMemo defeats its analysis.
   let latestStat: { date: string; mean: number; count: number } | null = null;
+  let partialStat: { date: string; mean: number; count: number } | null = null;
   for (let i = dailyScores.length - 1; i >= 0; i--) {
     const d = dailyScores[i];
     const stats = selectedSource === "All" ? d : d.by_source[selectedSource];
-    if (stats) {
-      latestStat = { date: d.date, mean: stats.mean, count: stats.count };
-      break;
+    if (!stats) continue;
+    const stat = { date: d.date, mean: stats.mean, count: stats.count };
+    if (d.date >= todayUtc) {
+      if (!partialStat) partialStat = stat;
+      continue;
     }
+    latestStat = stat;
+    break;
   }
+  // Only the day in progress has data so far: show it as the value rather
+  // than nothing, still labeled as partial.
+  const heroIsPartial = latestStat === null && partialStat !== null;
+  const heroStat = latestStat ?? partialStat;
 
   // Range-aware trend headline. Adapts comparison window + framing to the selected range.
   const trendData = useMemo(() => {
-    const data = filteredDailyScores;
+    // Complete days only: a partial day would make the comparison move with
+    // the time of day rather than with the coverage.
+    const data = filteredDailyScores.filter((d) => d.date < todayUtc);
     if (data.length < 2) return null;
 
     let recentWindow: DailyScore[];
@@ -353,24 +373,37 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince }: Dashb
     const direction =
       delta > flatThreshold ? "up" : delta < -flatThreshold ? "down" : "flat";
 
-    // Biggest source mover — only meaningful for the overall view.
+    // Biggest source mover — only meaningful for the overall view, and only
+    // when there is a move to lead. Each outlet is averaged over the days it
+    // actually published in each window (a missing day is no data, not a
+    // score of 0), and it must have moved the same way as the index.
     let biggestMover: string | null = null;
-    if (selectedSource === "All") {
+    if (selectedSource === "All" && direction !== "flat") {
+      const avgFor = (window: DailyScore[], src: string): number | null => {
+        let sum = 0;
+        let n = 0;
+        for (const d of window) {
+          const m = d.by_source[src]?.mean;
+          if (m !== undefined) {
+            sum += m;
+            n++;
+          }
+        }
+        return n > 0 ? sum / n : null;
+      };
       let biggestShift = 0;
       const allSources = new Set<string>();
       recentWindow.forEach((d) =>
         Object.keys(d.by_source).forEach((s) => allSources.add(s))
       );
       for (const src of allSources) {
-        const rAvg =
-          recentWindow.reduce((s, d) => s + (d.by_source[src]?.mean ?? 0), 0) /
-          recentWindow.length;
-        const pAvg =
-          priorWindow.reduce((s, d) => s + (d.by_source[src]?.mean ?? 0), 0) /
-          priorWindow.length;
-        const shift = Math.abs(rAvg - pAvg);
-        if (shift > biggestShift) {
-          biggestShift = shift;
+        const rAvg = avgFor(recentWindow, src);
+        const pAvg = avgFor(priorWindow, src);
+        if (rAvg === null || pAvg === null) continue;
+        const shift = rAvg - pAvg;
+        if (Math.sign(shift) !== Math.sign(delta)) continue;
+        if (Math.abs(shift) > biggestShift) {
+          biggestShift = Math.abs(shift);
           biggestMover = src;
         }
       }
@@ -384,7 +417,7 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince }: Dashb
       biggestMover,
       source: selectedSource === "All" ? null : selectedSource,
     };
-  }, [filteredDailyScores, selectedRange, selectedSource]);
+  }, [filteredDailyScores, selectedRange, selectedSource, todayUtc]);
 
   return (
     <div className="space-y-4">
@@ -399,34 +432,43 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince }: Dashb
         />
       </div>
 
-      {latestStat && (
+      {heroStat && (
         <div className="animate-in delay-1 space-y-1 border-l-2 border-accent/30 pl-3 -mt-1">
           {/* Number + label share a baseline so they read as one phrase */}
           <p className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
             <span
               className={`font-serif text-3xl sm:text-4xl tracking-tight ${
-                latestStat.mean > 0.05
+                heroStat.mean > 0.05
                   ? "text-positive"
-                  : latestStat.mean < -0.05
+                  : heroStat.mean < -0.05
                     ? "text-negative"
                     : "text-neutral"
               }`}
             >
-              {latestStat.mean < 0 ? "−" : "+"}
-              {Math.abs(latestStat.mean).toFixed(2)}
+              {heroStat.mean < 0 ? "−" : "+"}
+              {Math.abs(heroStat.mean).toFixed(2)}
             </span>
             <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary">
-              Latest {selectedSource === "All" ? "daily mean" : `${selectedSource} mean`}
+              {heroIsPartial ? "So far" : "Last full day"}
+              {selectedSource === "All" ? "" : ` · ${selectedSource}`}
               {" "}&middot;{" "}
-              {new Date(latestStat.date + "T12:00:00Z").toLocaleDateString("en-US", {
-                month: "short", day: "numeric", timeZone: "UTC",
-              })}
-              {/* The newest day starts each UTC morning with a handful of
-                  headlines; the count keeps an early reading in proportion. */}
+              {shortDate(heroStat.date)}
               {" "}&middot;{" "}
-              {latestStat.count.toLocaleString("en-US")} headline{latestStat.count === 1 ? "" : "s"}
+              {heroStat.count.toLocaleString("en-US")} headline{heroStat.count === 1 ? "" : "s"}
             </span>
           </p>
+          {/* The day in progress, dated rather than called "today": the page
+              is ISR-cached, so the viewer's today may already be later. */}
+          {partialStat && !heroIsPartial && (
+            <p className="text-xs font-mono text-text-secondary">
+              {shortDate(partialStat.date)} so far:{" "}
+              <span className={`font-medium ${toneClass(partialStat.mean)}`}>
+                {formatScore(partialStat.mean)}
+              </span>{" "}
+              ({partialStat.count.toLocaleString("en-US")} headline
+              {partialStat.count === 1 ? "" : "s"}, still being collected)
+            </p>
+          )}
           {trendData && (
             <p className="text-xs font-mono text-text-secondary">
               {trendData.source ? `${trendData.source} sentiment` : "Sentiment"}{" "}

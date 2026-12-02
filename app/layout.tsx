@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, JetBrains_Mono, DM_Sans } from "next/font/google";
 import "./globals.css";
-import { SITE_URL } from "@/lib/site";
+import { OG_SITE_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
 import { Analytics } from "@/components/Analytics";
 
@@ -28,12 +28,17 @@ const dmSans = DM_Sans({
 const siteUrl = new URL(SITE_URL);
 
 const DESCRIPTION =
-  `A daily index of media sentiment toward AI. Claude scores every AI headline from ${ACTIVE_SOURCE_COUNT} outlets — NYT, TechCrunch, The Verge, Wired, Bloomberg, BBC and more — on a −1 to +1 scale, updated every 6 hours.`;
+  `A daily index of media sentiment toward AI. Claude scores every AI headline from ${ACTIVE_SOURCE_COUNT} outlets — NYT, TechCrunch, The Verge, Wired, Bloomberg, BBC and more — on a −1 to +1 scale, updated several times a day.`;
 
+// Defaults for every page. The homepage sets its own title (app/page.tsx).
+// No twitter title/description here: Next inherits them into every page that
+// doesn't set its own, so subpages would share the homepage's — pages set
+// them through pageMeta() (lib/site.ts) instead.
 export const metadata: Metadata = {
   title: {
-    default: "AI Sentiment Index — How the Media Covers AI, Daily",
-    template: "%s · AI Sentiment Index",
+    default: SITE_NAME,
+    // Kept short: no domain suffix in titles.
+    template: `%s · ${SITE_NAME}`,
   },
   description: DESCRIPTION,
   metadataBase: siteUrl,
@@ -41,16 +46,14 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "AI Sentiment Index — How the Media Covers AI, Daily",
+    title: SITE_NAME,
     description: DESCRIPTION,
     url: "/",
-    siteName: "AI Sentiment Index",
+    siteName: OG_SITE_NAME,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Sentiment Index — How the Media Covers AI, Daily",
-    description: DESCRIPTION,
   },
 };
 

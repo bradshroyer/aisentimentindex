@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { utcToday } from "@/lib/api";
 import { SITE_HOST } from "@/lib/site";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
 
@@ -13,6 +14,11 @@ export const contentType = "image/png";
 
 type ScoreRow = { date: string; mean: number };
 
+/**
+ * The last 30 complete UTC days, oldest first. The day in progress is left
+ * out: early in the UTC day it holds a handful of headlines, and a share card
+ * outlives the moment it was rendered.
+ */
 async function fetchRecentScores(): Promise<ScoreRow[] | null> {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -20,7 +26,7 @@ async function fetchRecentScores(): Promise<ScoreRow[] | null> {
 
   try {
     const res = await fetch(
-      `${supabaseUrl}/rest/v1/daily_scores?select=date,mean&order=date.desc&limit=30`,
+      `${supabaseUrl}/rest/v1/daily_scores?select=date,mean&order=date.desc&limit=31`,
       {
         headers: {
           apikey: anonKey,
@@ -36,14 +42,18 @@ async function fetchRecentScores(): Promise<ScoreRow[] | null> {
     const rows: unknown = await res.json();
     if (!Array.isArray(rows)) return null;
 
-    const valid = rows.filter(
-      (r): r is ScoreRow =>
-        typeof r === "object" &&
-        r !== null &&
-        typeof (r as ScoreRow).date === "string" &&
-        typeof (r as ScoreRow).mean === "number" &&
-        Number.isFinite((r as ScoreRow).mean)
-    );
+    const today = utcToday();
+    const valid = rows
+      .filter(
+        (r): r is ScoreRow =>
+          typeof r === "object" &&
+          r !== null &&
+          typeof (r as ScoreRow).date === "string" &&
+          typeof (r as ScoreRow).mean === "number" &&
+          Number.isFinite((r as ScoreRow).mean)
+      )
+      .filter((r) => r.date < today)
+      .slice(0, 30);
     // A sparkline needs at least two points to mean anything.
     if (valid.length < 2) return null;
 
@@ -181,7 +191,7 @@ function liveImage(rows: ScoreRow[]) {
                 letterSpacing: "0.1em",
               }}
             >
-              <span>Today&apos;s index</span>
+              <span>Last full day</span>
               <span style={{ color: "#F59E0B" }}>&middot;</span>
               <span>{formatDate(latest.date)}</span>
             </div>

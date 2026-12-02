@@ -5,6 +5,7 @@ type: dataset
 authors:
   - family-names: Shroyer
     given-names: Brad
+    website: "https://www.bradshroyer.com"
 url: "https://sentimentindex.ai"
 repository-code: "https://github.com/bradshroyer/aisentimentindex"
 license: MIT

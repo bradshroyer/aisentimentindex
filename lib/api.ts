@@ -25,12 +25,33 @@ export function apiMeta() {
     name: "AI Sentiment Index",
     description: `Daily mean sentiment toward AI in news coverage from ${ACTIVE_SOURCE_COUNT} major outlets, scored per headline by ${SCORER_NAME}.`,
     scale: "-1.0 (anti-AI) to +1.0 (pro-AI); scores within ±0.05 count as neutral",
-    update_frequency: "every 6 hours",
+    update_frequency: "several times a day",
     license: "MIT",
     attribution: "AI Sentiment Index (sentimentindex.ai)",
     docs: `${SITE_URL}/data`,
     generated_at: new Date().toISOString(),
   };
+}
+
+/** Today's calendar date in UTC, YYYY-MM-DD. */
+export function utcToday(now: Date = new Date()): string {
+  return now.toISOString().slice(0, 10);
+}
+
+/**
+ * The newest row dated before `todayUtc` (YYYY-MM-DD). A day keeps filling in
+ * until the day's last ingest run, so today's row is a partial reading; any
+ * earlier day is complete. `rows` must be sorted by date ascending (as
+ * `daily_scores` always is). Returns null when only today has data.
+ */
+export function lastCompleteDay<T extends { date: string }>(
+  rows: readonly T[],
+  todayUtc: string
+): T | null {
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (rows[i].date < todayUtc) return rows[i];
+  }
+  return null;
 }
 
 export function round(n: number, digits = 4): number {
