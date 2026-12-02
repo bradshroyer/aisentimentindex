@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { Headline } from "@/lib/types";
-import type { SourceRow } from "@/lib/recaps";
-import { formatScore, shortDate, toneClass } from "@/lib/format";
+import type { MonthSummary, SourceRow } from "@/lib/recaps";
+import { MONTHS_SHORT, formatScore, monthLabel, shortDate, toneClass } from "@/lib/format";
 
 // Presentational pieces shared by the server-rendered content pages
-// (/day/[date], /monthly, /monthly/[month], /data). No hooks and no "use
+// (/day/[date], /monthly, /monthly/[month], /year/[year], /data). No hooks and no "use
 // client" — these render to plain HTML so the pages ship zero extra JS and
 // crawlers get the full content.
 
@@ -293,4 +293,71 @@ export function scoreTint(mean: number): string {
   if (Math.abs(mean) <= 0.05) return "color-mix(in srgb, var(--color-neutral) 14%, transparent)";
   const token = mean > 0 ? "var(--color-positive)" : "var(--color-negative)";
   return `color-mix(in srgb, ${token} ${strength}%, transparent)`;
+}
+
+/**
+ * Months as bars diverging from zero, oldest → newest, each linking to its
+ * recap. Plain links and CSS — no chart library — so it renders in the static
+ * HTML. `marks` (month → value) adds a short tick per month on the same
+ * scale: the year page uses it for the equal-weight-by-outlet mean.
+ */
+export function MonthBars({
+  months,
+  marks,
+}: {
+  months: Pick<MonthSummary, "month" | "mean" | "count" | "partial">[];
+  marks?: Record<string, number | null>;
+}) {
+  const markValues = Object.values(marks ?? {}).filter((v): v is number => v !== null);
+  const maxAbs = Math.max(0.1, ...months.map((m) => Math.abs(m.mean)), ...markValues.map(Math.abs)) * 1.1;
+  const spansYears = months.length > 0 && months[0].month.slice(0, 4) !== months[months.length - 1].month.slice(0, 4);
+  return (
+    <div className="rounded-xl border border-border bg-card card-glow px-3 pt-4 pb-3 sm:px-5">
+      <div className="relative flex items-stretch gap-[3px] sm:gap-1.5 h-36">
+        <span className="absolute left-0 right-0 top-1/2 h-px bg-chart-zero" aria-hidden="true" />
+        {months.map((m) => {
+          const pct = (Math.abs(m.mean) / maxAbs) * 50;
+          const mark = marks?.[m.month];
+          return (
+            <Link prefetch={false}
+              key={m.month}
+              href={`/monthly/${m.month}`}
+              title={`${monthLabel(m.month)}: ${formatScore(m.mean)} across ${m.count.toLocaleString("en-US")} headlines`}
+              aria-label={`${monthLabel(m.month)}: ${formatScore(m.mean)}`}
+              className="group relative flex-1 min-w-0"
+            >
+              <span
+                className={`absolute inset-x-0 transition-opacity group-hover:opacity-100 ${
+                  m.mean >= 0
+                    ? "bottom-1/2 bg-positive rounded-t-sm"
+                    : "top-1/2 bg-negative rounded-b-sm"
+                } ${m.partial ? "opacity-40" : "opacity-70"}`}
+                style={{ height: `${Math.max(pct, 1)}%` }}
+              />
+              {mark !== undefined && mark !== null && (
+                <span
+                  className="absolute -inset-x-px h-0.5 rounded-full bg-text-primary"
+                  style={{ top: `calc(${50 - (mark / maxAbs) * 50}% - 1px)` }}
+                  aria-hidden="true"
+                />
+              )}
+            </Link>
+          );
+        })}
+      </div>
+      <div className="flex gap-[3px] sm:gap-1.5 mt-2" aria-hidden="true">
+        {months.map((m) => {
+          const mm = parseInt(m.month.slice(5), 10);
+          return (
+            <span
+              key={m.month}
+              className="flex-1 min-w-0 text-center text-[9px] font-mono text-text-tertiary overflow-hidden"
+            >
+              {spansYears && mm === 1 ? `’${m.month.slice(2, 4)}` : spansYears ? MONTHS_SHORT[mm][0] : MONTHS_SHORT[mm]}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
 }

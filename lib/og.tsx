@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { SITE_HOST } from "./site";
 
-// Share cards for the day and month pages. Same visual language as the
+// Share cards for the day, month and year pages. Same visual language as the
 // homepage card (app/opengraph-image.tsx): dark ground, amber accent, big
 // monospace reading. Edge-safe — plain fetch against Supabase REST, no
 // supabase-js in the bundle.
@@ -94,6 +94,8 @@ export interface ScoreCard {
   pos: number;
   neg: number;
   neu: number;
+  /** Optional comparison beside the big number, e.g. "vs +0.14 in 2025". */
+  note?: string;
 }
 
 export function scoreCardImage(card: ScoreCard) {
@@ -129,16 +131,21 @@ export function scoreCardImage(card: ScoreCard) {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              fontSize: 168,
-              fontWeight: 700,
-              lineHeight: 1,
-              fontFamily: "monospace",
-              color: meanColor(card.mean),
-            }}
-          >
-            {formatMean(card.mean)}
+          <div style={{ display: "flex", alignItems: "baseline", gap: 36 }}>
+            <div
+              style={{
+                fontSize: 168,
+                fontWeight: 700,
+                lineHeight: 1,
+                fontFamily: "monospace",
+                color: meanColor(card.mean),
+              }}
+            >
+              {formatMean(card.mean)}
+            </div>
+            {card.note && (
+              <div style={{ fontSize: 36, fontFamily: "monospace", color: "#A8A29E" }}>{card.note}</div>
+            )}
           </div>
           <div style={{ display: "flex", width: BAR_W, height: 10, marginTop: 36, borderRadius: 3, overflow: "hidden", background: "#292524" }}>
             <div style={{ width: w(card.pos), height: 10, background: "#34D399" }} />
