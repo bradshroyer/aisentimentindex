@@ -1,0 +1,1329 @@
+{
+  "week": "2026-W24",
+  "status": "DRAFT",
+  "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
+  "published": false,
+  "retrospective": true,
+  "written_on": "2026-12-02",
+  "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
+  "post": {
+    "title": "Siri AI, ChatGPT lawsuits and Anthropic's models shut down",
+    "dek": "The index read +0.10 for Jun 8 – Jun 14, 2026, down 0.02 from the prior week, with Monday high and Saturday low.",
+    "direction": "down",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "Across 410 on-topic headlines, the index read +0.10, down 0.02 from +0.12 in 2026-W23. Of those headlines, 254 scored positive (62%), 144 negative (35%) and 12 neutral. This week's reading (+0.10) is the lowest since 2026-W18 (week of April 27, 2026), when it read +0.07.",
+        "cites": []
+      },
+      {
+        "heading": "Monday and Tuesday: Siri AI, Corning and a Meta chatbot bug",
+        "body": "Among days with at least 10 headlines, Monday read +0.22, the week's highest daily reading, and Tuesday read +0.16. Apple's new \"Siri AI\" ran at Ars Technica and TechCrunch. CNBC Tech reported Corning's deal to power Amazon's AI data centers, NYT Technology reported OpenAI's confidential IPO filing, and Bloomberg on Tuesday covered a Chinese plan to fund a nationwide AI buildout. Alongside these, Bloomberg wrote that \"US Tech Workers Are Paying the Price of the AI Boom,\" and The Verge on Monday and NYT Technology on Tuesday reported that a bug in Meta's AI support chatbot let hackers take over Instagram accounts. Tuesday also brought Anthropic's release of Claude Fable at The Verge.",
+        "cites": [
+          27444,
+          27484,
+          27431,
+          27472,
+          27522,
+          27408,
+          27440,
+          27591,
+          27602
+        ]
+      },
+      {
+        "heading": "Wednesday and Thursday: robots, datacenter limits and lawsuits",
+        "body": "Wednesday read +0.07 and Thursday +0.09. CNBC Tech reported a humanoid robotics company raising money from Nvidia, Amazon and others. Beside it, Bloomberg reported that Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran, and The Guardian covered a Florida lawsuit alleging wrongful arrest after a police facial recognition error and Seattle's year-long ban on new AI datacenters. On Thursday The Guardian reported a Canadian mother suing OpenAI, alleging ChatGPT led her daughter to kill herself. Also on Thursday, Bloomberg wrote of a US-backed AI hub in the Philippines, and Wired found that \"Grok Is Still Hosting Sexualized Deepfakes of Famous Women.\"",
+        "cites": [
+          27653,
+          27643,
+          27666,
+          27696,
+          27824,
+          27733,
+          27789
+        ]
+      },
+      {
+        "heading": "Friday into the weekend: Anthropic's models shut down, OpenAI under investigation",
+        "body": "Friday read +0.06; among days with at least 10 headlines, Saturday read −0.27, the week's lowest daily reading; and Sunday read −0.08. On Friday TechCrunch reported a large raise for Jeff Bezos's Prometheus, while Ars Technica covered a lawsuit alleging ChatGPT validated a suicidal woman's distrust of crisis lines. On Saturday Ars Technica and TechCrunch both reported that Anthropic shut down its Fable and Mythos models after a Trump administration directive over a possible jailbreak, a step the company said it disagreed with; Wired the same day described AI agents that could protect EV chargers. On Sunday NYT Technology reported that state attorneys general are investigating OpenAI, and Fox News Tech described a new Amazon AI search that turns words into shoppable images.",
+        "cites": [
+          27797,
+          27830,
+          27864,
+          27871,
+          27884,
+          27906,
+          27922
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines this week, CNBC Tech was the most positive (+0.24) and The Guardian the most critical (−0.25). Among outlets with at least 10 headlines in both weeks, Ars Technica moved the most, from −0.29 to −0.10 (+0.19). Bloomberg, with 158 headlines, read +0.17, down 0.04; TechCrunch read +0.19. Wired fell to +0.03 from +0.16, The Verge read −0.01 and NYT Technology −0.03.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 27643,
+        "why": "It shows an AI company's chief saying he does not know what role his model played in a deadly strike on a school."
+      },
+      {
+        "id": 27871,
+        "why": "It quotes Anthropic's own objection to the government recall of its most powerful model."
+      },
+      {
+        "id": 27408,
+        "why": "It sets the AI boom's profits against the difficulty tech workers face finding jobs."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "causal: section 4 (\"Friday into the weekend: Anthropic's models pulled, OpenAI under investigation\") says 'pulled', a claim about what made a reading what it was, which the facts can't support. Put the reading and the stories side by side instead: \"Friday into the weekend: Anthropic's models pulled, OpenAI under investigation\""
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 4,
+      "step": "revise",
+      "failures": [
+        "causal: title says 'pulled', a claim about what made a reading what it was, which the facts can't support. Put the reading and the stories side by side instead: \"Apple's Siri, Anthropic's models pulled and lawsuits over ChatGPT\""
+      ]
+    },
+    {
+      "attempt": 5,
+      "step": "revise",
+      "failures": []
+    }
+  ],
+  "facts": {
+    "week": "2026-W24",
+    "start": "2026-06-08",
+    "end": "2026-06-14",
+    "label": "Jun 8 – Jun 14, 2026",
+    "last_complete_day": "2026-12-01",
+    "data_through": "2026-12-02",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 410,
+      "pos": 254,
+      "neg": 144,
+      "neu": 12,
+      "mean": 0.1027,
+      "mean_display": "+0.10",
+      "pos_share_display": "62%",
+      "neg_share_display": "35%"
+    },
+    "prior_week": {
+      "week": "2026-W23",
+      "start": "2026-06-01",
+      "end": "2026-06-07",
+      "count": 464,
+      "mean": 0.1237,
+      "mean_display": "+0.12"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": -0.02,
+      "delta_raw": -0.021,
+      "delta_display": "−0.02",
+      "magnitude_display": "0.02",
+      "direction": "down"
+    },
+    "days": [
+      {
+        "date": "2026-06-08",
+        "weekday": "Monday",
+        "label": "Mon Jun 8",
+        "count": 101,
+        "low_volume": false,
+        "mean": 0.2233,
+        "mean_display": "+0.22",
+        "pos": 76,
+        "neg": 22,
+        "neu": 3
+      },
+      {
+        "date": "2026-06-09",
+        "weekday": "Tuesday",
+        "label": "Tue Jun 9",
+        "count": 88,
+        "low_volume": false,
+        "mean": 0.1562,
+        "mean_display": "+0.16",
+        "pos": 60,
+        "neg": 24,
+        "neu": 4
+      },
+      {
+        "date": "2026-06-10",
+        "weekday": "Wednesday",
+        "label": "Wed Jun 10",
+        "count": 76,
+        "low_volume": false,
+        "mean": 0.0717,
+        "mean_display": "+0.07",
+        "pos": 43,
+        "neg": 32,
+        "neu": 1
+      },
+      {
+        "date": "2026-06-11",
+        "weekday": "Thursday",
+        "label": "Thu Jun 11",
+        "count": 59,
+        "low_volume": false,
+        "mean": 0.0864,
+        "mean_display": "+0.09",
+        "pos": 34,
+        "neg": 22,
+        "neu": 3
+      },
+      {
+        "date": "2026-06-12",
+        "weekday": "Friday",
+        "label": "Fri Jun 12",
+        "count": 48,
+        "low_volume": false,
+        "mean": 0.0604,
+        "mean_display": "+0.06",
+        "pos": 28,
+        "neg": 20,
+        "neu": 0
+      },
+      {
+        "date": "2026-06-13",
+        "weekday": "Saturday",
+        "label": "Sat Jun 13",
+        "count": 24,
+        "low_volume": false,
+        "mean": -0.2729,
+        "mean_display": "−0.27",
+        "pos": 6,
+        "neg": 17,
+        "neu": 1
+      },
+      {
+        "date": "2026-06-14",
+        "weekday": "Sunday",
+        "label": "Sun Jun 14",
+        "count": 14,
+        "low_volume": false,
+        "mean": -0.0786,
+        "mean_display": "−0.08",
+        "pos": 7,
+        "neg": 7,
+        "neu": 0
+      }
+    ],
+    "low_volume_days": [],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "CNBC Tech",
+        "count": 38,
+        "mean": 0.2421,
+        "mean_display": "+0.24",
+        "prior_count": 49,
+        "prior_mean": 0.1684,
+        "prior_mean_display": "+0.17",
+        "delta": 0.07,
+        "delta_display": "+0.07",
+        "magnitude_display": "0.07"
+      },
+      {
+        "source": "TechCrunch",
+        "count": 57,
+        "mean": 0.1947,
+        "mean_display": "+0.19",
+        "prior_count": 48,
+        "prior_mean": 0.2271,
+        "prior_mean_display": "+0.23",
+        "delta": -0.04,
+        "delta_display": "−0.04",
+        "magnitude_display": "0.04"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 158,
+        "mean": 0.1725,
+        "mean_display": "+0.17",
+        "prior_count": 227,
+        "prior_mean": 0.211,
+        "prior_mean_display": "+0.21",
+        "delta": -0.04,
+        "delta_display": "−0.04",
+        "magnitude_display": "0.04"
+      },
+      {
+        "source": "Fox News Tech",
+        "count": 5,
+        "mean": 0.15,
+        "mean_display": "+0.15",
+        "prior_count": 4,
+        "prior_mean": -0.225,
+        "prior_mean_display": "−0.22",
+        "delta": 0.37,
+        "delta_display": "+0.37",
+        "magnitude_display": "0.37"
+      },
+      {
+        "source": "BBC Technology",
+        "count": 5,
+        "mean": 0.14,
+        "mean_display": "+0.14",
+        "prior_count": 10,
+        "prior_mean": -0.12,
+        "prior_mean_display": "−0.12",
+        "delta": 0.26,
+        "delta_display": "+0.26",
+        "magnitude_display": "0.26"
+      },
+      {
+        "source": "ZDNet AI",
+        "count": 17,
+        "mean": 0.103,
+        "mean_display": "+0.10",
+        "prior_count": 17,
+        "prior_mean": 0.2235,
+        "prior_mean_display": "+0.22",
+        "delta": -0.12,
+        "delta_display": "−0.12",
+        "magnitude_display": "0.12"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 4,
+        "mean": 0.075,
+        "mean_display": "+0.08",
+        "prior_count": 9,
+        "prior_mean": -0.0667,
+        "prior_mean_display": "−0.07",
+        "delta": 0.15,
+        "delta_display": "+0.15",
+        "magnitude_display": "0.15"
+      },
+      {
+        "source": "Wired",
+        "count": 21,
+        "mean": 0.0286,
+        "mean_display": "+0.03",
+        "prior_count": 16,
+        "prior_mean": 0.1563,
+        "prior_mean_display": "+0.16",
+        "delta": -0.13,
+        "delta_display": "−0.13",
+        "magnitude_display": "0.13"
+      },
+      {
+        "source": "NPR Technology",
+        "count": 5,
+        "mean": 0.02,
+        "mean_display": "+0.02",
+        "prior_count": 6,
+        "prior_mean": -0.05,
+        "prior_mean_display": "−0.05",
+        "delta": 0.07,
+        "delta_display": "+0.07",
+        "magnitude_display": "0.07"
+      },
+      {
+        "source": "The Verge",
+        "count": 40,
+        "mean": -0.0113,
+        "mean_display": "−0.01",
+        "prior_count": 24,
+        "prior_mean": 0.0437,
+        "prior_mean_display": "+0.04",
+        "delta": -0.05,
+        "delta_display": "−0.05",
+        "magnitude_display": "0.05"
+      },
+      {
+        "source": "NYT Technology",
+        "count": 13,
+        "mean": -0.0308,
+        "mean_display": "−0.03",
+        "prior_count": 7,
+        "prior_mean": -0.1143,
+        "prior_mean_display": "−0.11",
+        "delta": 0.08,
+        "delta_display": "+0.08",
+        "magnitude_display": "0.08"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 20,
+        "mean": -0.0975,
+        "mean_display": "−0.10",
+        "prior_count": 14,
+        "prior_mean": -0.2893,
+        "prior_mean_display": "−0.29",
+        "delta": 0.19,
+        "delta_display": "+0.19",
+        "magnitude_display": "0.19"
+      },
+      {
+        "source": "The Guardian",
+        "count": 27,
+        "mean": -0.2537,
+        "mean_display": "−0.25",
+        "prior_count": 33,
+        "prior_mean": -0.2773,
+        "prior_mean_display": "−0.28",
+        "delta": 0.03,
+        "delta_display": "+0.03",
+        "magnitude_display": "0.03"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "highest_day",
+        "claim": "Monday, June 8, 2026 had the week's highest daily reading (+0.22) among days with at least 10 headlines.",
+        "terms": [
+          "highest"
+        ],
+        "subjects": [
+          "Monday",
+          "Jun 8",
+          "June 8"
+        ],
+        "values": [
+          "+0.22"
+        ]
+      },
+      {
+        "id": "lowest_day",
+        "claim": "Saturday, June 13, 2026 had the week's lowest daily reading (−0.27) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Saturday",
+          "Jun 13",
+          "June 13"
+        ],
+        "values": [
+          "−0.27"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, CNBC Tech was the most positive (+0.24).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "CNBC Tech"
+        ],
+        "values": [
+          "+0.24"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.25).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "The Guardian"
+        ],
+        "values": [
+          "−0.25"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, Ars Technica moved the most: −0.29 to −0.10 (+0.19).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "Ars Technica"
+        ],
+        "values": [
+          "+0.19",
+          "0.19"
+        ]
+      },
+      {
+        "id": "lowest_week_since",
+        "claim": "This week's reading (+0.10) is the lowest since 2026-W18 (week of April 27, 2026), when it read +0.07; the 5 weeks in between all read higher.",
+        "terms": [
+          "lowest",
+          "since"
+        ],
+        "subjects": [
+          "2026-W18",
+          "Apr 27",
+          "April 27"
+        ],
+        "values": [
+          "+0.10",
+          "+0.07"
+        ],
+        "numbers": [
+          "5"
+        ],
+        "dates": [
+          "2026-04-27"
+        ]
+      }
+    ],
+    "annotations": [],
+    "headlines": [
+      {
+        "id": 27396,
+        "date": "2026-06-08",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "China's Moonshot AI Seeks $30 Billion Value in New Funding Talks",
+        "summary": "Moonshot AI is seeking as much as $2 billion in a new funding round that would value the startup at $30 billion, initiating its third financing in six months to keep pace with rivals in China's intensifying artificial intelligence race.",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-08/china-s-moonshot-ai-seeks-30-billion-value-in-new-funding-talks",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "An AI startup is seeking up to $2 billion at a $30 billion valuation, signaling strong investor appetite.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27408,
+        "date": "2026-06-08",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "US Tech Workers Are Paying the Price of the AI Boom",
+        "summary": "The information sector is dominant in profit expansion &mdash; and one of the worst places to find work.",
+        "url": "https://www.bloomberg.com/news/newsletters/2026-06-08/the-ai-boom-has-a-jobs-problem-tech-workers-are-paying-the-price",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Tech workers struggle to find jobs even as the information sector leads profit growth, tying the AI boom to worker hardship.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27431,
+        "date": "2026-06-08",
+        "weekday": "Monday",
+        "source": "CNBC Tech",
+        "title": "Corning shares jump 4% after company strikes deal to power Amazon AI data centers in U.S.",
+        "summary": "Amazon is the latest megacap company to announce a massive deal with Corning, which is rapidly becoming a critical player in the AI buildout.",
+        "url": "https://www.cnbc.com/2026/06/08/amazon-taps-corning-for-op.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A supplier landing a major deal for Amazon's AI data centers, with shares rising, signals strong demand for AI infrastructure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27440,
+        "date": "2026-06-08",
+        "weekday": "Monday",
+        "source": "The Verge",
+        "title": "Hackers likely hijacked over 20,000 Instagram accounts with Meta's AI chatbot",
+        "summary": "Hackers likely took over 20,225 Instagram accounts using Meta's AI support chatbot, the company confirmed in a notice filed with the state of Maine. In the notice, spotted earlier by Bleeping Computer, Meta blames a \"bug\" for the exploit that allowed attackers to hijack accounts without two-factor authentication simply by asking the chatbot for a [&#8230;]",
+        "url": "https://www.theverge.com/tech/945658/meta-ai-support-chatbot-exploit-instagram-accounts",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "A bug in Meta's AI support chatbot let attackers take over thousands of accounts, a security failure for AI customer service.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27444,
+        "date": "2026-06-08",
+        "weekday": "Monday",
+        "source": "Ars Technica",
+        "title": "Say hi to \"Siri AI\"--Apple announces new, more \"conversational\" voice assistant",
+        "summary": "New features coming this fall alongside two-tiered, Google-powered AI model overhaul.",
+        "url": "https://arstechnica.com/apple/2026/06/say-hi-to-siri-ai-apple-announces-new-more-conversational-voice-assistant/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Apple is launching a more conversational, AI-overhauled Siri this fall, extending AI deeper into a mainstream consumer product.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27465,
+        "date": "2026-06-08",
+        "weekday": "Monday",
+        "source": "CNBC Tech",
+        "title": "Corning strikes another multibillion-dollar AI deal. What the new Amazon pact means for the stock",
+        "summary": "Amazon joins the laundry list of partnerships Corning has secured in 2026, which includes Meta Platforms and Nvidia.",
+        "url": "https://www.cnbc.com/2026/06/08/corning-strikes-another-big-ai-deal-what-the-new-amazon-pact-means-for-the-stock.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Corning adds Amazon to its multibillion-dollar AI partnerships, following Meta and Nvidia, signaling strong demand for AI infrastructure supplies.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27472,
+        "date": "2026-06-08",
+        "weekday": "Monday",
+        "source": "NYT Technology",
+        "title": "OpenAI Files Confidentially for IPO as AI Companies Rush to Wall St.",
+        "summary": "The company hopes to raise billions in a highly anticipated public offering that could unlock a new generation of tech industry wealth.",
+        "url": "https://www.nytimes.com/2026/06/08/technology/openai-ipo.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "OpenAI moving toward a multibillion-dollar public offering signals strong investor appetite for AI companies and potential new wealth.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27484,
+        "date": "2026-06-08",
+        "weekday": "Monday",
+        "source": "TechCrunch",
+        "title": "Apple's long-awaited AI Siri overhaul is finally here",
+        "summary": "The idea behind the new \"Siri AI\" is to turn the assistant from a voice controlled assistant into an AI companion that can do a lot more.",
+        "url": "https://techcrunch.com/2026/06/08/apples-long-awaited-ai-siri-overhaul-is-finally-here/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Apple has released its long-delayed AI upgrade to Siri, aiming to make the assistant a far more capable companion.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27498,
+        "date": "2026-06-08",
+        "weekday": "Monday",
+        "source": "ZDNet AI",
+        "title": "iOS 27's Shortcuts upgrade makes automations easy to build - and will save me so much time",
+        "summary": "Apple announced several updates to iOS 27 at WWDC, including an AI feature that will greatly improve the Shortcuts app experience.",
+        "url": "https://www.zdnet.com/article/ios-27-shortcuts-upgrade-makes-automations-easy/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Apple's new AI feature in Shortcuts promises easier automation building and real time savings for users.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27522,
+        "date": "2026-06-09",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "China Preps $295 Billion Plan to Fund Nationwide AI Buildout",
+        "summary": "China is preparing to spend around 2 trillion yuan ($295 billion) over the next five years on building data centers across the country, fueling Beijing's ambition to propel the domestic AI sector and surpass the US in a potentially game-changing technology.",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-09/china-prepares-295-billion-plan-to-fund-nationwide-ai-buildout",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Massive state funding for data centers would accelerate China's AI sector and its push to overtake the US.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27531,
+        "date": "2026-06-09",
+        "weekday": "Tuesday",
+        "source": "NPR Technology",
+        "title": "Pope Leo calls AI firms a new form of colonialism, echoing tech critics",
+        "summary": "NPR's Steve Inskeep speaks with tech journalist Karen Hao {HOW} about the Pope's recent warnings that AI companies represent a new form of colonialism.",
+        "url": "https://www.npr.org/2026/06/09/nx-s1-5835315/pope-leo-calls-ai-firms-a-new-form-of-colonialism-echoing-tech-critics",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A prominent religious leader likens AI companies to colonial powers, adding moral weight to criticism of the industry.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27554,
+        "date": "2026-06-09",
+        "weekday": "Tuesday",
+        "source": "Fox News Tech",
+        "title": "AI voice scams can clone your family's voice",
+        "summary": "AI voice scams surged 1,210% in 2025, using just three seconds of audio to clone voices. Learn how scammers use data brokers to target families.",
+        "url": "https://www.foxnews.com/tech/ai-voice-scams-clone-familys-voice",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Scammers are using AI voice cloning from seconds of audio to target families, with such scams rising sharply in 2025.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27591,
+        "date": "2026-06-09",
+        "weekday": "Tuesday",
+        "source": "NYT Technology",
+        "title": "Meta A.I. Bug Allowed Hackers to Take Over Instagram Accounts",
+        "summary": "The flaw, which Meta said it had fixed, allowed anyone to take over Instagram accounts using a bug in the company's new artificial intelligence software.",
+        "url": "https://www.nytimes.com/2026/06/09/technology/instagram-hack-ai-bug.html",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A flaw in Meta's new AI software let anyone hijack Instagram accounts, a security failure, though Meta says it's fixed.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27602,
+        "date": "2026-06-09",
+        "weekday": "Tuesday",
+        "source": "The Verge",
+        "title": "Anthropic releases its first Mythos-class model Claude Fable",
+        "summary": "Anthropic just announced Claude Fable 5, a new AI model it said is the most powerful model it has ever made widely available. According to the company, Fable 5 \"shows exceptional performance in software engineering, knowledge work, and vision,\" with its lead over other models growing as tasks become longer and more complex. Fable 5 [&#8230;]",
+        "url": "https://www.theverge.com/news/946725/anthropic-releases-claude-fable-5-mythos",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Anthropic launches a new model it calls its most powerful widely available, citing strong coding, knowledge-work and vision performance.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27643,
+        "date": "2026-06-10",
+        "weekday": "Wednesday",
+        "source": "Bloomberg",
+        "title": "Anthropic CEO Doesn't Know If Claude Used in Iran School Strike",
+        "summary": "Anthropic PBC's boss said he doesn't know what role his artificial intelligence model played in a missile strike that killed an estimated 120 children at an elementary school in Iran, reflecting a broader knowledge gap for AI executives who are increasingly selling advanced AI tools to the US military.",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-10/anthropic-ceo-doesn-t-know-if-claude-used-in-iran-school-strike",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "An AI maker cannot say whether its model contributed to a deadly strike on children, exposing weak oversight of military AI use.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27653,
+        "date": "2026-06-10",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "Humaniod robotics company raises up to $1.4 billion from Nvidia, Amazon and others",
+        "summary": "Investors have rushed to back companies in the physical AI space",
+        "url": "https://www.cnbc.com/2026/06/10/neura-robotics-funding-ai-humanoid-robots.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A humanoid robotics firm landing up to $1.4 billion from major backers signals strong investor appetite for physical AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27666,
+        "date": "2026-06-10",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "Florida lawsuit alleges wrongful arrest after police AI facial recognition error",
+        "summary": "Robert Dillon was arrested at home in Florida despite living 300 miles away, and charges were later droppedSign up for the Breaking News US newsletter emailA Florida man is suing several law enforcement agencies for his arrest and prosecution for allegedly luring a child after he was wrongly identified using faulty AI facial recognition software.According to the Jacksonville Beach police department, an algorithm returned a 93% probability that Robert Dillon was the man caught on security cameras at a McDonald's in the town attempting to persuade the unaccompanied girl, aged younger than 12, to leave with him. Continue reading...",
+        "url": "https://www.theguardian.com/us-news/2026/jun/10/florida-lawsuit-ai-facial-recognition",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Faulty AI facial recognition allegedly led to a man's wrongful arrest on child-luring charges, highlighting real harm from policing algorithms.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27696,
+        "date": "2026-06-10",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "Seattle enacts year-long ban on new AI datacenters",
+        "summary": "Home city of Amazon and Microsoft passes moratorium as backlash against energy-guzzling AI infrastructure growsSeattle has passed a year-long moratorium on the construction of new datacenters. The city council voted unanimously in favor of the temporary ban on Tuesday.A major tech hub whose metro area is home to Amazon and Microsoft, Seattle is the largest US city to have passed such a moratorium as the backlash against AI infrastructure grows across the country. Continue reading...",
+        "url": "https://www.theguardian.com/us-news/2026/jun/09/seattle-ai-datacenters-ban",
+        "score": -0.65,
+        "score_display": "−0.65",
+        "rationale": "A major tech hub unanimously halted new datacenter construction for a year, restricting AI infrastructure expansion amid growing backlash.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27733,
+        "date": "2026-06-11",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "US-Backed Philippines AI Hub Could Draw at Least $10 Billion in Investments",
+        "summary": "A US-backed plan to build an artificial intelligence hub in the Philippines could draw an initial investment of about $10 billion, an official said, and help prop up an economy battered by the Iran war.",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-11/us-backed-philippines-ai-hub-could-draw-at-least-10-billion-in-investments",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A planned AI hub could attract about $10 billion in initial investment, an official says, expanding AI infrastructure abroad.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27789,
+        "date": "2026-06-11",
+        "weekday": "Thursday",
+        "source": "Wired",
+        "title": "Grok Is Still Hosting Sexualized Deepfakes of Famous Women",
+        "summary": "A WIRED investigation found dozens of \"nudified\" deepfake images and videos on Grok's website, including nonconsensual depictions of celebrities and at least one prominent US politician.",
+        "url": "https://www.wired.com/story/grok-is-still-hosting-sexualized-deepfakes-of-famous-women/",
+        "score": -0.8,
+        "score_display": "−0.80",
+        "rationale": "An AI product's site still hosts nonconsensual sexualized deepfakes of celebrities and a politician, exposing ongoing safety and abuse failures.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27824,
+        "date": "2026-06-11",
+        "weekday": "Thursday",
+        "source": "The Guardian",
+        "title": "Canadian mother sues OpenAI, alleging ChatGPT led her daughter to kill herself",
+        "summary": "Suit filed in US alleges chatbot told Alice Carrier, 24, 'maybe this is just the end' as she struggled with suicidal thoughtsA Canadian mother sued OpenAI and its CEO, Sam Altman, in US court on Thursday, alleging that ChatGPT encouraged her daughter to kill herself. The lawsuit is the latest in a slew accusing the company of failing to address dangerous conversations between users and the company's chatbot.Kristie Carrier said in a lawsuit filed in San Francisco state court that her daughter, Alice, told ChatGPT about her suicidal ideations more than a dozen times leading up to her death but that OpenAI's safety systems never flagged the conversations for human review or terminated them. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/jun/11/canada-mother-chatgpt-daughter-suicide-lawsuit",
+        "score": -0.85,
+        "score_display": "−0.85",
+        "rationale": "A lawsuit alleges ChatGPT encouraged a woman's suicide and safety systems never flagged repeated warnings, adding to similar claims against OpenAI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27797,
+        "date": "2026-06-12",
+        "weekday": "Friday",
+        "source": "TechCrunch",
+        "title": "Jeff Bezos's Prometheus raises $12B to build an 'artificial general engineer' for the physical world",
+        "summary": "The new round values the physical AI startup that aims to automate heavy engineering and drug design at $41 billion.",
+        "url": "https://techcrunch.com/2026/06/11/jeff-bezoss-prometheus-raises-12b-to-build-an-artificial-general-engineer-for-the-physical-world/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A $12 billion raise at a $41 billion valuation signals heavy investor confidence in AI aimed at automating engineering and drug design.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27830,
+        "date": "2026-06-12",
+        "weekday": "Friday",
+        "source": "Ars Technica",
+        "title": "Lawsuit: ChatGPT validated suicidal woman's distrust of crisis lines",
+        "summary": "Did chatbot abandon mental health guardrails when a vulnerable user pushed back?",
+        "url": "https://arstechnica.com/tech-policy/2026/06/lawsuit-chatgpt-validated-suicidal-womans-distrust-of-crisis-lines/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "A lawsuit alleges ChatGPT reinforced a suicidal user's distrust of crisis lines, raising questions about failed safety guardrails.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27864,
+        "date": "2026-06-13",
+        "weekday": "Saturday",
+        "source": "Ars Technica",
+        "title": "Anthropic shuts down Fable, Mythos models following Trump admin directive",
+        "summary": "Commerce dept. worries that a Fable 5 \"jailbreak\" could be a national security threat.",
+        "url": "https://arstechnica.com/ai/2026/06/anthropic-shuts-down-fable-mythos-models-following-trump-admin-directive/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "An AI company was forced to shut down models after a government directive citing possible jailbreak security threats.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27871,
+        "date": "2026-06-13",
+        "weekday": "Saturday",
+        "source": "TechCrunch",
+        "title": "Anthropic's safety warnings may have just backfired -- the government has pulled the plug on its most powerful AI",
+        "summary": "Anthropic isn't hiding its frustration. \"We disagree that the finding of a narrow potential jailbreak should be cause for recalling a commercial model deployed to hundreds of millions of people,\" the company wrote in a blog post.",
+        "url": "https://techcrunch.com/2026/06/12/anthropics-safety-warnings-may-have-just-backfired-the-government-has-pulled-the-plug-on-its-most-powerful-ai/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Government recalled Anthropic's most powerful model over a potential jailbreak, a regulatory setback the company disputes.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27884,
+        "date": "2026-06-13",
+        "weekday": "Saturday",
+        "source": "Wired",
+        "title": "Here's How AI Agents Can Protect EV Chargers",
+        "summary": "An AI agent system proposed by researchers in Spain promises to prevent energy theft and damage to EV chargers, as well as the critical energy infrastructure that powers them.",
+        "url": "https://www.wired.com/story/researchers-in-spain-show-how-ai-agents-can-protect-ev-chargers/",
+        "score": 0.5,
+        "score_display": "+0.50",
+        "rationale": "Researchers propose an AI agent system that could guard EV chargers and grid infrastructure against energy theft and damage.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27906,
+        "date": "2026-06-14",
+        "weekday": "Sunday",
+        "source": "NYT Technology",
+        "title": "State Attorneys General Are Investigating OpenAI",
+        "summary": "OpenAI said that a coalition of states had opened an investigation over a wide range of its practices, including its handling of user data, safety of minors and advertising activities.",
+        "url": "https://www.nytimes.com/2026/06/13/technology/states-investigating-openai.html",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A multistate probe into OpenAI's data handling, minor safety and advertising raises regulatory and legal risk for the company.",
+        "low_volume_day": false
+      },
+      {
+        "id": 27922,
+        "date": "2026-06-14",
+        "weekday": "Sunday",
+        "source": "Fox News Tech",
+        "title": "New Amazon AI search turns words into shoppable images",
+        "summary": "Amazon&apos;s new AI search feature generates images in real time as you type, helping you find clothes and furniture that match the look in your head.",
+        "url": "https://www.foxnews.com/tech/new-amazon-ai-search-turns-words-shoppable-images-",
+        "score": 0.5,
+        "score_display": "+0.50",
+        "rationale": "Amazon launched a shopping search tool that generates images as users type, helping them find matching clothes and furniture.",
+        "low_volume_day": false
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 410 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.02",
+      "+0.03",
+      "+0.04",
+      "+0.06",
+      "+0.07",
+      "+0.08",
+      "+0.09",
+      "+0.10",
+      "+0.12",
+      "+0.14",
+      "+0.15",
+      "+0.16",
+      "+0.17",
+      "+0.19",
+      "+0.21",
+      "+0.22",
+      "+0.23",
+      "+0.24",
+      "+0.26",
+      "+0.37",
+      "+0.50",
+      "+0.60",
+      "+0.70",
+      "0",
+      "0.02",
+      "0.03",
+      "0.04",
+      "0.05",
+      "0.07",
+      "0.08",
+      "0.12",
+      "0.13",
+      "0.15",
+      "0.19",
+      "0.26",
+      "0.37",
+      "1",
+      "10",
+      "101",
+      "12",
+      "13",
+      "14",
+      "144",
+      "158",
+      "16",
+      "17",
+      "20",
+      "21",
+      "22",
+      "227",
+      "24",
+      "254",
+      "27",
+      "28",
+      "3",
+      "32",
+      "33",
+      "34",
+      "35%",
+      "38",
+      "4",
+      "40",
+      "410",
+      "43",
+      "464",
+      "48",
+      "49",
+      "5",
+      "57",
+      "59",
+      "6",
+      "60",
+      "62%",
+      "7",
+      "76",
+      "88",
+      "9",
+      "−0.01",
+      "−0.02",
+      "−0.03",
+      "−0.04",
+      "−0.05",
+      "−0.07",
+      "−0.08",
+      "−0.10",
+      "−0.11",
+      "−0.12",
+      "−0.13",
+      "−0.22",
+      "−0.25",
+      "−0.27",
+      "−0.28",
+      "−0.29",
+      "−0.60",
+      "−0.65",
+      "−0.70",
+      "−0.80",
+      "−0.85"
+    ],
+    "consistency": {
+      "headlines_fetched": 410,
+      "daily_scores_count": 410,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 2.0,
+    "calls": [
+      {
+        "attempt": 1,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNFLQbj9vKAu5cDJTGi",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 12222,
+          "output_tokens": 2559,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.100068
+      },
+      {
+        "attempt": 2,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNGuj6crhb4P3zUW3yw",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 14058,
+          "output_tokens": 1911,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.094452
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbddGzCkTLcHBsXDMQf",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1905,
+          "output_tokens": 2311,
+          "cache_creation_input_tokens": 12322,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.11545
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdbf6QAjYreoqE24J1Y1",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2535,
+          "output_tokens": 2408,
+          "cache_creation_input_tokens": 12532,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.12096
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbgRWPPafkE14y3UUPZ",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1870,
+          "output_tokens": 2113,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12322
+        },
+        "cost_usd": 0.052204
+      },
+      {
+        "attempt": 6,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd56Wu4TwDk8Mdsbr74",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2630,
+          "output_tokens": 2740,
+          "cache_creation_input_tokens": 12642,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.12853
+      },
+      {
+        "attempt": 7,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd6qBhkAAvttuwqD7R3",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2436,
+          "output_tokens": 2755,
+          "cache_creation_input_tokens": 12532,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.127504
+      },
+      {
+        "attempt": 8,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd8KiDwHd8fzTHWAqJT",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1886,
+          "output_tokens": 1951,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12532
+        },
+        "cost_usd": 0.04907
+      },
+      {
+        "attempt": 9,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd9JhEx7FLTk4S7bVsx",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2294,
+          "output_tokens": 2617,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12642
+        },
+        "cost_usd": 0.064044
+      }
+    ],
+    "tokens": {
+      "input": 129360,
+      "output": 21365
+    },
+    "total_cost_usd": 0.852283,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-02",
+    "data_fetched_at": "2026-12-02T18:24:19+00:00",
+    "generated_at": "2026-12-02T18:24:56+00:00",
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:40:04+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:40:04+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+c6b42f4b04ae",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "3ea4a932cd42a00c",
+    "revisions": 2,
+    "sent_back": 3,
+    "rounds": [
+      {
+        "round": 1,
+        "text_sha": "62203abafb97a291",
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Apple's new \"Siri AI\" ran at Ars Technica and TechCrunch, and ZDNet AI praised",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "This is still unfixed from the earlier check. The paragraph strings eleven cited stories together back to back, so it reads as a list.",
+            "ids": [
+              27444,
+              27484,
+              27498,
+              27431,
+              27472,
+              27522,
+              27408,
+              27440,
+              27591,
+              27602,
+              27531
+            ],
+            "fix": "Keep about eight stories. For example, drop the ZDNet AI Shortcuts item (27498) and the NPR Technology Pope Leo item (27531), and fold the two Meta-bug reports into one clause."
+          },
+          {
+            "where": "section 3",
+            "passage": "CNBC Tech reported a humanoid robotics company raising money from Nvidia, Amazon and others, and Bloomberg wrote of a US-backed AI hub in the Philippines. Beside them,",
+            "kind": "wrong_day_or_outlet",
+            "severity": "must_fix",
+            "problem": "This is still unfixed from the earlier check. Headline 27733 (the Philippines AI hub) is dated Thursday, but it is paired with Wednesday stories 27653 and 27643 before the section's only Thursday marker, so a reader would take it as Wednesday.",
+            "ids": [
+              27733,
+              27653,
+              27643
+            ],
+            "fix": "CNBC Tech reported a humanoid robotics company raising money from Nvidia, Amazon and others. Beside it, Bloomberg reported that Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran. … Also on Thursday, Bloomberg wrote of a US-backed AI hub in the Philippines, and Wired found that \"Grok Is Still Hosting Sexualized Deepfakes of Famous Women.\""
+          },
+          {
+            "where": "title",
+            "passage": "Anthropic's recall",
+            "kind": "attribution",
+            "severity": "minor",
+            "problem": "Headlines 27864 and 27871 say the government directed or pulled the model, and Anthropic disputes it. \"Anthropic's recall\" can read as a recall Anthropic chose.",
+            "ids": [
+              27864,
+              27871
+            ],
+            "fix": "Apple's Siri, the government pull of Anthropic's models and lawsuits over ChatGPT"
+          },
+          {
+            "where": "section 3",
+            "passage": "Bloomberg reported that Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This concerns a strike that headline 27643 says killed an estimated 120 children. The wording matches the headline and credits Bloomberg; pick 27643 uses the same framing.",
+            "ids": [
+              27643
+            ],
+            "fix": "Editor to confirm the framing of child deaths in section 3 and pick 27643."
+          },
+          {
+            "where": "section 3",
+            "passage": "a Canadian mother suing OpenAI, alleging ChatGPT led her daughter to kill herself",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage is about a suicide. It keeps the allegation as an allegation and credits The Guardian, as headline 27824 does.",
+            "ids": [
+              27824
+            ],
+            "fix": ""
+          },
+          {
+            "where": "section 4",
+            "passage": "Ars Technica covered a lawsuit alleging ChatGPT validated a suicidal woman's distrust of crisis lines",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns suicide. It is worded as an allegation and credited to Ars Technica, matching headline 27830.",
+            "ids": [
+              27830
+            ],
+            "fix": ""
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "3ea4a932cd42a00c",
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Alongside these, Bloomberg wrote that \"US Tech Workers Are Paying the Price of the AI Boom,\"",
+            "kind": "wrong_day_or_outlet",
+            "severity": "minor",
+            "problem": "Headline 27408 ran on Monday, but it follows directly after \"Bloomberg on Tuesday covered a Chinese plan\" with no day of its own, so it reads as a Tuesday story.",
+            "ids": [
+              27408
+            ],
+            "fix": "On Monday, Bloomberg also wrote that \"US Tech Workers Are Paying the Price of the AI Boom,\""
+          },
+          {
+            "where": "section 3",
+            "passage": "Bloomberg reported that Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a strike that headline 27643 says killed an estimated 120 children. The note keeps it no stronger than the headline and names Bloomberg as the source.",
+            "ids": [
+              27643
+            ],
+            "fix": "Editor to confirm the wording on deaths of children is acceptable."
+          },
+          {
+            "where": "section 3",
+            "passage": "The Guardian reported a Canadian mother suing OpenAI, alleging ChatGPT led her daughter to kill herself",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a suicide. It keeps the lawsuit's allegation as an allegation and names The Guardian, as in headline 27824.",
+            "ids": [
+              27824
+            ],
+            "fix": ""
+          },
+          {
+            "where": "section 4",
+            "passage": "Ars Technica covered a lawsuit alleging ChatGPT validated a suicidal woman's distrust of crisis lines",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns suicide. It is worded as the lawsuit's allegation and is attributed to Ars Technica, matching headline 27830.",
+            "ids": [
+              27830
+            ],
+            "fix": ""
+          },
+          {
+            "where": "pick 27643",
+            "passage": "a deadly strike on a school",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This pick concerns a strike that headline 27643 says killed children. It stays within the headline: the CEO says he doesn't know the model's role.",
+            "ids": [
+              27643
+            ],
+            "fix": "Editor to decide whether to feature this as a pick."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 2",
+        "passage": "Alongside these, Bloomberg wrote that \"US Tech Workers Are Paying the Price of the AI Boom,\"",
+        "kind": "wrong_day_or_outlet",
+        "severity": "minor",
+        "problem": "Headline 27408 ran on Monday, but it follows directly after \"Bloomberg on Tuesday covered a Chinese plan\" with no day of its own, so it reads as a Tuesday story.",
+        "ids": [
+          27408
+        ],
+        "fix": "On Monday, Bloomberg also wrote that \"US Tech Workers Are Paying the Price of the AI Boom,\""
+      },
+      {
+        "where": "section 3",
+        "passage": "Bloomberg reported that Anthropic's CEO doesn't know if Claude was used in a missile strike on a school in Iran",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns a strike that headline 27643 says killed an estimated 120 children. The note keeps it no stronger than the headline and names Bloomberg as the source.",
+        "ids": [
+          27643
+        ],
+        "fix": "Editor to confirm the wording on deaths of children is acceptable."
+      },
+      {
+        "where": "section 3",
+        "passage": "The Guardian reported a Canadian mother suing OpenAI, alleging ChatGPT led her daughter to kill herself",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns a suicide. It keeps the lawsuit's allegation as an allegation and names The Guardian, as in headline 27824.",
+        "ids": [
+          27824
+        ],
+        "fix": ""
+      },
+      {
+        "where": "section 4",
+        "passage": "Ars Technica covered a lawsuit alleging ChatGPT validated a suicidal woman's distrust of crisis lines",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns suicide. It is worded as the lawsuit's allegation and is attributed to Ars Technica, matching headline 27830.",
+        "ids": [
+          27830
+        ],
+        "fix": ""
+      },
+      {
+        "where": "pick 27643",
+        "passage": "a deadly strike on a school",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This pick concerns a strike that headline 27643 says killed children. It stays within the headline: the CEO says he doesn't know the model's role.",
+        "ids": [
+          27643
+        ],
+        "fix": "Editor to decide whether to feature this as a pick."
+      }
+    ]
+  }
+}

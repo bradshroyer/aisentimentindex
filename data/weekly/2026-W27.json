@@ -1,0 +1,1164 @@
+{
+  "week": "2026-W27",
+  "status": "DRAFT",
+  "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
+  "published": false,
+  "retrospective": true,
+  "written_on": "2026-12-02",
+  "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
+  "post": {
+    "title": "Chip money and job worries early, child-safety warnings by Friday",
+    "dek": "The index read +0.15 for Jun 29 – Jul 5, up 0.06 from the prior week, with four positive weekdays before a negative Friday.",
+    "direction": "up",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "Across 282 on-topic headlines, the index read +0.15, up 0.06 from +0.09 in 2026-W26. Of those headlines, 62% scored positive and 36% negative. This week's reading of +0.15 is the highest since 2026-W22 (week of May 25, 2026), which read the same +0.15.",
+        "cites": []
+      },
+      {
+        "heading": "Monday and Tuesday: chip deals, AI at work, a market warning",
+        "body": "Monday read +0.23, the week's highest daily reading among days with at least 10 headlines, and Tuesday read +0.17. Monday's headlines included Bloomberg on a German homebuilder where AI halved invoice processing time, alongside BBC Technology on Ford rehiring human engineers after AI quality checks fell short. On Tuesday, Bloomberg and TechCrunch both carried AI chip startup Etched's fundraising and contracts, beside a warning from the Bank of England's Sarah Breeden that AI agents risk \"market meltdown\" (Bloomberg).",
+        "cites": [
+          28971,
+          28985,
+          29089,
+          29130,
+          29092
+        ]
+      },
+      {
+        "heading": "Wednesday and Thursday: funding rounds and rehiring",
+        "body": "Wednesday read +0.19 and Thursday +0.17. Wednesday's headlines included TechCrunch on Venice AI becoming a unicorn and on Together AI raising money at a higher valuation, and ZDNet AI on a writer stopping a WordPress spam attack with help from Codex and Claude. The same day, CNBC Tech wrote that employers who laid off workers citing AI are \"starting to regret it\", The Verge had Meta adding rate limits and a soft paywall to its smart glasses, and The Guardian reported that an investigation found Tripadvisor's AI review summaries downplayed serious complaints. Thursday's Bloomberg headlines included MGX raising a large fund for AI deals, beside finance and tech firms cutting jobs \"as AI Takes Hold\".",
+        "cites": [
+          29199,
+          29231,
+          29215,
+          29155,
+          29168,
+          29254,
+          29267,
+          29289
+        ]
+      },
+      {
+        "heading": "Friday and Saturday: warnings to parents, an NHS app",
+        "body": "Friday read −0.15, the week's lowest daily reading among days with at least 10 headlines, and Saturday read −0.04. On Friday, The Guardian and BBC Technology both carried the National Crime Agency's warning to parents not to publicly share children's images amid AI abuse risks, and The Guardian also ran a piece on why watchdogs are warning parents about nudification apps. The same day, The Verge wrote about Anthropic's Claude Science, an \"AI workbench for scientists\" announced earlier in the week. Saturday's headlines included The Verge on the fanfiction community campaigning against authors using generative AI, alongside The Guardian on the NHS's plan to use AI in its app to direct patients to appropriate services.",
+        "cites": [
+          29372,
+          29383,
+          29410,
+          29378,
+          29416,
+          29437
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive at +0.32 across 46 headlines, and The Guardian was the most critical at −0.27, down 0.08 from −0.19. Among outlets with at least 10 headlines in both weeks, CNBC Tech moved the most, from +0.04 to +0.20. Bloomberg, with 118 headlines, read +0.21; ZDNet AI read +0.25 and MIT Tech Review +0.20. The Verge read −0.05 and Wired −0.14. On smaller counts, Fox News Tech read +0.57 across 3 headlines and BBC Technology −0.42 across 4.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 29254,
+        "why": "An investigation showing how AI review summaries can gloss over serious complaints about hotels."
+      },
+      {
+        "id": 29155,
+        "why": "A look at companies rehiring after layoffs they had attributed to AI."
+      },
+      {
+        "id": 29410,
+        "why": "A piece on why watchdogs are telling parents to protect children from AI nudification apps."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "density: section 2 ('Monday and Tuesday: chip deals, AI at work, security warnings') runs 174 words in one paragraph; the limit is 170, because a longer one reads as a list of stories. Describe fewer stories there (the note doesn't have to use every headline in the facts), or, if the note has fewer than 5 sections, split that stretch of days into two sections"
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 4,
+      "step": "revise",
+      "failures": []
+    }
+  ],
+  "facts": {
+    "week": "2026-W27",
+    "start": "2026-06-29",
+    "end": "2026-07-05",
+    "label": "Jun 29 – Jul 5, 2026",
+    "last_complete_day": "2026-12-01",
+    "data_through": "2026-12-02",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 282,
+      "pos": 174,
+      "neg": 102,
+      "neu": 6,
+      "mean": 0.1471,
+      "mean_display": "+0.15",
+      "pos_share_display": "62%",
+      "neg_share_display": "36%"
+    },
+    "prior_week": {
+      "week": "2026-W26",
+      "start": "2026-06-22",
+      "end": "2026-06-28",
+      "count": 353,
+      "mean": 0.0887,
+      "mean_display": "+0.09"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": 0.06,
+      "delta_raw": 0.0585,
+      "delta_display": "+0.06",
+      "magnitude_display": "0.06",
+      "direction": "up"
+    },
+    "days": [
+      {
+        "date": "2026-06-29",
+        "weekday": "Monday",
+        "label": "Mon Jun 29",
+        "count": 50,
+        "low_volume": false,
+        "mean": 0.229,
+        "mean_display": "+0.23",
+        "pos": 33,
+        "neg": 16,
+        "neu": 1
+      },
+      {
+        "date": "2026-06-30",
+        "weekday": "Tuesday",
+        "label": "Tue Jun 30",
+        "count": 63,
+        "low_volume": false,
+        "mean": 0.1698,
+        "mean_display": "+0.17",
+        "pos": 42,
+        "neg": 20,
+        "neu": 1
+      },
+      {
+        "date": "2026-07-01",
+        "weekday": "Wednesday",
+        "label": "Wed Jul 1",
+        "count": 63,
+        "low_volume": false,
+        "mean": 0.1865,
+        "mean_display": "+0.19",
+        "pos": 40,
+        "neg": 22,
+        "neu": 1
+      },
+      {
+        "date": "2026-07-02",
+        "weekday": "Thursday",
+        "label": "Thu Jul 2",
+        "count": 67,
+        "low_volume": false,
+        "mean": 0.1731,
+        "mean_display": "+0.17",
+        "pos": 45,
+        "neg": 19,
+        "neu": 3
+      },
+      {
+        "date": "2026-07-03",
+        "weekday": "Friday",
+        "label": "Fri Jul 3",
+        "count": 20,
+        "low_volume": false,
+        "mean": -0.15,
+        "mean_display": "−0.15",
+        "pos": 7,
+        "neg": 13,
+        "neu": 0
+      },
+      {
+        "date": "2026-07-04",
+        "weekday": "Saturday",
+        "label": "Sat Jul 4",
+        "count": 10,
+        "low_volume": false,
+        "mean": -0.04,
+        "mean_display": "−0.04",
+        "pos": 4,
+        "neg": 6,
+        "neu": 0
+      },
+      {
+        "date": "2026-07-05",
+        "weekday": "Sunday",
+        "label": "Sun Jul 5",
+        "count": 9,
+        "low_volume": true,
+        "mean": -0.0667,
+        "mean_display": "−0.07",
+        "pos": 3,
+        "neg": 6,
+        "neu": 0
+      }
+    ],
+    "low_volume_days": [
+      "2026-07-05"
+    ],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "Fox News Tech",
+        "count": 3,
+        "mean": 0.5667,
+        "mean_display": "+0.57",
+        "prior_count": 2
+      },
+      {
+        "source": "TechCrunch",
+        "count": 46,
+        "mean": 0.3174,
+        "mean_display": "+0.32",
+        "prior_count": 44,
+        "prior_mean": 0.2295,
+        "prior_mean_display": "+0.23",
+        "delta": 0.09,
+        "delta_display": "+0.09",
+        "magnitude_display": "0.09"
+      },
+      {
+        "source": "ZDNet AI",
+        "count": 13,
+        "mean": 0.25,
+        "mean_display": "+0.25",
+        "prior_count": 12,
+        "prior_mean": 0.1042,
+        "prior_mean_display": "+0.10",
+        "delta": 0.15,
+        "delta_display": "+0.15",
+        "magnitude_display": "0.15"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 118,
+        "mean": 0.2093,
+        "mean_display": "+0.21",
+        "prior_count": 172,
+        "prior_mean": 0.1663,
+        "prior_mean_display": "+0.17",
+        "delta": 0.04,
+        "delta_display": "+0.04",
+        "magnitude_display": "0.04"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 11,
+        "mean": 0.2046,
+        "mean_display": "+0.20",
+        "prior_count": 6,
+        "prior_mean": 0.1,
+        "prior_mean_display": "+0.10",
+        "delta": 0.1,
+        "delta_display": "+0.10",
+        "magnitude_display": "0.10"
+      },
+      {
+        "source": "CNBC Tech",
+        "count": 26,
+        "mean": 0.1961,
+        "mean_display": "+0.20",
+        "prior_count": 32,
+        "prior_mean": 0.0422,
+        "prior_mean_display": "+0.04",
+        "delta": 0.16,
+        "delta_display": "+0.16",
+        "magnitude_display": "0.16"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 7,
+        "mean": -0.0214,
+        "mean_display": "−0.02",
+        "prior_count": 8,
+        "prior_mean": -0.125,
+        "prior_mean_display": "−0.13",
+        "delta": 0.11,
+        "delta_display": "+0.11",
+        "magnitude_display": "0.11"
+      },
+      {
+        "source": "NYT Technology",
+        "count": 4,
+        "mean": -0.025,
+        "mean_display": "−0.02",
+        "prior_count": 9,
+        "prior_mean": -0.0055,
+        "prior_mean_display": "−0.01",
+        "delta": -0.01,
+        "delta_display": "−0.01",
+        "magnitude_display": "0.01"
+      },
+      {
+        "source": "The Verge",
+        "count": 19,
+        "mean": -0.05,
+        "mean_display": "−0.05",
+        "prior_count": 21,
+        "prior_mean": -0.0619,
+        "prior_mean_display": "−0.06",
+        "delta": 0.01,
+        "delta_display": "+0.01",
+        "magnitude_display": "0.01"
+      },
+      {
+        "source": "Wired",
+        "count": 9,
+        "mean": -0.1444,
+        "mean_display": "−0.14",
+        "prior_count": 16,
+        "prior_mean": -0.1469,
+        "prior_mean_display": "−0.15",
+        "delta": 0.01,
+        "delta_display": "+0.01",
+        "magnitude_display": "0.01"
+      },
+      {
+        "source": "The Guardian",
+        "count": 22,
+        "mean": -0.2682,
+        "mean_display": "−0.27",
+        "prior_count": 24,
+        "prior_mean": -0.1854,
+        "prior_mean_display": "−0.19",
+        "delta": -0.08,
+        "delta_display": "−0.08",
+        "magnitude_display": "0.08"
+      },
+      {
+        "source": "BBC Technology",
+        "count": 4,
+        "mean": -0.425,
+        "mean_display": "−0.42",
+        "prior_count": 2
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "highest_day",
+        "claim": "Monday, June 29, 2026 had the week's highest daily reading (+0.23) among days with at least 10 headlines.",
+        "terms": [
+          "highest"
+        ],
+        "subjects": [
+          "Monday",
+          "Jun 29",
+          "June 29"
+        ],
+        "values": [
+          "+0.23"
+        ]
+      },
+      {
+        "id": "lowest_day",
+        "claim": "Friday, July 3, 2026 had the week's lowest daily reading (−0.15) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Friday",
+          "Jul 3",
+          "July 3"
+        ],
+        "values": [
+          "−0.15"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive (+0.32).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "TechCrunch"
+        ],
+        "values": [
+          "+0.32"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.27).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "The Guardian"
+        ],
+        "values": [
+          "−0.27"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, CNBC Tech moved the most: +0.04 to +0.20 (+0.16).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "CNBC Tech"
+        ],
+        "values": [
+          "+0.16",
+          "0.16"
+        ]
+      },
+      {
+        "id": "highest_week_since",
+        "claim": "This week's reading (+0.15) is the highest since 2026-W22 (week of May 25, 2026), which read the same +0.15; the 4 weeks in between all read lower.",
+        "terms": [
+          "highest",
+          "since"
+        ],
+        "subjects": [
+          "2026-W22",
+          "May 25",
+          "May 25"
+        ],
+        "values": [
+          "+0.15",
+          "+0.15"
+        ],
+        "numbers": [
+          "4"
+        ],
+        "dates": [
+          "2026-05-25"
+        ]
+      }
+    ],
+    "annotations": [],
+    "headlines": [
+      {
+        "id": 28971,
+        "date": "2026-06-29",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "German AI Rollout Offers €300 Billion Fix for Worker Shortage",
+        "summary": "At a made-to-order homebuilder in northwest Germany, processing more than 250 invoices a week used to swallow the equivalent of four working days. After introducing artificial intelligence last year, the task takes half as long.",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-29/german-ai-rollout-offers-300-billion-fix-for-worker-shortage",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "AI adoption halved invoice processing time at a German homebuilder, with large potential gains for easing worker shortages.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28977,
+        "date": "2026-06-29",
+        "weekday": "Monday",
+        "source": "CNBC Tech",
+        "title": "Baidu shares jump 7% as AI chip arm Kunlunxin said to target $50 billion Hong Kong IPO",
+        "summary": "Baidu's Hong Kong-listed shares rose over 6% amid reports that its AI chip unit Kunlunxin is targeting a $50 billion initial public offering in the city.",
+        "url": "https://www.cnbc.com/2026/06/29/baidu-kunlunxin-hong-kong-ipo-50-billion-ai-chips.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Reported plans for a large IPO of Baidu's AI chip unit lifted shares, signaling strong investor appetite for AI hardware.",
+        "low_volume_day": false
+      },
+      {
+        "id": 28985,
+        "date": "2026-06-29",
+        "weekday": "Monday",
+        "source": "BBC Technology",
+        "title": "Ford rehires human engineers after AI fails to match quality checks",
+        "summary": "The car-maker found AI quality checks failed to match the skill of veteran technicians.",
+        "url": "https://www.bbc.co.uk/news/articles/cgrkd41n2v9o?at_medium=RSS&at_campaign=rss",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI quality inspection fell short of veteran technicians, prompting the automaker to bring human engineers back.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29000,
+        "date": "2026-06-29",
+        "weekday": "Monday",
+        "source": "Fox News Tech",
+        "title": "AI may spot deadly heart risk in a routine ECG",
+        "summary": "UC Berkeley researchers trained AI to detect hidden warning signs of sudden cardiac death in routine ECG tests, according to a new study published in Nature.",
+        "url": "https://www.foxnews.com/tech/ai-may-spot-deadly-heart-risk-routine-ecg",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A peer-reviewed study shows AI could catch hidden signs of sudden cardiac death in routine tests, a potential medical benefit.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29004,
+        "date": "2026-06-29",
+        "weekday": "Monday",
+        "source": "The Guardian",
+        "title": "Shares in chipmakers underpinning AI boom rocket in first half of 2026",
+        "summary": "Value of some chip manufacturers have tripled, or more, driving Asia Pacific stock markets sharply higherShares in chipmakers have surged in the first half of this year as investors piled into companies that make the hardware underpinning the AI boom, according to analysis.Investors have driven up the value of semiconductor and memory chip manufacturers, whose profits have soared during 2026, at the expense of some large software companies, which have fallen out of favour this year. Continue reading...",
+        "url": "https://www.theguardian.com/business/2026/jun/29/shares-in-chipmakers-underpinning-ai-boom-surge-in-first-half-of-2026",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Investors piling into AI hardware makers tripled some chip stocks and lifted profits, signaling strong market confidence in AI demand.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29018,
+        "date": "2026-06-29",
+        "weekday": "Monday",
+        "source": "TechCrunch",
+        "title": "TIDAL cracks down on AI music by cutting off monetization",
+        "summary": "TIDAL's new policy will prevent AI-generated music from making money on its service.",
+        "url": "https://techcrunch.com/2026/06/29/tidal-cracks-down-on-ai-music-by-cutting-off-monetization/",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "A streaming service will stop AI-generated music from earning money, restricting a commercial outlet for AI creators.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29050,
+        "date": "2026-06-29",
+        "weekday": "Monday",
+        "source": "Ars Technica",
+        "title": "South Korea to spend $1T on more memory chip production and humanoid robots",
+        "summary": "South Korea targets physical AI lead and commercial humanoid robots by 2028.",
+        "url": "https://arstechnica.com/ai/2026/06/south-korea-to-spend-1t-on-more-memory-chip-production-and-humanoid-robots/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A national government commits massive investment to chip output and humanoid robots, aiming to lead physical AI by 2028.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29089,
+        "date": "2026-06-30",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "AI Chip Startup Etched Lures Jane Street, TSMC-Linked VC as Investors",
+        "summary": "Nvidia rival says it has raised $800 million and has $1 billion in contracts.",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-30/ai-chip-startup-etched-says-jane-street-tsmc-linked-vc-invested",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI chip startup reports raising $800 million and holding $1 billion in contracts, signaling strong investor and customer demand.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29092,
+        "date": "2026-06-30",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "BOE's Breeden Warns AI Agents Risk Causing Market Meltdowns",
+        "summary": "Autonomous artificial intelligence agents risk causing \"market meltdown\" and may need tighter regulation, Bank of England Deputy Governor Sarah Breeden warned.",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-30/boe-s-breeden-warns-ai-agents-risk-triggering-market-meltdowns",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A senior central banker says autonomous AI agents could trigger market meltdowns and may need tighter regulation.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29115,
+        "date": "2026-06-30",
+        "weekday": "Tuesday",
+        "source": "ZDNet AI",
+        "title": "Apple rushed to squash 29 bugs because AI is supercharging hackers - update ASAP",
+        "summary": "Software updates are rolling out now for iPhone, iPad, and Mac, bringing fixes that weren't supposed to arrive so soon. Here's why.",
+        "url": "https://www.zdnet.com/article/apple-rushed-software-fixes-over-ai-threats-update-iphone-asap/",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "AI is described as boosting hackers' capabilities, forcing Apple into early emergency security fixes across its devices.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29117,
+        "date": "2026-06-30",
+        "weekday": "Tuesday",
+        "source": "Ars Technica",
+        "title": "New attack provides one more reason why AI browsers are a bad idea",
+        "summary": "Telling an LLM that 2 + 2 = 5 is enough to make it follow forbidden instructions.",
+        "url": "https://arstechnica.com/security/2026/06/ai-browsers-can-be-lulled-into-a-dream-world-where-guardrails-no-longer-apply/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A simple trick reportedly gets an LLM to follow forbidden instructions, exposing a security weakness in AI browsers.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29123,
+        "date": "2026-06-30",
+        "weekday": "Tuesday",
+        "source": "CNBC Tech",
+        "title": "Record chip rally adds $2 trillion in combined value to Micron, Intel and AMD in second quarter",
+        "summary": "Wall Street poured into chipmakers not named Nvidia in the second quarter, as the artificial intelligence boom expanded to include more suppliers.",
+        "url": "https://www.cnbc.com/2026/06/30/ai-chip-rally-in-q2-adds-2-trillion-in-value-to-micron-intel-amd-.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Investors poured money into chipmakers beyond Nvidia as the AI boom widened its pool of suppliers, adding huge market value.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29130,
+        "date": "2026-06-30",
+        "weekday": "Tuesday",
+        "source": "TechCrunch",
+        "title": "Nvidia competitor Etched hits $5B valuation, $1B in sales for AI chip",
+        "summary": "Nvidia AI chip competitor Etched says it has already booked $1 billion under contract for the inference systems powered by its chip.",
+        "url": "https://techcrunch.com/2026/06/30/nvidia-competitor-etched-hits-5b-valuation-1b-in-sales-for-ai-chip/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI inference chip startup reports $1 billion in contracted sales and a $5 billion valuation, signaling strong demand for AI hardware.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29155,
+        "date": "2026-07-01",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "Employers who laid off workers citing AI are already starting to regret it",
+        "summary": "Companies are realizing artificial intelligence can't do everything after all, prompting them to rehire employees to grow their businesses",
+        "url": "https://www.cnbc.com/2026/07/01/employers-who-laid-off-workers-for-ai-are-reversing-their-decisions.html",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "Companies that cut staff expecting AI to replace them are rehiring after finding it can't do everything.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29168,
+        "date": "2026-07-01",
+        "weekday": "Wednesday",
+        "source": "The Verge",
+        "title": "Meta is adding ridiculous &#8216;rate limits&#8217; and a soft paywall to its smart glasses",
+        "summary": "Would you pay $20 a month for access to AI hardware you already own? That appears to be one of Meta's next bets. This week, it quietly announced that your glasses' Conversation Focus feature will soon be limited to three hours of use per month, unless you pay for a $19.99 Meta One Premium subscription. [&#8230;]",
+        "url": "https://www.theverge.com/gadgets/959899/meta-ai-glasses-paywall-rate-limit",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "Meta is capping an AI feature on glasses buyers already own unless they pay $19.99 monthly, a move the story calls ridiculous.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29199,
+        "date": "2026-07-01",
+        "weekday": "Wednesday",
+        "source": "TechCrunch",
+        "title": "Venice AI becomes a unicorn with $65M Series A as its privacy-first AI platform takes off",
+        "summary": "Venice AI is already profitable, with annualized run-rate revenues of over $70 million, CEO Erik Voorhees said.",
+        "url": "https://techcrunch.com/2026/07/01/venice-ai-becomes-a-unicorn-with-65m-series-a-as-its-privacy-first-ai-platform-takes-off/",
+        "score": 0.75,
+        "score_display": "+0.75",
+        "rationale": "A privacy-focused AI platform raised $65M at unicorn valuation and reports profitability with over $70M run-rate revenue.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29215,
+        "date": "2026-07-01",
+        "weekday": "Wednesday",
+        "source": "ZDNet AI",
+        "title": "How I stopped a massive WordPress spam attack with 4,700 lines of code in two days - thanks to Codex and Claude",
+        "summary": "Spam accounts overwhelmed my database. Claude found the weaknesses, Codex wrote the fixes, and I deployed a new defense.",
+        "url": "https://www.zdnet.com/article/massive-wordpress-spam-attack-stopped-with-codex-and-claude/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "AI coding tools identified security weaknesses and wrote thousands of lines of fixes, letting one person stop a spam attack quickly.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29231,
+        "date": "2026-07-01",
+        "weekday": "Wednesday",
+        "source": "TechCrunch",
+        "title": "Neocloud Together AI raises $800M, leaps to $8.3B valuation",
+        "summary": "The AI neocloud provider, which specializes in hosting open source models, last raised at a $3.3 billion valuation in early 2025.",
+        "url": "https://techcrunch.com/2026/07/01/neocloud-together-ai-raises-800m-leaps-to-8-3b-valuation/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A large funding round more than doubles the open-source model host's valuation, signaling strong investor appetite for AI infrastructure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29254,
+        "date": "2026-07-01",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "AI summaries of Tripadvisor hotel reviews downplay serious complaints, investigation finds",
+        "summary": "AI-generated overview found to gloss over allegations of sexual harassment and describes hotel being sued over hygiene as 'spotless'A hotel being sued for mass food poisonings was described as \"spotless\" and a resort where guests complained of sexual harassment by staff was praised for \"friendly\" service by an AI intended to summarise millions of Tripadvisor reviews.The overviews of customer feedback downplayed serious complaints, ranging from the stench of mould to a lack of mains water, according to an investigation by the consumer campaign organisation Which? Continue reading...",
+        "url": "https://www.theguardian.com/business/2026/jul/02/ai-summaries-tripadvisor-hotel-reviews-downplay-serious-complaints",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Tripadvisor's AI review summaries glossed over harassment and hygiene complaints, showing the tool can mislead consumers on serious issues.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29267,
+        "date": "2026-07-02",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "MGX Raises $49 Billion for AI Deals",
+        "summary": "MGX has raised $49 billion for one of the biggest ever funds dedicated to artificial intelligence deals, propelling the two-year-old Abu Dhabi firm into the ranks of the most consequential investors in the sector globally.  (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-07-02/mgx-raises-49-billion-for-ai-deals-video",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A massive $49 billion fund dedicated to AI deals signals strong investor appetite and fresh capital for the sector.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29289,
+        "date": "2026-07-02",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "Finance and Tech Cut 28,000 Jobs Monthly as AI Takes Hold",
+        "summary": "Signs of slower hiring, attrition and companies deciding not to replace exiting workers.",
+        "url": "https://www.bloomberg.com/news/newsletters/2026-07-02/ai-job-cuts-emerging-first-in-finance-and-tech",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Finance and tech firms are shedding jobs and not replacing departing workers as AI spreads, tying AI to job losses.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29372,
+        "date": "2026-07-03",
+        "weekday": "Friday",
+        "source": "The Guardian",
+        "title": "UK parents warned over posting images of children amid AI sexual abuse fears",
+        "summary": "Exclusive: National Crime Agency and safety watchdog issue guidance amid rise in explicit material onlineAI prey: why watchdogs are telling parents to protect children from nudification appsThe UK National Crime Agency has recommended parents should not put photos of their children on public display online as part of landmark guidance to tackle the rise of AI-generated sexual abuse material.Advice issued by the NCA and the child safety watchdog the Internet Watch Foundation suggests parents and guardians make their social media accounts private or share pictures of their children through a \"close friends\" group. Continue reading...",
+        "url": "https://www.theguardian.com/society/2026/jul/03/ai-sexual-abuse-fears-uk-parents-warned-posting-images-children-national-crime-agency",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "UK authorities warn parents to limit sharing children's photos because AI is fuelling a rise in sexual abuse imagery.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29378,
+        "date": "2026-07-03",
+        "weekday": "Friday",
+        "source": "The Verge",
+        "title": "Anthropic wants to develop its own drugs",
+        "summary": "At the event \"The Briefing: AI for Science\" earlier this week, Anthropic announced Claude Science, a new \"AI workbench for scientists\" that pulls fragmented tools and datasets into one environment, and generates figures and visuals. Anthropic, already dominating the industry with its popular coding tools and powerful AI models, framed the launch around what it [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/961311/anthropic-claude-science-ai-drug-development",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Anthropic launched Claude Science, a workbench unifying scientists' tools and data, extending AI into research and drug development.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29383,
+        "date": "2026-07-03",
+        "weekday": "Friday",
+        "source": "BBC Technology",
+        "title": "Parents warned not to publicly share children's images amid AI abuse risks",
+        "summary": "The NCA says there is a growing threat of children's images being used to create child abuse material.",
+        "url": "https://www.bbc.co.uk/news/articles/cd7wj7d0jzzo?at_medium=RSS&at_campaign=rss",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "The NCA cites a growing threat of AI being used to turn children's photos into abuse material, prompting warnings to parents.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29410,
+        "date": "2026-07-03",
+        "weekday": "Friday",
+        "source": "The Guardian",
+        "title": "AI prey: why watchdogs are telling parents to protect children from nudification apps",
+        "summary": "As imaging tools become more sophisticated, online predators are using images of children to make extreme pornographyUK parents warned over posting images of children amid AI sexual abuse fearsThe two photos started out as typical teenage selfies: looking into the mirror, fully clothed. But once online predators had got hold of those pictures and ran them through an AI imaging tool, they had become the basis for extreme pornography videos.These examples come from the Report Remove service, which allows children who have had explicit pictures of themselves distributed without their consent to flag the image confidentially and have it blocked or taken down from social media. Due to breakthroughs in AI, and the wide availability of AI models and nudification apps, some under-18s are becoming victims without even being in contact with criminals. Continue reading...",
+        "url": "https://www.theguardian.com/society/2026/jul/03/ai-prey-watchdogs-telling-parents-protect-children-nudification-apps",
+        "score": -0.8,
+        "score_display": "−0.80",
+        "rationale": "Predators are using AI nudification tools to turn ordinary children's selfies into extreme pornography, prompting watchdog warnings to parents.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29416,
+        "date": "2026-07-04",
+        "weekday": "Saturday",
+        "source": "The Verge",
+        "title": "The fanfiction community is at war with AI -- and itself",
+        "summary": "Over the past week, a new fanworks movement has kicked off, with the aim to root out authors using generative AI. But the detection methods being implemented are questionable, and any fanfic writer could be caught in the crossfire. Broad distaste around the use of Claude, ChatGPT, and other AI tools has long been a [&#8230;]",
+        "url": "https://www.theverge.com/tech/960854/ai-fanfiction-ao3-claude-detector",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "Fanfic writers are campaigning to expose generative AI users amid broad distaste for the tools, though detection methods appear unreliable.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29437,
+        "date": "2026-07-04",
+        "weekday": "Saturday",
+        "source": "The Guardian",
+        "title": "NHS to use AI on its app to direct patients to appropriate services",
+        "summary": "Update in England expected to reach about 200,000 patients over the next year as part of £10bn package to overhaul NHS systemsThe NHS will begin using AI on its app to direct patients to the appropriate services, it has been announced.The tool will be used to triage patients and to ascertain if they should be allocated a GP appointment. Some may be advised to attend a pharmacy or their local A&amp;E department instead, depending on the severity of their condition. Continue reading...",
+        "url": "https://www.theguardian.com/society/2026/jul/04/nhs-ai-app-patients-appropriate-services-health",
+        "score": 0.5,
+        "score_display": "+0.50",
+        "rationale": "England's NHS is adopting an AI triage tool in its app, a sizable public-sector deployment reaching about 200,000 patients.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29461,
+        "date": "2026-07-05",
+        "weekday": "Sunday",
+        "source": "Bloomberg",
+        "title": "AI Poses Biggest Security Challenge of Decade, UK's Cooper Warns",
+        "summary": "The world must urgently develop guardrails to contain the threat posed by artificial intelligence, Britain's foreign secretary is set to warn.",
+        "url": "https://www.bloomberg.com/news/articles/2026-07-05/ai-poses-biggest-security-challenge-of-decade-uk-s-cooper-warns",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A senior UK official is set to call AI the decade's top security threat, urging urgent guardrails to contain it.",
+        "low_volume_day": true
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 282 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.01",
+      "+0.04",
+      "+0.06",
+      "+0.09",
+      "+0.10",
+      "+0.11",
+      "+0.15",
+      "+0.16",
+      "+0.17",
+      "+0.19",
+      "+0.20",
+      "+0.21",
+      "+0.23",
+      "+0.25",
+      "+0.32",
+      "+0.50",
+      "+0.57",
+      "+0.60",
+      "+0.70",
+      "+0.75",
+      "0",
+      "0.01",
+      "0.02",
+      "0.04",
+      "0.05",
+      "0.06",
+      "0.08",
+      "0.09",
+      "0.10",
+      "0.11",
+      "0.15",
+      "0.16",
+      "1",
+      "10",
+      "102",
+      "11",
+      "118",
+      "12",
+      "13",
+      "16",
+      "172",
+      "174",
+      "19",
+      "20",
+      "21",
+      "22",
+      "24",
+      "26",
+      "27",
+      "282",
+      "3",
+      "32",
+      "33",
+      "353",
+      "36%",
+      "4",
+      "40",
+      "42",
+      "44",
+      "45",
+      "46",
+      "50",
+      "6",
+      "62%",
+      "63",
+      "67",
+      "7",
+      "8",
+      "9",
+      "−0.01",
+      "−0.02",
+      "−0.04",
+      "−0.05",
+      "−0.06",
+      "−0.07",
+      "−0.08",
+      "−0.13",
+      "−0.14",
+      "−0.15",
+      "−0.19",
+      "−0.27",
+      "−0.42",
+      "−0.50",
+      "−0.60",
+      "−0.70",
+      "−0.80"
+    ],
+    "consistency": {
+      "headlines_fetched": 282,
+      "daily_scores_count": 282,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 2.0,
+    "calls": [
+      {
+        "attempt": 1,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdQoHV6dxVkgWE9WL6Fy",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 11896,
+          "output_tokens": 2852,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.104624
+      },
+      {
+        "attempt": 2,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdQq5vsunaxqE6EW6r3B",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 13737,
+          "output_tokens": 2221,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.099368
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdbeb63VFjn7NHJ8VSeJ",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1828,
+          "output_tokens": 1817,
+          "cache_creation_input_tokens": 11996,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.103632
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbfmsDubLDtaynDTJKJ",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2232,
+          "output_tokens": 2087,
+          "cache_creation_input_tokens": 12206,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.111698
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbgtdnQUoaR8sRgg4YE",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1656,
+          "output_tokens": 1381,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11996
+        },
+        "cost_usd": 0.036643
+      },
+      {
+        "attempt": 6,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd56jXsTyW3o6ZshMHk",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2408,
+          "output_tokens": 1955,
+          "cache_creation_input_tokens": 12316,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.110312
+      },
+      {
+        "attempt": 7,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd6LCBvFs7dU7cbb8TT",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2053,
+          "output_tokens": 1504,
+          "cache_creation_input_tokens": 12206,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.099322
+      },
+      {
+        "attempt": 8,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdd77geZvFc7MneE93fB",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2116,
+          "output_tokens": 1338,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12316
+        },
+        "cost_usd": 0.037687
+      }
+    ],
+    "tokens": {
+      "input": 110962,
+      "output": 15155
+    },
+    "total_cost_usd": 0.703286,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-02",
+    "data_fetched_at": "2026-12-02T18:57:45+00:00",
+    "generated_at": "2026-12-02T18:58:29+00:00",
+    "script": "scripts/weekly_post.py",
+    "earlier_runs": [
+      {
+        "generated_at": "2026-12-02T18:25:24+00:00",
+        "status": "DRAFT",
+        "total_cost_usd": 0.101264,
+        "reason": "review: the dek called Friday's −0.15 a weekday among upbeat readings; a 12-story paragraph; an investigation credited to the wrong body"
+      }
+    ],
+    "week_spend_usd": 0.80455,
+    "revised_at": "2026-12-02T21:39:24+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:39:24+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+c6b42f4b04ae",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "3773fd153f76a205",
+    "revisions": 1,
+    "sent_back": 3,
+    "rounds": [
+      {
+        "round": 1,
+        "text_sha": "b7a03878750e3123",
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Monday and Tuesday: chip deals, AI at work, security warnings",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "No cited headline in this section is a security warning. The only warning cited is 29092, Bloomberg on the Bank of England's Sarah Breeden saying AI agents risk market meltdowns, which is about financial stability. The Tuesday security stories (29115, 29117) are not cited.",
+            "ids": [
+              29092
+            ],
+            "fix": "Monday and Tuesday: chip deals, AI at work, a market warning"
+          },
+          {
+            "where": "section 4",
+            "passage": "The same day, The Verge had Anthropic announcing Claude Science, \"AI workbench for scientists\".",
+            "kind": "wrong_day_or_outlet",
+            "severity": "minor",
+            "problem": "Headline 29378 ran on Friday, but its summary says Anthropic announced Claude Science \"earlier this week\". The sentence reads as though the announcement itself came on Friday.",
+            "ids": [
+              29378
+            ],
+            "fix": "The same day, The Verge wrote about Anthropic's Claude Science, an \"AI workbench for scientists\" announced earlier in the week."
+          },
+          {
+            "where": "section 4",
+            "passage": "alongside The Guardian on the NHS using AI in its app to direct patients to appropriate services",
+            "kind": "hedge",
+            "severity": "minor",
+            "problem": "Headline 29437 describes a plan (\"NHS to use AI\", summary: \"will begin using\"). The note presents it as already happening.",
+            "ids": [
+              29437
+            ],
+            "fix": "alongside The Guardian on the NHS's plan to use AI in its app to direct patients to appropriate services"
+          },
+          {
+            "where": "section 4",
+            "passage": "both carried the National Crime Agency's warning to parents not to publicly share children's images amid AI abuse risks",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage, together with pick 29410, concerns AI-generated child sexual abuse material. It follows headlines 29372, 29383 and 29410 closely and attributes the warning to the National Crime Agency and watchdogs.",
+            "ids": [
+              29372,
+              29383,
+              29410
+            ],
+            "fix": "Editor to confirm the wording and the pick of 29410 are appropriate for publication."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "3773fd153f76a205",
+        "issues": [
+          {
+            "where": "section 4",
+            "passage": "The Guardian and BBC Technology both carried the National Crime Agency's warning to parents not to publicly share children's images amid AI abuse risks, and The Guardian also ran a piece on why watchdogs are warning parents about nudification apps",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns AI-generated child sexual abuse material (29372, 29383, 29410), and pick 29410 touches the same topic. The wording stays within the headlines and names the NCA and the watchdogs as the source of the warnings.",
+            "ids": [
+              29372,
+              29383,
+              29410
+            ],
+            "fix": "Editor to confirm the wording and the choice of 29410 as a pick on a child-abuse topic."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 4",
+        "passage": "The Guardian and BBC Technology both carried the National Crime Agency's warning to parents not to publicly share children's images amid AI abuse risks, and The Guardian also ran a piece on why watchdogs are warning parents about nudification apps",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns AI-generated child sexual abuse material (29372, 29383, 29410), and pick 29410 touches the same topic. The wording stays within the headlines and names the NCA and the watchdogs as the source of the warnings.",
+        "ids": [
+          29372,
+          29383,
+          29410
+        ],
+        "fix": "Editor to confirm the wording and the choice of 29410 as a pick on a child-abuse topic."
+      }
+    ]
+  }
+}

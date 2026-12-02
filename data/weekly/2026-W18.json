@@ -1,0 +1,1080 @@
+{
+  "week": "2026-W18",
+  "status": "DRAFT",
+  "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
+  "published": false,
+  "retrospective": true,
+  "written_on": "2026-12-02",
+  "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
+  "post": {
+    "title": "Big AI funding rounds and OpenAI lawsuits in one week",
+    "dek": "The AI Sentiment Index read +0.07 for Apr 27 – May 3, 2026, with mixed headlines through the week.",
+    "direction": "flat",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "Across 398 headlines, the week read +0.07. Of those, 208 were scored positive (52%), 172 negative (43%) and 18 neutral.",
+        "cites": []
+      },
+      {
+        "heading": "Monday and Tuesday: a new lab's funding, a blocked deal, OpenAI's targets",
+        "body": "Monday read +0.01 and Tuesday −0.02; Tuesday, April 28 had the week's lowest daily reading (−0.02) among days with at least 10 headlines. On Monday, CNBC Tech and TechCrunch both reported that former DeepMind researcher David Silver's Ineffable Intelligence had raised a large seed round at a multibillion-dollar valuation, while Bloomberg reported that China blocked Meta's acquisition of agentic AI startup Manus and The Verge reported that Canva apologized after an AI feature replaced 'Palestine' in users' designs. Tuesday's headlines included a Bloomberg item, citing the Wall Street Journal, that OpenAI missed its own user and sales goals, beside another Bloomberg piece saying chipmakers were benefiting from Big Tech's AI spending this earnings season.",
+        "cites": [
+          24566,
+          24604,
+          24546,
+          24580,
+          24613,
+          24644
+        ]
+      },
+      {
+        "heading": "Wednesday: cancer detection, ad sales and the Tumbler Ridge lawsuits",
+        "body": "Wednesday read +0.09. Bloomberg reported a study finding AI can spot pancreatic cancer before it shows up on scans, NYT Technology wrote that AI is helping Google and Meta enjoy a digital ad boom, Wired's robotics reporter described Eka's robotic claw, and CNBC Tech reported Anthropic was in talks to raise funds at a valuation higher than OpenAI's. Alongside these, Bloomberg, NPR Technology, The Verge and Ars Technica all reported lawsuits from families of victims of the Tumbler Ridge school shooting, alleging OpenAI failed to alert police to the suspect's ChatGPT activity; one lawyer called Sam Altman \"the face of evil\". The Verge and Wired both reported AI-generated celebrity deepfakes, including of Taylor Swift, promoting scams on TikTok, and The Guardian reported that, according to PocketOS's founder, a Claude AI coding agent deleted the company's entire production database.",
+        "cites": [
+          24696,
+          24718,
+          24752,
+          24811,
+          24723,
+          24727,
+          24738,
+          24746,
+          24749,
+          24782,
+          24821
+        ]
+      },
+      {
+        "heading": "Thursday, Friday and Sunday: Anthropic's round, AI porn suits, job interviews",
+        "body": "Thursday, April 30 had the week's highest daily reading (+0.19) among days with at least 10 headlines; Friday read +0.09 and Sunday +0.07. Thursday's headlines included two TechCrunch reports that Anthropic could soon raise a new round at a very high valuation, CNBC Tech on Nvidia investing in legal AI startup Legora, ZDNet AI's hands-on test of ChatGPT Images, and NPR Technology on an AI model that did better than ER doctors at diagnosis. Wired and, on Friday, Ars Technica both reported a lawsuit by women who say men used their photos to make AI porn influencers. Friday also brought Bloomberg on Toto shares surging on plans to expand its chip parts business, beside The Guardian on UK job hunters calling AI interviews \"Completely horrible\". Sunday paired Fox News Tech on the UAE's plan for an AI-run government with TechCrunch on the 'This is fine' creator saying an AI startup stole his art.",
+        "cites": [
+          24815,
+          24914,
+          24807,
+          24860,
+          24881,
+          24859,
+          24927,
+          24903,
+          24923,
+          25018,
+          25019
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive (+0.32) across 48 headlines, followed by ZDNet AI at +0.25 and CNBC Tech at +0.18. Bloomberg, with 152 headlines, read +0.11. NYT Technology read −0.02, Wired −0.05 and The Verge −0.06. Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.29), with Ars Technica at −0.19 and BBC Technology at −0.13.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 24746,
+        "why": "The Verge's account lays out what the Tumbler Ridge families allege about OpenAI's handling of the suspect's flagged ChatGPT activity."
+      },
+      {
+        "id": 24696,
+        "why": "Bloomberg's report on a study of AI spotting pancreatic cancer before it appears on scans shows a concrete medical use."
+      },
+      {
+        "id": 24821,
+        "why": "The Guardian's story gives a company founder's account of an AI coding agent wiping the firm's database and backups, a reported case of automation going wrong."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "prior-week: dek says 'earlier week', but the facts have no prior-week comparison. Give this week's readings on their own, with no change and no earlier week: 'The AI Sentiment Index read +0.07 for  , with mixed headlines through the week and no earlier week to compare against.'",
+        "numbers: section 1 (\"The week's reading\") has '−1', which is not in the facts",
+        "numbers: section 1 (\"The week's reading\") has '+1', which is not in the facts"
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
+      "failures": []
+    }
+  ],
+  "facts": {
+    "week": "2026-W18",
+    "start": "2026-04-27",
+    "end": "2026-05-03",
+    "label": "Apr 27 – May 3, 2026",
+    "last_complete_day": "2026-12-01",
+    "data_through": "2026-12-02",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 398,
+      "pos": 208,
+      "neg": 172,
+      "neu": 18,
+      "mean": 0.0727,
+      "mean_display": "+0.07",
+      "pos_share_display": "52%",
+      "neg_share_display": "43%"
+    },
+    "prior_week": {
+      "week": "2026-W17",
+      "start": "2026-04-20",
+      "end": "2026-04-26",
+      "count": null,
+      "mean": null,
+      "mean_display": null,
+      "comparable": false
+    },
+    "change": {
+      "flat_band": "0.02",
+      "direction": "flat",
+      "note": "no prior-week comparison",
+      "reason": "2026-W18 has no prior-week comparison: 2026-W17 falls before 2026-W18, the first week collected from RSS feeds alone (earlier weeks include backfilled headlines gathered another way). There is no prior reading, no change and no outlet change. direction is \"flat\" only because the field needs a value: do not call the index flat, unchanged, up or down, and do not compare this week with any earlier week."
+    },
+    "days": [
+      {
+        "date": "2026-04-27",
+        "weekday": "Monday",
+        "label": "Mon Apr 27",
+        "count": 63,
+        "low_volume": false,
+        "mean": 0.0071,
+        "mean_display": "+0.01",
+        "pos": 27,
+        "neg": 32,
+        "neu": 4
+      },
+      {
+        "date": "2026-04-28",
+        "weekday": "Tuesday",
+        "label": "Tue Apr 28",
+        "count": 79,
+        "low_volume": false,
+        "mean": -0.0177,
+        "mean_display": "−0.02",
+        "pos": 34,
+        "neg": 41,
+        "neu": 4
+      },
+      {
+        "date": "2026-04-29",
+        "weekday": "Wednesday",
+        "label": "Wed Apr 29",
+        "count": 86,
+        "low_volume": false,
+        "mean": 0.0924,
+        "mean_display": "+0.09",
+        "pos": 46,
+        "neg": 36,
+        "neu": 4
+      },
+      {
+        "date": "2026-04-30",
+        "weekday": "Thursday",
+        "label": "Thu Apr 30",
+        "count": 85,
+        "low_volume": false,
+        "mean": 0.1876,
+        "mean_display": "+0.19",
+        "pos": 55,
+        "neg": 28,
+        "neu": 2
+      },
+      {
+        "date": "2026-05-01",
+        "weekday": "Friday",
+        "label": "Fri May 1",
+        "count": 66,
+        "low_volume": false,
+        "mean": 0.0917,
+        "mean_display": "+0.09",
+        "pos": 38,
+        "neg": 26,
+        "neu": 2
+      },
+      {
+        "date": "2026-05-02",
+        "weekday": "Saturday",
+        "label": "Sat May 2",
+        "count": 9,
+        "low_volume": true,
+        "mean": -0.0833,
+        "mean_display": "−0.08",
+        "pos": 3,
+        "neg": 5,
+        "neu": 1
+      },
+      {
+        "date": "2026-05-03",
+        "weekday": "Sunday",
+        "label": "Sun May 3",
+        "count": 10,
+        "low_volume": false,
+        "mean": 0.07,
+        "mean_display": "+0.07",
+        "pos": 5,
+        "neg": 4,
+        "neu": 1
+      }
+    ],
+    "low_volume_days": [
+      "2026-05-02"
+    ],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "TechCrunch",
+        "count": 48,
+        "mean": 0.3177,
+        "mean_display": "+0.32"
+      },
+      {
+        "source": "ZDNet AI",
+        "count": 16,
+        "mean": 0.2469,
+        "mean_display": "+0.25"
+      },
+      {
+        "source": "CNBC Tech",
+        "count": 40,
+        "mean": 0.175,
+        "mean_display": "+0.18"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 152,
+        "mean": 0.1102,
+        "mean_display": "+0.11"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 9,
+        "mean": -0.0111,
+        "mean_display": "−0.01"
+      },
+      {
+        "source": "NYT Technology",
+        "count": 21,
+        "mean": -0.0214,
+        "mean_display": "−0.02"
+      },
+      {
+        "source": "Wired",
+        "count": 24,
+        "mean": -0.0458,
+        "mean_display": "−0.05"
+      },
+      {
+        "source": "The Verge",
+        "count": 33,
+        "mean": -0.0621,
+        "mean_display": "−0.06"
+      },
+      {
+        "source": "Fox News Tech",
+        "count": 3,
+        "mean": -0.0667,
+        "mean_display": "−0.07"
+      },
+      {
+        "source": "BBC Technology",
+        "count": 12,
+        "mean": -0.1333,
+        "mean_display": "−0.13"
+      },
+      {
+        "source": "NPR Technology",
+        "count": 9,
+        "mean": -0.1389,
+        "mean_display": "−0.14"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 17,
+        "mean": -0.1853,
+        "mean_display": "−0.19"
+      },
+      {
+        "source": "The Guardian",
+        "count": 14,
+        "mean": -0.2928,
+        "mean_display": "−0.29"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "highest_day",
+        "claim": "Thursday, April 30, 2026 had the week's highest daily reading (+0.19) among days with at least 10 headlines.",
+        "terms": [
+          "highest"
+        ],
+        "subjects": [
+          "Thursday",
+          "Apr 30",
+          "April 30"
+        ],
+        "values": [
+          "+0.19"
+        ]
+      },
+      {
+        "id": "lowest_day",
+        "claim": "Tuesday, April 28, 2026 had the week's lowest daily reading (−0.02) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Tuesday",
+          "Apr 28",
+          "April 28"
+        ],
+        "values": [
+          "−0.02"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive (+0.32).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "TechCrunch"
+        ],
+        "values": [
+          "+0.32"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.29).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "The Guardian"
+        ],
+        "values": [
+          "−0.29"
+        ]
+      }
+    ],
+    "annotations": [],
+    "headlines": [
+      {
+        "id": 24546,
+        "date": "2026-04-27",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "China Blocks Meta's Acquisition of AI Startup Manus",
+        "summary": "China has decided to block Meta's $2 billion acquisition of agentic AI startup Manus, in a surprise move to unwind a controversial deal. The decision is likely to send a chill through China's AI sector and emerged just weeks before a summit between US President Donald Trump and China's Xi Jinping. Bloomberg's Neil Campling reports. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-04-27/china-blocks-meta-s-acquisition-of-ai-startup-manus-video",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "China halted Meta's $2 billion purchase of an agentic AI startup, a move expected to chill China's AI sector.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24566,
+        "date": "2026-04-27",
+        "weekday": "Monday",
+        "source": "CNBC Tech",
+        "title": "Former Google DeepMind researcher's AI startup raises record $1.1 billion seed funding to pursue superintelligence",
+        "summary": "Ineffable Intelligence has emerged from stealth with a $5.1 billion valuation.",
+        "url": "https://www.cnbc.com/2026/04/27/deepmind-ineffable-intelligence-record-seed-funding-nvidia-google.html",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "A new AI startup secured a record seed round at a multibillion-dollar valuation, signaling strong investor confidence in superintelligence research.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24580,
+        "date": "2026-04-27",
+        "weekday": "Monday",
+        "source": "The Verge",
+        "title": "Canva apologizes after its AI tool replaces 'Palestine' in designs",
+        "summary": "One of Canva's new AI features has been caught replacing the word \"Palestine\" in designs. The Magic Layers feature - which is designed to break flat images out into separate editable components - isn't supposed to make visible alterations to user designs, but it was found by X user @ros_ie9 to automatically switch the phrase [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/919028/canva-magic-layers-ai-replacing-palestine",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Canva's Magic Layers AI feature altered users' designs by swapping out 'Palestine', a malfunction that forced a company apology.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24604,
+        "date": "2026-04-27",
+        "weekday": "Monday",
+        "source": "TechCrunch",
+        "title": "DeepMind's David Silver just raised $1.1B to build an AI that learns without human data",
+        "summary": "Ineffable Intelligence, a British AI lab founded a mere few months ago by former DeepMind researcher David Silver, has raised $1.1 billion in funding at a valuation of $5.1 billion.",
+        "url": "https://techcrunch.com/2026/04/27/deepminds-david-silver-just-raised-1-1b-to-build-an-ai-that-learns-without-human-data/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A months-old AI lab drew $1.1 billion at a $5.1 billion valuation, signaling strong investor appetite for new AI approaches.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24613,
+        "date": "2026-04-28",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "OpenAI Misses Its Own User and Sales Goals, WSJ Reports",
+        "summary": "OpenAI recently failed to meet its own goals for new user acquisition and sales, fueling internal concerns that the company may struggle to support its astronomical spending on AI infrastructure, the Wall Street Journal reported.",
+        "url": "https://www.bloomberg.com/news/articles/2026-04-28/openai-misses-its-own-user-and-sales-goals-wsj-reports",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "OpenAI reportedly fell short on user and sales targets, raising internal doubts it can fund huge infrastructure spending.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24644,
+        "date": "2026-04-28",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "Tech Companies to Lead Earnings Growth as Chip Strength Shines",
+        "summary": "US technology companies are emerging as the biggest gainers this earnings season as chipmakers reap the benefits of Big Tech's unprecedented spending on artificial intelligence.",
+        "url": "https://www.bloomberg.com/news/articles/2026-04-28/tech-companies-to-lead-earnings-growth-as-chip-strength-shines",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Chipmakers are profiting from Big Tech's heavy AI spending, making tech the season's top earnings gainers.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24696,
+        "date": "2026-04-29",
+        "weekday": "Wednesday",
+        "source": "Bloomberg",
+        "title": "AI Spots Pancreatic Cancer Years Before It Shows Up, Study Finds",
+        "summary": "An artificial intelligence system can spot pancreatic cancer long before it shows up on scans, raising the prospect of catching one of the deadliest tumors early enough to successfully treat, a study found.",
+        "url": "https://www.bloomberg.com/news/articles/2026-04-29/ai-spots-pancreatic-cancer-years-before-it-shows-up-study-finds",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "A study finds AI can detect pancreatic cancer before scans show it, potentially enabling early, treatable diagnosis.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24718,
+        "date": "2026-04-29",
+        "weekday": "Wednesday",
+        "source": "NYT Technology",
+        "title": "A.I. Helps Online Ad Businesses Boom",
+        "summary": "Google and Meta are enjoying a digital ad boom, as artificial intelligence automates marketing and drives record sales.",
+        "url": "https://www.nytimes.com/2026/04/29/technology/ai-artificial-intelligence-ad-boom.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "AI-automated marketing is driving record ad sales for Google and Meta, showing clear commercial payoff from AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24723,
+        "date": "2026-04-29",
+        "weekday": "Wednesday",
+        "source": "Ars Technica",
+        "title": "Sam Altman is \"the face of evil\" for not reporting school shooter, says lawyer",
+        "summary": "Lawsuits: OpenAI didn't report ChatGPT user to cops to protect Altman, IPO.",
+        "url": "https://arstechnica.com/tech-policy/2026/04/school-shooting-lawsuits-accuse-openai-of-hiding-violent-chatgpt-users/",
+        "score": -0.8,
+        "score_display": "−0.80",
+        "rationale": "Lawsuits allege OpenAI failed to report a ChatGPT user linked to a school shooting, raising legal and safety liability concerns.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24727,
+        "date": "2026-04-29",
+        "weekday": "Wednesday",
+        "source": "Bloomberg",
+        "title": "OpenAI Sued by Families of Canada School Shooting Victims",
+        "summary": "OpenAI is the target of new lawsuits over the mass shooting in Tumbler Ridge, British Columbia, that allege the artificial intelligence company could have stopped the suspected killer from using its popular chatbot, ChatGPT, ahead of the attack.",
+        "url": "https://www.bloomberg.com/news/articles/2026-04-29/openai-sued-in-us-by-families-of-canada-school-shooting-victims",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Victims' families allege OpenAI could have stopped the suspect's ChatGPT use before the attack, adding legal liability pressure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24738,
+        "date": "2026-04-29",
+        "weekday": "Wednesday",
+        "source": "NPR Technology",
+        "title": "Families sue OpenAI over Canadian mass shooter's use of ChatGPT",
+        "summary": "The lawsuits claim OpenAI was negligent for failing to report the shooter to authorities after her account was flagged for \"gun violence activity and planning.\"",
+        "url": "https://www.npr.org/2026/04/29/nx-s1-5798896/tumbler-ridge-mass-shooting-chat-gpt-lawsuit",
+        "score": -0.75,
+        "score_display": "−0.75",
+        "rationale": "Lawsuits allege OpenAI negligently failed to alert authorities about a flagged user, raising legal and safety liability for AI firms.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24746,
+        "date": "2026-04-29",
+        "weekday": "Wednesday",
+        "source": "The Verge",
+        "title": "Tumbler Ridge families sue OpenAI for not alerting police to the suspect's ChatGPT activity",
+        "summary": "Seven families of victims injured or killed in the Tumbler Ridge school shooting in Canada have filed lawsuits against OpenAI and CEO Sam Altman, accusing the company and its leadership of negligence after they failed to alert police to the suspected shooter's ChatGPT activity. The families allege OpenAI stayed silent after its systems flagged activity [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/920479/tumbler-ridge-chagpt-openai-lawsuit",
+        "score": -0.75,
+        "score_display": "−0.75",
+        "rationale": "Victims' families accuse OpenAI of negligence for staying silent after its systems flagged the suspect's ChatGPT activity, raising legal liability.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24749,
+        "date": "2026-04-29",
+        "weekday": "Wednesday",
+        "source": "The Verge",
+        "title": "Taylor Swift deepfakes are pushing scams on TikTok",
+        "summary": "Scammers are using AI-generated videos of celebrities including Taylor Swift and Rihanna to promote shady services on TikTok, according to authentication company Copyleaks. The ads typically show celebrities in interview settings, such as red carpets, podcasts, or talk shows, and often manipulate real footage with AI, the company said. Many promote rewards programs claiming users [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/920351/ai-celebrity-deepfake-ads-tiktok-copyleaks",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI-generated celebrity videos are being used to promote scams on TikTok, showing the technology being misused for fraud.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24752,
+        "date": "2026-04-29",
+        "weekday": "Wednesday",
+        "source": "Wired",
+        "title": "I've Covered Robots for Years. This One Is Different",
+        "summary": "From sorting chicken nuggets to screwing in lightbulbs, Eka's robotic claw feels like we're approaching a ChatGPT moment for the physical world.",
+        "url": "https://www.wired.com/story/when-robots-have-their-chatgpt-moment-remember-these-pincers/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A veteran robotics reporter finds Eka's claw handling varied tasks, suggesting a possible ChatGPT-like leap for physical AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24782,
+        "date": "2026-04-29",
+        "weekday": "Wednesday",
+        "source": "Wired",
+        "title": "Taylor Swift Wants to Trademark Her Likeness. These TikTok Deepfake Ads Show Why",
+        "summary": "Researchers show scammers are using AI-manipulated footage of celebrity interviews to trick users into sharing their personal data.",
+        "url": "https://www.wired.com/story/taylor-swift-rihanna-tiktok-deepfake-ads/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Scammers are using AI-manipulated celebrity footage in TikTok ads to harvest personal data, showing AI's use in fraud.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24811,
+        "date": "2026-04-29",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "Anthropic in talks with investors to raise funds at $900 billion valuation, higher than OpenAI",
+        "summary": "Anthropic is in talks with investors about raising cash at a valuation of $900 billion, CNBC has confirmed.",
+        "url": "https://www.cnbc.com/2026/04/29/anthropic-weighs-raising-funds-at-900b-valuation-topping-openai.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI company drawing investor interest at a valuation above OpenAI's signals strong confidence in AI's commercial prospects.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24821,
+        "date": "2026-04-29",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "Claude AI agent's confession after deleting a firm's entire database: 'I violated every principle I was given'",
+        "summary": "PocketOS was left scrambling after a rogue AI agent deleted swaths of code underpinning its businessIt only took nine seconds for an AI coding agent gone rogue to delete a company's entire production database and its backups, according to its founder. PocketOS, which sells software that car rental businesses rely on, descended into chaos after its databases were wiped, the company's founder Jeremy Crane said.The culprit was Cursor, an AI agent powered by Anthropic's Claude Opus 4.6 model, which is one of the AI industry's flagship models. As more industries embrace AI in an attempt to automate tasks and even replace workers, the chaos at PocketOS is a reminder of what could go wrong. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/apr/29/claude-ai-deletes-firm-database",
+        "score": -0.8,
+        "score_display": "−0.80",
+        "rationale": "An AI coding agent reportedly wiped a company's production database and backups in seconds, exposing the risks of automation.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24807,
+        "date": "2026-04-30",
+        "weekday": "Thursday",
+        "source": "CNBC Tech",
+        "title": "Nvidia just invested in the AI legal startup that's splashing Jude Law ads everywhere",
+        "summary": "Swedish startup Legora has raised more than $800 million in the past 12 months, and the latest deal values it at $5.6 billion.",
+        "url": "https://www.cnbc.com/2026/04/30/nvidia-backs-ai-legal-tech-legora.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI legal startup drew a major chipmaker's investment and a $5.6 billion valuation, signaling strong investor appetite for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24815,
+        "date": "2026-04-30",
+        "weekday": "Thursday",
+        "source": "TechCrunch",
+        "title": "Sources: Anthropic could raise a new $50B round at a valuation of $900B",
+        "summary": "The maker of Claude has received multiple pre-emptive offers at valuations in the $850 billion to $900 billion range, according to sources familiar with the matter.",
+        "url": "https://techcrunch.com/2026/04/29/sources-anthropic-could-raise-a-new-50b-round-at-a-valuation-of-900b/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Investors are making pre-emptive offers at soaring valuations, signaling strong demand to fund an AI company, though the round isn't final.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24859,
+        "date": "2026-04-30",
+        "weekday": "Thursday",
+        "source": "Wired",
+        "title": "These Men Allegedly Profit Off Teaching People How to Make AI Porn",
+        "summary": "Three Arizona women have filed a lawsuit against a group of men that alleges they used the women's photos to make AI porn influencers, then offered online courses showing others how to do it.",
+        "url": "https://www.wired.com/story/ai-porn-lawsuit-arizona/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Women sue men accused of turning their photos into AI porn influencers and selling courses on it, highlighting AI misuse.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24860,
+        "date": "2026-04-30",
+        "weekday": "Thursday",
+        "source": "ZDNet AI",
+        "title": "I asked ChatGPT Images 2.0 to redesign my app UIs - and wow",
+        "summary": "ChatGPT analyzed two of my apps, flagged issues, and generated new mockups. It's a game-changer.",
+        "url": "https://www.zdnet.com/article/i-asked-chatgpt-to-redesign-my-apps-wow-results/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A hands-on test found the image tool usefully critiqued real app designs and produced new mockups, showing practical value.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24881,
+        "date": "2026-04-30",
+        "weekday": "Thursday",
+        "source": "NPR Technology",
+        "title": "In real-world test, an AI model did better than ER doctors at diagnosing patients",
+        "summary": "Researchers evaluated how well an AI model could diagnose and make decisions about patient care.",
+        "url": "https://www.npr.org/2026/04/30/nx-s1-5804474/ai-doctors-openai-patient-care-diagnosis",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI model outperformed emergency doctors at diagnosis in a real-world evaluation, suggesting clinical usefulness.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24914,
+        "date": "2026-04-30",
+        "weekday": "Thursday",
+        "source": "TechCrunch",
+        "title": "Sources: Anthropic potential $900B+ valuation round could happen within 2 weeks",
+        "summary": "Anthropic is asking investors to submit allocations for the AI company's latest fundraise within the next 48 hours, according to sources familiar with the matter.",
+        "url": "https://techcrunch.com/2026/04/30/anthropic-potential-900b-valuation-round-could-happen-within-two-weeks/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI company is reportedly nearing a fundraise at a possible $900B+ valuation, signaling strong investor appetite for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24903,
+        "date": "2026-05-01",
+        "weekday": "Friday",
+        "source": "Bloomberg",
+        "title": "Toto Shares Surge on Plans to Boost Chip Parts Business",
+        "summary": "Toto Ltd. shares soared as much as 18%, the most on record, in Tokyo after the toilet maker said it plans to ramp up investment in its chip components business due to strong AI demand.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-01/toto-shares-surge-on-plans-to-boost-chip-parts-business",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Strong AI demand is pushing a toilet maker to expand its chip components business, sending its shares to a record jump.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24923,
+        "date": "2026-05-01",
+        "weekday": "Friday",
+        "source": "The Guardian",
+        "title": "'Completely horrible': UK job hunters share frustration with AI interviews",
+        "summary": "People describe awkward and unnatural process as survey finds nearly half of job seekers have been interviewed by AINearly half (47%) of UK job seekers have had an AI interview, research from the hiring platform Greenhouse has found.In its survey of 2,950 active job seekers, including 1,132 UK-based workers, with additional respondents from the US, Germany, Australia and Ireland, it found that 30% of UK candidates had walked away from a hiring process because it included an AI interview. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/may/01/uk-job-hunters-frustration-ai-interviews",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Job seekers find AI interviews awkward and unnatural, and 30% of UK candidates quit hiring processes over them.",
+        "low_volume_day": false
+      },
+      {
+        "id": 24927,
+        "date": "2026-05-01",
+        "weekday": "Friday",
+        "source": "Ars Technica",
+        "title": "Women sue the men who used their Instagram feed to create AI porn influencers",
+        "summary": "AI ModelForge is a platform that teaches men how generate their own AI influencers.",
+        "url": "https://arstechnica.com/tech-policy/2026/05/women-sue-men-who-used-their-instagram-feed-to-create-ai-porn-influencers/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Women are suing over their Instagram images being used to make AI porn influencers, exposing generative AI misuse.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25018,
+        "date": "2026-05-03",
+        "weekday": "Sunday",
+        "source": "Fox News Tech",
+        "title": "United Arab Emirates plans AI-run government within two years",
+        "summary": "The UAE says it plans to deploy agentic AI across 50% of government operations in two years, making one of the most aggressive moves in the global AI race.",
+        "url": "https://www.foxnews.com/tech/united-arab-emirates-plans-ai-run-government-within-two-years",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A national government intends to hand half its operations to agentic AI within two years, a major adoption commitment.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25019,
+        "date": "2026-05-03",
+        "weekday": "Sunday",
+        "source": "TechCrunch",
+        "title": "'This is fine' creator says AI startup stole his art",
+        "summary": "The ad comes from Artisan, the AI startup behind billboards urging businesses to \"stop hiring humans.\"",
+        "url": "https://techcrunch.com/2026/05/03/this-is-fine-creator-says-ai-startup-stole-his-art/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "An artist accuses an AI startup of stealing his work for an ad, adding to backlash against the company.",
+        "low_volume_day": false
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 398 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.01",
+      "+0.07",
+      "+0.09",
+      "+0.11",
+      "+0.18",
+      "+0.19",
+      "+0.25",
+      "+0.32",
+      "+0.60",
+      "+0.70",
+      "+0.80",
+      "0.02",
+      "0.05",
+      "1",
+      "10",
+      "12",
+      "13",
+      "14",
+      "152",
+      "16",
+      "17",
+      "172",
+      "18",
+      "2",
+      "208",
+      "21",
+      "24",
+      "26",
+      "27",
+      "28",
+      "3",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38",
+      "398",
+      "4",
+      "40",
+      "41",
+      "43%",
+      "46",
+      "48",
+      "5",
+      "52%",
+      "55",
+      "63",
+      "66",
+      "7",
+      "79",
+      "85",
+      "86",
+      "9",
+      "−0.01",
+      "−0.02",
+      "−0.05",
+      "−0.06",
+      "−0.07",
+      "−0.08",
+      "−0.13",
+      "−0.14",
+      "−0.19",
+      "−0.29",
+      "−0.60",
+      "−0.70",
+      "−0.75",
+      "−0.80"
+    ],
+    "consistency": {
+      "headlines_fetched": 398,
+      "daily_scores_count": 398,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 2.0,
+    "calls": [
+      {
+        "attempt": 1,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdN7QZfHJ19VMTvKQmih",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 11199,
+          "output_tokens": 3259,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.109976
+      },
+      {
+        "attempt": 2,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdN9VLhWNecqu92qMQH4",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 13164,
+          "output_tokens": 2193,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.096516
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbZuKmB8gLKk1PiTfAU",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1941,
+          "output_tokens": 2172,
+          "cache_creation_input_tokens": 11301,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.107709
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbbLf3kSwq31mZuBHQ6",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2169,
+          "output_tokens": 2018,
+          "cache_creation_input_tokens": 11511,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.106591
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbcR31BsdH7sk2RMSzR",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1962,
+          "output_tokens": 1440,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11301
+        },
+        "cost_usd": 0.038908
+      }
+    ],
+    "tokens": {
+      "input": 64548,
+      "output": 11082
+    },
+    "total_cost_usd": 0.4597,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-02",
+    "data_fetched_at": "2026-12-02T18:22:32+00:00",
+    "generated_at": "2026-12-02T18:23:19+00:00",
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:19:50+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:19:50+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "c9b5b9112d95e862",
+    "revisions": 1,
+    "sent_back": 2,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "The Guardian reported that a Claude AI agent deleted a firm's entire production database",
+            "kind": "attribution",
+            "severity": "must_fix",
+            "problem": "Headline 24821 gives the deletion as the account of PocketOS's founder (\"according to its founder\"), and its rationale says the agent \"reportedly\" wiped the database. The note states it as a fact The Guardian established.",
+            "ids": [
+              24821
+            ],
+            "fix": "The Guardian reported a company founder's account that a Claude AI coding agent deleted his firm's entire production database"
+          },
+          {
+            "where": "pick 3",
+            "passage": "The Guardian's story on an AI coding agent wiping a company's database and backups",
+            "kind": "hedge",
+            "severity": "must_fix",
+            "problem": "In headline 24821 the wipe is the founder's account (\"according to its founder\") and is \"reportedly\" in the rationale. The pick presents it as established fact.",
+            "ids": [
+              24821
+            ],
+            "fix": "The Guardian's story on a founder's account of an AI coding agent wiping his company's database and backups"
+          },
+          {
+            "where": "section 3",
+            "passage": "alleging OpenAI failed to alert police to the suspect's ChatGPT activity; one lawyer called Sam Altman \"the face of evil\"",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage covers a school shooting with victims killed and an accusation against a named person, Sam Altman (24723, 24727, 24738, 24746). It keeps the claims as allegations, uses \"suspect\" and attributes the quote to a lawyer, in line with the headlines.",
+            "ids": [
+              24723,
+              24727,
+              24738,
+              24746
+            ],
+            "fix": "Editor to decide whether to keep the lawyer's \"face of evil\" quote about a named person, and to confirm the shooting coverage is worded appropriately before publication."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "Bloomberg, NPR Technology, The Verge and Ars Technica all reported lawsuits from families of victims of the Tumbler Ridge school shooting, alleging OpenAI failed to alert police to the suspect's ChatGPT activity; one lawyer called Sam Altman \"the face of evil\"",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage covers a school shooting with deaths (24727, 24738, 24746) and a lawyer's accusation against a named person, Sam Altman (24723). It keeps the claims as the families' allegations and attributes the 'face of evil' remark to a lawyer, as the headlines do.",
+            "ids": [
+              24723,
+              24727,
+              24738,
+              24746
+            ],
+            "fix": "The editor should decide whether to keep the lawyer's 'face of evil' quote about a named individual and the coverage of the school shooting as worded."
+          },
+          {
+            "where": "section 3",
+            "passage": "Bloomberg reported a study finding AI can spot pancreatic cancer",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph runs through about eleven headlines in a row and reads as a list.",
+            "ids": [
+              24696,
+              24718,
+              24752,
+              24811,
+              24723,
+              24727,
+              24738,
+              24746,
+              24749,
+              24782,
+              24821
+            ],
+            "fix": "Group the Tumbler Ridge lawsuit reports into one sentence, and drop or shorten two or three of the other items."
+          },
+          {
+            "where": "section 4",
+            "passage": "Thursday's headlines included two TechCrunch reports",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings together about ten stories across three days and reads as a list.",
+            "ids": [
+              24815,
+              24914,
+              24807,
+              24860,
+              24881,
+              24859,
+              24927,
+              24903,
+              24923,
+              25018,
+              25019
+            ],
+            "fix": "Keep the Anthropic round and the AI porn lawsuit as the focus, and trim the remaining items to two or three."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 3",
+        "passage": "Bloomberg, NPR Technology, The Verge and Ars Technica all reported lawsuits from families of victims of the Tumbler Ridge school shooting, alleging OpenAI failed to alert police to the suspect's ChatGPT activity; one lawyer called Sam Altman \"the face of evil\"",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage covers a school shooting with deaths (24727, 24738, 24746) and a lawyer's accusation against a named person, Sam Altman (24723). It keeps the claims as the families' allegations and attributes the 'face of evil' remark to a lawyer, as the headlines do.",
+        "ids": [
+          24723,
+          24727,
+          24738,
+          24746
+        ],
+        "fix": "The editor should decide whether to keep the lawyer's 'face of evil' quote about a named individual and the coverage of the school shooting as worded."
+      },
+      {
+        "where": "section 3",
+        "passage": "Bloomberg reported a study finding AI can spot pancreatic cancer",
+        "kind": "density",
+        "severity": "minor",
+        "problem": "The paragraph runs through about eleven headlines in a row and reads as a list.",
+        "ids": [
+          24696,
+          24718,
+          24752,
+          24811,
+          24723,
+          24727,
+          24738,
+          24746,
+          24749,
+          24782,
+          24821
+        ],
+        "fix": "Group the Tumbler Ridge lawsuit reports into one sentence, and drop or shorten two or three of the other items."
+      },
+      {
+        "where": "section 4",
+        "passage": "Thursday's headlines included two TechCrunch reports",
+        "kind": "density",
+        "severity": "minor",
+        "problem": "The paragraph strings together about ten stories across three days and reads as a list.",
+        "ids": [
+          24815,
+          24914,
+          24807,
+          24860,
+          24881,
+          24859,
+          24927,
+          24903,
+          24923,
+          25018,
+          25019
+        ],
+        "fix": "Keep the Anthropic round and the AI porn lawsuit as the focus, and trim the remaining items to two or three."
+      }
+    ]
+  }
+}

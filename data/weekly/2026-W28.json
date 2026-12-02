@@ -1,0 +1,1151 @@
+{
+  "week": "2026-W28",
+  "status": "DRAFT",
+  "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
+  "published": false,
+  "retrospective": true,
+  "written_on": "2026-12-02",
+  "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
+  "post": {
+    "title": "A softer week: chip funding, datacentre doubts and job worries",
+    "dek": "The AI Sentiment Index read +0.09 for Jul 6 – Jul 12, 2026, down 0.06 from the prior week, with a midweek high between a negative Monday and a negative Saturday.",
+    "direction": "down",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "Across 344 on-topic headlines, the week read +0.09, down 0.06 from +0.15 in the prior week, which had 282 headlines. Of this week's headlines, 195 scored positive (57%), 136 negative (40%) and 13 neutral.",
+        "cites": []
+      },
+      {
+        "heading": "Monday and Tuesday: jobs, datacentres and a legal threat",
+        "body": "Monday read −0.07 and Tuesday +0.01. Monday's headlines included Bloomberg on AI job cuts reaching Ireland's technology sector and two pieces from The Guardian on a Lanarkshire AI datacentre, one reporting it has \"no prospect of meeting renewables promise\" and one on fears in the Scottish village chosen for the site, headlined \"It's smoke and mirrors\", alongside Bloomberg on Runway opening hubs in London, Tokyo and Paris. Tuesday brought TechCrunch on AI law startup Norm reaching a unicorn valuation, beside ZDNet AI on what could be a fully agentic ransomware attack and Bloomberg on British Columbia weighing legal action against OpenAI over threats made on ChatGPT before a mass shooting.",
+        "cites": [
+          29477,
+          29479,
+          29482,
+          29507,
+          29566,
+          29577,
+          29582
+        ]
+      },
+      {
+        "heading": "Wednesday and Thursday: SambaNova, new models and pollution fears",
+        "body": "Wednesday and Thursday each read +0.20. On Wednesday, Bloomberg, CNBC Tech and TechCrunch all ran SambaNova's funding round at an $11 billion valuation. The same day, Ars Technica described how hackers can use popular AI tools to assemble botnets, and Wired interviewed former DeepMind executive Verity Harding, who warned the AI arms race could end in disaster. Thursday's headlines included CNBC Tech on OpenAI's newest models, which Altman said are more token efficient on agentic coding. Alongside it, Wired reported fossil-fuel power for data centers spreading across Texas through a regulatory loophole, and NPR Technology reported an expanded class action against SpaceXAI and Stability AI over deepfake child sexual abuse material.",
+        "cites": [
+          29620,
+          29623,
+          29626,
+          29617,
+          29631,
+          29743,
+          29759,
+          29778
+        ]
+      },
+      {
+        "heading": "Friday into the weekend: listings, a bust warning and a withdrawn feature",
+        "body": "Friday read +0.05, Saturday −0.14 and Sunday −0.01. Saturday, July 11 had the week's lowest daily reading, −0.14, among days with at least 10 headlines. Friday's headlines included The Guardian on chip maker SK hynix's large US listing amid the AI boom, next to Bloomberg's interview with George Noble, who said the fallout from an AI bust would be worse than the dot-com collapse. On Saturday, BBC Technology reported Meta withdrawing a new AI image feature for Instagram after days of backlash, while Wired reported an AI finding a root bug in Linux that had long gone unnoticed. Sunday paired The Guardian on software engineers adapting to layoffs and underemployment linked to AI with Wired on researchers using AI and quantum computing to generate new peptides.",
+        "cites": [
+          29828,
+          29852,
+          29892,
+          29921,
+          29944,
+          29949
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines this week, ZDNet AI was the most positive at +0.24, and The Guardian was the most critical at −0.32. Among outlets with at least 10 headlines in both weeks, The Verge moved the most, from −0.05 to +0.12. Bloomberg, with 139 headlines, read +0.19, and TechCrunch read +0.16 against +0.32 the week before. CNBC Tech read +0.10 and Wired +0.00. On smaller counts, BBC Technology read −0.47 on 4 headlines and Fox News Tech −0.37 on 3.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 29479,
+        "why": "An exclusive on a flagship Scottish AI datacentre and the gap between its renewables promise and its power provision."
+      },
+      {
+        "id": 29759,
+        "why": "A look at how fossil-fuel power for AI data centers is spreading across Texas and leaving residents blindsided."
+      },
+      {
+        "id": 29921,
+        "why": "A concrete example of AI turning up a long-missed root-level flaw in Linux."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "quotes: section 4 ('Friday into the weekend: listings, a bust warning and a pulled feature') quotes 'more significant', which is not in the title or summary of a headline it cites",
+        "causal: section 4 ('Friday into the weekend: listings, a bust warning and a pulled feature') says 'pulled', a claim about what made a reading what it was, which the facts can't support. Put the reading and the stories side by side instead: 'Friday into the weekend: listings, a bust warning and a pulled feature'"
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
+      "failures": []
+    }
+  ],
+  "facts": {
+    "week": "2026-W28",
+    "start": "2026-07-06",
+    "end": "2026-07-12",
+    "label": "Jul 6 – Jul 12, 2026",
+    "last_complete_day": "2026-12-01",
+    "data_through": "2026-12-02",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 344,
+      "pos": 195,
+      "neg": 136,
+      "neu": 13,
+      "mean": 0.0929,
+      "mean_display": "+0.09",
+      "pos_share_display": "57%",
+      "neg_share_display": "40%"
+    },
+    "prior_week": {
+      "week": "2026-W27",
+      "start": "2026-06-29",
+      "end": "2026-07-05",
+      "count": 282,
+      "mean": 0.1471,
+      "mean_display": "+0.15"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": -0.06,
+      "delta_raw": -0.0543,
+      "delta_display": "−0.06",
+      "magnitude_display": "0.06",
+      "direction": "down"
+    },
+    "days": [
+      {
+        "date": "2026-07-06",
+        "weekday": "Monday",
+        "label": "Mon Jul 6",
+        "count": 41,
+        "low_volume": false,
+        "mean": -0.0671,
+        "mean_display": "−0.07",
+        "pos": 17,
+        "neg": 23,
+        "neu": 1
+      },
+      {
+        "date": "2026-07-07",
+        "weekday": "Tuesday",
+        "label": "Tue Jul 7",
+        "count": 58,
+        "low_volume": false,
+        "mean": 0.0095,
+        "mean_display": "+0.01",
+        "pos": 30,
+        "neg": 27,
+        "neu": 1
+      },
+      {
+        "date": "2026-07-08",
+        "weekday": "Wednesday",
+        "label": "Wed Jul 8",
+        "count": 72,
+        "low_volume": false,
+        "mean": 0.2049,
+        "mean_display": "+0.20",
+        "pos": 49,
+        "neg": 21,
+        "neu": 2
+      },
+      {
+        "date": "2026-07-09",
+        "weekday": "Thursday",
+        "label": "Thu Jul 9",
+        "count": 90,
+        "low_volume": false,
+        "mean": 0.2039,
+        "mean_display": "+0.20",
+        "pos": 61,
+        "neg": 25,
+        "neu": 4
+      },
+      {
+        "date": "2026-07-10",
+        "weekday": "Friday",
+        "label": "Fri Jul 10",
+        "count": 56,
+        "low_volume": false,
+        "mean": 0.0491,
+        "mean_display": "+0.05",
+        "pos": 28,
+        "neg": 25,
+        "neu": 3
+      },
+      {
+        "date": "2026-07-11",
+        "weekday": "Saturday",
+        "label": "Sat Jul 11",
+        "count": 11,
+        "low_volume": false,
+        "mean": -0.1364,
+        "mean_display": "−0.14",
+        "pos": 3,
+        "neg": 7,
+        "neu": 1
+      },
+      {
+        "date": "2026-07-12",
+        "weekday": "Sunday",
+        "label": "Sun Jul 12",
+        "count": 16,
+        "low_volume": false,
+        "mean": -0.0125,
+        "mean_display": "−0.01",
+        "pos": 7,
+        "neg": 8,
+        "neu": 1
+      }
+    ],
+    "low_volume_days": [],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "ZDNet AI",
+        "count": 18,
+        "mean": 0.2417,
+        "mean_display": "+0.24",
+        "prior_count": 13,
+        "prior_mean": 0.25,
+        "prior_mean_display": "+0.25",
+        "delta": -0.01,
+        "delta_display": "−0.01",
+        "magnitude_display": "0.01"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 6,
+        "mean": 0.2083,
+        "mean_display": "+0.21",
+        "prior_count": 11,
+        "prior_mean": 0.2046,
+        "prior_mean_display": "+0.20",
+        "delta": 0.01,
+        "delta_display": "+0.01",
+        "magnitude_display": "0.01"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 139,
+        "mean": 0.1942,
+        "mean_display": "+0.19",
+        "prior_count": 118,
+        "prior_mean": 0.2093,
+        "prior_mean_display": "+0.21",
+        "delta": -0.02,
+        "delta_display": "−0.02",
+        "magnitude_display": "0.02"
+      },
+      {
+        "source": "TechCrunch",
+        "count": 53,
+        "mean": 0.1632,
+        "mean_display": "+0.16",
+        "prior_count": 46,
+        "prior_mean": 0.3174,
+        "prior_mean_display": "+0.32",
+        "delta": -0.16,
+        "delta_display": "−0.16",
+        "magnitude_display": "0.16"
+      },
+      {
+        "source": "The Verge",
+        "count": 22,
+        "mean": 0.1182,
+        "mean_display": "+0.12",
+        "prior_count": 19,
+        "prior_mean": -0.05,
+        "prior_mean_display": "−0.05",
+        "delta": 0.17,
+        "delta_display": "+0.17",
+        "magnitude_display": "0.17"
+      },
+      {
+        "source": "CNBC Tech",
+        "count": 35,
+        "mean": 0.0957,
+        "mean_display": "+0.10",
+        "prior_count": 26,
+        "prior_mean": 0.1961,
+        "prior_mean_display": "+0.20",
+        "delta": -0.1,
+        "delta_display": "−0.10",
+        "magnitude_display": "0.10"
+      },
+      {
+        "source": "Wired",
+        "count": 18,
+        "mean": 0.0,
+        "mean_display": "+0.00",
+        "prior_count": 9,
+        "prior_mean": -0.1444,
+        "prior_mean_display": "−0.14",
+        "delta": 0.14,
+        "delta_display": "+0.14",
+        "magnitude_display": "0.14"
+      },
+      {
+        "source": "NYT Technology",
+        "count": 7,
+        "mean": -0.1429,
+        "mean_display": "−0.14",
+        "prior_count": 4,
+        "prior_mean": -0.025,
+        "prior_mean_display": "−0.02",
+        "delta": -0.12,
+        "delta_display": "−0.12",
+        "magnitude_display": "0.12"
+      },
+      {
+        "source": "NPR Technology",
+        "count": 4,
+        "mean": -0.1625,
+        "mean_display": "−0.16",
+        "prior_count": 0
+      },
+      {
+        "source": "Ars Technica",
+        "count": 8,
+        "mean": -0.2375,
+        "mean_display": "−0.24",
+        "prior_count": 7,
+        "prior_mean": -0.0214,
+        "prior_mean_display": "−0.02",
+        "delta": -0.22,
+        "delta_display": "−0.22",
+        "magnitude_display": "0.22"
+      },
+      {
+        "source": "The Guardian",
+        "count": 27,
+        "mean": -0.3222,
+        "mean_display": "−0.32",
+        "prior_count": 22,
+        "prior_mean": -0.2682,
+        "prior_mean_display": "−0.27",
+        "delta": -0.05,
+        "delta_display": "−0.05",
+        "magnitude_display": "0.05"
+      },
+      {
+        "source": "Fox News Tech",
+        "count": 3,
+        "mean": -0.3667,
+        "mean_display": "−0.37",
+        "prior_count": 3,
+        "prior_mean": 0.5667,
+        "prior_mean_display": "+0.57",
+        "delta": -0.94,
+        "delta_display": "−0.94",
+        "magnitude_display": "0.94"
+      },
+      {
+        "source": "BBC Technology",
+        "count": 4,
+        "mean": -0.475,
+        "mean_display": "−0.47",
+        "prior_count": 4,
+        "prior_mean": -0.425,
+        "prior_mean_display": "−0.42",
+        "delta": -0.05,
+        "delta_display": "−0.05",
+        "magnitude_display": "0.05"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "lowest_day",
+        "claim": "Saturday, July 11, 2026 had the week's lowest daily reading (−0.14) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Saturday",
+          "Jul 11",
+          "July 11"
+        ],
+        "values": [
+          "−0.14"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, ZDNet AI was the most positive (+0.24).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "ZDNet AI"
+        ],
+        "values": [
+          "+0.24"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.32).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "The Guardian"
+        ],
+        "values": [
+          "−0.32"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, The Verge moved the most: −0.05 to +0.12 (+0.17).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "The Verge"
+        ],
+        "values": [
+          "+0.17",
+          "0.17"
+        ]
+      }
+    ],
+    "annotations": [],
+    "headlines": [
+      {
+        "id": 29477,
+        "date": "2026-07-06",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "AI Job Disruption Has Come for Ireland's Technology Sector",
+        "summary": "The country benefited from a jobs boom after attracting&nbsp;US multinationals, but some of these roles are being cut&nbsp;in the name of AI efficiency.",
+        "url": "https://www.bloomberg.com/news/articles/2026-07-06/meta-tiktok-jobs-cuts-in-ireland-augur-further-ai-disruption",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Tech jobs that came with US multinationals in Ireland are now being cut in the name of AI efficiency.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29479,
+        "date": "2026-07-06",
+        "weekday": "Monday",
+        "source": "The Guardian",
+        "title": "Revealed: landmark Scottish AI project has no prospect of meeting renewables promise",
+        "summary": "Exclusive: Government and developers privately acknowledged Lanarkshire datacentre site had power provision 'issue''It's smoke and mirrors': hope turns to fear in Scottish village chosen for AI datacentreWhat are Britain's AI growth zones and are the plans feasible or 'complete bunk'?A landmark AI development billed as delivering jobs and prosperity has misrepresented its plans to channel a nuclear reactor's worth of power to a site in rural Scotland, a Guardian investigation has found.When it was announced in January, the government promised that an £8.2bn AI datacentre complex in Lanarkshire - built by the US firm CoreWeave and the Scottish company DataVita - would be powered entirely from on-site renewables and built by 2030. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/jul/06/lanarkshire-scotland-ai-datacentre-project-renewable-energy",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "An £8.2bn AI datacentre reportedly misrepresented its renewable power plans, undermining promises of green jobs and prosperity.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29482,
+        "date": "2026-07-06",
+        "weekday": "Monday",
+        "source": "The Guardian",
+        "title": "'It's smoke and mirrors': hope turns to fear in Scottish village chosen for AI datacentre",
+        "summary": "Suspicions grow in Lanarkshire that local people have been misled on supposed benefits of the huge developmentRevealed: landmark Scottish AI project has no prospect of meeting renewables promiseWhat are Britain's AI growth zones and are the plans feasible or 'complete bunk'?The promise was that a Scottish community would be transformed by massive investment and empowered to chase \"the jobs of the future\". Instead, local people in Lanarkshire fear they may have to sell their properties and lose green belt land because of the errors of a badly planned AI datacentre complex, even as those jobs and investments never arrive.Late last year, representatives of Oakes Energy Services began to knock on doors in Newarthill, a village east of Glasgow. In letters reviewed by the Guardian, they invited residents to individual meetings. They told them about plans for a solar farm, say local people, and made offers: free solar panels, tree planting, or even cash for their properties. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/jul/06/scotland-lanarkshire-village-ai-datacentre",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Residents near a planned AI datacentre fear losing homes and green belt land while promised jobs and investment fail to materialise.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29506,
+        "date": "2026-07-06",
+        "weekday": "Monday",
+        "source": "Ars Technica",
+        "title": "Secret Claude tracker shocks users after Anthropic's anti-surveillance stance",
+        "summary": "Anthropic accused of spying on users; engineer says \"experiment\" is over.",
+        "url": "https://arstechnica.com/tech-policy/2026/07/anthropic-outed-for-claude-tracker-that-secretly-monitored-chinese-users/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Anthropic is accused of secretly tracking Claude users despite its anti-surveillance stance, undermining trust; an engineer says the experiment has ended.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29507,
+        "date": "2026-07-06",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "Runway Expands Global AI Footprint",
+        "summary": "Runway is going global, with the AI video company opening new hubs in London, Tokyo, and Paris, and plans to invest nearly $300 million over the next few years as it scales its business and AI research. Runway co-founder and CEO Cristóbal Valenzuela joins Ed Ludlow on \"Bloomberg Tech.\" (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-07-06/runway-expands-global-ai-footprint-video",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "An AI video company is opening international hubs and planning a near-$300 million investment to scale its business and research.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29512,
+        "date": "2026-07-06",
+        "weekday": "Monday",
+        "source": "TechCrunch",
+        "title": "Every major tech layoff in 2026 that has name-checked AI",
+        "summary": "A running look -- in reverse chronological order -- at the bigger tech companies that have announced significant layoffs this year with AI as a stated factor.",
+        "url": "https://techcrunch.com/2026/07/06/the-running-list-major-tech-layoffs-in-2026-where-employers-cited-ai/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Tech companies are cutting significant numbers of jobs while citing AI as a reason, tying AI to worker displacement.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29566,
+        "date": "2026-07-07",
+        "weekday": "Tuesday",
+        "source": "TechCrunch",
+        "title": "AI law startup Norm raises $120M, hits unicorn valuation",
+        "summary": "AI law startup Norm has raised a $120 million Series C round led by Khosla Ventures, valuing the startup at $1.2 billion.",
+        "url": "https://techcrunch.com/2026/07/07/ai-law-startup-norm-raises-120m-hits-unicorn-valuation/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A large Khosla-led round pushes a legal AI startup past a $1 billion valuation, signaling strong investor appetite for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29577,
+        "date": "2026-07-07",
+        "weekday": "Tuesday",
+        "source": "ZDNet AI",
+        "title": "Why this fully agentic ransomware attack is giving researchers nightmares",
+        "summary": "JadePuffer could be the first reported case of a ransomware attack driven by AI from start to finish. How can businesses respond?",
+        "url": "https://www.zdnet.com/article/jadepuffer-fully-agentic-ransomware-attack-researchers-nightmares/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "An AI agent may have run a ransomware attack end to end, raising fears of autonomous AI being used for cybercrime.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29582,
+        "date": "2026-07-07",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "BC Eyes Legal Action Against OpenAI in Wake of Mass Shooting",
+        "summary": "British Columbia is exploring legal action against OpenAI for its failure to alert authorities to threats made on ChatGPT before the February mass shooting in the town of Tumbler Ridge.",
+        "url": "https://www.bloomberg.com/news/articles/2026-07-07/bc-eyes-legal-action-against-openai-in-wake-of-mass-shooting",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "A provincial government is weighing legal action over OpenAI not reporting ChatGPT threats before a deadly shooting, raising liability concerns.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29604,
+        "date": "2026-07-07",
+        "weekday": "Tuesday",
+        "source": "ZDNet AI",
+        "title": "I connected ChatGPT to my bank, and it's my go-to finance app now - here's how (and why)",
+        "summary": "With ChatGPT Finances, I can see all my money, investments, and debts in one place - and I can ask AI what it all means.",
+        "url": "https://www.zdnet.com/article/how-to-use-chatgpt-finance-to-manage-money-investments-debts/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A user adopts ChatGPT as their main finance tool, gaining a unified view of money and AI explanations of it.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29617,
+        "date": "2026-07-08",
+        "weekday": "Wednesday",
+        "source": "Ars Technica",
+        "title": "Hackers can use 9 of the most popular AI tools to assemble massive botnets",
+        "summary": "\"HalluSquatting\" weaponizes LLMs' inability to say \"I don't know.\"",
+        "url": "https://arstechnica.com/security/2026/07/hackers-can-use-9-of-the-most-popular-ai-tools-to-assemble-massive-botnets/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Researchers show popular AI tools' tendency to invent answers can be exploited to build botnets, a serious security weakness.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29620,
+        "date": "2026-07-08",
+        "weekday": "Wednesday",
+        "source": "Bloomberg",
+        "title": "AI Chip Startup SambaNova Raises Funds at $11 Billion Valuation",
+        "summary": "Chip startup SambaNova Systems Inc. has raised $1 billion at an $11 billion valuation, underscoring investors' conviction in rising demand for infrastructure tied to artificial intelligence.",
+        "url": "https://www.bloomberg.com/news/articles/2026-07-08/ai-chip-startup-sambanova-raises-funds-at-11-billion-valuation",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A $1 billion raise for an AI chipmaker signals strong investor confidence in growing demand for AI infrastructure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29623,
+        "date": "2026-07-08",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "SambaNova hits $11 billion valuation as investors back Nvidia chip challengers",
+        "summary": "SambaNova is valued at $11 billion after fresh financing led by General Atlantic, as AI chip startups look to challenge Nvidia.",
+        "url": "https://www.cnbc.com/2026/07/08/sambanova-ai-chip-funding-valuation.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "New financing led by General Atlantic values the AI chip startup at $11 billion, signaling investor confidence in Nvidia rivals.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29626,
+        "date": "2026-07-08",
+        "weekday": "Wednesday",
+        "source": "TechCrunch",
+        "title": "AI chip maker SambaNova raises $1B at $11B valuation, 5 months after last mega round",
+        "summary": "AI chip maker SambaNova has raised at an $11B valuation months after Intel was rumored to be trying to buy it for about $1.6 billion.",
+        "url": "https://techcrunch.com/2026/07/08/sambanova-draws-1b-at-11b-valuation-in-series-f-first-close/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A large funding round at a sharply higher valuation signals strong investor appetite for AI chip makers.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29631,
+        "date": "2026-07-08",
+        "weekday": "Wednesday",
+        "source": "Wired",
+        "title": "This Former DeepMind Exec Thinks the AI Arms Race Could End in Disaster",
+        "summary": "Verity Harding tells WIRED that the US government's nationalistic attitude toward AI is evidence that a worst-case scenario is taking shape.",
+        "url": "https://www.wired.com/story/verity-harding-ai-arms-race-dangers-anthology/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A former insider warns that the US government's nationalistic approach to AI could be pushing toward a worst-case outcome.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29658,
+        "date": "2026-07-08",
+        "weekday": "Wednesday",
+        "source": "ZDNet AI",
+        "title": "I tried Claude Cowork on my Gmail inbox after Gemini choked - and it saved me hours of work",
+        "summary": "Gmail's AI failed at a nuanced research task, but Claude Cowork found the right pitches, quotes, and permissions, proving connected AI assistants may finally help tackle some aspects of email overload.",
+        "url": "https://www.zdnet.com/article/claude-cowork-sift-emails-vs-gemini/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "An AI assistant handled a complex inbox research task and saved hours, though a rival AI tool failed at it.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29694,
+        "date": "2026-07-08",
+        "weekday": "Wednesday",
+        "source": "ZDNet AI",
+        "title": "OpenAI's new GPT-Live-1 voice model won't interrupt you - why that's a big deal",
+        "summary": "Our AI Model Release Tracker keeps new models in context with their peers, so you know which are worth your time.",
+        "url": "https://www.zdnet.com/article/ai-model-release-tracker/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "OpenAI's new voice model avoids interrupting users, an improvement billed as significant for conversational AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29742,
+        "date": "2026-07-09",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "A Startup That Builds AI Agents Used One to Raise $100 Million",
+        "summary": "A startup that helps enterprises build AI agents proved the technology's value in the most practical way possible: by deploying one during its own fundraising.",
+        "url": "https://www.bloomberg.com/news/articles/2026-07-09/a-startup-that-builds-ai-agents-used-one-to-raise-100-million",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI agent startup raised $100 million using its own agent, showing practical value and investor backing for the technology.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29743,
+        "date": "2026-07-09",
+        "weekday": "Thursday",
+        "source": "CNBC Tech",
+        "title": "OpenAI's newest AI model is 54% more token efficient on agentic coding, Altman tells CNBC",
+        "summary": "The company is rolling out GPT-5.6 Sol, Terra and Luna after an initial limited launch.",
+        "url": "https://www.cnbc.com/2026/07/09/open-ai-sam-altman-chatgpt-5-6-sol.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "OpenAI is widening release of new models that Altman says cut tokens needed for agentic coding, a claimed efficiency gain.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29748,
+        "date": "2026-07-09",
+        "weekday": "Thursday",
+        "source": "TechCrunch",
+        "title": "Popular open source AI developer tool Ollama raises $65M, grows to nearly 9M users",
+        "summary": "Benchmark-backed Ollama has amassed 176,000 stars, and nearly 17,000 forks on GitHub by helping developers easily run AI on their PCs.",
+        "url": "https://techcrunch.com/2026/07/09/popular-open-source-ai-developer-tool-ollama-raises-65m-grows-to-nearly-9m-users/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An open-source tool for running AI locally secured major funding and nearly 9M users, showing strong developer demand.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29759,
+        "date": "2026-07-09",
+        "weekday": "Thursday",
+        "source": "Wired",
+        "title": "Data Centers Are Quietly Taking Over Texas. The Pollution Could Be Catastrophic",
+        "summary": "Thousands of new fossil-fuel power sources are quietly firing up across the state to power the AI boom, thanks to a regulatory loophole, leaving residents feeling blindsided.",
+        "url": "https://www.wired.com/story/data-centers-taking-over-texas-pollution-could-be-catastrophic/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Fossil-fuel power sources built for AI data centers via a regulatory loophole could bring heavy pollution, angering blindsided residents.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29778,
+        "date": "2026-07-09",
+        "weekday": "Thursday",
+        "source": "NPR Technology",
+        "title": "Class action suit against AI makers over deepfake child sexual abuse material expands",
+        "summary": "New plaintiffs in a lawsuit against Elon Musk's SpaceXAI and Stability AI say the companies' AI tools were used to make sexually explicit images of them as children.",
+        "url": "https://www.npr.org/2026/07/09/nx-s1-5885052/spacexai-stabilityai-deepfake-csam-class-action",
+        "score": -0.75,
+        "score_display": "−0.75",
+        "rationale": "More plaintiffs allege AI tools from SpaceXAI and Stability AI were used to create sexual images of them as children.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29828,
+        "date": "2026-07-10",
+        "weekday": "Friday",
+        "source": "The Guardian",
+        "title": "South Korea chip maker SK hynix rides AI boom raising $26.5bn in huge US listing",
+        "summary": "SK hynix, a supplier of advanced memory chips, has seen profits skyrocket thanks to the global race to build AI datacentresSouth Korean chip maker SK hynix set pricing for its mega US listing on Friday, aiming to raise $26.5bn as it takes advantage of the AI boom in what will be one of the world's biggest ever stock sales.The Asian semiconductor giant plans to issue the equivalent of about 18m shares on Wall Street's tech-heavy Nasdaq index later in the day. Continue reading...",
+        "url": "https://www.theguardian.com/world/2026/jul/10/south-korea-chip-maker-sk-hynix-rides-ai-boom-raising-265bn-in-huge-us-listing",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "AI datacentre demand has sent the memory chip maker's profits soaring and is fuelling one of the largest stock sales ever.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29852,
+        "date": "2026-07-10",
+        "weekday": "Friday",
+        "source": "Bloomberg",
+        "title": "AI Bust Fallout Would Be 'More Significant' Than Dot-Com, Says George Noble",
+        "summary": "The US stock market's rally to new highs has been propelled by so few stocks that it's reminding some on Wall Street of the runup to the dot-com bubble.\nGeorge Noble, Managing Partner of Noble Capital Advisors, discusses the AI trade and how he believes the coming bust would be much worse than the dot-com bubble fallout. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-07-10/ai-bust-would-be-worse-than-dot-com-bubble-says-noble-video",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "An investor predicts a coming AI bust, warning its market fallout would exceed the dot-com collapse amid a narrow rally.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29892,
+        "date": "2026-07-11",
+        "weekday": "Saturday",
+        "source": "BBC Technology",
+        "title": "Meta pulls new AI image feature after days of backlash",
+        "summary": "Meta's release this week of an AI feature that let people alter Instagram content drew swift blowback.",
+        "url": "https://www.bbc.co.uk/news/articles/c2dy6e8klw0o?at_medium=RSS&at_campaign=rss",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Meta withdrew an AI tool for altering Instagram content after swift user blowback, a retreat forced by public pushback.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29921,
+        "date": "2026-07-11",
+        "weekday": "Saturday",
+        "source": "Wired",
+        "title": "AI Found a Root Bug in Linux That Everyone Missed for 15 Years",
+        "summary": "Plus: The Pentagon is training amateurs to become part of its hacker army, a Flock license plate reader error led to cops surrounding a car reviewer, and more.",
+        "url": "https://www.wired.com/story/security-news-this-week-ai-found-a-root-bug-in-linux-that-everyone-missed-for-15-years/",
+        "score": 0.5,
+        "score_display": "+0.50",
+        "rationale": "An AI system uncovered a long-overlooked root-level Linux flaw, showing real usefulness for security work.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29944,
+        "date": "2026-07-12",
+        "weekday": "Sunday",
+        "source": "The Guardian",
+        "title": "Chasing new skills, going back to basics and pushing for collective action: how software engineers are adapting to AI",
+        "summary": "Software engineering was one of the best-paying professions in the US in 2022, but the advent of AI has disrupted it, leading to several layoffs and underemploymentEvery weekday, Matt, a software engineer, looks forward to his four-hour train commute to Pawling, New York. It's time he uses to work on his own project: a browser-based video game for which he writes every line of code himself.\"I am actively trying to keep my axe sharp,\" said Matt, who did not want to use his actual name, to protect his employment. In the last six months, Matt's job has increasingly shifted away from coding, problem solving and software architecture towards reviewing code generated by artificial intelligence. Convinced that the shift will weaken his skills, he's doing what he can to keep them intact. \"I am trying not to leverage AI where I can.\" Continue reading...",
+        "url": "https://www.theguardian.com/technology/ng-interactive/2026/jul/12/software-developers-engineers-ai",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "AI has disrupted software engineering with layoffs and underemployment, and engineers fear reviewing AI code erodes their skills.",
+        "low_volume_day": false
+      },
+      {
+        "id": 29949,
+        "date": "2026-07-12",
+        "weekday": "Sunday",
+        "source": "Wired",
+        "title": "Scientists' Side Hustle? Using AI and Quantum Computing to Generate New Peptides",
+        "summary": "Researchers cobbled together funding and time to show how quantum computing could aid in the development of drugs to help underserved populations and combat rare diseases.",
+        "url": "https://www.wired.com/story/scientists-using-ai-and-quantum-computing-to-generate-new-peptides/",
+        "score": 0.5,
+        "score_display": "+0.50",
+        "rationale": "Researchers show AI and quantum computing could help design peptide drugs for rare diseases and underserved populations, despite patchwork funding.",
+        "low_volume_day": false
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 344 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.00",
+      "+0.01",
+      "+0.05",
+      "+0.09",
+      "+0.10",
+      "+0.12",
+      "+0.14",
+      "+0.15",
+      "+0.16",
+      "+0.17",
+      "+0.19",
+      "+0.20",
+      "+0.21",
+      "+0.24",
+      "+0.25",
+      "+0.32",
+      "+0.50",
+      "+0.57",
+      "+0.60",
+      "+0.70",
+      "0.01",
+      "0.02",
+      "0.05",
+      "0.06",
+      "0.10",
+      "0.12",
+      "0.14",
+      "0.16",
+      "0.17",
+      "0.22",
+      "0.94",
+      "1",
+      "10",
+      "11",
+      "118",
+      "13",
+      "136",
+      "139",
+      "16",
+      "17",
+      "18",
+      "19",
+      "195",
+      "2",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "27",
+      "28",
+      "282",
+      "3",
+      "30",
+      "344",
+      "35",
+      "4",
+      "40%",
+      "41",
+      "46",
+      "49",
+      "53",
+      "56",
+      "57%",
+      "58",
+      "6",
+      "61",
+      "7",
+      "72",
+      "8",
+      "9",
+      "90",
+      "−0.01",
+      "−0.02",
+      "−0.05",
+      "−0.06",
+      "−0.07",
+      "−0.10",
+      "−0.12",
+      "−0.14",
+      "−0.16",
+      "−0.22",
+      "−0.24",
+      "−0.27",
+      "−0.32",
+      "−0.37",
+      "−0.42",
+      "−0.47",
+      "−0.50",
+      "−0.60",
+      "−0.70",
+      "−0.75",
+      "−0.94"
+    ],
+    "consistency": {
+      "headlines_fetched": 344,
+      "daily_scores_count": 344,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 2.0,
+    "calls": [
+      {
+        "attempt": 1,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNK5P5EsXs7cQVWkQ5Z",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 11988,
+          "output_tokens": 2987,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.107692
+      },
+      {
+        "attempt": 2,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNLy7qpP1VC1nWbXBBj",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 13989,
+          "output_tokens": 2108,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.098116
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbhXQ8TEFDaZi3C3XSv",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2024,
+          "output_tokens": 2355,
+          "cache_creation_input_tokens": 12088,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.115636
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbizZ3TK8PBp6zdEUtV",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2454,
+          "output_tokens": 2453,
+          "cache_creation_input_tokens": 12298,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.120366
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbkJHRt9L8i82qvHKUw",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1798,
+          "output_tokens": 1540,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12088
+        },
+        "cost_usd": 0.04041
+      }
+    ],
+    "tokens": {
+      "input": 68727,
+      "output": 11443
+    },
+    "total_cost_usd": 0.48222,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-02",
+    "data_fetched_at": "2026-12-02T18:25:11+00:00",
+    "generated_at": "2026-12-02T18:25:53+00:00",
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:21:37+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:21:37+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "109f53bc327188bc",
+    "revisions": 1,
+    "sent_back": 4,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "one quoting villagers calling it \"smoke and mirrors\"",
+            "kind": "attribution",
+            "severity": "minor",
+            "problem": "Headline 29482 carries \"It's smoke and mirrors\" as a quotation but does not say who said it. Its summary refers only to suspicions growing in Lanarkshire.",
+            "ids": [
+              29482
+            ],
+            "fix": "one on fears in the Scottish village chosen for the site, headlined \"It's smoke and mirrors\""
+          },
+          {
+            "where": "section 2",
+            "passage": "ZDNet AI on a \"fully agentic ransomware attack\"",
+            "kind": "hedge",
+            "severity": "minor",
+            "problem": "Headline 29577's summary says JadePuffer \"could be\" the first ransomware attack driven by AI from start to finish, and its rationale says an AI agent \"may have\" run it. The note drops that hedge.",
+            "ids": [
+              29577
+            ],
+            "fix": "ZDNet AI on what could be a fully agentic ransomware attack"
+          },
+          {
+            "where": "section 2",
+            "passage": "Monday's headlines included Bloomberg on AI job cuts",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings ten stories together across two days, so it reads as a list.",
+            "ids": [
+              29477,
+              29512,
+              29479,
+              29482,
+              29506,
+              29507,
+              29566,
+              29604,
+              29577,
+              29582
+            ],
+            "fix": "Cut to the four or five most telling stories, or split Monday and Tuesday into separate paragraphs."
+          },
+          {
+            "where": "section 3",
+            "passage": "On Wednesday, Bloomberg, CNBC Tech and TechCrunch all ran SambaNova's funding round",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings twelve stories together across two days, so it reads as a list.",
+            "ids": [
+              29620,
+              29623,
+              29626,
+              29658,
+              29694,
+              29617,
+              29631,
+              29742,
+              29743,
+              29748,
+              29759,
+              29778
+            ],
+            "fix": "Group the three SambaNova headlines as one story and drop several minor items, or split Wednesday and Thursday into separate paragraphs."
+          },
+          {
+            "where": "section 2",
+            "passage": "Bloomberg on British Columbia weighing legal action against OpenAI over threats made on ChatGPT before a mass shooting",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a mass shooting (headline 29582). It matches the headline: the action is still being weighed, and Bloomberg is named as the source.",
+            "ids": [
+              29582
+            ],
+            "fix": "Editor should confirm the mass-shooting reference is acceptable as worded before publication."
+          },
+          {
+            "where": "section 3",
+            "passage": "NPR Technology reported an expanded class action against SpaceXAI and Stability AI over deepfake child sexual abuse material",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns child sexual abuse material (headline 29778). It is framed as a lawsuit, so the claims stay allegations, and NPR Technology is named as the source.",
+            "ids": [
+              29778
+            ],
+            "fix": "Editor should decide whether the wording is acceptable. One option is to make the allegation explicit, e.g. \"in which plaintiffs allege the companies' tools were used to make sexual images of them as children\"."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Bloomberg on British Columbia weighing legal action against OpenAI over threats made on ChatGPT before a mass shooting",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a mass shooting. It matches headline 29582: British Columbia is exploring, not taking, legal action, and Bloomberg is named as the source.",
+            "ids": [
+              29582
+            ],
+            "fix": "Editor should confirm that mentioning the Tumbler Ridge shooting in this context is appropriate before publishing."
+          },
+          {
+            "where": "section 3",
+            "passage": "NPR Technology reported an expanded class action against SpaceXAI and Stability AI over deepfake child sexual abuse material",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns child sexual abuse material and claims against named companies. It stays within headline 29778: it is framed as a lawsuit, so the claims remain allegations, and NPR Technology is named as the source.",
+            "ids": [
+              29778
+            ],
+            "fix": "Editor should decide whether to keep the passage as worded, or add that plaintiffs allege the companies' tools were used to make the images."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 2",
+        "passage": "Bloomberg on British Columbia weighing legal action against OpenAI over threats made on ChatGPT before a mass shooting",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns a mass shooting. It matches headline 29582: British Columbia is exploring, not taking, legal action, and Bloomberg is named as the source.",
+        "ids": [
+          29582
+        ],
+        "fix": "Editor should confirm that mentioning the Tumbler Ridge shooting in this context is appropriate before publishing."
+      },
+      {
+        "where": "section 3",
+        "passage": "NPR Technology reported an expanded class action against SpaceXAI and Stability AI over deepfake child sexual abuse material",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns child sexual abuse material and claims against named companies. It stays within headline 29778: it is framed as a lawsuit, so the claims remain allegations, and NPR Technology is named as the source.",
+        "ids": [
+          29778
+        ],
+        "fix": "Editor should decide whether to keep the passage as worded, or add that plaintiffs allege the companies' tools were used to make the images."
+      }
+    ]
+  }
+}

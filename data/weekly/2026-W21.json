@@ -1,0 +1,1122 @@
+{
+  "week": "2026-W21",
+  "status": "DRAFT",
+  "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
+  "published": false,
+  "retrospective": true,
+  "written_on": "2026-12-02",
+  "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
+  "post": {
+    "title": "Index edges up in a week of AI earnings, job cuts and slop stories",
+    "dek": "The week of May 18 – May 24, 2026 read +0.17, up 0.04 from the prior week, with a midweek run of positive days and a softer weekend.",
+    "direction": "up",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "The index read +0.17 for May 18 – May 24, up 0.04 from +0.13 in week 2026-W20. Of 454 headlines, 293 scored positive, 144 negative and 17 neutral, putting the positive share at 65% and the negative share at 32%.",
+        "cites": []
+      },
+      {
+        "heading": "Monday and Tuesday: a court verdict, Google's Gemini and AI slop",
+        "body": "Monday read +0.16. Its coverage included The Guardian on a jury handing Sam Altman and OpenAI victory over Elon Musk, alongside CNBC Tech on Meta layoffs that \"stress harsh AI reality\" and Ars Technica on bug bounty businesses \"bombarded with AI slop\". Tuesday, May 19 had the week's highest daily reading, at +0.22. CNBC Tech explained why Anthropic was No. 1 on its Disruptor 50 list, while NYT Technology ran two Google pieces, one arguing Gemini has \"leapfrogged ChatGPT\" and one on an AI-powered overhaul of the search box. The same day carried Bloomberg's \"College Kids Don't Want Your AI\" and The Guardian on a Facebook page posting hateful AI content that research suggests might be linked to entrepreneurs in Sri Lanka and Pakistan.",
+        "cites": [
+          26040,
+          25951,
+          25945,
+          26031,
+          26101,
+          26102,
+          26054,
+          26071
+        ]
+      },
+      {
+        "heading": "Wednesday and Thursday: Anthropic, Nvidia and backlash",
+        "body": "Wednesday read +0.17 and Thursday +0.21. Anthropic's path to a profitable quarter ran in Bloomberg on Wednesday and TechCrunch on Thursday. Wednesday also brought The Guardian on Nvidia revenue that \"blows past Wall Street expectations\" and TechCrunch on OpenAI's claim to have disproved a geometry conjecture, now backed by the mathematicians who exposed an earlier claim, beside The Guardian on a study finding chatbots made up fake scandals and invented candidates before the Scottish election. Thursday's coverage included CNBC Tech on SoftBank shares rising after Nvidia's earnings, alongside Wired on 4chan communities making nonconsensual explicit deepfakes and The Verge on graduates booing executives who praise AI at commencements.",
+        "cites": [
+          26207,
+          26266,
+          26286,
+          26231,
+          26197,
+          26257,
+          26288,
+          26352
+        ]
+      },
+      {
+        "heading": "Friday into the weekend: funding, job cuts and chatbot exploits",
+        "body": "Friday read +0.05, Saturday +0.08, and Sunday, May 24 had the week's lowest daily reading, at −0.13. Friday's coverage included Bloomberg, citing people familiar with the matter, on Anthropic being set to close a funding round that may put it ahead of rival OpenAI in valuation, alongside The Guardian on the Standard Chartered chief apologising for \"lower-value human capital\" comments amid AI job cuts, The Verge on AI song remixes, and TechCrunch on AI used to reconstruct dead pilots' cockpit voices, prompting the NTSB to temporarily block docket access. Saturday paired TechCrunch on Berlin startup Peec, which sources say more than doubled annualized revenue, with Bloomberg on Nvidia's chief urging Super Micro to tighten compliance after detentions in Taiwan. Sunday carried The Verge on hackers exploiting chatbot personalities and Fox News Tech on Figure AI's humanoid robots in a nonstop package-sorting test.",
+        "cites": [
+          26418,
+          26408,
+          26411,
+          26435,
+          26441,
+          26442,
+          26459,
+          26461
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive, at +0.35 across 67 headlines, and The Guardian was the most critical, at −0.19 across 36. NYT Technology moved the most among outlets with at least 10 headlines in both weeks, from −0.02 to +0.22. Bloomberg, with 183 headlines, read +0.21 and CNBC Tech +0.23, while Wired and The Verge both sat at +0.00. ZDNet AI read +0.09, down 0.31 from +0.40.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 26197,
+        "why": "A study-based look at chatbots inventing candidates and scandals before an election, with the Electoral Commission calling for new controls."
+      },
+      {
+        "id": 26231,
+        "why": "OpenAI's math claim comes with a twist: the mathematicians who exposed its earlier claim are now backing this one."
+      },
+      {
+        "id": 26352,
+        "why": "The Verge on graduates heckling executives who praise AI at commencement ceremonies."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": []
+    },
+    {
+      "attempt": 2,
+      "step": "revise",
+      "failures": []
+    }
+  ],
+  "facts": {
+    "week": "2026-W21",
+    "start": "2026-05-18",
+    "end": "2026-05-24",
+    "label": "May 18 – May 24, 2026",
+    "last_complete_day": "2026-12-01",
+    "data_through": "2026-12-02",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 454,
+      "pos": 293,
+      "neg": 144,
+      "neu": 17,
+      "mean": 0.1656,
+      "mean_display": "+0.17",
+      "pos_share_display": "65%",
+      "neg_share_display": "32%"
+    },
+    "prior_week": {
+      "week": "2026-W20",
+      "start": "2026-05-11",
+      "end": "2026-05-17",
+      "count": 374,
+      "mean": 0.1253,
+      "mean_display": "+0.13"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": 0.04,
+      "delta_raw": 0.0404,
+      "delta_display": "+0.04",
+      "magnitude_display": "0.04",
+      "direction": "up"
+    },
+    "days": [
+      {
+        "date": "2026-05-18",
+        "weekday": "Monday",
+        "label": "Mon May 18",
+        "count": 70,
+        "low_volume": false,
+        "mean": 0.1586,
+        "mean_display": "+0.16",
+        "pos": 45,
+        "neg": 22,
+        "neu": 3
+      },
+      {
+        "date": "2026-05-19",
+        "weekday": "Tuesday",
+        "label": "Tue May 19",
+        "count": 130,
+        "low_volume": false,
+        "mean": 0.2242,
+        "mean_display": "+0.22",
+        "pos": 99,
+        "neg": 28,
+        "neu": 3
+      },
+      {
+        "date": "2026-05-20",
+        "weekday": "Wednesday",
+        "label": "Wed May 20",
+        "count": 86,
+        "low_volume": false,
+        "mean": 0.1698,
+        "mean_display": "+0.17",
+        "pos": 55,
+        "neg": 27,
+        "neu": 4
+      },
+      {
+        "date": "2026-05-21",
+        "weekday": "Thursday",
+        "label": "Thu May 21",
+        "count": 88,
+        "low_volume": false,
+        "mean": 0.2091,
+        "mean_display": "+0.21",
+        "pos": 58,
+        "neg": 27,
+        "neu": 3
+      },
+      {
+        "date": "2026-05-22",
+        "weekday": "Friday",
+        "label": "Fri May 22",
+        "count": 57,
+        "low_volume": false,
+        "mean": 0.0465,
+        "mean_display": "+0.05",
+        "pos": 27,
+        "neg": 27,
+        "neu": 3
+      },
+      {
+        "date": "2026-05-23",
+        "weekday": "Saturday",
+        "label": "Sat May 23",
+        "count": 11,
+        "low_volume": false,
+        "mean": 0.0818,
+        "mean_display": "+0.08",
+        "pos": 6,
+        "neg": 5,
+        "neu": 0
+      },
+      {
+        "date": "2026-05-24",
+        "weekday": "Sunday",
+        "label": "Sun May 24",
+        "count": 12,
+        "low_volume": false,
+        "mean": -0.1333,
+        "mean_display": "−0.13",
+        "pos": 3,
+        "neg": 8,
+        "neu": 1
+      }
+    ],
+    "low_volume_days": [],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "TechCrunch",
+        "count": 67,
+        "mean": 0.3507,
+        "mean_display": "+0.35",
+        "prior_count": 54,
+        "prior_mean": 0.238,
+        "prior_mean_display": "+0.24",
+        "delta": 0.11,
+        "delta_display": "+0.11",
+        "magnitude_display": "0.11"
+      },
+      {
+        "source": "BBC Technology",
+        "count": 7,
+        "mean": 0.2571,
+        "mean_display": "+0.26",
+        "prior_count": 4,
+        "prior_mean": 0.05,
+        "prior_mean_display": "+0.05",
+        "delta": 0.21,
+        "delta_display": "+0.21",
+        "magnitude_display": "0.21"
+      },
+      {
+        "source": "CNBC Tech",
+        "count": 46,
+        "mean": 0.2315,
+        "mean_display": "+0.23",
+        "prior_count": 35,
+        "prior_mean": 0.2486,
+        "prior_mean_display": "+0.25",
+        "delta": -0.02,
+        "delta_display": "−0.02",
+        "magnitude_display": "0.02"
+      },
+      {
+        "source": "NYT Technology",
+        "count": 12,
+        "mean": 0.225,
+        "mean_display": "+0.22",
+        "prior_count": 17,
+        "prior_mean": -0.0235,
+        "prior_mean_display": "−0.02",
+        "delta": 0.24,
+        "delta_display": "+0.24",
+        "magnitude_display": "0.24"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 183,
+        "mean": 0.2126,
+        "mean_display": "+0.21",
+        "prior_count": 144,
+        "prior_mean": 0.2333,
+        "prior_mean_display": "+0.23",
+        "delta": -0.02,
+        "delta_display": "−0.02",
+        "magnitude_display": "0.02"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 9,
+        "mean": 0.2111,
+        "mean_display": "+0.21",
+        "prior_count": 13,
+        "prior_mean": -0.1308,
+        "prior_mean_display": "−0.13",
+        "delta": 0.34,
+        "delta_display": "+0.34",
+        "magnitude_display": "0.34"
+      },
+      {
+        "source": "Fox News Tech",
+        "count": 4,
+        "mean": 0.125,
+        "mean_display": "+0.13",
+        "prior_count": 3,
+        "prior_mean": 0.2333,
+        "prior_mean_display": "+0.23",
+        "delta": -0.1,
+        "delta_display": "−0.10",
+        "magnitude_display": "0.10"
+      },
+      {
+        "source": "ZDNet AI",
+        "count": 15,
+        "mean": 0.0933,
+        "mean_display": "+0.09",
+        "prior_count": 9,
+        "prior_mean": 0.4,
+        "prior_mean_display": "+0.40",
+        "delta": -0.31,
+        "delta_display": "−0.31",
+        "magnitude_display": "0.31"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 10,
+        "mean": 0.07,
+        "mean_display": "+0.07",
+        "prior_count": 16,
+        "prior_mean": -0.15,
+        "prior_mean_display": "−0.15",
+        "delta": 0.22,
+        "delta_display": "+0.22",
+        "magnitude_display": "0.22"
+      },
+      {
+        "source": "Wired",
+        "count": 20,
+        "mean": 0.0025,
+        "mean_display": "+0.00",
+        "prior_count": 19,
+        "prior_mean": -0.0237,
+        "prior_mean_display": "−0.02",
+        "delta": 0.02,
+        "delta_display": "+0.02",
+        "magnitude_display": "0.02"
+      },
+      {
+        "source": "The Verge",
+        "count": 39,
+        "mean": -0.0,
+        "mean_display": "+0.00",
+        "prior_count": 31,
+        "prior_mean": -0.0081,
+        "prior_mean_display": "−0.01",
+        "delta": 0.01,
+        "delta_display": "+0.01",
+        "magnitude_display": "0.01"
+      },
+      {
+        "source": "NPR Technology",
+        "count": 6,
+        "mean": -0.0166,
+        "mean_display": "−0.02",
+        "prior_count": 4,
+        "prior_mean": -0.175,
+        "prior_mean_display": "−0.17",
+        "delta": 0.15,
+        "delta_display": "+0.15",
+        "magnitude_display": "0.15"
+      },
+      {
+        "source": "The Guardian",
+        "count": 36,
+        "mean": -0.1889,
+        "mean_display": "−0.19",
+        "prior_count": 25,
+        "prior_mean": -0.276,
+        "prior_mean_display": "−0.28",
+        "delta": 0.09,
+        "delta_display": "+0.09",
+        "magnitude_display": "0.09"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "highest_day",
+        "claim": "Tuesday, May 19, 2026 had the week's highest daily reading (+0.22) among days with at least 10 headlines.",
+        "terms": [
+          "highest"
+        ],
+        "subjects": [
+          "Tuesday",
+          "May 19",
+          "May 19"
+        ],
+        "values": [
+          "+0.22"
+        ]
+      },
+      {
+        "id": "lowest_day",
+        "claim": "Sunday, May 24, 2026 had the week's lowest daily reading (−0.13) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Sunday",
+          "May 24",
+          "May 24"
+        ],
+        "values": [
+          "−0.13"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive (+0.35).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "TechCrunch"
+        ],
+        "values": [
+          "+0.35"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.19).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "The Guardian"
+        ],
+        "values": [
+          "−0.19"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, NYT Technology moved the most: −0.02 to +0.22 (+0.24).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "NYT Technology"
+        ],
+        "values": [
+          "+0.24",
+          "0.24"
+        ]
+      }
+    ],
+    "annotations": [],
+    "headlines": [
+      {
+        "id": 25928,
+        "date": "2026-05-18",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "Kioxia Shares Awash in Buy Orders After AI-Driven Profit Surge",
+        "summary": "Kioxia Holdings Corp.'s shares were untraded in a glut of buy orders Monday morning after the supplier of storage for AI data centers reported soaring profit and gave an outlook that trounced expectations.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-18/kioxia-shares-awash-in-buy-orders-after-ai-driven-profit-surge",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "AI data center demand drove soaring profit and a strong outlook for a storage supplier, drawing heavy investor buying.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25945,
+        "date": "2026-05-18",
+        "weekday": "Monday",
+        "source": "Ars Technica",
+        "title": "Bug bounty businesses bombarded with AI slop",
+        "summary": "\"Never-ending\" AI slop strains corporate hacking reward schemes.",
+        "url": "https://arstechnica.com/ai/2026/05/bug-bounty-businesses-bombarded-with-ai-slop/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Low-quality AI-generated submissions are flooding bug bounty programs, straining the reward schemes companies rely on.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25951,
+        "date": "2026-05-18",
+        "weekday": "Monday",
+        "source": "CNBC Tech",
+        "title": "Meta layoffs starting this week stress harsh AI reality inside Zuckerberg's company",
+        "summary": "Meta is starting layoffs this week, with 8,000 jobs expected to be cut, as employees brace for a new era of AI.",
+        "url": "https://www.cnbc.com/2026/05/18/metas-layoffs-starting-this-week-underscore-zuckerbergs-ai-reality-.html",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Meta is cutting about 8,000 jobs as staff brace for an AI-driven era, tying AI to workforce losses.",
+        "low_volume_day": false
+      },
+      {
+        "id": 25999,
+        "date": "2026-05-18",
+        "weekday": "Monday",
+        "source": "Ars Technica",
+        "title": "Legal fail: Don't use AI to sue Facebook users for calling you a bad date",
+        "summary": "Fake citations dashed a dude's \"Are We Dating the Same Guy\" revenge lawsuit.",
+        "url": "https://arstechnica.com/tech-policy/2026/05/legal-fail-dont-use-ai-to-sue-facebook-users-for-calling-you-a-bad-date/",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "AI-generated fake citations sank a lawsuit, showing AI tools producing unreliable legal work with real consequences.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26040,
+        "date": "2026-05-18",
+        "weekday": "Monday",
+        "source": "The Guardian",
+        "title": "How Sam Altman's victory over Elon Musk clears way for OpenAI's trillion-dollar ambitions",
+        "summary": "OpenAI's plans now seem all but guaranteed, given that the world's richest man couldn't put a stop to themOn Monday morning, a jury in Oakland, California, handed a resounding victory to Sam Altman and OpenAI in their long, bitter courtroom battle with Elon Musk.The federal jury found Altman, OpenAI and its president, Greg Brockman, not liable for Elon Musk's claims that they unjustly enriched themselves and broke a founding contract made with Musk when founding the startup. The unanimous verdict, delivered after less than two hours of deliberation, is a stark rebuke of Musk and his lawyer's claims that Altman \"stole a charity\" through his leadership of OpenAI.Nick Robins-Early contributed reporting Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/may/18/altman-trial-victory-musk-openai",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A jury unanimously cleared OpenAI and its leaders of Musk's claims, removing a legal obstacle to the company's expansion plans.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26031,
+        "date": "2026-05-19",
+        "weekday": "Tuesday",
+        "source": "CNBC Tech",
+        "title": "2026 CNBC Disruptor 50 list: Why Anthropic was No. 1 in this year's rankings",
+        "summary": "Anthropic, posting explosive growth for its powerful AI systems that enterprises trust, has leapfrogged OpenAI on the CNBC Disruptor 50 list as the new No. 1.",
+        "url": "https://www.cnbc.com/2026/05/19/2026-cnbc-disruptor-50-rankings-anthropic-no-1.html",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "An AI company topped a major ranking on explosive growth and enterprise trust in its systems, signaling strong commercial momentum.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26036,
+        "date": "2026-05-19",
+        "weekday": "Tuesday",
+        "source": "CNBC Tech",
+        "title": "Blackstone to invest $5 billion in AI infrastructure venture with Google, powered by TPU chips",
+        "summary": "Blackstone is partnering with Google to launch a U.S.-based AI infrastructure company powered by Google's TPU chips.",
+        "url": "https://www.cnbc.com/2026/05/19/blackstone-google-ai-data-center-joint-venture-tpu.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A major investment firm commits $5 billion to build U.S. AI infrastructure on Google's chips, expanding AI computing capacity.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26054,
+        "date": "2026-05-19",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "College Kids Don't Want Your AI",
+        "summary": "The unique threat artificial intelligence poses to students' education and their hopes of someday landing a job has made the university a powerful crucible for anti-AI resistance.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-19/ai-on-college-campuses-sparks-pushback-protests-booing-at-graduation",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Students see AI threatening their education and job prospects, turning universities into hubs of resistance against the technology.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26071,
+        "date": "2026-05-19",
+        "weekday": "Tuesday",
+        "source": "The Guardian",
+        "title": "Who's behind the Facebook page posting hateful AI slop about the UK? The answer might lie in south Asia | Niamh McIntyre",
+        "summary": "Our research has uncovered young entrepreneurs in Sri Lanka and Pakistan using AI tools to make deeply objectionable content - and moneyNiamh McIntyre is a senior reporter at the Bureau of Investigative JournalismScroll through any Facebook feed in Britain and, between the baby announcements and petty neighbourhood beefs, you're likely to come across an account with a union jack profile picture and a vague, generic name like Britain Today.These accounts - and there are hundreds, possibly thousands of them - present themselves as the work of British patriots. In one typical, AI-generated video, a middle-aged man claims his local cafe \"has stopped serving pork, bacon and sausages just to avoid offending people\". Another post from the same account includes a sepia-tinted set of images of Victorian London, mourning a time when the city \"was English, first-world and beautiful\". Alongside this type of reactionary nostalgia, it's not unusual to see memes that call Islam a \"cancer\", decry Muslims praying in public as an \"invasion of the west\" or promote the \"great replacement theory\" (which claims that white populations are being deliberately replaced by non-white immigrants).Niamh McIntyre is a senior reporter at the Bureau of Investigative Journalism Continue reading...",
+        "url": "https://www.theguardian.com/commentisfree/2026/may/19/social-media-facebook-ai-slop-hateful-south-asia",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Entrepreneurs in Sri Lanka and Pakistan use AI tools to mass-produce hateful anti-Muslim content on Facebook for profit.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26101,
+        "date": "2026-05-19",
+        "weekday": "Tuesday",
+        "source": "NYT Technology",
+        "title": "How Google Is Starting to Win the A.I. Race",
+        "summary": "Despite its early stumbles, Google's Gemini has leapfrogged ChatGPT in relevance and usefulness. Soon, it will be ubiquitous.",
+        "url": "https://www.nytimes.com/2026/05/19/technology/personaltech/google-gemini-ai.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Google's Gemini has overtaken ChatGPT in usefulness after early stumbles and is expected to become ubiquitous, signaling AI's spread.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26102,
+        "date": "2026-05-19",
+        "weekday": "Tuesday",
+        "source": "NYT Technology",
+        "title": "Powered by A.I., Google Changes Its Search Box for the First Time in 25 Years",
+        "summary": "Using a new Gemini A.I. model, the tech giant is overhauling its search box dimensions to answer longer queries, adding a video-generation tool and simplifying online shopping.",
+        "url": "https://www.nytimes.com/2026/05/19/business/google-seach-bar-ai-gemini.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Google is rebuilding its core search box around a new Gemini model, adding video generation and simpler shopping, expanding AI's reach.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26197,
+        "date": "2026-05-20",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "ChatGPT and other AI bots made huge errors before Scottish election, study finds",
+        "summary": "Exclusive: Electoral Commission calls for new controls as Demos finds tools made up fake scandals, invented candidates or gave wrong dateUK politics live - latest updatesThe Electoral Commission has called for new legal controls over misinformation from AI chatbots, after a thinktank found they had made serious mistakes during the recent Scottish election.The thinktank Demos said its investigation had found that AI services gave voters misinformation to 34% of the questions it posed, which it said raised worrying questions about the lack of regulation of AI platforms in the UK. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/may/20/ai-chatbots-chatgpt-replika-grok-gemini-misinformation-scottish-election-demos",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Chatbots fabricated scandals and candidates and misinformed voters on 34% of questions, prompting calls for new legal controls on AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26207,
+        "date": "2026-05-20",
+        "weekday": "Wednesday",
+        "source": "Bloomberg",
+        "title": "Anthropic on Pace for First Profitable Quarter as Revenue Surges",
+        "summary": "Anthropic PBC is on pace for its first profitable quarter after experiencing a surge in revenue driven by demand for its artificial intelligence software.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-20/anthropic-on-pace-for-first-profitable-quarter-as-revenue-surges",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "Surging demand for its AI software has an AI developer nearing profitability, signaling the business can pay off.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26231,
+        "date": "2026-05-20",
+        "weekday": "Wednesday",
+        "source": "TechCrunch",
+        "title": "OpenAI claims it solved an 80-year-old math problem -- for real this time",
+        "summary": "OpenAI claims its reasoning model disproved a geometry conjecture unsolved since 1946 -- and this time, the mathematicians who exposed its last embarrassing claim are backing it up.",
+        "url": "https://techcrunch.com/2026/05/20/openai-claims-it-solved-an-80-year-old-math-problem-for-real-this-time/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An OpenAI reasoning model reportedly disproved a 1946 geometry conjecture, with previously skeptical mathematicians now endorsing the result.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26243,
+        "date": "2026-05-20",
+        "weekday": "Wednesday",
+        "source": "ZDNet AI",
+        "title": "How AI can trick you into making fake payments - 5 red flags",
+        "summary": "New Visa research calls AI-accelerated scams 'the fastest growing source of consumer harm.' Here's what you need to watch out for.",
+        "url": "https://www.zdnet.com/article/visa-fraud-ai-report-2026/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Visa research names AI-accelerated scams the fastest growing source of consumer harm, tying AI to fraud against consumers.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26286,
+        "date": "2026-05-20",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "Nvidia's revenue blows past Wall Street expectations as AI boom accelerates",
+        "summary": "Many analysts view company's financial performance as a broader referendum on AI buildoutNvidia continued its years-long streak of beating Wall Street's expectations for growth on Wednesday, reassuring most investors that the AI boom, particularly the global explosion of datacenters, will continue apace.\"The buildout of AI factories - the largest infrastructure expansion in human history - is accelerating at extraordinary speed,\" said Nvidia's CEO, Jensen Huang, in a statement. \"Agentic AI has arrived, doing productive work, generating real value, and scaling rapidly across companies and industries.\" Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/may/20/nvidia-revenue-ai-boom",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "Nvidia's earnings beat reassured most investors that AI data center buildout will keep growing, signaling sustained demand for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26257,
+        "date": "2026-05-21",
+        "weekday": "Thursday",
+        "source": "CNBC Tech",
+        "title": "SoftBank Group shares soar 20% as Nvidia earnings signal strong AI momentum",
+        "summary": "SoftBank Group is closely tied to the AI boom through its stake in Arm Holdings, whose chip designs are used in AI servers and data centers powered by Nvidia systems.",
+        "url": "https://www.cnbc.com/2026/05/21/softbank-asia-tech-stocks-nvidia-earnings.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Nvidia's earnings point to sustained AI demand, lifting investor confidence in SoftBank through its Arm chip stake.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26266,
+        "date": "2026-05-21",
+        "weekday": "Thursday",
+        "source": "TechCrunch",
+        "title": "Anthropic says it's about to have its first profitable quarter",
+        "summary": "Anthropic has told its investors that it will more than double revenue to around $10.9 billion in its second quarter.",
+        "url": "https://techcrunch.com/2026/05/20/anthropic-says-its-about-to-have-its-first-profitable-quarter/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI company tells investors it expects its first profit and more than doubled revenue, suggesting AI business is paying off.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26288,
+        "date": "2026-05-21",
+        "weekday": "Thursday",
+        "source": "Wired",
+        "title": "4chan's Misogynist 'Wizards' Are Nudifying Women by Request",
+        "summary": "As nonconsensual explicit deepfakes continue to proliferate online, entire communities are now collaborating on this digital form of sexual abuse.",
+        "url": "https://www.wired.com/story/4chans-misogynist-wizards-are-nudifying-women-by-request/",
+        "score": -0.8,
+        "score_display": "−0.80",
+        "rationale": "Online communities are collaborating to create nonconsensual explicit deepfakes of women, showing AI tools used for sexual abuse.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26352,
+        "date": "2026-05-21",
+        "weekday": "Thursday",
+        "source": "The Verge",
+        "title": "In desperate times, graduates find hope in humiliating tech CEOs",
+        "summary": "University graduates are booing and heckling corporate executives who praise AI during their commencement ceremonies, and the only people who seem to be genuinely surprised by this are the executives themselves. In a procession of viral videos, 2026 commencement speakers like former Google CEO Eric Schmidt face loud and sustained jeers from students after praising [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/935602/graduates-boo-ai-ceos",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Graduates are booing executives who praise AI at commencements, signaling public backlash against AI boosterism among young people.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26408,
+        "date": "2026-05-22",
+        "weekday": "Friday",
+        "source": "The Guardian",
+        "title": "Standard Chartered boss apologises for 'lower-value human capital' comments amid job cuts",
+        "summary": "Bill Winters faced backlash over remarks about some of near 8,000 staff set to lose roles to AIThe chief executive of Standard Chartered has apologised for referring to some of the almost 8,000 staff that are set to lose their jobs to artificial intelligence as \"lower-value human capital\".Bill Winters offered the apology after a backlash over comments he made earlier this week as the London-headquartered lender became one of the first major global banks to lay out plans to cut about 7,800 back-office roles, primarily in response to AI. Continue reading...",
+        "url": "https://www.theguardian.com/business/2026/may/22/standard-chartered-boss-apologises-for-lower-value-human-capital-comments-amid-job-cuts",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A bank plans to cut about 7,800 back-office roles mainly due to AI, sparking backlash over its chief's remarks.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26411,
+        "date": "2026-05-22",
+        "weekday": "Friday",
+        "source": "The Verge",
+        "title": "Why would you disrespect your favorite artist with an AI remix?",
+        "summary": "AI covers and remixes of songs are already a blight on the internet. Spotify, YouTube, TikTok, and Instagram are awash in flat reggae versions of \"Smells Like Teen Spirit,\" dinky country renditions of The Weeknd, and monotonous Motown reimaginings of AC/DC. Now, a new tool from Spotify will make them even easier to generate and [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/936072/spotify-umg-ai-music-remix-cover-superfan",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI song covers are called a blight flooding platforms, and Spotify's new tool will make generating more of them easier.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26418,
+        "date": "2026-05-22",
+        "weekday": "Friday",
+        "source": "Bloomberg",
+        "title": "Anthropic to Close Over $30 Billion Round as Soon as Next Week",
+        "summary": "Anthropic PBC is set to close its latest round of funding, which may top $30 billion at a valuation above $900 billion, as soon as next week, according to people familiar with the matter, vaulting ahead of rival OpenAI to become the world's most valuable AI startup.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-22/anthropic-to-close-over-30-billion-round-as-soon-as-next-week",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "A possible $30 billion-plus raise at over $900 billion valuation would make Anthropic the most valuable AI startup, signaling investor appetite.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26435,
+        "date": "2026-05-22",
+        "weekday": "Friday",
+        "source": "TechCrunch",
+        "title": "AI is being used to resurrect the voices of dead pilots",
+        "summary": "People used AI on a spectrogram image of cockpit recordings to reconstruct them, forcing the NTSB to temporarily block access to its docket system.",
+        "url": "https://techcrunch.com/2026/05/22/ai-is-being-used-to-resurrect-the-voices-of-dead-pilots/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "People used AI to reconstruct dead pilots' cockpit voices from spectrograms, prompting the NTSB to restrict public access to records.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26441,
+        "date": "2026-05-23",
+        "weekday": "Saturday",
+        "source": "TechCrunch",
+        "title": "Peec, one of Berlin's rising startups, more than doubled annualized revenue in months to $10M, sources say",
+        "summary": "Peec, which helps brands track their presence in AI searches, offers proof of a key trend among European startups.",
+        "url": "https://techcrunch.com/2026/05/23/peec-one-of-berlins-rising-startups-more-than-doubled-annualized-revenue-in-months-to-10m-sources-say/",
+        "score": 0.5,
+        "score_display": "+0.50",
+        "rationale": "A startup helping brands track visibility in AI search reportedly doubled revenue quickly, showing demand for AI-search services.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26442,
+        "date": "2026-05-23",
+        "weekday": "Saturday",
+        "source": "Bloomberg",
+        "title": "Nvidia CEO Urges Super Micro to Tighten Up Amid Taiwan Crackdown",
+        "summary": "Nvidia Corp. Chief Executive Officer Jensen Huang urged Super Micro Computer Inc. to tighten up on compliance after Taiwan detained three people this week for allegedly making fraudulent declarations about AI servers made by its US partner.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-23/nvidia-ceo-urges-super-micro-to-tighten-up-amid-taiwan-crackdown",
+        "score": -0.3,
+        "score_display": "−0.30",
+        "rationale": "Taiwan detained three people over allegedly fraudulent declarations about AI servers, prompting compliance pressure on a key AI hardware supplier.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26459,
+        "date": "2026-05-24",
+        "weekday": "Sunday",
+        "source": "The Verge",
+        "title": "Hackers are learning to exploit chatbot &#8216;personalities&#8217;",
+        "summary": "This is The Stepback, a weekly newsletter breaking down one essential story from the tech world. For more on AI mischief, follow Robert Hart. The Stepback arrives in our subscribers' inboxes at 8AM ET. Opt in for The Stepback here. How it started Hacking the first generation of AI chatbots was a laughably simple affair. [&#8230;]",
+        "url": "https://www.theverge.com/column/935545/hackers-ai-chatbots",
+        "score": -0.4,
+        "score_display": "−0.40",
+        "rationale": "Hackers are finding ways to exploit chatbot personalities, exposing security weaknesses in AI systems.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26461,
+        "date": "2026-05-24",
+        "weekday": "Sunday",
+        "source": "Fox News Tech",
+        "title": "Humanoid robots work nonstop in package test",
+        "summary": "Figure AI claims its three humanoid robots completed over 24 hours of continuous autonomous package sorting without any human control in a warehouse test.",
+        "url": "https://www.foxnews.com/tech/humanoid-robots-work-nonstop-package-test",
+        "score": 0.5,
+        "score_display": "+0.50",
+        "rationale": "Figure AI says its humanoid robots sorted packages autonomously for over a day, a claimed demonstration of sustained capability.",
+        "low_volume_day": false
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 454 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.00",
+      "+0.01",
+      "+0.02",
+      "+0.04",
+      "+0.05",
+      "+0.07",
+      "+0.08",
+      "+0.09",
+      "+0.11",
+      "+0.13",
+      "+0.15",
+      "+0.16",
+      "+0.17",
+      "+0.21",
+      "+0.22",
+      "+0.23",
+      "+0.24",
+      "+0.25",
+      "+0.26",
+      "+0.34",
+      "+0.35",
+      "+0.40",
+      "+0.50",
+      "+0.60",
+      "+0.70",
+      "+0.80",
+      "0",
+      "0.01",
+      "0.02",
+      "0.04",
+      "0.05",
+      "0.09",
+      "0.10",
+      "0.11",
+      "0.15",
+      "0.21",
+      "0.22",
+      "0.24",
+      "0.31",
+      "0.34",
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "130",
+      "144",
+      "15",
+      "16",
+      "17",
+      "183",
+      "19",
+      "20",
+      "21",
+      "22",
+      "25",
+      "27",
+      "28",
+      "293",
+      "3",
+      "31",
+      "32%",
+      "35",
+      "36",
+      "374",
+      "39",
+      "4",
+      "45",
+      "454",
+      "46",
+      "5",
+      "54",
+      "55",
+      "57",
+      "58",
+      "6",
+      "65%",
+      "67",
+      "7",
+      "70",
+      "8",
+      "86",
+      "88",
+      "9",
+      "99",
+      "−0.01",
+      "−0.02",
+      "−0.10",
+      "−0.13",
+      "−0.15",
+      "−0.17",
+      "−0.19",
+      "−0.28",
+      "−0.30",
+      "−0.31",
+      "−0.40",
+      "−0.50",
+      "−0.60",
+      "−0.70",
+      "−0.80"
+    ],
+    "consistency": {
+      "headlines_fetched": 454,
+      "daily_scores_count": 454,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 2.0,
+    "calls": [
+      {
+        "attempt": 1,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNCei6jRZGF1fJcJ5aB",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 12334,
+          "output_tokens": 3211,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.113556
+      },
+      {
+        "attempt": 2,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbZuSDCVWCqexs81S7w",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2011,
+          "output_tokens": 2602,
+          "cache_creation_input_tokens": 12438,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.122274
+      },
+      {
+        "attempt": 3,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbbY3tyYFRRNAtzF8ho",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2820,
+          "output_tokens": 2590,
+          "cache_creation_input_tokens": 12648,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.12632
+      },
+      {
+        "attempt": 4,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Chdbcx44aaCeemrJpnXa4",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1914,
+          "output_tokens": 1451,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12438
+        },
+        "cost_usd": 0.039164
+      }
+    ],
+    "tokens": {
+      "input": 56603,
+      "output": 9854
+    },
+    "total_cost_usd": 0.401314,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-02",
+    "data_fetched_at": "2026-12-02T18:23:39+00:00",
+    "generated_at": "2026-12-02T18:24:12+00:00",
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:19:56+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:19:56+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "725fc06b51a6acff",
+    "revisions": 1,
+    "sent_back": 7,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "title",
+            "passage": "Index edges up as AI earnings run beside job and slop stories",
+            "kind": "causal",
+            "severity": "must_fix",
+            "problem": "The \"as\" ties the week's rise to particular stories. The headlines are the week's extremes, not an explanation of why the reading moved.",
+            "ids": [],
+            "fix": "Index edges up in a week of AI earnings, job cuts and slop stories"
+          },
+          {
+            "where": "section 2",
+            "passage": "a Facebook page posting hateful AI content traced to entrepreneurs in Sri Lanka and Pakistan",
+            "kind": "hedge",
+            "severity": "must_fix",
+            "problem": "Headline 26071 says only that the answer \"might lie in south Asia\". The research found entrepreneurs there making such content, but the note states as fact that this page was traced to them.",
+            "ids": [
+              26071
+            ],
+            "fix": "a Facebook page posting hateful AI content that research suggests might be linked to entrepreneurs in Sri Lanka and Pakistan"
+          },
+          {
+            "where": "section 2",
+            "passage": "Monday read +0.16. Its coverage included Bloomberg on Kioxia shares",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "This paragraph strings 11 headlines together across two days, so it reads as a list.",
+            "ids": [
+              25928,
+              26040,
+              25951,
+              25945,
+              25999,
+              26031,
+              26036,
+              26101,
+              26102,
+              26054,
+              26071
+            ],
+            "fix": "Split Monday and Tuesday into separate paragraphs, or cut some stories."
+          },
+          {
+            "where": "section 3",
+            "passage": "Wednesday also brought The Guardian on Nvidia revenue",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "This paragraph strings nine headlines together, so it reads as a list.",
+            "ids": [
+              26207,
+              26266,
+              26286,
+              26231,
+              26197,
+              26243,
+              26257,
+              26288,
+              26352
+            ],
+            "fix": "Trim a story or two, or split Wednesday and Thursday into separate paragraphs."
+          },
+          {
+            "where": "section 4",
+            "passage": "Bloomberg on Anthropic set to close a funding round at a valuation above $900 billion",
+            "kind": "hedge",
+            "severity": "must_fix",
+            "problem": "Headline 26418 reports the round's terms according to people familiar with the matter, and says the round \"may top\" $30 billion. The note presents it as settled.",
+            "ids": [
+              26418
+            ],
+            "fix": "Bloomberg, citing people familiar with the matter, on Anthropic being set to close a funding round that may top $30 billion at a valuation above $900 billion"
+          },
+          {
+            "where": "section 4",
+            "passage": "TechCrunch on Berlin startup Peec more than doubling revenue",
+            "kind": "hedge",
+            "severity": "must_fix",
+            "problem": "Headline 26441 attributes the revenue growth to \"sources say\". The note states it as fact.",
+            "ids": [
+              26441
+            ],
+            "fix": "TechCrunch on Berlin startup Peec, which sources say more than doubled annualized revenue"
+          },
+          {
+            "where": "section 4",
+            "passage": "prompting the NTSB to block docket access",
+            "kind": "unsupported",
+            "severity": "minor",
+            "problem": "Headline 26435 says the NTSB blocked access to its docket only temporarily.",
+            "ids": [
+              26435
+            ],
+            "fix": "prompting the NTSB to temporarily block docket access"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": []
+      }
+    ],
+    "open": [],
+    "notes": []
+  }
+}

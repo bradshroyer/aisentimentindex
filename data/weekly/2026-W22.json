@@ -1,0 +1,1079 @@
+{
+  "week": "2026-W22",
+  "status": "DRAFT",
+  "label": "DRAFT — not published. Drafted by Claude from the week's data; not yet reviewed.",
+  "published": false,
+  "retrospective": true,
+  "written_on": "2026-12-02",
+  "retrospective_note": "Written on December 2, 2026 from that week's data, not at the time.",
+  "post": {
+    "title": "Anthropic's round and job worries share a slightly cooler week",
+    "dek": "The index read +0.15 for May 25 – May 31, 2026, down 0.02 from the prior week, with funding news midweek and job and safety worries around it.",
+    "direction": "down",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "Across 318 on-topic headlines, the week read +0.15, down 0.02 from +0.17 the week before, when there were 454 headlines. Of this week's headlines, 186 scored positive (58%), 118 negative (37%) and 14 neutral.",
+        "cites": []
+      },
+      {
+        "heading": "Monday and Tuesday: layoffs, the pope and booing graduates",
+        "body": "Monday read −0.11, the week's lowest daily reading, and Tuesday read +0.03. Monday's coverage included a Bloomberg piece on an AI rally rewarding momentum investors, alongside a Bloomberg report on a selloff in a Japanese cable firm framed as a reality check on that rally. The Guardian reported Pope Leo denouncing the \"culture of power\" driving AI's rise, and TechCrunch looked at ClickUp replacing hundreds of employees with AI agents. Tuesday brought a Bloomberg report, citing people familiar with the matter, that Qualcomm had agreed to supply AI data center chips to ByteDance, next to The Guardian on students who booed pro-AI graduation speakers and a Wired piece on federal authorities flagging a new category of threat as hostility toward AI grows.",
+        "cites": [
+          26465,
+          26488,
+          26472,
+          26476,
+          26492,
+          26517,
+          26525
+        ]
+      },
+      {
+        "heading": "Wednesday and Thursday: Cognition, SK Hynix and Anthropic's round",
+        "body": "Wednesday read +0.23 and Thursday read +0.25, the week's highest daily reading. On Wednesday, TechCrunch reported a funding round for AI coding startup Cognition and CNBC Tech carried analysts saying SK Hynix's AI-fueled rally may be only halfway done; TechCrunch also ran Box CEO Aaron Levie's remark that \"CEOs are uniquely prone to AI psychosis\". Thursday's coverage included Anthropic's new funding round, which put its valuation ahead of OpenAI's, reported by CNBC Tech, NYT Technology, TechCrunch and The Guardian. The same day The Guardian ran an artist's column calling AI art \"boring, soulless theft\".",
+        "cites": [
+          26585,
+          26551,
+          26589,
+          26720,
+          26723,
+          26726,
+          26765,
+          26630
+        ]
+      },
+      {
+        "heading": "Friday into the weekend: Dell, internships and defense warnings",
+        "body": "Friday read +0.17, Saturday −0.04 and Sunday +0.00. Friday's coverage included CNBC Tech on Dell shares soaring as AI server revenue grew and TechCrunch on Glean tripling its annual revenue, beside a Bloomberg piece on students struggling to find summer internships as companies plan for fewer entry-level roles. On Saturday, Bloomberg reported panelists at a Singapore defense forum ranking AI's dangers above nuclear weapons and, separately, SoftBank's planned investment in French AI data centers. Sunday's coverage included an NPR Technology piece on open-weight models without safeguards.",
+        "cites": [
+          26779,
+          26752,
+          26757,
+          26825,
+          26832,
+          26839
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines this week, CNBC Tech was the most positive at +0.34. Among outlets with at least 10 headlines this week, Ars Technica was the most critical at −0.22. Among outlets with at least 10 headlines in both weeks, Ars Technica moved the most, from +0.07 to −0.22. Bloomberg, with 139 headlines, read +0.23, and ZDNet AI read +0.24. TechCrunch read +0.16, down from +0.35. The Guardian and Wired each read −0.08, and MIT Tech Review read −0.07 after +0.21 the week before.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 26525,
+        "why": "Documents obtained by Wired show federal authorities flagging a new threat category tied to growing hostility toward AI."
+      },
+      {
+        "id": 26509,
+        "why": "MIT Tech Review argues the job effect of AI may be hiding in entry-level work even while aggregate employment holds steady."
+      },
+      {
+        "id": 26825,
+        "why": "Bloomberg's account of a Singapore defense forum shows panelists weighing AI's risks against nuclear weapons."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "quotes: section 2 ('Monday and Tuesday: layoffs, the pope and booing graduates') quotes 'anti-tech extremism', which is not in the title or summary of a headline it cites",
+        "superlatives: section 2 ('Monday and Tuesday: layoffs, the pope and booing graduates') says 'best' without restating a precomputed comparison: \"Monday's coverage included a Bloomberg piece on an AI rally giving momentum investors their best returns in decades, alongside a Bloomberg report on a selloff in a Japanese cable firm framed as a reality check on that rally.\""
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
+      "failures": []
+    }
+  ],
+  "facts": {
+    "week": "2026-W22",
+    "start": "2026-05-25",
+    "end": "2026-05-31",
+    "label": "May 25 – May 31, 2026",
+    "last_complete_day": "2026-12-01",
+    "data_through": "2026-12-02",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 318,
+      "pos": 186,
+      "neg": 118,
+      "neu": 14,
+      "mean": 0.1543,
+      "mean_display": "+0.15",
+      "pos_share_display": "58%",
+      "neg_share_display": "37%"
+    },
+    "prior_week": {
+      "week": "2026-W21",
+      "start": "2026-05-18",
+      "end": "2026-05-24",
+      "count": 454,
+      "mean": 0.1656,
+      "mean_display": "+0.17"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": -0.02,
+      "delta_raw": -0.0114,
+      "delta_display": "−0.02",
+      "magnitude_display": "0.02",
+      "direction": "down"
+    },
+    "days": [
+      {
+        "date": "2026-05-25",
+        "weekday": "Monday",
+        "label": "Mon May 25",
+        "count": 17,
+        "low_volume": false,
+        "mean": -0.1118,
+        "mean_display": "−0.11",
+        "pos": 6,
+        "neg": 11,
+        "neu": 0
+      },
+      {
+        "date": "2026-05-26",
+        "weekday": "Tuesday",
+        "label": "Tue May 26",
+        "count": 49,
+        "low_volume": false,
+        "mean": 0.0327,
+        "mean_display": "+0.03",
+        "pos": 23,
+        "neg": 23,
+        "neu": 3
+      },
+      {
+        "date": "2026-05-27",
+        "weekday": "Wednesday",
+        "label": "Wed May 27",
+        "count": 69,
+        "low_volume": false,
+        "mean": 0.2261,
+        "mean_display": "+0.23",
+        "pos": 45,
+        "neg": 21,
+        "neu": 3
+      },
+      {
+        "date": "2026-05-28",
+        "weekday": "Thursday",
+        "label": "Thu May 28",
+        "count": 102,
+        "low_volume": false,
+        "mean": 0.2515,
+        "mean_display": "+0.25",
+        "pos": 72,
+        "neg": 27,
+        "neu": 3
+      },
+      {
+        "date": "2026-05-29",
+        "weekday": "Friday",
+        "label": "Fri May 29",
+        "count": 51,
+        "low_volume": false,
+        "mean": 0.1745,
+        "mean_display": "+0.17",
+        "pos": 29,
+        "neg": 20,
+        "neu": 2
+      },
+      {
+        "date": "2026-05-30",
+        "weekday": "Saturday",
+        "label": "Sat May 30",
+        "count": 19,
+        "low_volume": false,
+        "mean": -0.0421,
+        "mean_display": "−0.04",
+        "pos": 7,
+        "neg": 10,
+        "neu": 2
+      },
+      {
+        "date": "2026-05-31",
+        "weekday": "Sunday",
+        "label": "Sun May 31",
+        "count": 11,
+        "low_volume": false,
+        "mean": 0,
+        "mean_display": "+0.00",
+        "pos": 4,
+        "neg": 6,
+        "neu": 1
+      }
+    ],
+    "low_volume_days": [],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "CNBC Tech",
+        "count": 31,
+        "mean": 0.3371,
+        "mean_display": "+0.34",
+        "prior_count": 46,
+        "prior_mean": 0.2315,
+        "prior_mean_display": "+0.23",
+        "delta": 0.11,
+        "delta_display": "+0.11",
+        "magnitude_display": "0.11"
+      },
+      {
+        "source": "ZDNet AI",
+        "count": 20,
+        "mean": 0.2375,
+        "mean_display": "+0.24",
+        "prior_count": 15,
+        "prior_mean": 0.0933,
+        "prior_mean_display": "+0.09",
+        "delta": 0.15,
+        "delta_display": "+0.15",
+        "magnitude_display": "0.15"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 139,
+        "mean": 0.2295,
+        "mean_display": "+0.23",
+        "prior_count": 183,
+        "prior_mean": 0.2126,
+        "prior_mean_display": "+0.21",
+        "delta": 0.02,
+        "delta_display": "+0.02",
+        "magnitude_display": "0.02"
+      },
+      {
+        "source": "TechCrunch",
+        "count": 45,
+        "mean": 0.1578,
+        "mean_display": "+0.16",
+        "prior_count": 67,
+        "prior_mean": 0.3507,
+        "prior_mean_display": "+0.35",
+        "delta": -0.19,
+        "delta_display": "−0.19",
+        "magnitude_display": "0.19"
+      },
+      {
+        "source": "NYT Technology",
+        "count": 5,
+        "mean": 0.14,
+        "mean_display": "+0.14",
+        "prior_count": 12,
+        "prior_mean": 0.225,
+        "prior_mean_display": "+0.22",
+        "delta": -0.08,
+        "delta_display": "−0.08",
+        "magnitude_display": "0.08"
+      },
+      {
+        "source": "The Verge",
+        "count": 13,
+        "mean": 0.0539,
+        "mean_display": "+0.05",
+        "prior_count": 39,
+        "prior_mean": -0.0,
+        "prior_mean_display": "+0.00",
+        "delta": 0.05,
+        "delta_display": "+0.05",
+        "magnitude_display": "0.05"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 7,
+        "mean": -0.0714,
+        "mean_display": "−0.07",
+        "prior_count": 9,
+        "prior_mean": 0.2111,
+        "prior_mean_display": "+0.21",
+        "delta": -0.28,
+        "delta_display": "−0.28",
+        "magnitude_display": "0.28"
+      },
+      {
+        "source": "The Guardian",
+        "count": 20,
+        "mean": -0.0775,
+        "mean_display": "−0.08",
+        "prior_count": 36,
+        "prior_mean": -0.1889,
+        "prior_mean_display": "−0.19",
+        "delta": 0.11,
+        "delta_display": "+0.11",
+        "magnitude_display": "0.11"
+      },
+      {
+        "source": "Wired",
+        "count": 20,
+        "mean": -0.0775,
+        "mean_display": "−0.08",
+        "prior_count": 20,
+        "prior_mean": 0.0025,
+        "prior_mean_display": "+0.00",
+        "delta": -0.08,
+        "delta_display": "−0.08",
+        "magnitude_display": "0.08"
+      },
+      {
+        "source": "NPR Technology",
+        "count": 5,
+        "mean": -0.09,
+        "mean_display": "−0.09",
+        "prior_count": 6,
+        "prior_mean": -0.0166,
+        "prior_mean_display": "−0.02",
+        "delta": -0.07,
+        "delta_display": "−0.07",
+        "magnitude_display": "0.07"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 10,
+        "mean": -0.22,
+        "mean_display": "−0.22",
+        "prior_count": 10,
+        "prior_mean": 0.07,
+        "prior_mean_display": "+0.07",
+        "delta": -0.29,
+        "delta_display": "−0.29",
+        "magnitude_display": "0.29"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "highest_day",
+        "claim": "Thursday, May 28, 2026 had the week's highest daily reading (+0.25) among days with at least 10 headlines.",
+        "terms": [
+          "highest"
+        ],
+        "subjects": [
+          "Thursday",
+          "May 28",
+          "May 28"
+        ],
+        "values": [
+          "+0.25"
+        ]
+      },
+      {
+        "id": "lowest_day",
+        "claim": "Monday, May 25, 2026 had the week's lowest daily reading (−0.11) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Monday",
+          "May 25",
+          "May 25"
+        ],
+        "values": [
+          "−0.11"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, CNBC Tech was the most positive (+0.34).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "CNBC Tech"
+        ],
+        "values": [
+          "+0.34"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, Ars Technica was the most critical (−0.22).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "Ars Technica"
+        ],
+        "values": [
+          "−0.22"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, Ars Technica moved the most: +0.07 to −0.22 (−0.29).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "Ars Technica"
+        ],
+        "values": [
+          "−0.29",
+          "0.29"
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "date": "2026-05-28",
+        "label": "Anthropic round + Dell surge",
+        "direction": "up",
+        "blurb": "Anthropic raised $65B at a $965B valuation, passing OpenAI as the most valuable AI firm; Dell shares soared on its AI-server outlook."
+      }
+    ],
+    "headlines": [
+      {
+        "id": 26465,
+        "date": "2026-05-25",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "AI Rally Drives Best Run in Global Momentum Stocks on Record",
+        "summary": "The AI boom is giving momentum investors their best return in decades, as the world's hottest stocks power ahead despite worries over potentially slower growth due to the Iran war.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-25/ai-rally-drives-best-run-in-global-momentum-stocks-on-record",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "AI-driven stock rally gives momentum investors their best returns in decades, despite growth worries tied to the Iran war.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26472,
+        "date": "2026-05-25",
+        "weekday": "Monday",
+        "source": "The Guardian",
+        "title": "Pope Leo denounces 'culture of power' driving rise of AI",
+        "summary": "Pontiff calls for 'most rigorous' ethical constraints on tech and apologises for church's delay in condemning slaveryPope Leo has denounced the \"culture of power\" driving the rapid rise of artificial intelligence while warning that the technology must be subject to the \"most rigorous\" ethical constraints as it infiltrates everything from work to war.In his encyclical - the first major text on safeguarding humankind of his papacy - Leo, the first US-born pontiff, also apologised for the Catholic church's long delay in condemning slavery, describing it as \"a wound in Christian memory\", while warning about the \"new forms of slavery\" due to the digital economy. Continue reading...",
+        "url": "https://www.theguardian.com/world/2026/may/25/pope-leo-encyclical-ai-artificial-intelligence-slavery",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "The pope condemns the power culture behind AI's rise and demands the strictest ethical limits as it spreads into work and war.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26476,
+        "date": "2026-05-25",
+        "weekday": "Monday",
+        "source": "TechCrunch",
+        "title": "What ClickUp's mass layoff tells us about the future of work",
+        "summary": "The nine-year-old startup is replacing hundreds of employees with thousands of AI agents.",
+        "url": "https://techcrunch.com/2026/05/25/what-clickups-mass-layoff-tells-us-about-the-future-of-work/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A startup is cutting hundreds of workers and swapping them for AI agents, a concrete case of AI displacing jobs.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26488,
+        "date": "2026-05-25",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "Japan Cablemaker Rout Exposes Cracks in AI Infrastructure Rally",
+        "summary": "A $40 billion selloff in a 141-year-old Japanese cable firm has served as a reality check on the fragility of the global AI-driven stock rally.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-25/japan-cablemaker-rout-exposes-cracks-in-ai-infrastructure-rally",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "A $40 billion selloff in a cable maker suggests the AI-driven stock rally may be fragile, raising doubts about AI infrastructure valuations.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26492,
+        "date": "2026-05-26",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "Qualcomm Strikes AI Chip Deal With TikTok Owner ByteDance",
+        "summary": "Qualcomm Inc. reached a deal with TikTok owner ByteDance Ltd. to supply chips for artificial intelligence data centers, according to people familiar with the matter, marking a key win for a company trying to expand from smartphone processors into AI infrastructure.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-26/qualcomm-strikes-ai-chip-deal-with-tiktok-owner-bytedance",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Qualcomm reportedly secured a deal supplying AI data center chips to ByteDance, advancing its push into AI infrastructure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26509,
+        "date": "2026-05-26",
+        "weekday": "Tuesday",
+        "source": "MIT Tech Review",
+        "title": "It's time to address the looming crisis in entry-level work.",
+        "summary": "Artificial intelligence has not so far produced a clean story of mass unemployment. Aggregate employment in developed countries remains broadly stable, and recent assessments have found limited evidence that AI has shifted the headline numbers. But a troubling change may be hiding beneath the surface: the quiet weakening of the first rung of the career&#8230;",
+        "url": "https://www.technologyreview.com/2026/05/26/1137865/its-time-to-address-the-looming-crisis-in-entry-level-work/",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "AI may be quietly eroding entry-level jobs and the first career rung, even as aggregate employment holds steady.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26517,
+        "date": "2026-05-26",
+        "weekday": "Tuesday",
+        "source": "The Guardian",
+        "title": "US students on why they booed their pro-AI graduation speakers: 'They're not reading the room'",
+        "summary": "Recent college grads are not very fond of commencement speakers hyping up a technology they see as a threat to their career prospectsWhen Jacob Pagel graduated from Middle Tennessee State University this spring, predictions about artificial intelligence already had him questioning the value of his degree. Then a music executive started preaching about AI's transformative power during a commencement speech.\"This industry will change on you in a heartbeat. It has already changed more in the last 10 years than in the 50 years prior … AI is rewriting production as we sit here,\" said Scott Borchetta, CEO of the record label Big Machine. After a few stray boos from graduates, he doubled down: \"Deal with it.\" Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/may/26/students-boo-pro-ai-graduation-speakers",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Graduates booed speakers promoting AI, seeing the technology as a threat to their careers, signaling public backlash.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26523,
+        "date": "2026-05-26",
+        "weekday": "Tuesday",
+        "source": "Wired",
+        "title": "I'm a Professional Fact-Checker. AI Is Wrong More Often Than You Think",
+        "summary": "Can AI do fact-checking? A WIRED fact-checker fact-checks.",
+        "url": "https://www.wired.com/story/fact-checking-ai/",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "A professional fact-checker finds AI makes errors more often than people assume, undercutting trust in it for verification work.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26525,
+        "date": "2026-05-26",
+        "weekday": "Tuesday",
+        "source": "Wired",
+        "title": "US Law Enforcement Warns of 'Anti-Tech Extremism' as AI Hatred Grows",
+        "summary": "As Americans stew over the looming risk of job-stealing AI and data centers in their back yards, the feds are raising the alarm about a new category of threat, documents obtained by WIRED show.",
+        "url": "https://www.wired.com/story/us-law-enforcement-warns-of-anti-tech-extremism/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Public hostility toward AI over job fears and local data centers is growing enough that federal authorities flag extremism risk.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26554,
+        "date": "2026-05-26",
+        "weekday": "Tuesday",
+        "source": "TechCrunch",
+        "title": "DuckDuckGo installs are up 30% as users reject being 'force-fed' Google's AI Search",
+        "summary": "Google overhauled Search at I/O 2026, replacing blue links with AI agents. The backlash has been swift. DuckDuckGo app installs spiked 30% as users seek a way out.",
+        "url": "https://techcrunch.com/2026/05/26/duckduckgo-installs-are-up-30-as-users-reject-being-force-fed-googles-ai-search/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Users are fleeing Google's AI-agent search overhaul for DuckDuckGo, signaling consumer backlash against AI being imposed on them.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26551,
+        "date": "2026-05-27",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "SK Hynix has surged 250% this year. Analysts say the AI-fueled rally may be only halfway done",
+        "summary": "Analysts say the AI memory cycle still has years to run, with limited new capacity and surging cloud investment supporting further upside for SK Hynix.",
+        "url": "https://www.cnbc.com/2026/05/27/sk-hynix-ai-memory-rally-valuations-chip-demand.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Analysts expect AI-driven memory demand and cloud spending to keep lifting the chipmaker for years, signaling durable AI investment.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26585,
+        "date": "2026-05-27",
+        "weekday": "Wednesday",
+        "source": "TechCrunch",
+        "title": "AI coding startup Cognition raises $1B at $25B pre-money valuation",
+        "summary": "As Cognition reaches $492 million in annualized revenue run rate, it more than doubled its valuation in eight months, it says.",
+        "url": "https://techcrunch.com/2026/05/27/ai-coding-startup-cognition-raises-1b-at-25b-pre-money-valuation/",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "A $1B raise and a more-than-doubled valuation, backed by $492M in claimed run-rate revenue, signal strong investor appetite for AI coding tools.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26589,
+        "date": "2026-05-27",
+        "weekday": "Wednesday",
+        "source": "TechCrunch",
+        "title": "Tech CEOs are apparently suffering from AI psychosis",
+        "summary": "\"CEOs are uniquely prone to AI psychosis,\" Box CEO Aaron Levie opines. Maybe that explains the almost religious belief in AI productivity gains.",
+        "url": "https://techcrunch.com/2026/05/27/tech-ceos-are-apparently-suffering-from-ai-psychosis/",
+        "score": -0.5,
+        "score_display": "−0.50",
+        "rationale": "A tech CEO suggests executives are irrationally swept up by AI, casting doubt on claimed productivity gains.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26630,
+        "date": "2026-05-28",
+        "weekday": "Thursday",
+        "source": "The Guardian",
+        "title": "AI 'art' is boring, soulless theft - and when I see it as an artist I see red | Jess Harwood",
+        "summary": "I draw the old way - with my hand. Doing it with AI would not make me more creative, it would drain the colour out of my existenceLast week I went to a gig by myself for the first time. I sat myself down in my single seat, possibly the youngest person in the room and one of thousands excited to see Split Enz. I loved it - I felt joy and heartache as the lyrics spoke of human experiences, really lived. I happily realised that I did not have to wonder whether Split Enz had used AI in their work (as I so often do nowadays) as these bangers were created long before it was even dreamed of.As a visual artist and writer myself, when I see AI generated images, music or words presented as \"art\", I see red. It's boring, it's theft, it's soulless, sterile and it's killing the planet through energy and water-guzzling datacentres. Someone suggested AI \"visual art\" should be called \"Computer Rendered Artificial Pictures\" (CRAP). Continue reading...",
+        "url": "https://www.theguardian.com/technology/commentisfree/2026/may/28/ai-art-is-boring-soulless-theft-visual-artist",
+        "score": -0.8,
+        "score_display": "−0.80",
+        "rationale": "An artist condemns AI-generated art as theft, soulless, and environmentally damaging through energy- and water-hungry datacentres.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26720,
+        "date": "2026-05-28",
+        "weekday": "Thursday",
+        "source": "CNBC Tech",
+        "title": "Anthropic tops OpenAI as most valuable AI startup, nears $1 trillion valuation in latest round",
+        "summary": "Anthropic is now the most valuable AI company in Silicon Valley after a new $65 billion funding round.",
+        "url": "https://www.cnbc.com/2026/05/28/anthropic-open-ai-startup-value.html",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "A $65 billion round pushes Anthropic past OpenAI in value, signaling massive investor confidence in AI companies.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26723,
+        "date": "2026-05-28",
+        "weekday": "Thursday",
+        "source": "NYT Technology",
+        "title": "Anthropic Tops OpenAI to Become the World's Most Valuable A.I. Start-Up",
+        "summary": "Anthropic raised $65 billion in new fund-raising that put its value at $900 billion, ahead of OpenAI's last valuation of $730 billion, as the companies duel for A.I. dominance.",
+        "url": "https://www.nytimes.com/2026/05/28/technology/anthropic-tops-openai-valuation.html",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "A $65 billion raise valuing an AI start-up at $900 billion shows enormous investor confidence in AI companies.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26726,
+        "date": "2026-05-28",
+        "weekday": "Thursday",
+        "source": "TechCrunch",
+        "title": "Anthropic raises $65 billion, nears $1T valuation ahead of IPO",
+        "summary": "Anthropic has closed a $65 billion Series H round at a $965 billion post-money valuation, marking what could be the AI startup's final private fundraise before a highly anticipated IPO.",
+        "url": "https://techcrunch.com/2026/05/28/anthropic-raises-65-billion-nears-1t-valuation-ahead-of-ipo/",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "A massive funding round at a near-trillion valuation signals strong investor confidence in an AI company heading toward IPO.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26765,
+        "date": "2026-05-28",
+        "weekday": "Thursday",
+        "source": "The Guardian",
+        "title": "Anthropic reaches valuation of $965bn, beating OpenAI to become world's most valuable AI firm",
+        "summary": "Claude's parent company's $65bn in latest funding round underscores vast sums of money still flowing into industryAnthropic, the AI firm behind the Claude chatbot, announced on Thursday it had raised $65bn in funding to value the company at $965bn post-money. The move makes Anthropic the world's most valuable AI startup, eclipsing its competitor OpenAI.The deal marks an exceedingly successful period of growth for Anthropic, which was once considered to be a smaller player in the global AI arms race. The widespread adoption of its products by large enterprise businesses, especially following its release of powerful coding assistants late last year, has turned it into a dominant player in the industry. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/may/28/anthropic-ai-valuation",
+        "score": 0.85,
+        "score_display": "+0.85",
+        "rationale": "A $65bn raise and top valuation, driven by enterprise adoption of its coding tools, show investor money still pouring into AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26752,
+        "date": "2026-05-29",
+        "weekday": "Friday",
+        "source": "TechCrunch",
+        "title": "Glean's top line crosses $300M as AI budget-cutting becomes its major selling point",
+        "summary": "The enterprise AI search startup tripled its annual revenue even as tech giants entered the category.",
+        "url": "https://techcrunch.com/2026/05/28/gleans-top-line-crosses-300m-as-ai-budget-cutting-becomes-its-major-selling-point/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An enterprise AI search startup tripled annual revenue despite tech giants entering its market, showing strong demand for AI tools.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26757,
+        "date": "2026-05-29",
+        "weekday": "Friday",
+        "source": "Bloomberg",
+        "title": "The Nightmare of Finding a Summer Internship in the Age of AI",
+        "summary": "An important rite of passage for college students is slipping away as companies use AI for more busywork and prepare for a future with fewer entry-level positions.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-29/ai-is-both-friend-and-foe-to-college-students-seeking-summer-internships",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Companies shifting busywork to AI and planning fewer entry-level roles are shrinking internship opportunities for college students.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26779,
+        "date": "2026-05-29",
+        "weekday": "Friday",
+        "source": "CNBC Tech",
+        "title": "Dell stock skyrockets 32%, heads for best day ever as AI server revenue soars",
+        "summary": "Dell reported its fastest pace of revenue growth since returning to the public market in 2018, with AI server revenue soaring 757% over last year.",
+        "url": "https://www.cnbc.com/2026/05/29/dell-stock-earnings-ai-servers.html",
+        "score": 0.85,
+        "score_display": "+0.85",
+        "rationale": "Booming demand for Dell's AI servers drove record revenue growth and a historic stock surge, showing strong AI business momentum.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26792,
+        "date": "2026-05-29",
+        "weekday": "Friday",
+        "source": "ZDNet AI",
+        "title": "I've used Gemini in Android Auto for 2 months now, and it's transformed my daily drive in 4 ways",
+        "summary": "Gemini has made voice control in my car fun and useful, and I'm still discovering new ways to use it.",
+        "url": "https://www.zdnet.com/article/how-gemini-in-android-auto-is-changing-my-daily-drive/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A two-month user reports Gemini made in-car voice control fun and useful, with new uses still emerging.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26819,
+        "date": "2026-05-29",
+        "weekday": "Friday",
+        "source": "The Guardian",
+        "title": "'Like a billionaire on acid': Star Wars director Gareth Edwards comes out in favour of AI",
+        "summary": "Speaking at Amazon's AI on the Lot event, the Rogue One film-maker Gareth Edwards said 'it'll do anything you ask' and 'it's going to be better than CGI'Jurassic World Rebirth and Rogue One director Gareth Edwards has enthusiastically endorsed the use of generative AI in film-making, saying \"it is a fucking genius at helping you\" and \"it's going to be better than CGI\".Edwards was speaking at AI on the Lot, an event in Culver City, California, organised by Amazon, and in remarks reported by the Hollywood Reporter said: \"I can't see a reason why you wouldn't become interested in this stuff as a film-maker. It's so clearly a tool that might be up there with the camera. It's going to be better than CGI.\" Continue reading...",
+        "url": "https://www.theguardian.com/film/2026/may/29/star-wars-rogue-one-director-gareth-edwards-praises-ai-film-making",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A major film director endorses generative AI for film-making, calling it a tool rivaling the camera and better than CGI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26825,
+        "date": "2026-05-30",
+        "weekday": "Saturday",
+        "source": "Bloomberg",
+        "title": "AI Dangers Eclipse Nuclear Weapons at Singapore Defense Forum",
+        "summary": "The dangers of AI eclipsed those of nuclear weapons at a defense forum discussion on strategic stability in Singapore, as panelists warned it could reduce reaction times to the point where people make rash decisions.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-30/ai-dangers-eclipse-nuclear-weapons-at-singapore-defense-forum",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Defense panelists warned AI could shrink reaction times enough to drive rash decisions, ranking its risks above nuclear weapons.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26831,
+        "date": "2026-05-30",
+        "weekday": "Saturday",
+        "source": "The Verge",
+        "title": "AI grifters are creating fake Black people to sell Shein junk",
+        "summary": "Aliyah, a light-skinned Black woman dressed in country-western gear, is struggling to sell metal buckles she handmade on TikTok. In a video for the social media platform from March, she cries to the camera and pleads for views: \"Even as a black woman, I have more faith that white women will stay 13 seconds [on [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/938844/ai-tiktok-shop-blackface-shein-dropshipping",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "AI-generated fake Black personas are being used deceptively on TikTok to sell cheap goods, showing AI misuse for manipulation.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26832,
+        "date": "2026-05-30",
+        "weekday": "Saturday",
+        "source": "Bloomberg",
+        "title": "SoftBank Plans Up to €75 Billion Investment in French AI Centers",
+        "summary": "SoftBank Group Corp. plans to invest as much as €75 billion ($87 billion) to build 5 gigawatts of artificial intelligence data center capacity in France, saying the country is poised to become a top European hub for AI infrastructure.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-30/softbank-to-invest-some-75-billion-in-ai-in-france-reports-say",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A massive planned investment in AI data center capacity signals strong confidence in AI infrastructure demand in Europe.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26839,
+        "date": "2026-05-31",
+        "weekday": "Sunday",
+        "source": "NPR Technology",
+        "title": "These AI models are free, private, and will never say 'no'",
+        "summary": "Open-weight AI models with advanced capabilities and no safeguards are becoming much more accessible. While they can be useful, AI safety experts have concerns.",
+        "url": "https://www.npr.org/2026/05/31/nx-s1-5816391/ai-safety-concerns-danger-open-weight-models-risks",
+        "score": -0.4,
+        "score_display": "−0.40",
+        "rationale": "Unrestricted open-weight models are spreading widely, offering usefulness but alarming safety experts over their lack of safeguards.",
+        "low_volume_day": false
+      },
+      {
+        "id": 26844,
+        "date": "2026-05-31",
+        "weekday": "Sunday",
+        "source": "ZDNet AI",
+        "title": "I've used Android Auto with Gemini for 2 months now - it's transformed my drives in 4 ways",
+        "summary": "Gemini has made voice control in my car fun and useful, and I'm still discovering new ways to use it.",
+        "url": "https://www.zdnet.com/article/how-gemini-in-android-auto-is-changing-my-daily-drive/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A two-month user reports Gemini made in-car voice control fun and useful, with new uses still emerging.",
+        "low_volume_day": false
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 318 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.00",
+      "+0.02",
+      "+0.03",
+      "+0.05",
+      "+0.07",
+      "+0.09",
+      "+0.11",
+      "+0.14",
+      "+0.15",
+      "+0.16",
+      "+0.17",
+      "+0.21",
+      "+0.22",
+      "+0.23",
+      "+0.24",
+      "+0.25",
+      "+0.34",
+      "+0.35",
+      "+0.60",
+      "+0.70",
+      "+0.80",
+      "+0.85",
+      "0",
+      "0.02",
+      "0.05",
+      "0.07",
+      "0.08",
+      "0.11",
+      "0.15",
+      "0.19",
+      "0.28",
+      "0.29",
+      "1",
+      "10",
+      "102",
+      "11",
+      "118",
+      "12",
+      "13",
+      "139",
+      "14",
+      "15",
+      "17",
+      "183",
+      "186",
+      "19",
+      "2",
+      "20",
+      "21",
+      "22",
+      "23",
+      "27",
+      "29",
+      "3",
+      "31",
+      "318",
+      "36",
+      "37%",
+      "39",
+      "4",
+      "45",
+      "454",
+      "46",
+      "49",
+      "5",
+      "51",
+      "58%",
+      "6",
+      "67",
+      "69",
+      "7",
+      "72",
+      "9",
+      "−0.02",
+      "−0.04",
+      "−0.07",
+      "−0.08",
+      "−0.09",
+      "−0.11",
+      "−0.19",
+      "−0.22",
+      "−0.28",
+      "−0.29",
+      "−0.40",
+      "−0.50",
+      "−0.60",
+      "−0.70",
+      "−0.80"
+    ],
+    "consistency": {
+      "headlines_fetched": 318,
+      "daily_scores_count": 318,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-3+dd572eecc95f",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 2.0,
+    "calls": [
+      {
+        "attempt": 1,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNCeThi5GANFWSvHPj3",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 12062,
+          "output_tokens": 2827,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.104788
+      },
+      {
+        "attempt": 2,
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdNESSU43N57CcWbhrxL",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 14016,
+          "output_tokens": 2131,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.098684
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbZuNW5J3AXo8CuAm7x",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1938,
+          "output_tokens": 1891,
+          "cache_creation_input_tokens": 12166,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.106402
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbbDpnXaGrB5QAFD5A4",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2500,
+          "output_tokens": 2037,
+          "cache_creation_input_tokens": 12376,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.11262
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChdbcMgLidKE6m78vX6zU",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1725,
+          "output_tokens": 1126,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12166
+        },
+        "cost_usd": 0.031853
+      }
+    ],
+    "tokens": {
+      "input": 68949,
+      "output": 10012
+    },
+    "total_cost_usd": 0.454347,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-02",
+    "data_fetched_at": "2026-12-02T18:23:40+00:00",
+    "generated_at": "2026-12-02T18:24:25+00:00",
+    "script": "scripts/weekly_post.py",
+    "revised_at": "2026-12-02T21:19:45+00:00",
+    "revised_with_prompt": "weekly-pilot-4+6e1b12b727a8",
+    "reviewed_at": "2026-12-02T21:19:45+00:00"
+  },
+  "review": {
+    "version": "weekly-review-1+0fa80dfabc12",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "956403b522ec4d40",
+    "revisions": 1,
+    "sent_back": 4,
+    "rounds": [
+      {
+        "round": 1,
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "a Bloomberg report of Qualcomm agreeing to supply AI data center chips to ByteDance",
+            "kind": "hedge",
+            "severity": "minor",
+            "problem": "Headline 26492's summary says the deal was reached 'according to people familiar with the matter', and the rationale says 'reportedly'. The note drops the anonymous sourcing. Because the claim is still credited to a Bloomberg report, this is minor.",
+            "ids": [
+              26492
+            ],
+            "fix": "a Bloomberg report, citing people familiar with the matter, that Qualcomm had agreed to supply AI data center chips to ByteDance"
+          },
+          {
+            "where": "section 2",
+            "passage": "Monday's coverage included a Bloomberg piece on an AI rally",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings ten headlines (26465, 26488, 26472, 26476, 26492, 26509, 26517, 26523, 26525, 26554) together, so it reads as a list.",
+            "ids": [
+              26465,
+              26488,
+              26472,
+              26476,
+              26492,
+              26509,
+              26517,
+              26523,
+              26525,
+              26554
+            ],
+            "fix": "Keep the most telling four to six stories, such as the pope, ClickUp, the cable selloff, the booed speakers and the Wired threat documents, and drop or fold in the rest."
+          },
+          {
+            "where": "section 4",
+            "passage": "Friday's coverage included CNBC Tech on Dell shares soaring",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings ten headlines (26779, 26752, 26792, 26819, 26757, 26825, 26832, 26831, 26839, 26844) together, so it reads as a list.",
+            "ids": [
+              26779,
+              26752,
+              26792,
+              26819,
+              26757,
+              26825,
+              26832,
+              26831,
+              26839,
+              26844
+            ],
+            "fix": "Trim to the main stories, such as Dell, internships, the Singapore forum, SoftBank and the open-weight models, and drop the repeated ZDNet review and one or two others."
+          },
+          {
+            "where": "pick 1",
+            "passage": "Wired's documents describe federal authorities",
+            "kind": "attribution",
+            "severity": "minor",
+            "problem": "Headline 26525 says the documents were obtained by WIRED. They are federal law-enforcement documents, not Wired's own.",
+            "ids": [
+              26525
+            ],
+            "fix": "Documents obtained by Wired show federal authorities flagging a new threat category tied to growing hostility toward AI."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "issues": []
+      }
+    ],
+    "open": [],
+    "notes": []
+  }
+}
