@@ -1,0 +1,527 @@
+#!/usr/bin/env python3
+"""Offline tests for scripts/weekly_post.py (no network, no API key):
+
+    python3 -m unittest scripts/test_weekly_post.py      # from the repo root
+"""
+
+import copy
+import datetime as dt
+import json
+import sys
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import weekly_post as wp  # noqa: E402
+
+M = wp.MINUS
+
+# Generated with Node from lib/format.ts itself:
+#   [formatScore(v), formatMagnitude(v), formatScore(v, 1), formatScore(v, 4)]
+JS_FORMAT = {
+    0: ["+0.00", "0.00", "+0.0", "+0.0000"],
+    1: ["+1.00", "1.00", "+1.0", "+1.0000"],
+    -0.005: ["+0.00", "0.01", "+0.0", "−0.0050"],
+    0.005: ["+0.01", "0.01", "+0.0", "+0.0050"],
+    0.125: ["+0.13", "0.13", "+0.1", "+0.1250"],
+    -0.125: ["−0.12", "0.13", "−0.1", "−0.1250"],
+    -0.0: ["+0.00", "0.00", "+0.0", "+0.0000"],
+    0.015: ["+0.02", "0.01", "+0.0", "+0.0150"],
+    -0.015: ["−0.01", "0.01", "+0.0", "−0.0150"],
+    1.005: ["+1.00", "1.00", "+1.0", "+1.0050"],
+    -1.005: ["−1.00", "1.00", "−1.0", "−1.0050"],
+    0.045: ["+0.05", "0.04", "+0.0", "+0.0450"],
+    -0.045: ["−0.04", "0.04", "+0.0", "−0.0450"],
+    0.0449999: ["+0.04", "0.04", "+0.0", "+0.0450"],
+    -0.0449999: ["−0.04", "0.04", "+0.0", "−0.0450"],
+    0.135: ["+0.14", "0.14", "+0.1", "+0.1350"],
+    0.145: ["+0.14", "0.14", "+0.1", "+0.1450"],
+    -0.145: ["−0.14", "0.14", "−0.1", "−0.1450"],
+    0.1: ["+0.10", "0.10", "+0.1", "+0.1000"],
+    -0.1: ["−0.10", "0.10", "−0.1", "−0.1000"],
+    -1: ["−1.00", "1.00", "−1.0", "−1.0000"],
+    0.07999: ["+0.08", "0.08", "+0.1", "+0.0800"],
+    -0.0251: ["−0.03", "0.03", "+0.0", "−0.0251"],
+    0.0251: ["+0.03", "0.03", "+0.0", "+0.0251"],
+    -0.0049: ["+0.00", "0.00", "+0.0", "−0.0049"],
+    2.675: ["+2.68", "2.67", "+2.7", "+2.6750"],
+    -2.675: ["−2.67", "2.67", "−2.7", "−2.6750"],
+    0.285: ["+0.28", "0.28", "+0.3", "+0.2850"],
+    -0.285: ["−0.28", "0.28", "−0.3", "−0.2850"],
+    0.575: ["+0.57", "0.57", "+0.6", "+0.5750"],
+    -0.575: ["−0.57", "0.57", "−0.6", "−0.5750"],
+    0.035: ["+0.04", "0.04", "+0.0", "+0.0350"],
+    -0.035: ["−0.04", "0.04", "+0.0", "−0.0350"],
+}
+
+
+class FormatParity(unittest.TestCase):
+    def test_matches_lib_format_ts(self):
+        for v, (score2, mag, score1, score4) in JS_FORMAT.items():
+            with self.subTest(v=v):
+                self.assertEqual(wp.format_score(v), score2)
+                self.assertEqual(wp.format_magnitude(v), mag)
+                self.assertEqual(wp.format_score(v, 1), score1)
+                self.assertEqual(wp.format_score(v, 4), score4)
+
+    def test_named_edge_cases(self):
+        # Math.round(-0.5) is -0, and the sign is taken after rounding: never "−0.00".
+        self.assertEqual(wp.format_score(-0.005), "+0.00")
+        self.assertEqual(wp.format_score(0.125), "+0.13")
+        self.assertEqual(wp.format_score(-0.0), "+0.00")
+        self.assertEqual(wp.format_score(-0.25), "−0.25")
+        self.assertTrue(wp.format_score(-0.3).startswith("−"))  # U+2212, not a hyphen
+
+    def test_js_round_is_not_half_even(self):
+        self.assertEqual(wp.js_round(0.5), 1)
+        self.assertEqual(wp.js_round(2.5), 3)       # round() would give 2
+        self.assertEqual(wp.js_round(-0.5), 0)
+        self.assertEqual(wp.js_round(-2.5), -2)
+        self.assertEqual(wp.js_round(0.49999999999999994), 0)
+
+    def test_pct(self):
+        self.assertEqual(wp.format_pct(0.565), "56%")  # 0.565 * 100 is 56.4999... in doubles, as in JS
+        self.assertEqual(wp.format_pct(92 / 241), "38%")
+
+
+class Weeks(unittest.TestCase):
+    def test_bounds(self):
+        self.assertEqual(wp.week_bounds("2026-W48"), (dt.date(2026, 11, 23), dt.date(2026, 11, 29)))
+        self.assertEqual(wp.week_bounds("2026-W01"), (dt.date(2025, 12, 29), dt.date(2026, 1, 4)))
+        self.assertEqual(wp.week_id(dt.date(2026, 11, 29)), "2026-W48")
+        with self.assertRaises(ValueError):
+            wp.week_bounds("2026-48")
+
+
+# ── Fixture: a made-up 2026-W48 and W47, plus a quiet history back to W18 ──
+
+def day(date, mean, count, by_source, pos=None, neg=None):
+    pos = count // 2 if pos is None else pos
+    neg = count - pos if neg is None else neg
+    return {"date": date, "mean": mean, "count": count, "pos": pos, "neg": neg,
+            "neu": count - pos - neg, "by_source": by_source}
+
+
+def fixture_daily():
+    rows = []
+    d = wp.COMPARISON_START
+    while d < dt.date(2026, 11, 16):  # history: −0.05 every day
+        rows.append(day(d.isoformat(), -0.05, 20, {"Bloomberg": {"mean": -0.05, "count": 20}}))
+        d += dt.timedelta(days=1)
+    for i in range(7):  # W47: flat 0.00
+        rows.append(day((dt.date(2026, 11, 16) + dt.timedelta(days=i)).isoformat(), 0.0, 20,
+                        {"TechCrunch": {"mean": 0.1, "count": 10}, "The Guardian": {"mean": -0.1, "count": 10}}))
+    w48 = [
+        (0.10, 40, {"TechCrunch": {"mean": 0.3, "count": 12}, "The Guardian": {"mean": -0.2, "count": 10},
+                    "Bloomberg": {"mean": 0.1, "count": 18}}),
+        (-0.05, 30, {"TechCrunch": {"mean": 0.0, "count": 5}, "The Guardian": {"mean": -0.3, "count": 10},
+                     "Bloomberg": {"mean": 0.05, "count": 15}}),
+        (0.20, 25, {"Bloomberg": {"mean": 0.2, "count": 25}}),
+        (0.02, 20, {"Wired": {"mean": 0.02, "count": 1}, "Bloomberg": {"mean": 0.02, "count": 19}}),
+        (-0.10, 15, {"The Guardian": {"mean": -0.1, "count": 15}}),
+        (0.00, 12, {"Bloomberg": {"mean": 0.0, "count": 12}}),
+        (-0.40, 4, {"VentureBeat AI": {"mean": -0.4, "count": 3}, "Wired": {"mean": -0.4, "count": 1}}),
+    ]
+    for i, (mean, count, bs) in enumerate(w48):
+        rows.append(day((dt.date(2026, 11, 23) + dt.timedelta(days=i)).isoformat(), mean, count, bs))
+    rows.append(day("2026-11-30", 0.0, 30, {}))
+    rows.append(day("2026-12-01", 0.0, 30, {}))
+    return rows
+
+
+def hl(id_, date, source, score, title, summary="", rationale="A reason."):
+    return {"id": id_, "date": date, "source": source, "score": score, "title": title, "summary": summary,
+            "url": f"https://example.com/{id_}", "rationale": rationale, "about_ai": True}
+
+
+def fixture_headlines():
+    hs = [
+        hl(1, "2026-11-23", "TechCrunch", 0.6, "OpenAI raises $40 billion in new funding round",
+           "The round values the company at $300 billion."),
+        hl(2, "2026-11-24", "The Guardian", -0.7, "Artists sue AI firm over training data",
+           "A group of illustrators says the company copied their work without permission."),
+        hl(3, "2026-11-25", "Bloomberg", -0.5, "Nvidia shares slide 5% as AI spending doubts grow"),
+        hl(4, "2026-11-29", "Wired", -0.3, "GPT-5 rollout draws complaints from developers"),
+        hl(5, "2026-11-27", "The Guardian", -0.6, "Teachers report rise in AI-written homework",
+           "Schools say detection tools are unreliable."),
+        hl(6, "2026-11-26", "Bloomberg", 0.4, "Bank adopts AI assistant for all staff"),
+        hl(7, "2026-11-23", "Bloomberg", 0.02, "AI stocks end the day flat"),  # neutral: never selected
+    ]
+    # Six strongly positive TechCrunch stories: only PER_OUTLET_PER_SIDE survive.
+    for i in range(6):
+        hs.append(hl(10 + i, "2026-11-24", "TechCrunch", 0.5, f"Startup number {i} ships an AI tool"))
+    return hs
+
+
+SOURCES = wp.load_sources()
+TODAY = dt.date(2026, 12, 2)
+
+
+def fixture_facts(today=TODAY):
+    return wp.build_facts("2026-W48", fixture_daily(), fixture_headlines(), SOURCES, [], today)
+
+
+class BuildFacts(unittest.TestCase):
+    def setUp(self):
+        self.f = fixture_facts()
+
+    def test_refuses_incomplete_weeks(self):
+        # Sunday Nov 29 is the last day; on Nov 30 the last complete day is Nov 29: refuse.
+        with self.assertRaises(wp.IncompleteWeek):
+            fixture_facts(today=dt.date(2026, 11, 30))
+        with self.assertRaises(wp.IncompleteWeek):
+            wp.build_facts("2026-W49", fixture_daily(), [], SOURCES, [], TODAY)
+        fixture_facts(today=dt.date(2026, 12, 1))  # one buffer day is enough
+
+    def test_refuses_when_data_stops_short(self):
+        daily = [r for r in fixture_daily() if r["date"] < "2026-11-28"]
+        with self.assertRaises(wp.IncompleteWeek):
+            wp.build_facts("2026-W48", daily, [], SOURCES, [], TODAY)
+
+    def test_bounds_and_days(self):
+        f = self.f
+        self.assertEqual((f["start"], f["end"]), ("2026-11-23", "2026-11-29"))
+        self.assertEqual([d["weekday"] for d in f["days"]], wp.WEEKDAYS)
+        self.assertEqual(f["low_volume_days"], ["2026-11-29"])
+        self.assertEqual(f["days"][0]["mean_display"], "+0.10")
+        self.assertEqual(f["days"][1]["mean_display"], f"{M}0.05")
+
+    def test_week_mean_is_headline_weighted_from_daily_scores(self):
+        w = [(0.10, 40), (-0.05, 30), (0.20, 25), (0.02, 20), (-0.10, 15), (0.00, 12), (-0.40, 4)]
+        expected = sum(m * c for m, c in w) / sum(c for _, c in w)
+        self.assertAlmostEqual(self.f["index"]["mean"], round(expected, 4))
+        self.assertEqual(self.f["index"]["count"], 146)
+        self.assertEqual(self.f["prior_week"]["mean_display"], "+0.00")
+        self.assertEqual(self.f["change"]["direction"], "up")
+        self.assertEqual(self.f["change"]["delta_display"], wp.format_score(expected))
+
+    def test_flat_band(self):
+        daily = fixture_daily()
+        for r in daily:  # make W48 sit 0.01 above W47
+            if "2026-11-23" <= r["date"] <= "2026-11-29":
+                r["mean"] = 0.01
+        f = wp.build_facts("2026-W48", daily, [], SOURCES, [], TODAY)
+        self.assertEqual(f["change"]["direction"], "flat")
+
+    def test_outlets(self):
+        names = [o["source"] for o in self.f["outlets"]]
+        self.assertNotIn("VentureBeat AI", names)   # retired
+        self.assertNotIn("Wired", names)            # 2 headlines in by_source: under MIN_OUTLET
+        self.assertEqual(names, sorted(names, key=lambda n: -next(o["mean"] for o in self.f["outlets"]
+                                                                   if o["source"] == n)))
+        tc = next(o for o in self.f["outlets"] if o["source"] == "TechCrunch")
+        self.assertEqual(tc["count"], 17)
+        self.assertEqual(tc["prior_mean_display"], "+0.10")
+
+    def test_headline_selection(self):
+        ids = [h["id"] for h in self.f["headlines"]]
+        self.assertNotIn(7, ids)  # neutral
+        tc_pos = [h for h in self.f["headlines"] if h["source"] == "TechCrunch" and h["score"] > 0]
+        self.assertEqual(len(tc_pos), wp.PER_OUTLET_PER_SIDE)
+        self.assertTrue(next(h for h in self.f["headlines"] if h["id"] == 4)["low_volume_day"])
+
+    def test_allowed_numbers(self):
+        a = set(self.f["allowed_numbers"])
+        for v in ("+0.10", f"{M}0.05", "+0.20", "146", "13", "0.02", self.f["index"]["mean_display"],
+                  self.f["change"]["magnitude_display"]):
+            self.assertIn(v, a)
+        self.assertFalse(any(x.startswith("-") for x in a))
+
+    def test_comparisons(self):
+        ids = {c["id"]: c for c in self.f["comparisons"]}
+        self.assertEqual(ids["highest_day"]["subjects"][0], "Wednesday")   # +0.20
+        self.assertEqual(ids["lowest_day"]["subjects"][0], "Friday")       # Sunday is low volume
+        self.assertEqual(ids["most_positive_outlet"]["subjects"], ["TechCrunch"])
+        self.assertEqual(ids["most_critical_outlet"]["subjects"], ["The Guardian"])
+        # History reads +0.05 every week and W47 +0.00, so W48 (+0.07) is the
+        # highest of all weeks since W18.
+        self.assertIn("highest_week_in_window", ids)
+
+    def test_display_ties_are_not_superlatives(self):
+        daily = fixture_daily()
+        for r in daily:
+            if r["date"] == "2026-11-25":
+                r["mean"] = 0.104  # shows +0.10, same as Monday
+            if r["date"] == "2026-11-23":
+                r["mean"] = 0.101
+        f = wp.build_facts("2026-W48", daily, [], SOURCES, [], TODAY)
+        self.assertNotIn("highest_day", {c["id"] for c in f["comparisons"]})
+
+    def test_prompt_view_has_no_raw_floats_or_urls(self):
+        v = wp.prompt_view(self.f)
+        self.assertNotIn("mean", v["index"])
+        self.assertNotIn("score", v["headlines"][0])
+        self.assertNotIn("url", v["headlines"][0])
+        self.assertIn("score_display", v["headlines"][0])
+
+
+# ── Validator ──
+
+FILLER = ("Coverage across the outlets in the index split between deals and disputes, and the scoring "
+          "model read most of it as mildly negative or mildly positive rather than strongly either way. ")
+
+
+def good_post(f):
+    idx, ch, pw = f["index"], f["change"], f["prior_week"]
+    return {
+        "title": "AI coverage brightens on funding news",
+        "dek": f"The index read {idx['mean_display']} for {f['week']}, up {ch['magnitude_display']} "
+               f"from {pw['mean_display']} the week before.",
+        "direction": ch["direction"],
+        "sections": [
+            {"heading": "Money moved the mood",
+             "body": ("TechCrunch reported that “OpenAI raises $40 billion in new funding round”, and the "
+                      "summary put the company's value at $300 billion. Among outlets with at least 10 "
+                      "headlines this week, TechCrunch was the most positive (+0.21). " + FILLER * 3),
+             "cites": [1]},
+            {"heading": "Lawsuits and classrooms",
+             "body": ("The Guardian carried a suit from artists over training data and a report on "
+                      "AI-written homework. Among outlets with at least 10 headlines this week, The Guardian "
+                      f"was the most critical ({M}0.19). " + FILLER * 3),
+             "cites": [2, 5]},
+            {"heading": "Day by day",
+             "body": ("Wednesday had the week's highest daily reading (+0.20), and Friday the lowest "
+                      f"({M}0.10). Bloomberg reported that “Nvidia shares slide 5% as AI spending doubts "
+                      "grow”. " + FILLER * 3),
+             "cites": [3, 6]},
+        ],
+        "picks": [{"id": 1, "why": "A large funding deal."}, {"id": 2, "why": "A test case for training data."},
+                  {"id": 5, "why": "What schools are seeing."}],
+    }
+
+
+class Validate(unittest.TestCase):
+    def setUp(self):
+        self.f = fixture_facts()
+        self.post = good_post(self.f)
+
+    def failures(self, post):
+        return wp.validate(post, self.f)
+
+    def assertFails(self, post, check, contains=""):
+        fs = self.failures(post)
+        hits = [x for x in fs if x.startswith(check + ":") and contains in x]
+        self.assertTrue(hits, f"expected a {check!r} failure containing {contains!r}; got {fs}")
+
+    def test_good_post_passes(self):
+        # Sanity on the fixture's numbers the good post hard-codes.
+        outlets = {o["source"]: o["mean_display"] for o in self.f["outlets"]}
+        self.assertEqual(outlets["TechCrunch"], "+0.21")
+        self.assertEqual(outlets["The Guardian"], f"{M}0.19")
+        self.assertEqual(self.failures(self.post), [])
+
+    def edit(self, section, old, new):
+        p = copy.deepcopy(self.post)
+        key = "dek" if section == "dek" else None
+        if key:
+            self.assertIn(old, p[key])
+            p[key] = p[key].replace(old, new)
+        else:
+            self.assertIn(old, p["sections"][section]["body"])
+            p["sections"][section]["body"] = p["sections"][section]["body"].replace(old, new)
+        return p
+
+    def test_number_not_in_facts(self):
+        self.assertFails(self.edit(2, "(+0.20)", "(+0.33)"), "numbers", "+0.33")
+
+    def test_unsigned_score(self):
+        # A reading must carry its sign; only change magnitudes ("up 0.03") are unsigned.
+        self.assertFails(self.edit(2, "(+0.20)", "(0.20)"), "numbers", "'0.20'")
+
+    def test_hyphen_minus(self):
+        self.assertFails(self.edit(1, f"{M}0.19", "-0.20"), "numbers", "hyphen")
+
+    def test_figure_not_in_cited_headline(self):
+        self.assertFails(self.edit(0, "$300 billion", "$500 billion"), "numbers", "500")
+
+    def test_date_outside_window(self):
+        self.assertFails(self.edit(2, "Wednesday had", "On October 3, Wednesday had"), "numbers", "October 3")
+
+    def test_uncited_section(self):
+        p = copy.deepcopy(self.post)
+        p["sections"][2]["cites"] = []
+        self.assertFails(p, "citations", "cites no headline")
+
+    def test_unknown_citation(self):
+        p = copy.deepcopy(self.post)
+        p["sections"][0]["cites"] = [1, 999]
+        self.assertFails(p, "citations", "999")
+
+    def test_quote_must_match_cited_row(self):
+        self.assertFails(self.edit(0, "raises $40 billion", "raised $40 billion"), "quotes")
+
+    def test_quote_from_uncited_headline(self):
+        p = copy.deepcopy(self.post)
+        p["sections"][0]["body"] += " “Artists sue AI firm over training data”."
+        self.assertFails(p, "quotes")
+
+    def test_outlet_alias(self):
+        self.assertFails(self.edit(1, "The Guardian carried", "The New York Times carried"), "outlets",
+                         "NYT Technology")
+
+    def test_retired_outlet(self):
+        p = copy.deepcopy(self.post)
+        p["sections"][1]["body"] += " VentureBeat AI was quiet."
+        self.assertFails(p, "outlets", "retired")
+
+    def test_unlisted_outlet(self):
+        p = copy.deepcopy(self.post)
+        p["sections"][1]["body"] += " NPR Technology was quiet."
+        self.assertFails(p, "outlets", "NPR Technology")
+
+    def test_superlative_not_precomputed(self):
+        self.assertFails(self.edit(0, "TechCrunch was the most positive (+0.21)",
+                                   "Bloomberg was the most positive (+0.21)"), "superlatives")
+
+    def test_since_comparison_may_name_its_reference_date(self):
+        c = next(c for c in self.f["comparisons"] if c["id"] == "highest_week_in_window")
+        p = copy.deepcopy(self.post)
+        p["sections"][0]["body"] += (f" This week's reading ({c['values'][0]}) is the highest of the "
+                                     f"{c['numbers'][0]} weeks since April 27.")
+        self.assertEqual(self.failures(p), [])
+        p["sections"][0]["body"] += " Coverage on April 28 was quiet."
+        self.assertFails(p, "numbers", "April 28")
+
+    def test_record_is_never_allowed(self):
+        p = copy.deepcopy(self.post)
+        p["sections"][0]["body"] += " It was a record week for funding."
+        self.assertFails(p, "superlatives", "record")
+
+    def test_low_volume_day(self):
+        p = copy.deepcopy(self.post)
+        p["sections"][2]["body"] += " Sunday was quiet."
+        self.assertFails(p, "low-volume", "Sunday")
+        p = copy.deepcopy(self.post)
+        p["sections"][2]["body"] += " Coverage thinned on Nov 29."
+        self.assertFails(p, "low-volume")
+
+    def test_week_range_is_not_a_low_volume_mention(self):
+        for rng in ("Nov 23 – Nov 29", "November 23 to November 29, 2026", "Nov 23–29"):
+            p = copy.deepcopy(self.post)
+            p["dek"] = p["dek"].replace(f"for {self.f['week']}", f"for {rng}")
+            self.assertEqual(self.failures(p), [], rng)
+
+    def test_direction_field(self):
+        p = copy.deepcopy(self.post)
+        p["direction"] = "down"
+        self.assertFails(p, "direction")
+
+    def test_direction_words_in_title(self):
+        p = copy.deepcopy(self.post)
+        p["title"] = "AI coverage fell back"
+        self.assertFails(p, "direction", "fell")
+
+    def test_length(self):
+        p = copy.deepcopy(self.post)
+        for s in p["sections"]:
+            s["body"] = s["body"].replace(FILLER * 3, "")
+        self.assertFails(p, "length")
+        p = copy.deepcopy(self.post)
+        p["sections"][0]["body"] += FILLER * 20
+        self.assertFails(p, "length")
+
+    def test_picks(self):
+        p = copy.deepcopy(self.post)
+        p["picks"] = p["picks"][:2]
+        self.assertFails(p, "picks")
+        p = copy.deepcopy(self.post)
+        p["picks"][2]["id"] = 4242
+        self.assertFails(p, "picks", "4242")
+
+
+# ── Generation, with a fake client ──
+
+def response(post=None, stop="end_turn", text=None, inp=10000, out=2000):
+    body = text if text is not None else json.dumps(post)
+    return SimpleNamespace(
+        content=[SimpleNamespace(type="thinking", thinking=""), SimpleNamespace(type="text", text=body)],
+        stop_reason=stop, model="claude-opus-5-5", _request_id="req_test",
+        usage=SimpleNamespace(input_tokens=inp, output_tokens=out, cache_creation_input_tokens=0,
+                              cache_read_input_tokens=0))
+
+
+class FakeClient:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.requests = []
+        self.messages = self
+
+    def create(self, **kwargs):
+        self.requests.append(copy.deepcopy(kwargs))
+        return self.responses.pop(0)
+
+
+class Generate(unittest.TestCase):
+    def setUp(self):
+        self.f = fixture_facts()
+        self.good = good_post(self.f)
+        self.bad = copy.deepcopy(self.good)
+        self.bad["direction"] = "down"
+
+    def test_request_shape(self):
+        c = FakeClient([response(self.good)])
+        r = wp.generate(self.f, c, log=lambda *_: None)
+        req = c.requests[0]
+        self.assertEqual(r["status"], "DRAFT")
+        self.assertEqual(req["model"], "claude-opus-5-5")
+        self.assertEqual(req["max_tokens"], wp.MAX_TOKENS)
+        self.assertEqual(req["output_config"]["format"]["type"], "json_schema")
+        self.assertNotIn("temperature", req)
+        self.assertEqual(req["messages"][-1]["role"], "user")  # no prefill
+        self.assertIn("<week_facts>", req["messages"][0]["content"])
+        self.assertAlmostEqual(r["total_cost_usd"], 0.08)
+
+    def test_retry_then_pass(self):
+        c = FakeClient([response(self.bad), response(self.good)])
+        r = wp.generate(self.f, c, log=lambda *_: None)
+        self.assertEqual(r["status"], "DRAFT")
+        self.assertEqual(len(r["calls"]), 2)
+        self.assertAlmostEqual(r["total_cost_usd"], 0.16)  # the retry is counted
+        retry = c.requests[1]["messages"]
+        self.assertEqual([m["role"] for m in retry], ["user", "assistant", "user"])
+        self.assertIn("direction", retry[-1]["content"])
+
+    def test_two_failures_need_edit(self):
+        c = FakeClient([response(self.bad), response(self.bad)])
+        r = wp.generate(self.f, c, log=lambda *_: None)
+        self.assertEqual(r["status"], "NEEDS EDIT")
+        self.assertTrue(r["failures"])
+        self.assertEqual(len(r["attempts"]), 2)
+
+    def test_refusal_and_bad_json(self):
+        c = FakeClient([response(stop="refusal", text=""), response(text="{not json")])
+        r = wp.generate(self.f, c, log=lambda *_: None)
+        self.assertEqual(r["status"], "NEEDS EDIT")
+        self.assertIn("stopped early", r["attempts"][0]["failures"][0])
+        self.assertIn("not valid JSON", r["failures"][0])
+
+    def test_spend_cap_stops_before_calling(self):
+        c = FakeClient([response(self.good)])
+        with self.assertRaises(wp.SpendCapReached):
+            wp.generate(self.f, c, spend_cap=0.10, log=lambda *_: None)
+        self.assertEqual(c.requests, [])
+
+    def test_spend_cap_stops_the_retry(self):
+        c = FakeClient([response(self.bad, out=7000), response(self.good)])
+        with self.assertRaises(wp.SpendCapReached):
+            wp.generate(self.f, c, spend_cap=0.30, log=lambda *_: None)
+        self.assertEqual(len(c.requests), 1)
+
+    def test_markdown_draft_line(self):
+        c = FakeClient([response(self.bad), response(self.bad)])
+        r = wp.generate(self.f, c, log=lambda *_: None)
+        record = {"week": "2026-W48", "status": r["status"], "post": r["post"], "failures": r["failures"],
+                  "attempts": r["attempts"], "facts": self.f,
+                  "provenance": {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 8000,
+                                 "prompt_version": "x", "calls": r["calls"],
+                                 "tokens": {"input": 1, "output": 1}, "total_cost_usd": r["total_cost_usd"],
+                                 "spend_cap_usd": 0.75, "data_fetched_at": "t", "generated_at": "t"}}
+        md = wp.render_markdown(record)
+        self.assertEqual(md.splitlines()[0], wp.DRAFT_LINE)
+        self.assertIn("NEEDS EDIT", md)
+
+
+if __name__ == "__main__":
+    unittest.main()
