@@ -34,8 +34,8 @@ CREATE TABLE headlines (
   scored_by TEXT,  -- 'vader' | CLAUDE_MODEL id; NULL = unknown (pre-migration)
   about_ai BOOLEAN,  -- false = AI incidental, left out of the index; NULL = not judged
   rationale TEXT,  -- the scorer's one-line reason for `score`; NULL for VADER/older rows
-  -- Migration 009 (NOT YET APPLIED to the live database as of 2026-12-02;
-  -- written by scripts/tag_topics.py only, never by ingest or rescore):
+  -- Migration 009 (applied 2026-12-02; written by scripts/tag_topics.py only,
+  -- never by ingest or rescore):
   topics TEXT[],           -- 1-2 slugs from data/topics.json, main first; NULL = not tagged
   companies TEXT[],        -- canonical names from data/topics.json; '{}' = none named
   companies_other TEXT[],  -- other companies as the model wrote them; not canonical

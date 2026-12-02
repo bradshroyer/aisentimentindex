@@ -155,16 +155,27 @@ the run.
   whenever the data under them changes (dedupe, rescore, reaggregate), so run `--check WEEK` before
   merging a note: it rebuilds the facts and lists every visible difference. Regenerate on drift.
   The validator also rejects causal claims about the index ("X lifted the week").
-- `tag_topics.py` — **pilot, not yet in use** (2026-12): tag-only pass that gives each on-topic
-  headline 1–2 topics and the companies it is about, from the fixed lists in `data/topics.json`
-  (17 topics + `other`, 30 companies; a proposal awaiting approval). Writes only `topics`,
-  `companies`, `companies_other`, `tagged_by` — never a score column, never `daily_scores`.
-  Dry run by default; `--apply` needs migration 009 (`scripts/migrations/009_topics.sql`,
-  **not yet applied**); `--batch` is resumable via `.tag_batches.json` like rescore;
-  `--from-export --sample N --out f.jsonl` and `--compare a b` are the pilot tools. Ingest does
-  not tag yet and the site still uses `lib/themes.ts`. Pilot (200 headlines): Opus 5.5 at low
-  effort gave the same topics on a rerun 97% of the time (Haiku 5.5: 83%) at ~$0.0019/headline
-  (Haiku ~$0.0001); a full-history pass is about $28 on Opus via `--batch`, under $2 on Haiku.
+- `tag_topics.py` — tag-only pass that gives each on-topic headline 1–2 topics (main first) and
+  the companies it is about, from the fixed lists in `data/topics.json` (18 topics + `other`,
+  30 companies with canonical names; that file is the single source for the prompt and the
+  output schema). Writes only `topics`, `companies`, `companies_other`, `tagged_by`
+  (migration 009) — never a score column, never `daily_scores`. Tags on-topic rows from active
+  outlets where `topics IS NULL`. Dry run by default; `--apply --batch` tags everything untagged
+  (resumable via `.tag_batches.json` like rescore; rerun the *same* command if interrupted).
+  The batch path stops before submitting if the prompt does not cache (uncached, a full pass
+  would cost ~10× more); `--budget` cannot stop a batch once submitted. After editing
+  `data/topics.json` (a slug, definition or tie-breaker), retag with `--force --apply --batch`
+  — it backs the old tags up to a git-ignored `tag-backup-*.csv`. Pilot tools:
+  `--from-export --sample N --out f.jsonl` and `--compare a b`. Model: Opus 5.5 at low effort
+  (same topics on a rerun 96.5% of 200 pilot headlines; Haiku 5.5 was 83% and noisier on
+  second topics). History was tagged on 2026-12-02: all 29,855 on-topic rows, $29.26 via
+  `--batch` (~$0.001/headline; the prompt was read from cache on every batch request),
+  99.6% with a real topic, 32% with two. A three-grader check of 40 random rows found no
+  wrong topic and one wrong company tag (a background mention); background company mentions
+  are the known weak spot. **Ingest does not tag yet**: rows ingested since stay
+  `topics = NULL` until the next run. Before adding a workflow step for it, give the step `--since`, `--limit` or
+  `--budget` — a plain `--apply` tags every untagged row with direct calls (~$0.002 each) and
+  cannot see a local `.tag_batches.json`. The site still uses `lib/themes.ts`.
   Tests: `python3 -m unittest scripts/test_tag_topics.py`.
 - `schema.sql` — Supabase table definitions + RLS policies
 - `migrations/` — incremental SQL migrations applied via Supabase SQL editor
@@ -249,7 +260,7 @@ Ingestion is RSS-only. A NewsAPI.ai (Event Registry) backfill script existed ear
 
 ### Database (Supabase)
 Three tables:
-- `headlines` — id, title, summary, url, source, date, timestamp, score_raw, score, scored_by, about_ai, rationale (UNIQUE on title_normalized+source+date)
+- `headlines` — id, title, summary, url, source, date, timestamp, score_raw, score, scored_by, about_ai, rationale, topics, companies, companies_other, tagged_by (UNIQUE on title_normalized+source+date). The four tag columns (migration 009) are written only by `tag_topics.py`; `companies` holds canonical names safe to build pages on, `companies_other` is uncanonical free text for spotting names to promote.
 - `daily_scores` — date (PK), mean, count, pos, neg, neu, sources (JSONB), by_source (JSONB)
 - `feed_health` — source (PK), last_ok, last_entry_at, consecutive_failures (per-feed dark/stale detection; migrations 005, 006)
 
@@ -297,11 +308,9 @@ python scripts/fetch_and_build.py
 - Per-source pos/neg/neu in `daily_scores.by_source` (would remove the dashboard's
   need for raw headlines when computing source-filtered stacked bars)
 
-- Model-tagged topics at ingest, replacing the keyword themes in `lib/themes.ts`
-  (needs a migration + a one-off backfill, roughly the cost of a full rescore). Tooling
-  and a pilot exist — see `tag_topics.py` above; waiting on approval of the topic list,
-  then: apply migration 009, run the pass, wire tagging into ingest, switch the pages.
-- Per-topic pages once topics are model-tagged
+- Tag new headlines after each ingest (`tag_topics.py` with a bound, see above), then replace
+  the keyword themes in `lib/themes.ts` with the model tags on the monthly pages
+- `/topic/<slug>` and `/company/<slug>` pages from the tags (history is tagged)
 
 Shipped from earlier versions of this list: per-day pages, monthly recaps, public
 JSON/CSV API, RSS feed of the index, trend insights line, DayDetail
