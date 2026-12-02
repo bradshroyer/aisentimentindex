@@ -67,12 +67,19 @@ Order Pausing Ban" is positive. Title and summary are scored together.
   2026-03-25 to 2026-04-22; 5 RSS rows are dated a little earlier (old items still
   in a feed). The methods pick somewhat different stories, and
   backfill rows were scored on a longer excerpt (title + first 500 characters of
-  the body, against the feed's short description for RSS). Where both collected
-  headlines from the same outlet on the same day (204 outlet-days), RSS read 0.034
-  higher on average (95% interval −0.004 to +0.073). In the 2026-12-01 export,
-  17,577 of 30,919 on-topic rows (19,566 of 33,637 in all) are `backfill`. Filter
-  on `collection` to compare like with like. Details:
+  the body, against the feed's short description for RSS). The text makes no
+  measurable difference: 240 stories collected by both methods scored −0.009
+  apart on average (95% interval −0.024 to +0.006). The story selection does:
+  where both methods collected different headlines from the same outlet on the
+  same day (161 outlet-days), RSS read 0.08 higher (95% interval +0.02 to +0.14).
+  As of 2026-12-02, 17,326 of 29,820 on-topic rows (19,308 of 32,484 in all) are
+  `backfill`. Filter on `collection` to compare like with like. Details:
   <https://sentimentindex.ai/methodology#collection-eras>
+- **One row per story.** Rows with the same outlet and article URL dated within a
+  day of each other are one story (an edited headline, or a story both collection
+  methods found). 1,178 such duplicates were deleted on 2026-12-02, keeping the
+  RSS copy and the first wording, and ingest now skips them. The deleted rows are
+  in this folder's git history (the 2026-12-01 export).
 - **Gaps can't be recovered.** The backfill is no longer run, and RSS feeds keep
   about a week of history, so a missed ingestion window is gone for good and a few
   days are thinner than their neighbours.

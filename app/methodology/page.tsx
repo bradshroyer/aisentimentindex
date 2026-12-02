@@ -485,9 +485,9 @@ export default function MethodologyPage() {
             began on March 25, 2026, and has
             been the only source since April 23; May 2026 is the first month
             collected entirely live. Of the{" "}
-            <span className="text-text-primary">30,919</span> headlines in the
-            index as of December 1, 2026,{" "}
-            <span className="text-text-primary">17,577 (57%)</span> came from
+            <span className="text-text-primary">29,820</span> headlines in the
+            index as of December 2, 2026,{" "}
+            <span className="text-text-primary">17,326 (58%)</span> came from
             the backfill.
           </p>
 
@@ -510,38 +510,41 @@ export default function MethodologyPage() {
 
           <div className="space-y-4 text-sm text-text-secondary leading-relaxed">
             <p>
-              The two methods differ in two ways, and the data cannot separate
-              them. They pick different stories: the backfill searched each
+              The two methods differ in two ways. They pick different stories: the backfill searched each
               outlet&rsquo;s whole website (nytimes.com, bbc.com,
               bloomberg.com and so on) for AI terms, while RSS sees only what
               the outlet&rsquo;s feed carries. And the scorer reads
               different text: backfill headlines were scored on the title plus
               the first 500 characters of the article, RSS headlines on the
               title plus the feed&rsquo;s short description. The model and the
-              prompt are the same.
+              prompt are the same. The text turns out not to matter: 240 stories
+              were collected by both methods, and scored from the two texts
+              they differ by −0.009 on average (95% interval −0.024 to
+              +0.006); about half got exactly the same score. The difference
+              is in which stories each method found.
             </p>
             <p>
               From March 8, the earliest date on an RSS-collected headline,
-              to April 22, when the backfill ends, there were 204 outlet-days
-              on which both methods collected headlines from the same outlet
-              (738 from the backfill, 1,096 from RSS; about 230 stories were
-              stored under both methods, with slightly different titles).
-              Compared within each outlet and day, RSS headlines read{" "}
-              <span className="text-text-primary">0.034 higher</span>{" "}
-              on average, with a 95% interval of −0.004 to +0.073 &mdash; small,
-              and not clearly different from zero. The raw averages over the
-              same span (+0.05 backfill, +0.11 RSS) overstate the gap, mostly
-              because Bloomberg, which reads positive, makes up more of the RSS
-              sample.
+              to April 22, when the backfill ends, there were 161 outlet-days
+              on which both methods collected different headlines from the same
+              outlet (499 from the backfill, 847 from RSS). Compared within each
+              outlet and day, RSS headlines read{" "}
+              <span className="text-text-primary">0.08 higher</span>{" "}
+              on average, with a 95% interval of +0.02 to +0.14: searching an
+              outlet&rsquo;s whole site turned up more critical stories than its
+              feed carries. The raw averages over the same span (+0.03
+              backfill, +0.11 RSS) overstate the gap, partly because Bloomberg,
+              which reads positive, makes up more of the RSS sample.
             </p>
             <p>
               All of 2025 comes from the backfill and most of 2026 from live
               RSS, so a change between the two years mixes a change in coverage
-              with a change in method. If the gap above is real, it lifts the
-              RSS readings: it would make 2026 look more positive next to 2025,
-              not less. Within the backfill alone, the headline-weighted
+              with a change in method. If the gap above holds beyond those
+              weeks, it lifts the RSS readings: it makes 2026 look more
+              positive next to 2025, so it would hide part of a decline rather
+              than create one. Within the backfill alone, the headline-weighted
               average was +0.171 for January 1 &ndash; April 22, 2025 and
-              +0.049 for the same weeks of 2026. Treat comparisons across
+              +0.044 for the same weeks of 2026. Treat comparisons across
               spring 2026 as approximate all the same. The chart shades the
               backfill era when the range reaches back that far, and the{" "}
               <a
@@ -556,6 +559,17 @@ export default function MethodologyPage() {
               column, so you can compare like with like. These figures use the
               current model&rsquo;s scores; a future rescore would move them
               slightly.
+            </p>
+            <p>
+              Each story counts once. Until December 2026 a story could be
+              stored twice: when an outlet edited a headline after publishing,
+              collection saved each wording, and in March and April some
+              stories arrived through both methods. On December 2, 2026, 1,178
+              such duplicates (same outlet, same article URL, within a day)
+              were removed, keeping the live RSS copy and the first wording;
+              the daily index moved by at most 0.07 on any day and 0.007 in
+              any month. New edits of a stored story are now skipped at
+              collection.
             </p>
           </div>
         </section>
