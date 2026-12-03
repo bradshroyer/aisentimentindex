@@ -194,6 +194,15 @@ class Sampling(unittest.TestCase):
         self.assertEqual(len(tt.stratified_sample(self.ROWS, 10_000, seed=1)), len(self.ROWS))
 
 
+class RunOutcome(unittest.TestCase):
+    def test_mostly_failed(self):
+        self.assertFalse(tt.mostly_failed(0, 0))     # nothing to tag
+        self.assertFalse(tt.mostly_failed(15, 0))
+        self.assertFalse(tt.mostly_failed(14, 1))    # one odd headline
+        self.assertTrue(tt.mostly_failed(7, 7))
+        self.assertTrue(tt.mostly_failed(0, 15))     # revoked key, spent credit
+
+
 class SpendMath(unittest.TestCase):
     def test_cost_uses_cache_and_batch_prices(self):
         usage = SimpleNamespace(input_tokens=1_000_000, cache_read_input_tokens=1_000_000,

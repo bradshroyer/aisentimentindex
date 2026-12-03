@@ -17,6 +17,7 @@ import {
 import {
   EQUAL_WEIGHT_MIN_HEADLINES,
   LAST_BACKFILL_DAY,
+  MIN_DAYS_FOR_YEAR_CLAIM,
   RSS_INGEST_START,
   between,
   clip,
@@ -85,6 +86,10 @@ async function loadYear(param: string) {
   const prev =
     prevDays.length > 0 && prevDays[0].date <= `${year - 1}-01-31` ? periodStats(dailyScores, prevBounds) : null;
   const hasNext = dailyScores.some((d) => d.date.startsWith(`${year + 1}-`) && d.date <= through);
+  const partial = bounds.to < `${year}-12-31`;
+  // Prose that says how this year compares with the last waits until a year in
+  // progress has enough days to mean something; the tables still show both.
+  const comparable = prev !== null && (!partial || stats.days >= MIN_DAYS_FOR_YEAR_CLAIM);
 
   return {
     year,
@@ -94,7 +99,8 @@ async function loadYear(param: string) {
     stats,
     prev,
     hasNext,
-    partial: bounds.to < `${year}-12-31`,
+    partial,
+    comparable,
     months: summarizeMonths(days),
     outlets: prev ? outletDirection(dailyScores, prevBounds, bounds) : null,
     checks: yearOverYearChecks(dailyScores, year, through),
@@ -113,8 +119,8 @@ function summaryOf(y: Loaded): string[] {
     stats: y.stats,
     partial: y.partial,
     months: y.months,
-    prev: y.prev,
-    outlets: y.outlets,
+    prev: y.comparable ? y.prev : null,
+    outlets: y.comparable ? y.outlets : null,
   });
 }
 
@@ -449,7 +455,7 @@ export default async function YearPage({ params }: Props) {
     { label: String(year) },
   ];
   const summary = summaryOf(y);
-  const [lead, ...rest] = prev && y.outlets && y.outlets.compared > 0 ? summary : [null, ...summary];
+  const [lead, ...rest] = y.comparable && y.outlets && y.outlets.compared > 0 ? summary : [null, ...summary];
   const totals = aggregate(days);
 
   // Outlets: every outlet with enough headlines this year, next to the
@@ -612,7 +618,7 @@ export default async function YearPage({ params }: Props) {
                 <p className="text-sm text-text-secondary leading-relaxed mb-5">
                   Each line runs from an outlet&rsquo;s {pairLabels[0]} average to its {pairLabels[1]} average;
                   red lines fell, green lines rose.
-                  {y.outlets && y.outlets.compared > 0 && (
+                  {y.comparable && y.outlets && y.outlets.compared > 0 && (
                     <>
                       {" "}{y.outlets.lower} of {y.outlets.compared} outlets were lower in {label} than in {year - 1}.
                     </>

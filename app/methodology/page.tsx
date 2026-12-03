@@ -9,7 +9,7 @@ import { MethodologyFooter } from "@/components/MethodologyFooter";
 import { getDailyScores } from "@/lib/data";
 import { lastCompleteDay, utcToday } from "@/lib/api";
 import { formatScore, longDate } from "@/lib/format";
-import { EQUAL_WEIGHT_MIN_HEADLINES, yearStats, type PeriodStats } from "@/lib/stats";
+import { EQUAL_WEIGHT_MIN_HEADLINES, MIN_DAYS_FOR_YEAR_CLAIM, yearStats, type PeriodStats } from "@/lib/stats";
 
 const activeSources = sources.filter((s) => (s as { active?: boolean }).active !== false);
 
@@ -252,7 +252,11 @@ function WeightingTable({ rows }: { rows: { year: number; partial: boolean; stat
 
 export default async function MethodologyPage() {
   const w = await weightingRows();
-  const [y0, y1] = [w.rows[w.rows.length - 2], w.rows[w.rows.length - 1]];
+  // Compare the newest year with enough days (a few January days are not a
+  // year) against the one before it.
+  const latest = w.rows[w.rows.length - 1];
+  const end = latest && latest.partial && latest.stats.days < MIN_DAYS_FOR_YEAR_CLAIM ? w.rows.length - 1 : w.rows.length;
+  const [y0, y1] = [w.rows[end - 2], w.rows[end - 1]];
   const lower = (k: "headlineWeighted" | "dayAveraged" | "equalWeight") =>
     y0 && y1 && y0.stats[k] !== null && y1.stats[k] !== null && y1.stats[k]! < y0.stats[k]!;
   const allLower = lower("headlineWeighted") && lower("dayAveraged") && lower("equalWeight");

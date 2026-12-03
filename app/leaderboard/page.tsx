@@ -16,6 +16,7 @@ import { formatScore, longDate, toneClass } from "@/lib/format";
 import { MIN_HEADLINES_FOR_MONTH_SOURCE } from "@/lib/recaps";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
 import { SITE_URL, SCORER_NAME } from "@/lib/site";
+import { utcToday } from "@/lib/api";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MethodologyFooter } from "@/components/MethodologyFooter";
 import {
@@ -40,10 +41,20 @@ const FALLBACK_DESCRIPTION = `How ${ACTIVE_SOURCE_COUNT} major news outlets rank
 const RSS_SINCE = "2026-03-25";
 const BACKFILL_UNTIL = "2026-04-22";
 
+/**
+ * Complete days only: today's UTC row is still filling in, and every number on
+ * this page (ranking, lead sentence, 90-day comparison, metadata) is quoted as
+ * of its last date.
+ */
+function completeDays<T extends { date: string }>(rows: T[]): T[] {
+  const today = utcToday();
+  return rows.filter((d) => d.date < today);
+}
+
 const CRUMBS: Crumb[] =[{ label: "Dashboard", href: "/" }, { label: "Leaderboard" }];
 
 export async function generateMetadata(): Promise<Metadata> {
-  const dailyScores = await getDailyScores();
+  const dailyScores = completeDays(await getDailyScores());
   const boards = computeLeaderboards(dailyScores);
   const bounds = windowBounds(dailyScores, LEAD_RANGE_DAYS);
   const summary = bounds
@@ -144,10 +155,11 @@ export default async function LeaderboardPage() {
   const firstDate = dailyScores[0]?.date ?? "";
   const lastDate = dailyScores[dailyScores.length - 1]?.date ?? "";
 
-  const boards = computeLeaderboards(dailyScores);
+  const complete = completeDays(dailyScores);
+  const boards = computeLeaderboards(complete);
   const yearRows = boards[LEAD_RANGE_DAYS] ?? [];
-  const bounds = windowBounds(dailyScores, LEAD_RANGE_DAYS);
-  const comparison = compareWindows(dailyScores);
+  const bounds = windowBounds(complete, LEAD_RANGE_DAYS);
+  const comparison = compareWindows(complete);
   const summary = bounds ? leaderboardSummary(yearRows, bounds, comparison) : null;
 
   const itemList = bounds && {

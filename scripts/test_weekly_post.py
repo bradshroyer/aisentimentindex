@@ -1218,6 +1218,30 @@ class Review(unittest.TestCase):
         self.assertIn("revised_at", prov)
         self.assertIn("1 rewrite(s)", wp.render_markdown(record))
 
+    def test_apply_review_takes_down_a_published_note_whose_text_changed(self):
+        record = fake_record("2026-W48", self.f, self.good, dt.datetime(2026, 12, 1, 17, 0))
+        record.update(published=True, published_on="2026-12-02")
+        record["label"] = wp.status_line(record)
+        c = FakeClient([reviewed(issue()), response(self.fixed), reviewed()])
+        run, attempts = wp.Run(c, log=self.quiet), list(record["attempts"])
+        post, failures, rev = wp.review_and_revise(record["post"], record["facts"], run, attempts)
+        record = wp.apply_review(record, post, failures, attempts, rev, run, dt.datetime(2026, 12, 3, 9, 0))
+        self.assertEqual(record["post"], self.fixed)
+        self.assertFalse(record["published"])
+        self.assertNotIn("published_on", record)
+        self.assertEqual(record["label"], wp.DRAFT_LINE)
+        self.assertTrue(wp.render_markdown(record).startswith(wp.DRAFT_LINE))
+
+    def test_apply_review_keeps_a_published_note_whose_text_is_unchanged(self):
+        record = fake_record("2026-W48", self.f, self.good, dt.datetime(2026, 12, 1, 17, 0))
+        record.update(published=True, published_on="2026-12-02")
+        c = FakeClient([reviewed()])
+        run, attempts = wp.Run(c, log=self.quiet), list(record["attempts"])
+        post, failures, rev = wp.review_and_revise(record["post"], record["facts"], run, attempts)
+        record = wp.apply_review(record, post, failures, attempts, rev, run, dt.datetime(2026, 12, 3, 9, 0))
+        self.assertTrue(record["published"])
+        self.assertEqual(record["published_on"], "2026-12-02")
+
 
 class Check(unittest.TestCase):
     """--check: what stops a saved draft from being merged."""

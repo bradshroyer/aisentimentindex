@@ -636,6 +636,12 @@ def compare(path_a: str, path_b: str):
 # ---------------------------------------------------------------------------
 
 
+def mostly_failed(done: int, failed: int) -> bool:
+    """True when a run that had rows to tag tagged no more than it failed: a
+    revoked key, spent credit or a schema change, not one odd headline."""
+    return failed > 0 and failed >= done
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -825,6 +831,12 @@ def main():
                   "them from the saved batch results (no new API cost)")
         else:
             BATCH_STATE.unlink()
+
+    # Exit nonzero so the ingest workflow's tag step reports a failure (it opens
+    # a tagging-failure issue; the ingest run itself still passes).
+    if args.apply and mostly_failed(done, failed):
+        raise SystemExit(f"Tagging failed for {failed} of {done + failed} row(s); "
+                         "check the API key, credit and the tag columns.")
 
 
 if __name__ == "__main__":
