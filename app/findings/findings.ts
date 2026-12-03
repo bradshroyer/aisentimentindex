@@ -18,6 +18,7 @@ import {
   type MethodCheck,
   type MonthPoint,
   type PeriodStats,
+  MIN_DAYS_FOR_YEAR_CLAIM,
 } from "@/lib/stats";
 
 // The numbers behind /findings, computed from daily_scores at render time
@@ -28,8 +29,6 @@ import {
 
 /** An outlet needs this many headlines in the window before a finding names it. */
 const MIN_TO_NAME = 30;
-/** A year needs this many days of data before it leads the comparison. */
-const MIN_DAYS_FOR_YEAR = 90;
 /** Recent window for "right now" findings. */
 export const RECENT_DAYS = 30;
 
@@ -69,7 +68,7 @@ export function computeFindings(dailyScores: DailyScore[], through: string): Fin
   // Lead with the current year once it has enough days; until then, the
   // last full year.
   let year = parseInt(through.slice(0, 4), 10);
-  if (periodStats(upTo, clip(yearBounds(year), through)).days < MIN_DAYS_FOR_YEAR) year -= 1;
+  if (periodStats(upTo, clip(yearBounds(year), through)).days < MIN_DAYS_FOR_YEAR_CLAIM) year -= 1;
   const bounds = clip(yearBounds(year), through);
   const yearStats = periodStats(upTo, bounds);
   const prevStats = periodStats(upTo, yearBounds(year - 1));

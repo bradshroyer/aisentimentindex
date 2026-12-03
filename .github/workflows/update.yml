@@ -11,6 +11,12 @@ permissions:
   contents: read
   issues: write
 
+# One ingest at a time: a manual run that overlaps a scheduled one would score
+# and tag the same new headlines twice. The second run waits; it isn't cancelled.
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -60,9 +66,11 @@ jobs:
       # waiting out the 6h ISR window. Optional: skipped until the
       # REVALIDATE_SECRET repo secret exists (same value as the Vercel env
       # var), and never fails the run — a missed ping only means the usual
-      # cache delay.
+      # cache delay. Runs even when ingest exits nonzero: a dark or stale feed
+      # fails every run until fixed, yet the other outlets' rows are written.
       - name: Refresh the site
         id: refresh
+        if: ${{ !cancelled() }}
         continue-on-error: true
         env:
           REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
@@ -86,12 +94,12 @@ jobs:
       # The key is public by design; it must match public/<key>.txt.
       - name: Check whether IndexNow already ran today
         id: indexnow-day
-        if: steps.refresh.outputs.revalidated == 'true'
+        if: ${{ !cancelled() && steps.refresh.outputs.revalidated == 'true' }}
         run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
 
       - name: Look up today's IndexNow marker
         id: indexnow-marker
-        if: steps.refresh.outputs.revalidated == 'true'
+        if: ${{ !cancelled() && steps.refresh.outputs.revalidated == 'true' }}
         continue-on-error: true
         uses: actions/cache/restore@v4
         with:
@@ -101,7 +109,7 @@ jobs:
 
       - name: Ping IndexNow
         id: indexnow
-        if: steps.refresh.outputs.revalidated == 'true' && steps.indexnow-marker.outputs.cache-hit != 'true'
+        if: ${{ !cancelled() && steps.refresh.outputs.revalidated == 'true' && steps.indexnow-marker.outputs.cache-hit != 'true' }}
         continue-on-error: true
         env:
           INDEXNOW_KEY: d1837097397fbb6a2a5cd791b956ec2d
@@ -137,7 +145,7 @@ jobs:
           touch .indexnow-done
 
       - name: Record today's IndexNow ping
-        if: steps.indexnow.outcome == 'success'
+        if: ${{ !cancelled() && steps.indexnow.outcome == 'success' }}
         continue-on-error: true
         uses: actions/cache/save@v4
         with:

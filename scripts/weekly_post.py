@@ -1685,11 +1685,19 @@ def apply_review(record: dict, post: dict, failures: list, attempts: list, revie
                  when: dt.datetime) -> dict:
     """Fold a --review run into a saved draft's record: the text (if the
     review changed it), the status, and the calls and cost on top of what the
-    draft already cost. generated_at stays the day the note was first drafted."""
+    draft already cost. generated_at stays the day the note was first drafted.
+
+    A published note whose text the review changed is taken down (published:
+    false, as scripts/publish_weekly.py --unpublish would): new text goes live
+    only through the publish step, never by merging a re-review."""
     prov = record["provenance"]
     if post != record.get("post"):
         prov["revised_at"] = when.isoformat(timespec="seconds")
         prov["revised_with_prompt"] = f"{PROMPT_VERSION}+{prompt_hash()}"
+        if record.get("published"):
+            record["published"] = False
+            record.pop("published_on", None)
+            record["label"] = status_line(record)
     record.update(status="DRAFT" if not failures else "NEEDS EDIT", post=post, failures=failures,
                   attempts=attempts, review=reviewed)
     n = len(prov["calls"])
@@ -1820,8 +1828,12 @@ def main() -> int:
         if not reviewed["rounds"]:
             print(f"No review completed, so {path} is left as it was: {failures[-1]}", file=sys.stderr)
             return 3
+        was_published = bool(record.get("published"))
         record = apply_review(record, post, failures, attempts, reviewed, run, dt.datetime.now(dt.timezone.utc))
         jp, mp = write_outputs(record, Path(args.out))
+        if was_published and not record.get("published"):
+            print(f"The review changed the text of a published note, so {args.week} is now unpublished. "
+                  f"Run `python3 scripts/publish_weekly.py {args.week} --apply` to put the new text live.")
         print(f"{record['status']}: wrote {jp} and {mp} (${run.spent:.4f} for this review; "
               f"{reviewed['revisions']} rewrite(s), {len(reviewed['notes'])} note(s) for the editor)")
         for f in failures:

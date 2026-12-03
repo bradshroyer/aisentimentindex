@@ -30,6 +30,7 @@ import {
 import type { DailyScore } from "@/lib/types";
 import { SITE_URL, pageMeta } from "@/lib/site";
 import { notesInMonth } from "@/lib/weekly";
+import { utcToday } from "@/lib/api";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MethodologyFooter } from "@/components/MethodologyFooter";
 import {
@@ -229,6 +230,10 @@ export default async function MonthPage({ params }: Props) {
   const events = SPIKE_ANNOTATIONS.filter((a) => a.date.startsWith(month));
   // Published weekly notes for weeks that touch this month, oldest first.
   const weeklyNotes = notesInMonth(month).reverse();
+  // /year/<y> needs a complete day of that year: on Jan 1 UTC the new year's
+  // only row is still filling in, and its year page would 404.
+  const year = month.slice(0, 4);
+  const yearHasPage = m.days.some((d) => d.date < utcToday());
 
   const byScore = [...headlines].sort((a, b) => b.score - a.score);
   const topPositive = byScore.slice(0, TOP_HEADLINES).filter((h) => h.score > 0.05);
@@ -444,10 +449,15 @@ export default async function MonthPage({ params }: Props) {
 
         <p className="text-xs text-text-secondary leading-relaxed">
           The longer view:{" "}
-          <Link prefetch={false} href={`/year/${month.slice(0, 4)}`} className={LINK_CLASS}>
-            {month.slice(0, 4)} in review
-          </Link>{" "}
-          and the index&rsquo;s{" "}
+          {yearHasPage && (
+            <>
+              <Link prefetch={false} href={`/year/${year}`} className={LINK_CLASS}>
+                {year} in review
+              </Link>{" "}
+              and{" "}
+            </>
+          )}
+          the index&rsquo;s{" "}
           <Link href="/findings" className={LINK_CLASS}>
             key findings
           </Link>

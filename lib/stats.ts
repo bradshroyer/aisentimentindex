@@ -42,6 +42,13 @@ export const LAST_BACKFILL_DAY = "2026-04-22";
 /** First full calendar month collected by RSS alone. */
 export const FIRST_RSS_ONLY_MONTH = "2026-05";
 
+/**
+ * A year in progress needs this many days with data before copy compares it
+ * with the year before ("lower in 2027 so far than in 2026"); a few January
+ * days are not a year. /findings, /methodology and /year share it.
+ */
+export const MIN_DAYS_FOR_YEAR_CLAIM = 90;
+
 // ── Periods ──
 
 export type Bounds = { from: string; to: string };

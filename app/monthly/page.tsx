@@ -13,6 +13,7 @@ import { aggregate, summarizeMonths, type MonthSummary } from "@/lib/recaps";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
 import { SITE_URL, pageMeta } from "@/lib/site";
 import { publishedNotes } from "@/lib/weekly";
+import { lastCompleteDay, utcToday } from "@/lib/api";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MethodologyFooter } from "@/components/MethodologyFooter";
 import {
@@ -45,6 +46,12 @@ export default async function MonthlyIndexPage() {
   const overall = aggregate(dailyScores);
 
   const complete = months.filter((m) => !m.partial);
+  // /year/<y> covers complete days only, so a year whose only data is today's
+  // partial row (Jan 1 UTC) has no page yet: don't link to it.
+  const through = lastCompleteDay(dailyScores, utcToday())?.date ?? "";
+  const years = [...new Set(months.map((m) => m.month.slice(0, 4)))].filter(
+    (y) => `${y}-01-01` <= through
+  );
   let high: MonthSummary | null = null;
   let low: MonthSummary | null = null;
   for (const m of complete) {
@@ -93,7 +100,7 @@ export default async function MonthlyIndexPage() {
           )}
           <p className="text-sm text-text-secondary leading-relaxed">
             Year by year:{" "}
-            {[...new Set(months.map((m) => m.month.slice(0, 4)))].map((y, i) => (
+            {years.map((y, i) => (
               <span key={y}>
                 {i > 0 && " · "}
                 <Link prefetch={false} href={`/year/${y}`} className={LINK_CLASS}>

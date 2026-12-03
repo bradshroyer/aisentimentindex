@@ -181,7 +181,9 @@ Deep-link params are applied in a post-mount effect in `Dashboard` instead.
 marks every page and API route stale; the ingest workflow calls it after writing.
 Inert until the secret exists in **both** Vercel (env var) and GitHub (repo secret);
 without it pages simply wait out the 6h ISR window. The workflow step never fails
-the run.
+the run, and it (with the IndexNow ping after it) also runs after an ingest that exits
+nonzero, since a dark feed fails every run while the other outlets' rows are still written.
+`update.yml` has a `concurrency: ingest` group, so a manual run waits for a scheduled one.
 
 ### Python scripts (in `scripts/`)
 - `fetch_and_build.py` — RSS fetch + Claude/VADER scoring → upsert to Supabase
