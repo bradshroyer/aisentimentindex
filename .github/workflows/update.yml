@@ -42,15 +42,18 @@ jobs:
 
       # Give the new on-topic headlines their topic and company tags (a
       # separate tag-only call; scores are untouched). Bounded three ways so
-      # it can never run up a bill: only rows dated in the last 7 days, at
+      # it can never run up a bill: only rows dated in the last 30 days, at
       # most 300 rows (a normal run has ~15), and a $1 budget (the script
       # refuses to start if its estimate is over it, and stops calling the
       # API once spend reaches it). Never fails the run: anything it misses
-      # stays topics = NULL and the next run picks it up. Runs even when the
-      # ingest step exits nonzero (a dark feed fails every run until fixed,
-      # and the other outlets' rows are still written), so a long outage
-      # can't push untagged rows out of the 7-day window.
+      # stays topics = NULL and the next run picks it up, and the 30-day
+      # window lets a tagging outage of a few weeks heal once it's fixed.
+      # Runs even when the ingest step exits nonzero (a dark feed fails every
+      # run until fixed, and the other outlets' rows are still written). The
+      # script exits nonzero when most of its rows fail; the step after this
+      # one turns that into a tagging-failure issue.
       - name: Tag new headlines with topics and companies
+        id: tag
         if: ${{ !cancelled() }}
         continue-on-error: true
         timeout-minutes: 5
@@ -60,7 +63,47 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           python scripts/tag_topics.py --apply \
-            --since "$(date -u -d '7 days ago' +%F)" --limit 300 --budget 1.00
+            --since "$(date -u -d '30 days ago' +%F)" --limit 300 --budget 1.00
+
+      # The tag step can't fail the run (continue-on-error), so without this a
+      # revoked key or spent credit would go unnoticed while the monthly
+      # pages under-count. Its own label, apart from ingestion-failure:
+      # ingest is fine when this fires. Same dedupe as the alert below.
+      - name: Alert on tagging failure
+        if: ${{ !cancelled() && steps.tag.outcome == 'failure' }}
+        continue-on-error: true
+        uses: actions/github-script@v7
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          script: |
+            const label = 'tagging-failure';
+            const body = `Topic tagging failed (a separate alert covers ingest).\n\nRun: ${process.env.RUN_URL}\n\nUntagged rows stay topics = NULL; once fixed, the next run tags the last 30 days. Older rows: \`python3 scripts/tag_topics.py --apply --since YYYY-MM-DD --budget 5\`.`;
+
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: label,
+              per_page: 1,
+            });
+
+            if (existing.data.length > 0) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.data[0].number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: 'Topic tagging failing',
+                body,
+                labels: [label],
+              });
+            }
 
       # Tell the site new data has landed so pages refresh now instead of
       # waiting out the 6h ISR window. Optional: skipped until the

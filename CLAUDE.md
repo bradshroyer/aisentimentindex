@@ -235,9 +235,12 @@ nonzero, since a dark feed fails every run while the other outlets' rows are sti
   99.6% with a real topic, 32% with two. A three-grader check of 40 random rows found no
   wrong topic and one wrong company tag (a background mention); background company mentions
   are the known weak spot. **New rows are tagged after each ingest**: `update.yml` runs
-  `tag_topics.py --apply --since <7 days ago> --limit 300 --budget 1.00` (direct calls) between the
+  `tag_topics.py --apply --since <30 days ago> --limit 300 --budget 1.00` (direct calls) between the
   ingest and the revalidate call (also after an ingest that exits nonzero), with `continue-on-error`, so a failed tag step never fails the
-  run and the next run catches up whatever it missed. Keep all three bounds on that step: a plain
+  run and the next run catches up whatever it missed. The script exits nonzero when most of a
+  run's rows fail, and the workflow then opens (or comments on) a `tagging-failure` issue.
+  Rows a rescore brings back on-topic have `topics = NULL`; after a rescore, run
+  `tag_topics.py` (dry run) then `--apply --batch` to tag them, since the workflow only reaches 30 days back. Keep all three bounds on that step: a plain
   `--apply` tags every untagged row with direct calls (~$0.002 each) and cannot see a local
   `.tag_batches.json`. Ongoing cost about $5/month: ~$3.40 in calls (~1,800 on-topic headlines a
   month) plus ~$1.80 in prompt-cache writes (one 3,009-token write per run that has rows to tag).
