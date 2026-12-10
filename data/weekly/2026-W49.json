@@ -1,0 +1,1136 @@
+{
+  "week": "2026-W49",
+  "status": "DRAFT",
+  "label": "Published on 2026-12-08 at https://sentimentindex.ai/weekly/2026-W49. Drafted by Claude from the week's data and checked by an automatic review.",
+  "published": true,
+  "published_on": "2026-12-08",
+  "post": {
+    "title": "Hacks, funding rounds and an OpenAI revenue report",
+    "dek": "The index read −0.09 for Nov 30 – Dec 6, down 0.03 from the prior week's −0.06, with readings near or just above zero from Monday to Wednesday and below zero from Thursday on.",
+    "direction": "down",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "Across 325 on-topic headlines the index read −0.09, down 0.03 from −0.06 in 2026-W48. Of those headlines, 125 scored positive, 190 negative and 10 neutral, a 38% positive and 58% negative split. This week's reading (−0.09) is the lowest of the 32 weeks since 2026-W18, the RSS-only period.",
+        "cites": []
+      },
+      {
+        "heading": "Monday and Tuesday: lab results, hacks and a lawsuit",
+        "body": "Monday read +0.02 and Tuesday +0.06, the week's highest daily reading among days with at least 10 headlines. Monday's coverage included MIT Tech Review's \"AI has helped crack the No. 1 problem in math. What now?\" and TechCrunch on Google and Molecule.one using AI to discover a commercially relevant chemical reaction, alongside Wired's look at people turning to a 12-step program over AI chatbots. The Guardian carried video of UK prime minister Andy Burnham confirming that a hack on the Department for Work and Pensions was enabled by AI. On Tuesday The Guardian and TechCrunch both reported that Canada may take some public services offline after AI-enabled attacks on its networks, Bloomberg reported that parents sued Google to keep its AI tools out of K-12 schools, and CNBC Tech reported Cerebras stock soaring on an Nvidia partnership.",
+        "cites": [
+          39301,
+          39309,
+          39278,
+          39320,
+          39318,
+          39360,
+          39331,
+          39340
+        ]
+      },
+      {
+        "heading": "Wednesday and Thursday: a heart test, a ban and a satellite",
+        "body": "Wednesday read +0.04 and Thursday −0.19. Wednesday's coverage included The Guardian on NHS patients in England being offered an AI test that can predict heart attacks a decade in advance, and TechCrunch on Sequoia, Index and Bessemer backing Ora to make the web ready for AI agents. Beside them ran Wired on AI apps that remove people's clothing still being available in Europe despite a ban, and an opinion piece by Bernie Sanders in The Guardian headlined \"Let me be clear: AI is a national emergency\". Thursday's coverage included Bloomberg on AI coding startup Cognition being valued in a new funding round, alongside CNBC Tech reporting, citing documents it reviewed, that Nvidia chips helped train a satellite's AI that was later used to target U.S. military bases.",
+        "cites": [
+          39420,
+          39417,
+          39436,
+          39487,
+          39449,
+          39459
+        ]
+      },
+      {
+        "heading": "Friday into the weekend: a revenue report and an extinction warning",
+        "body": "Friday read −0.24, Saturday −0.26 and Sunday −0.14; Saturday, December 5 had the week's lowest daily reading (−0.26) among days with at least 10 headlines. On Friday Bloomberg ran two headlines on a Wall Street Journal report that OpenAI is trailing a revenue goal, which Bloomberg tied to a global selloff in AI stocks; CNBC Tech reported that Anthropic will join a Nasdaq index under fast-entry rules, and Wired wrote that AI kids' toys are \"Close to Extinction This Christmas\". Saturday's coverage included BBC Technology on Anthropic investor Jaan Tallinn warning of extinction risk unless AI is kept under human control, beside Bloomberg on a Hon Hai revenue increase on sustained AI demand. On Sunday Bloomberg reported Moore Threads delivering GPUs for an AI cluster, and Fox News Tech reported that DoorDash says hackers used AI tools to access customer contact info.",
+        "cites": [
+          39510,
+          39512,
+          39517,
+          39537,
+          39571,
+          39573,
+          39604,
+          39614
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines this week, MIT Tech Review was the most positive (+0.18), and NPR Technology was the most critical (−0.38). Among outlets with at least 10 headlines in both weeks, BBC Technology moved the most: −0.09 to −0.20 (−0.11). Bloomberg, with 88 headlines, read −0.07 against +0.03 the week before. TechCrunch read +0.12 on 42 headlines and The Guardian −0.34 on 43, while CNBC Tech read −0.05 on 40.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 39301,
+        "why": "MIT Tech Review sets out the claim that AI helped crack a top math problem and asks what follows."
+      },
+      {
+        "id": 39459,
+        "why": "CNBC Tech traces, through documents it reviewed, how Nvidia chips came to train a satellite's AI later used to target U.S. bases."
+      },
+      {
+        "id": 39420,
+        "why": "The Guardian describes an AI heart-attack risk test that NHS patients in England are to be offered."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "numbers: section 2 ('Monday and Tuesday: lab results, hacks and a lawsuit') has '19%', which is not in the facts",
+        "quotes: section 3 ('Wednesday and Thursday: a heart test, a ban and a satellite') quotes 'nudify', which is not in the title or summary of a headline it cites",
+        "outlets: section 3 ('Wednesday and Thursday: a heart test, a ban and a satellite') writes 'Guardian'; use the site's name 'The Guardian'",
+        "outlets: section 3 ('Wednesday and Thursday: a heart test, a ban and a satellite') writes 'CNBC'; use the site's name 'CNBC Tech'"
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
+      "failures": []
+    },
+    {
+      "attempt": 4,
+      "step": "revise",
+      "failures": []
+    }
+  ],
+  "review": {
+    "version": "weekly-review-1+c6b42f4b04ae",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "52fbef24bf13034d",
+    "revisions": 2,
+    "sent_back": 2,
+    "rounds": [
+      {
+        "round": 1,
+        "text_sha": "74799e85e6da8841",
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "Monday's coverage included MIT Tech Review's \"AI has helped crack the No. 1 problem in math. What now?\" and TechCrunch on Google and Molecule.one",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph runs nine stories (39301, 39309, 39278, 39279, 39320, 39318, 39360, 39331, 39340) one after another, so it reads as a list.",
+            "ids": [
+              39301,
+              39309,
+              39278,
+              39279,
+              39320,
+              39318,
+              39360,
+              39331,
+              39340
+            ],
+            "fix": "Trim to the main Monday and Tuesday items, for example by dropping the Ars Technica Steam Next Fest item and naming the Canada story once ('The Guardian and TechCrunch both reported that Canada may take some public services offline'), or split Monday and Tuesday into separate paragraphs."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "43e9404782a5559f",
+        "issues": [
+          {
+            "where": "dek",
+            "passage": "with readings above zero early in the week and below it from Thursday on",
+            "kind": "numbers",
+            "severity": "minor",
+            "problem": "Monday (+0.02) and Wednesday (+0.04) sit inside the ±0.05 band the site calls neutral; only Tuesday (+0.06) was above it. 'Above zero' is literally true but reads as positive for days the site counts as neutral.",
+            "ids": [],
+            "fix": "with readings near or just above zero from Monday to Wednesday and below zero from Thursday on"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "text_sha": "52fbef24bf13034d",
+        "issues": []
+      }
+    ],
+    "open": [],
+    "notes": []
+  },
+  "facts": {
+    "week": "2026-W49",
+    "start": "2026-11-30",
+    "end": "2026-12-06",
+    "label": "Nov 30 – Dec 6, 2026",
+    "last_complete_day": "2026-12-07",
+    "data_through": "2026-12-08",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 325,
+      "pos": 125,
+      "neg": 190,
+      "neu": 10,
+      "mean": -0.0871,
+      "mean_display": "−0.09",
+      "pos_share_display": "38%",
+      "neg_share_display": "58%"
+    },
+    "prior_week": {
+      "week": "2026-W48",
+      "start": "2026-11-23",
+      "end": "2026-11-29",
+      "count": 236,
+      "mean": -0.0564,
+      "mean_display": "−0.06"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": -0.03,
+      "delta_raw": -0.0307,
+      "delta_display": "−0.03",
+      "magnitude_display": "0.03",
+      "direction": "down"
+    },
+    "days": [
+      {
+        "date": "2026-11-30",
+        "weekday": "Monday",
+        "label": "Mon Nov 30",
+        "count": 53,
+        "low_volume": false,
+        "mean": 0.0208,
+        "mean_display": "+0.02",
+        "pos": 24,
+        "neg": 27,
+        "neu": 2
+      },
+      {
+        "date": "2026-12-01",
+        "weekday": "Tuesday",
+        "label": "Tue Dec 1",
+        "count": 63,
+        "low_volume": false,
+        "mean": 0.0611,
+        "mean_display": "+0.06",
+        "pos": 33,
+        "neg": 26,
+        "neu": 4
+      },
+      {
+        "date": "2026-12-02",
+        "weekday": "Wednesday",
+        "label": "Wed Dec 2",
+        "count": 47,
+        "low_volume": false,
+        "mean": 0.0372,
+        "mean_display": "+0.04",
+        "pos": 24,
+        "neg": 22,
+        "neu": 1
+      },
+      {
+        "date": "2026-12-03",
+        "weekday": "Thursday",
+        "label": "Thu Dec 3",
+        "count": 59,
+        "low_volume": false,
+        "mean": -0.1907,
+        "mean_display": "−0.19",
+        "pos": 15,
+        "neg": 42,
+        "neu": 2
+      },
+      {
+        "date": "2026-12-04",
+        "weekday": "Friday",
+        "label": "Fri Dec 4",
+        "count": 56,
+        "low_volume": false,
+        "mean": -0.2437,
+        "mean_display": "−0.24",
+        "pos": 15,
+        "neg": 41,
+        "neu": 0
+      },
+      {
+        "date": "2026-12-05",
+        "weekday": "Saturday",
+        "label": "Sat Dec 5",
+        "count": 28,
+        "low_volume": false,
+        "mean": -0.2643,
+        "mean_display": "−0.26",
+        "pos": 7,
+        "neg": 20,
+        "neu": 1
+      },
+      {
+        "date": "2026-12-06",
+        "weekday": "Sunday",
+        "label": "Sun Dec 6",
+        "count": 19,
+        "low_volume": false,
+        "mean": -0.1421,
+        "mean_display": "−0.14",
+        "pos": 7,
+        "neg": 12,
+        "neu": 0
+      }
+    ],
+    "low_volume_days": [],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "ZDNet AI",
+        "count": 6,
+        "mean": 0.2167,
+        "mean_display": "+0.22",
+        "prior_count": 6,
+        "prior_mean": 0.0667,
+        "prior_mean_display": "+0.07",
+        "delta": 0.15,
+        "delta_display": "+0.15",
+        "magnitude_display": "0.15"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 14,
+        "mean": 0.1821,
+        "mean_display": "+0.18",
+        "prior_count": 9,
+        "prior_mean": -0.1444,
+        "prior_mean_display": "−0.14",
+        "delta": 0.32,
+        "delta_display": "+0.32",
+        "magnitude_display": "0.32"
+      },
+      {
+        "source": "TechCrunch",
+        "count": 42,
+        "mean": 0.1202,
+        "mean_display": "+0.12",
+        "prior_count": 28,
+        "prior_mean": 0.0679,
+        "prior_mean_display": "+0.07",
+        "delta": 0.05,
+        "delta_display": "+0.05",
+        "magnitude_display": "0.05"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 8,
+        "mean": -0.0375,
+        "mean_display": "−0.04",
+        "prior_count": 6,
+        "prior_mean": -0.05,
+        "prior_mean_display": "−0.05",
+        "delta": 0.01,
+        "delta_display": "+0.01",
+        "magnitude_display": "0.01"
+      },
+      {
+        "source": "CNBC Tech",
+        "count": 40,
+        "mean": -0.0462,
+        "mean_display": "−0.05",
+        "prior_count": 25,
+        "prior_mean": -0.114,
+        "prior_mean_display": "−0.11",
+        "delta": 0.06,
+        "delta_display": "+0.06",
+        "magnitude_display": "0.06"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 88,
+        "mean": -0.0653,
+        "mean_display": "−0.07",
+        "prior_count": 88,
+        "prior_mean": 0.0256,
+        "prior_mean_display": "+0.03",
+        "delta": -0.1,
+        "delta_display": "−0.10",
+        "magnitude_display": "0.10"
+      },
+      {
+        "source": "The Verge",
+        "count": 27,
+        "mean": -0.0852,
+        "mean_display": "−0.09",
+        "prior_count": 6,
+        "prior_mean": -0.0333,
+        "prior_mean_display": "−0.03",
+        "delta": -0.06,
+        "delta_display": "−0.06",
+        "magnitude_display": "0.06"
+      },
+      {
+        "source": "Fox News Tech",
+        "count": 6,
+        "mean": -0.1167,
+        "mean_display": "−0.12",
+        "prior_count": 9,
+        "prior_mean": -0.1944,
+        "prior_mean_display": "−0.19",
+        "delta": 0.07,
+        "delta_display": "+0.07",
+        "magnitude_display": "0.07"
+      },
+      {
+        "source": "NYT Technology",
+        "count": 9,
+        "mean": -0.1778,
+        "mean_display": "−0.18",
+        "prior_count": 5,
+        "prior_mean": -0.4,
+        "prior_mean_display": "−0.40",
+        "delta": 0.22,
+        "delta_display": "+0.22",
+        "magnitude_display": "0.22"
+      },
+      {
+        "source": "Wired",
+        "count": 16,
+        "mean": -0.1812,
+        "mean_display": "−0.18",
+        "prior_count": 9,
+        "prior_mean": 0.0667,
+        "prior_mean_display": "+0.07",
+        "delta": -0.25,
+        "delta_display": "−0.25",
+        "magnitude_display": "0.25"
+      },
+      {
+        "source": "BBC Technology",
+        "count": 15,
+        "mean": -0.2033,
+        "mean_display": "−0.20",
+        "prior_count": 10,
+        "prior_mean": -0.095,
+        "prior_mean_display": "−0.09",
+        "delta": -0.11,
+        "delta_display": "−0.11",
+        "magnitude_display": "0.11"
+      },
+      {
+        "source": "The Guardian",
+        "count": 43,
+        "mean": -0.3395,
+        "mean_display": "−0.34",
+        "prior_count": 31,
+        "prior_mean": -0.3,
+        "prior_mean_display": "−0.30",
+        "delta": -0.04,
+        "delta_display": "−0.04",
+        "magnitude_display": "0.04"
+      },
+      {
+        "source": "NPR Technology",
+        "count": 11,
+        "mean": -0.3773,
+        "mean_display": "−0.38",
+        "prior_count": 4,
+        "prior_mean": 0.05,
+        "prior_mean_display": "+0.05",
+        "delta": -0.43,
+        "delta_display": "−0.43",
+        "magnitude_display": "0.43"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "highest_day",
+        "claim": "Tuesday, December 1, 2026 had the week's highest daily reading (+0.06) among days with at least 10 headlines.",
+        "terms": [
+          "highest"
+        ],
+        "subjects": [
+          "Tuesday",
+          "Dec 1",
+          "December 1"
+        ],
+        "values": [
+          "+0.06"
+        ]
+      },
+      {
+        "id": "lowest_day",
+        "claim": "Saturday, December 5, 2026 had the week's lowest daily reading (−0.26) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Saturday",
+          "Dec 5",
+          "December 5"
+        ],
+        "values": [
+          "−0.26"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, MIT Tech Review was the most positive (+0.18).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "MIT Tech Review"
+        ],
+        "values": [
+          "+0.18"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, NPR Technology was the most critical (−0.38).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "NPR Technology"
+        ],
+        "values": [
+          "−0.38"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, BBC Technology moved the most: −0.09 to −0.20 (−0.11).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "BBC Technology"
+        ],
+        "values": [
+          "−0.11",
+          "0.11"
+        ]
+      },
+      {
+        "id": "lowest_week_in_window",
+        "claim": "This week's reading (−0.09) is the lowest of the 32 weeks since 2026-W18 (the RSS-only period).",
+        "terms": [
+          "lowest",
+          "since"
+        ],
+        "subjects": [
+          "2026-W18",
+          "Apr 27",
+          "weeks"
+        ],
+        "values": [
+          "−0.09"
+        ],
+        "numbers": [
+          "32"
+        ],
+        "dates": [
+          "2026-04-27"
+        ]
+      }
+    ],
+    "annotations": [],
+    "headlines": [
+      {
+        "id": 39278,
+        "date": "2026-11-30",
+        "weekday": "Monday",
+        "source": "Wired",
+        "title": "'Like Being Friends With Your Drug Dealer':    Inside AA for AI",
+        "summary": "Experts say a new wave of AI addicts is turning to the 12-step program to break their addiction to Claude and ChatGPT. But how to stay sober in a world increasingly built around the technology?",
+        "url": "https://www.wired.com/story/like-being-friends-with-your-drug-dealer-inside-aa-for-ai/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "People are reportedly turning to 12-step programs to break compulsive dependence on AI chatbots, casting the technology as addictive.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39279,
+        "date": "2026-11-30",
+        "weekday": "Monday",
+        "source": "Ars Technica",
+        "title": "February's Steam Next Fest is canceled as Valve is swamped by AI slop",
+        "summary": "Platform review process can't keep up with \"the recent substantial increase in games.\"",
+        "url": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A flood of AI-generated games has overwhelmed Valve's review process, forcing cancellation of a major showcase event.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39301,
+        "date": "2026-11-30",
+        "weekday": "Monday",
+        "source": "MIT Tech Review",
+        "title": "AI has helped crack the No. 1 problem in math. What now?",
+        "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. At a conference in the UK's Houses of Parliament last week, Timothy Gowers, a mathematician at the University of Cambridge who won the Fields Medal (the most prestigious prize in math) in&#8230;",
+        "url": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "AI is credited with helping crack math's top problem, a major capability milestone, with open questions about what follows.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39304,
+        "date": "2026-11-30",
+        "weekday": "Monday",
+        "source": "MIT Tech Review",
+        "title": "Greater Zurich: A frontier lab for physical AI",
+        "summary": "Zurich-based startup Enact Intelligence recently closed a $30 million pre-seed round backed by AI pioneer Yann LeCun, Mistral CEO Arthur Mensch, and Hugging Face co-founder Thomas Wolf. Their bet is giving robots a sense of touch. A robot can recognize a drinking glass in a split second, but knowing how to grip it firmly without&#8230;",
+        "url": "https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A Zurich physical-AI startup raised $30 million from prominent AI figures to give robots a sense of touch.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39309,
+        "date": "2026-11-30",
+        "weekday": "Monday",
+        "source": "TechCrunch",
+        "title": "New AI-driven chemistry discovery points the way to 'alien science'",
+        "summary": "Google and Molecule.one used AI to discover a commercially relevant chemical reaction, showing the potential for automated laboratories to upend everything from drug discovery to materials science.",
+        "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "AI found a commercially useful chemical reaction, suggesting automated labs could transform drug discovery and materials science.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39314,
+        "date": "2026-11-30",
+        "weekday": "Monday",
+        "source": "TechCrunch",
+        "title": "This startup uses AI to predict building and bridge collapses from space",
+        "summary": "Caelus Space uses AI and satellite images to detect tiny structural shifts.",
+        "url": "https://techcrunch.com/2026/11/30/this-startup-uses-ai-to-predict-building-and-bridge-collapses-from-space/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A startup applies AI to satellite imagery to spot small structural shifts, offering a potential safety use for the technology.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39320,
+        "date": "2026-11-30",
+        "weekday": "Monday",
+        "source": "The Guardian",
+        "title": "UK's Burnham confirms AI enabled hack on government - video",
+        "summary": "The UK's prime minister Andy Burnham confirmed on Monday that a hack on the Department for Work and Pensions' IT systems was enabled by AI. Burnham said it was time to draw a 'line in the sand' to ensure humans stay in control of the fast-advancing technologyDWP hack was enabled by AI, Andy Burnham tells MPs Continue reading...",
+        "url": "https://www.theguardian.com/politics/video/2026/nov/30/uks-burnham-confirms-ai-enabled-hack-on-government-video",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "AI was used to enable a hack on government welfare systems, prompting the prime minister's call to keep humans in control of AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39283,
+        "date": "2026-12-01",
+        "weekday": "Tuesday",
+        "source": "BBC Technology",
+        "title": "How gaming chip maker Nvidia became an AI giant worth trillions - in charts",
+        "summary": "In just a few years, the chipmaker has grown to become one of the world's most important technology companies. The BBC breaks down its spectacular rise.",
+        "url": "https://www.bbc.co.uk/news/articles/cmlywr43871do?at_medium=RSS&at_campaign=rss",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Nvidia's AI-driven growth into a trillion-dollar company signals strong commercial demand for AI hardware.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39318,
+        "date": "2026-12-01",
+        "weekday": "Tuesday",
+        "source": "The Guardian",
+        "title": "Canada warns some public websites may go offline after detecting AI enabled cyber attack",
+        "summary": "Intrusion into the country's digital networks was found over the past several weeks and comes amid a surge in AI-driven hacking disclosuresThe Canadian government has said it has detected unauthorised activity in its digital networks, apparently involving AI tools, and warned that some public websites and services may temporarily go offline.The Office of the Chief Information Officer said the activity was detected over the past several weeks, adding that any shutdowns would be precautionary while security patches are installed, it said. Continue reading...",
+        "url": "https://www.theguardian.com/world/2026/dec/01/canada-public-websites-warning-after-detecting-ai-cyber-attack",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI tools apparently used to breach Canadian government networks, possibly forcing websites offline, highlighting AI's misuse in hacking.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39331,
+        "date": "2026-12-01",
+        "weekday": "Tuesday",
+        "source": "Bloomberg",
+        "title": "Google Sued by Parents Trying to Keep AI Out of Schools",
+        "summary": "A group of parents sued Google on Tuesday to curb the tech giant's aggressive push to distribute its artificial intelligence tools to students in K-12 schools.",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-01/google-sued-by-parents-trying-to-keep-ai-out-of-schools",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Parents are suing to curb Google's distribution of AI tools to K-12 students, a legal challenge to AI adoption in schools.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39340,
+        "date": "2026-12-01",
+        "weekday": "Tuesday",
+        "source": "CNBC Tech",
+        "title": "Cerebras stock soars 19% on Nvidia AI inference partnership",
+        "summary": "Cerebras and Nvidia announced a partnership Tuesday to combine both companies' hardware through Nvidia's Dynamo software system.",
+        "url": "https://www.cnbc.com/2026/12/01/cerebras-stock-nvidia-partnership.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI chipmaker's shares jumped after a partnership linking its inference hardware with Nvidia's, signaling investor enthusiasm for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39360,
+        "date": "2026-12-01",
+        "weekday": "Tuesday",
+        "source": "TechCrunch",
+        "title": "Canada may take some public services offline following AI-powered hacks on government departments",
+        "summary": "Canada is the latest country grappling with a spate of AI-driven cyberattacks in recent weeks.",
+        "url": "https://techcrunch.com/2026/12/01/canada-may-take-some-public-services-offline-following-ai-powered-hacks-on-government-departments/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI-driven cyberattacks on government departments could force Canada to pull public services offline, showing AI used for harm.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39369,
+        "date": "2026-12-01",
+        "weekday": "Tuesday",
+        "source": "Wired",
+        "title": "Amazon Says Its Open-Weight Ergo AI Model Is the 'Most Capable' to Date",
+        "summary": "Ergo gives the US a homegrown open-weight model to compete with both China and proprietary AI labs.",
+        "url": "https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Amazon releases an open-weight model it calls its most capable, giving the US a homegrown rival to China and proprietary labs.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39373,
+        "date": "2026-12-01",
+        "weekday": "Tuesday",
+        "source": "ZDNet AI",
+        "title": "How Google's CellGemma model could improve cancer research - and AI's reputation",
+        "summary": "Open-weight AI that advances science may land better in a rough PR environment for Big Tech.",
+        "url": "https://www.zdnet.com/innovation/google-cellgemma-cancer-research-advance-ai-public-benefit/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "An open-weight AI model could advance cancer research and help repair AI's public image amid Big Tech's troubled reputation.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39417,
+        "date": "2026-12-02",
+        "weekday": "Wednesday",
+        "source": "TechCrunch",
+        "title": "Sequoia, Index, and Bessemer back Ora's $75M bet to make the web ready for AI agents",
+        "summary": "Ora, valued at $435M just six months after its founding, is working with Google, Anthropic and OpenAI on AI agent research.",
+        "url": "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Top investors put $75M into a young startup building web infrastructure for AI agents, alongside work with major AI labs.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39420,
+        "date": "2026-12-02",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "NHS patients in England to be offered AI test that can predict heart attacks a decade in advance",
+        "summary": "World-first technology that detects hidden signs of inflammation in coronary arteries could help prevent thousands of deathsThousands of patients in England are to be offered a world-first AI test that can predict the risk of heart attacks a decade in advance.Guidance published on Wednesday by the National Institute for Health and Care Excellence (Nice) recommends the use of the AI tool, CaRi-Heart, for everyone who undergoes a cardiac CT scan after experiencing chest pain. Continue reading...",
+        "url": "https://www.theguardian.com/society/2026/dec/02/nhs-patients-england-ai-test-predict-heart-attack-risk",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "A national health body recommends an AI heart-risk tool for chest-pain patients, which could help prevent thousands of deaths.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39436,
+        "date": "2026-12-02",
+        "weekday": "Wednesday",
+        "source": "Wired",
+        "title": "Popular Deepfake 'Nudify' Apps Are Still Available in Europe Despite Ban",
+        "summary": "Despite a new prohibition, apps that remove people's clothing using AI are still readily available from within the EU.",
+        "url": "https://www.wired.com/story/deepfake-nude-ban-in-europe-not-working/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI clothing-removal apps remain easy to get in the EU despite a ban, showing harmful AI uses evading enforcement.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39487,
+        "date": "2026-12-02",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "Let me be clear: AI is a national emergency | Bernie Sanders",
+        "summary": "On the Senate floor, Sanders urged lawmakers to take the warnings of scientists and experts seriously, and to act now to prevent a catastrophe for humanityLet me be clear: the extraordinarily rapid growth of artificial intelligence poses an unprecedented threat to our economy and the possible loss of many millions of jobs. It poses a threat to privacy rights in America. It poses a threat to the emotional wellbeing of our children, who are increasingly addicted to screens. And it poses a threat to the stability of our democracy and political institutions.But as enormously important as each of these issues is, there is a concern that is even greater. And that is the impact that advanced AI may have on the very future of the human race. Continue reading...",
+        "url": "https://www.theguardian.com/commentisfree/2026/dec/02/let-me-be-clear-ai-is-a-national-emergency",
+        "score": -0.85,
+        "score_display": "−0.85",
+        "rationale": "A senator calls AI a threat to jobs, privacy, children, democracy and possibly humanity, urging lawmakers to act now.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39449,
+        "date": "2026-12-03",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "AI Coding Startup Cognition Valued at $78 Billion in New Round",
+        "summary": "Cognition AI Inc. has raised more than $3 billion in funding at a $78 billion valuation, propelling the artificial intelligence coding company into the upper ranks of the most valuable startups. The round, set to be announced Thursday, was led by Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed Venture Partners. The valuation includes the money raised. Bloomberg previously reported details of the funding discussions.San Francisco-based Cognition is part of a growing crop o",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI coding company raised over $3 billion, joining the most valuable startups and signaling strong investor appetite for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39459,
+        "date": "2026-12-03",
+        "weekday": "Thursday",
+        "source": "CNBC Tech",
+        "title": "Nvidia's chips helped train a Chinese satellite's AI. Then Iran used it to attack the U.S.",
+        "summary": "Nvidia chips were used to train an Iranian-owned satellite's AI, according to documents reviewed by CNBC. The satellite targeted U.S. military bases.",
+        "url": "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Documents tie AI chips to training a satellite's AI that was later used to target U.S. bases, implicating AI hardware in military harm.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39510,
+        "date": "2026-12-04",
+        "weekday": "Friday",
+        "source": "Bloomberg",
+        "title": "OpenAI Revenue Slowdown Report Sparks Global AI Slump",
+        "summary": "OpenAI's growth has stalled since the end of the third quarter, according to a Wall Street Journal report, with the company trailing a revenue goal set for the final quarter. The report is helping to fuel a global selloff in artificial intelligence stocks. Matt Bloxham of Bloomberg Intelligence has more. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-12-04/openai-revenue-slowdown-report-sparks-global-ai-slump-video",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "OpenAI's reported stalled growth and missed revenue goal are helping drive a global selloff in AI stocks.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39512,
+        "date": "2026-12-04",
+        "weekday": "Friday",
+        "source": "Bloomberg",
+        "title": "OpenAI Revenue Slowdown Report Fuels Global AI Selloff",
+        "summary": "OpenAI is trailing a revenue goal set for the final quarter, the Wall Street Journal reported, sparking a global slump in artificial intelligence stocks on concern the technology's payoff may prove disappointing.",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-04/openai-is-falling-behind-internal-revenue-target-wsj-says",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "OpenAI reportedly missing a revenue target triggered a global AI stock slump amid doubts the technology will pay off.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39517,
+        "date": "2026-12-04",
+        "weekday": "Friday",
+        "source": "CNBC Tech",
+        "title": "Anthropic to join Nasdaq-100 Index under fast-entry rules for newly listed companies",
+        "summary": "Anthropic will join the Nasdaq-100 Index in December under an accelerated inclusion process for newly listed companies, Nasdaq said.",
+        "url": "https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html",
+        "score": 0.5,
+        "score_display": "+0.50",
+        "rationale": "An AI company gains fast-track entry to a major stock index, signaling market stature and broader investor access.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39537,
+        "date": "2026-12-04",
+        "weekday": "Friday",
+        "source": "Wired",
+        "title": "AI Kids Toys Are Close to Extinction This Christmas",
+        "summary": "Delisted on Amazon, soon to be banned in New York and California, and pivoting toward the elderly, AI toy makers don't have much holiday cheer left.",
+        "url": "https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "AI toys are being delisted, face looming state bans, and makers are retreating from the kids' market toward the elderly.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39571,
+        "date": "2026-12-05",
+        "weekday": "Saturday",
+        "source": "BBC Technology",
+        "title": "Keep AI under human control or risk extinction, Anthropic investor warns",
+        "summary": "Billionaire Jaan Tallinn tells the BBC if governments do not act on Artifical Intelligence he expects \"human extinction in the next few years\".",
+        "url": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "A prominent investor warns that without government action, AI could lead to human extinction within years, urging tighter control.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39573,
+        "date": "2026-12-05",
+        "weekday": "Saturday",
+        "source": "Bloomberg",
+        "title": "Hon Hai Reports 49% Increase in Revenue on Sustained AI Demand",
+        "summary": "Hon Hai Precision Industry Co.'s monthly sales rose 49% from a year earlier, signaling that demand from the global artificial intelligence infrastructure buildout remained strong.",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-05/hon-hai-reports-49-increase-in-revenue-on-sustained-ai-demand",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Sales jumped on continued AI infrastructure demand, indicating the buildout remains strong and commercially lucrative.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39604,
+        "date": "2026-12-06",
+        "weekday": "Sunday",
+        "source": "Bloomberg",
+        "title": "China's Moore Threads Delivers 20,000 GPUs for AI Cluster",
+        "summary": "Moore Threads Technology Co. said it completed delivery of 20,000 graphics processing units for a single artificial intelligence computing cluster, its largest batch delivery for such a project.",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-06/china-s-moore-threads-delivers-20-000-gpus-for-ai-cluster",
+        "score": 0.5,
+        "score_display": "+0.50",
+        "rationale": "A Chinese chipmaker completed its largest-ever GPU delivery for one AI computing cluster, signaling growing AI infrastructure buildout.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39614,
+        "date": "2026-12-06",
+        "weekday": "Sunday",
+        "source": "Fox News Tech",
+        "title": "DoorDash data breach exposes personal info in AI attack",
+        "summary": "DoorDash says hackers used AI tools to access customer contact info, and experts warn the data breach could fuel convincing phishing scams targeting users.",
+        "url": "https://www.foxnews.com/tech/doordash-data-breach-exposes-personal-info-ai-attack",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Hackers reportedly used AI tools to steal customer contact data, showing AI enabling breaches that could feed phishing scams.",
+        "low_volume_day": false
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 325 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.01",
+      "+0.02",
+      "+0.03",
+      "+0.04",
+      "+0.05",
+      "+0.06",
+      "+0.07",
+      "+0.12",
+      "+0.15",
+      "+0.18",
+      "+0.22",
+      "+0.32",
+      "+0.50",
+      "+0.60",
+      "+0.70",
+      "+0.80",
+      "0",
+      "0.01",
+      "0.02",
+      "0.03",
+      "0.04",
+      "0.05",
+      "0.06",
+      "0.07",
+      "0.10",
+      "0.11",
+      "0.15",
+      "0.22",
+      "0.25",
+      "0.32",
+      "0.43",
+      "1",
+      "10",
+      "11",
+      "12",
+      "125",
+      "13",
+      "14",
+      "15",
+      "16",
+      "19",
+      "190",
+      "2",
+      "20",
+      "22",
+      "236",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "3",
+      "31",
+      "32",
+      "325",
+      "33",
+      "38%",
+      "4",
+      "40",
+      "41",
+      "42",
+      "43",
+      "47",
+      "49",
+      "5",
+      "53",
+      "56",
+      "58%",
+      "59",
+      "6",
+      "63",
+      "7",
+      "8",
+      "88",
+      "9",
+      "−0.03",
+      "−0.04",
+      "−0.05",
+      "−0.06",
+      "−0.07",
+      "−0.09",
+      "−0.10",
+      "−0.11",
+      "−0.12",
+      "−0.14",
+      "−0.18",
+      "−0.19",
+      "−0.20",
+      "−0.24",
+      "−0.25",
+      "−0.26",
+      "−0.30",
+      "−0.34",
+      "−0.38",
+      "−0.40",
+      "−0.43",
+      "−0.60",
+      "−0.70",
+      "−0.85"
+    ],
+    "consistency": {
+      "headlines_fetched": 325,
+      "daily_scores_count": 325,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-4+6e1b12b727a8",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 2.0,
+    "calls": [
+      {
+        "attempt": 1,
+        "step": "draft",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChpYqhorbDsNiqeVJUMpB",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 34,
+          "output_tokens": 3226,
+          "cache_creation_input_tokens": 12530,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.127306
+      },
+      {
+        "attempt": 2,
+        "step": "retry",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChpYsk9JrofhoZJakVBx2",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2069,
+          "output_tokens": 2229,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12530
+        },
+        "cost_usd": 0.055362
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChpYtwo4cwEKMdnxAw6K3",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1978,
+          "output_tokens": 2095,
+          "cache_creation_input_tokens": 12640,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.113012
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChpYvP1u6Kg81gzgGF4Vt",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2170,
+          "output_tokens": 1985,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12530
+        },
+        "cost_usd": 0.050886
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChpYwR7gTrNpkpKXG3pj9",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2115,
+          "output_tokens": 1639,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12640
+        },
+        "cost_usd": 0.043768
+      },
+      {
+        "attempt": 6,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChpYxatL7rxHrdMxBAp3v",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2046,
+          "output_tokens": 1775,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12530
+        },
+        "cost_usd": 0.04619
+      },
+      {
+        "attempt": 7,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChpYyUXsUtLbzYYnZMA5T",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2112,
+          "output_tokens": 1892,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12640
+        },
+        "cost_usd": 0.048816
+      }
+    ],
+    "tokens": {
+      "input": 100564,
+      "output": 14841
+    },
+    "total_cost_usd": 0.48534,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-08",
+    "data_fetched_at": "2026-12-08T16:09:45+00:00",
+    "generated_at": "2026-12-08T16:11:50+00:00",
+    "script": "scripts/weekly_post.py"
+  }
+}
