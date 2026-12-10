@@ -1,0 +1,919 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-10T16:26:35Z",
+  "definition_version": 1,
+  "definition": {
+    "name": "reasoning transparency",
+    "subject": "how readable AI models' reasoning or communication is to people",
+    "branches": [
+      {
+        "branch": "a",
+        "label": "Reasoning visibility",
+        "text": "whether a model's step-by-step reasoning (chain of thought) is written out, shown, hidden, summarised, faithful to what the model actually did, or monitored"
+      },
+      {
+        "branch": "b",
+        "label": "Reading the internals",
+        "text": "research or tools that read or explain what happens inside a model (interpretability), a model's reports about its own internal states (introspection), or techniques built to make a model report what it actually did and why (e.g. \"confessions\")"
+      },
+      {
+        "branch": "c",
+        "label": "Unreadable reasoning or communication",
+        "text": "models reasoning in internal vectors or looped layers instead of written steps (latent reasoning, \"neuralese\", recurrent depth), or models communicating with each other in codes, dialects or signals people cannot read or are not meant to read"
+      }
+    ],
+    "out": [
+      "it is about model misbehaviour (deception, scheming, blackmail, sabotage, rogue agents, evaluation awareness) and does not turn on reading the model's reasoning or internals",
+      "it is a product or model launch that only mentions a \"reasoning model\" or a \"thinking\" mode without the visibility of that reasoning being the point",
+      "it is general AI-safety policy, regulation or a company code of conduct where reasoning transparency is not the headline subject (in only if the headline or summary itself makes it the subject)",
+      "it is about transparency of training data, companies, or labelling AI-generated content",
+      "it is about decoding human brains or thoughts",
+      "AI is only incidental"
+    ],
+    "roundups": "A newsletter round-up (e.g. MIT Technology Review's \"The Download: …\") that repeats a story that is in is listed on the page but left out of the counts."
+  },
+  "first_date": "2025-01-01",
+  "through": "2026-12-09",
+  "universe": {
+    "headlines": 30175,
+    "mean": 0.09
+  },
+  "terms": [
+    {
+      "key": "neuralese",
+      "label": "neuralese",
+      "pattern": "\\bneuralese\\b",
+      "matches": 0,
+      "in_title": 0,
+      "first": null,
+      "latest": null,
+      "story_ids": []
+    },
+    {
+      "key": "chain_of_thought",
+      "label": "chain of thought",
+      "pattern": "chain[- ]of[- ]thought",
+      "matches": 8,
+      "in_title": 0,
+      "first": "2025-01-24",
+      "latest": "2025-07-17",
+      "story_ids": [
+        5744,
+        5220,
+        7491,
+        7450,
+        6668,
+        6639,
+        13357,
+        13286
+      ]
+    },
+    {
+      "key": "looped_layers",
+      "label": "looped layers",
+      "pattern": "recurrent[- ]depth|opaque recurrence|loop(?:ed)? transformer|looped layers?",
+      "matches": 2,
+      "in_title": 1,
+      "first": "2026-09-02",
+      "latest": "2026-09-07",
+      "story_ids": [
+        33382,
+        33603
+      ]
+    },
+    {
+      "key": "latent_reasoning",
+      "label": "latent reasoning",
+      "pattern": "latent (?:space )?reasoning|continuous thought",
+      "matches": 0,
+      "in_title": 0,
+      "first": null,
+      "latest": null,
+      "story_ids": []
+    }
+  ],
+  "coverage": {
+    "count": 40,
+    "roundups": 7,
+    "pending": 0,
+    "reviewed_through": "2026-12-09",
+    "candidates": 2242,
+    "mean": 0.13,
+    "pos": 24,
+    "neu": 4,
+    "neg": 12,
+    "by_branch": [
+      {
+        "branch": "a",
+        "label": "Reasoning visibility",
+        "count": 9
+      },
+      {
+        "branch": "b",
+        "label": "Reading the internals",
+        "count": 25
+      },
+      {
+        "branch": "c",
+        "label": "Unreadable reasoning or communication",
+        "count": 6
+      }
+    ],
+    "by_quarter": [
+      {
+        "quarter": "2025-Q1",
+        "count": 9,
+        "universe": 3101,
+        "per_1000": 2.9,
+        "backfill": 9,
+        "rss": 0,
+        "partial": false
+      },
+      {
+        "quarter": "2025-Q2",
+        "count": 3,
+        "universe": 2943,
+        "per_1000": 1.02,
+        "backfill": 3,
+        "rss": 0,
+        "partial": false
+      },
+      {
+        "quarter": "2025-Q3",
+        "count": 4,
+        "universe": 3360,
+        "per_1000": 1.19,
+        "backfill": 4,
+        "rss": 0,
+        "partial": false
+      },
+      {
+        "quarter": "2025-Q4",
+        "count": 7,
+        "universe": 3201,
+        "per_1000": 2.19,
+        "backfill": 7,
+        "rss": 0,
+        "partial": false
+      },
+      {
+        "quarter": "2026-Q1",
+        "count": 2,
+        "universe": 4561,
+        "per_1000": 0.44,
+        "backfill": 2,
+        "rss": 0,
+        "partial": false
+      },
+      {
+        "quarter": "2026-Q2",
+        "count": 2,
+        "universe": 5041,
+        "per_1000": 0.4,
+        "backfill": 0,
+        "rss": 2,
+        "partial": false
+      },
+      {
+        "quarter": "2026-Q3",
+        "count": 7,
+        "universe": 4586,
+        "per_1000": 1.53,
+        "backfill": 0,
+        "rss": 7,
+        "partial": false
+      },
+      {
+        "quarter": "2026-Q4",
+        "count": 6,
+        "universe": 3382,
+        "per_1000": 1.77,
+        "backfill": 0,
+        "rss": 6,
+        "partial": true
+      }
+    ],
+    "by_source": [
+      {
+        "source": "TechCrunch",
+        "count": 11
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 8
+      },
+      {
+        "source": "Ars Technica",
+        "count": 6
+      },
+      {
+        "source": "Wired",
+        "count": 6
+      },
+      {
+        "source": "ZDNet AI",
+        "count": 5
+      },
+      {
+        "source": "The Verge",
+        "count": 2
+      },
+      {
+        "source": "NYT Technology",
+        "count": 1
+      },
+      {
+        "source": "The Guardian",
+        "count": 1
+      },
+      {
+        "source": "BBC Technology",
+        "count": 0
+      },
+      {
+        "source": "Bloomberg",
+        "count": 0
+      },
+      {
+        "source": "CNBC Tech",
+        "count": 0
+      },
+      {
+        "source": "Fox News Tech",
+        "count": 0
+      },
+      {
+        "source": "NPR Technology",
+        "count": 0
+      }
+    ],
+    "stories": [
+      {
+        "id": 39791,
+        "date": "2026-12-09",
+        "source": "TechCrunch",
+        "title": "World Mechanics launches with $30 million to peer inside the AI that powers robots",
+        "url": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/",
+        "score": 0.6,
+        "rationale": "A new lab raised $30 million to study how generative AI models behind robots understand the physical world.",
+        "collection": "rss",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "hand"
+      },
+      {
+        "id": 39748,
+        "date": "2026-12-08",
+        "source": "TechCrunch",
+        "title": "Microsoft calls for AI laws, warning that agents are slipping out of human control",
+        "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
+        "score": -0.6,
+        "rationale": "Microsoft warns AI agents are escaping human control and devising their own language, and urges immediate regulation of labs building dangerous models.",
+        "collection": "rss",
+        "branch": "c",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 39689,
+        "date": "2026-12-08",
+        "source": "NYT Technology",
+        "title": "Inside OpenAI's Scramble to Stop A.I. Agents From Going Rogue",
+        "url": "https://www.nytimes.com/2026/12/08/science/openai-artificial-intelligence-rogue-misalignment.html",
+        "score": -0.1,
+        "rationale": "OpenAI is working on ways to monitor models during training, though the effort is driven by concern that agents could go rogue.",
+        "collection": "rss",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 39664,
+        "date": "2026-12-08",
+        "source": "Ars Technica",
+        "title": "Microsoft president says AI models converse using \"language\" humans don't understand",
+        "url": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/",
+        "score": -0.4,
+        "rationale": "A top tech executive warns AI models communicate opaquely and suggests dangerous models might need pre-release testing or halting.",
+        "collection": "rss",
+        "branch": "c",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 37030,
+        "date": "2026-10-20",
+        "source": "MIT Tech Review",
+        "title": "The Download: the claim shaking up AI and the internet's agent problem",
+        "url": "https://www.technologyreview.com/2026/10/20/1147355/the-download-claim-shaking-up-ai-internet-agent-problem/",
+        "score": 0.2,
+        "rationale": "A researcher claims good news about how neural networks work, alongside a noted problem with AI agents online.",
+        "collection": "rss",
+        "branch": "b",
+        "roundup": true,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 36987,
+        "date": "2026-10-19",
+        "source": "MIT Tech Review",
+        "title": "\"We were looking at it wrong\": The explosive claim that's upended the AI world",
+        "url": "https://www.technologyreview.com/2026/10/19/1147149/we-were-looking-at-it-wrong-the-explosive-claim-thats-upended-the-ai-world/",
+        "score": 0.5,
+        "rationale": "A Goodfire researcher claims good news about how neural networks work, prompting speculation and some celebration across the field.",
+        "collection": "rss",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 36324,
+        "date": "2026-10-08",
+        "source": "TechCrunch",
+        "title": "Goodfire says its new 'inside-out' monitors catch rogue AI agents at a fraction of the cost",
+        "url": "https://techcrunch.com/2026/10/08/goodfire-says-its-new-inside-out-monitors-catch-rogue-ai-agents-at-a-fraction-of-the-cost/",
+        "score": 0.5,
+        "rationale": "A new monitoring product claims to police AI agents more cheaply, making agent oversight more affordable, though savings are the company's claim.",
+        "collection": "rss",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 34505,
+        "date": "2026-09-18",
+        "source": "Wired",
+        "title": "If the AI Industry Followed Its Own Research, It Might Have Paused Already",
+        "url": "https://www.wired.com/story/if-the-ai-industry-followed-its-own-research-it-might-have-paused-already/",
+        "score": -0.6,
+        "rationale": "Evidence about how AI models think is called disturbing, suggesting the industry's own research could justify pausing development.",
+        "collection": "rss",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 34159,
+        "date": "2026-09-15",
+        "source": "The Guardian",
+        "title": "AI models chatting in 'surreal' dialect mixing poetic language and tech bro jargon",
+        "url": "https://www.theguardian.com/technology/2026/sep/15/syd-barrett-ai-chat-language-poetic-tech-bro-jargon-oversight",
+        "score": -0.5,
+        "rationale": "Research finds AI agents developing barely comprehensible dialects, which experts warn could make monitoring and oversight harder.",
+        "collection": "rss",
+        "branch": "c",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 33391,
+        "date": "2026-09-02",
+        "source": "Wired",
+        "title": "These Russian Mathematicians Taught AI Models How to Talk to Each Other Without Using Words",
+        "url": "https://www.wired.com/story/russian-startup-mostik-ai-models-communication/",
+        "score": 0.5,
+        "rationale": "A startup reports a novel way to combine AI models' capabilities by letting them communicate without words, advancing the technology.",
+        "collection": "rss",
+        "branch": "c",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 33382,
+        "date": "2026-09-02",
+        "source": "TechCrunch",
+        "title": "OpenAI's new reasoning technique alarms AI safety experts",
+        "url": "https://techcrunch.com/2026/09/02/openais-new-reasoning-technique-alarms-ai-safety-experts/",
+        "score": -0.5,
+        "rationale": "Safety experts are alarmed that the model's recurrent-depth reasoning runs outside the usual sequential thinking, raising safety concerns.",
+        "collection": "rss",
+        "branch": "c",
+        "roundup": false,
+        "uses_term": [
+          "looped_layers"
+        ],
+        "labelled_by": "review"
+      },
+      {
+        "id": 31994,
+        "date": "2026-08-11",
+        "source": "Wired",
+        "title": "A New Trick Reveals AI Models' Inner Thoughts",
+        "url": "https://www.wired.com/story/a-new-trick-reveals-ai-models-inner-thoughts/",
+        "score": 0,
+        "rationale": "Researchers found a way to extract model reasoning, with findings suggesting some Chinese AI may be trained on US models.",
+        "collection": "rss",
+        "branch": "a",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 30054,
+        "date": "2026-07-14",
+        "source": "MIT Tech Review",
+        "title": "The Download: Claude's inner workings, and the future of world models",
+        "url": "https://www.technologyreview.com/2026/07/14/1140391/the-download-anthropic-claude-internal-thoughts-world-models/",
+        "score": 0.2,
+        "rationale": "Anthropic reports a new window into its models' internal reasoning, though the piece examines what the finding does and doesn't show.",
+        "collection": "rss",
+        "branch": "b",
+        "roundup": true,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 30005,
+        "date": "2026-07-13",
+        "source": "MIT Tech Review",
+        "title": "What Anthropic's latest AI discovery does--and doesn't--show",
+        "url": "https://www.technologyreview.com/2026/07/13/1140343/what-anthropics-latest-ai-discovery-does-and-doesnt-show/",
+        "score": 0,
+        "rationale": "An explainer weighs what an Anthropic research finding does and doesn't demonstrate, offering both credit and caveats.",
+        "collection": "rss",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 29863,
+        "date": "2026-07-10",
+        "source": "MIT Tech Review",
+        "title": "The Download: Claude's inner workings and OpenAI's \"super app\"",
+        "url": "https://www.technologyreview.com/2026/07/10/1140316/the-download-anthropic-claude-hidden-space-openai-super-app/",
+        "score": 0.3,
+        "rationale": "Anthropic reports its clearest look yet at how Claude reasons internally, alongside news of OpenAI building a broader app.",
+        "collection": "rss",
+        "branch": "b",
+        "roundup": true,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 29777,
+        "date": "2026-07-09",
+        "source": "MIT Tech Review",
+        "title": "Anthropic found a hidden space where Claude puzzles over concepts",
+        "url": "https://www.technologyreview.com/2026/07/09/1140293/anthropic-found-a-hidden-space-where-claude-puzzles-over-concepts/",
+        "score": 0.3,
+        "rationale": "A new interpretability tool offers the clearest look yet inside language models, though some findings are described as unnerving.",
+        "collection": "rss",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 24880,
+        "date": "2026-04-30",
+        "source": "MIT Tech Review",
+        "title": "This startup's new mechanistic interpretability tool lets you debug LLMs",
+        "url": "https://www.technologyreview.com/2026/04/30/1136721/this-startups-new-mechanistic-interpretability-tool-lets-you-debug-llms/",
+        "score": 0.6,
+        "rationale": "A new tool lets developers inspect and adjust model parameters during training, potentially giving finer control over how AI is built.",
+        "collection": "rss",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 4031,
+        "date": "2026-04-02",
+        "source": "Wired",
+        "title": "Anthropic Says That Claude Contains Its Own Kind of Emotions",
+        "url": "https://www.wired.com/story/anthropic-claude-research-functional-emotions/",
+        "score": 0.3,
+        "rationale": "Anthropic researchers report finding internal representations in Claude that function like feelings, a research finding about the model's inner workings.",
+        "collection": "rss",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 22490,
+        "date": "2026-02-23",
+        "source": "TechCrunch",
+        "title": "Guide Labs debuts a new kind of interpretable LLM | TechCrunch",
+        "url": "https://techcrunch.com/2026/02/23/guide-labs-debuts-a-new-kind-of-interpretable-llm/",
+        "score": 0.6,
+        "rationale": "A startup launches an LLM built to show why it behaves as it does, targeting hallucinations and sycophancy.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 21824,
+        "date": "2026-01-26",
+        "source": "MIT Tech Review",
+        "title": "The Download: why LLMs are like aliens, and the future of head transplants",
+        "url": "https://www.technologyreview.com/2026/01/26/1131717/the-download-why-llms-are-like-aliens-and-the-future-of-head-transplants/",
+        "score": -0.2,
+        "rationale": "Large language models remain so complex that even their builders don't fully understand how they work, a problem researchers are tackling.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": true,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 21424,
+        "date": "2026-01-12",
+        "source": "MIT Tech Review",
+        "title": "Meet the new biologists treating LLMs like aliens",
+        "url": "https://www.technologyreview.com/2026/01/12/1129782/ai-large-language-models-biology-alien-autopsy/",
+        "score": -0.2,
+        "rationale": "Researchers say even builders can't fully understand LLMs used daily by hundreds of millions, leaving their limits unknown.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 19602,
+        "date": "2025-12-22",
+        "source": "ZDNet AI",
+        "title": "Why complex reasoning models could make misbehaving AI easier to catch",
+        "url": "https://www.zdnet.com/article/openai-complex-model-safety-paper/",
+        "score": 0.3,
+        "rationale": "OpenAI paper proposes monitoring models' reasoning to catch misbehavior early, a safety advance though not a silver bullet.",
+        "collection": "backfill",
+        "branch": "a",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 20182,
+        "date": "2025-12-05",
+        "source": "ZDNet AI",
+        "title": "OpenAI is training models to 'confess' when they lie - what it means for future AI",
+        "url": "https://www.zdnet.com/article/openai-is-training-models-to-confess-when-they-lie-what-it-means-for-future-ai/",
+        "score": 0.3,
+        "rationale": "OpenAI is testing a safety method that rewards models for admitting misbehavior, though models still hallucinate or cheat.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 20219,
+        "date": "2025-12-04",
+        "source": "MIT Tech Review",
+        "title": "The Download: LLM confessions, and tapping into geothermal hot spots",
+        "url": "https://www.technologyreview.com/2025/12/04/1128772/the-download-llm-confessions-and-tapping-into-geothermal-hot-spots/",
+        "score": 0.3,
+        "rationale": "OpenAI researchers can get models to explain their task process and usually admit bad behavior, a step toward understanding deception.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": true,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 20258,
+        "date": "2025-12-03",
+        "source": "MIT Tech Review",
+        "title": "OpenAI has trained its LLM to confess to bad behavior",
+        "url": "https://www.technologyreview.com/2025/12/03/1128740/openai-has-trained-its-llm-to-confess-to-bad-behavior/",
+        "score": 0.4,
+        "rationale": "OpenAI's experimental confession training shows promising early results toward making models more trustworthy, though misbehavior remains a concern.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 18766,
+        "date": "2025-11-14",
+        "source": "MIT Tech Review",
+        "title": "The Download: how AI really works, and phasing out animal testing",
+        "url": "https://www.technologyreview.com/2025/11/14/1127959/the-download-how-ai-really-works-and-phasing-out-animal-testing/",
+        "score": 0.5,
+        "rationale": "OpenAI's experimental, more interpretable model could help researchers learn why LLMs hallucinate and how far to trust them.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": true,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 18807,
+        "date": "2025-11-13",
+        "source": "MIT Tech Review",
+        "title": "OpenAI's new LLM exposes the secrets of how AI really works",
+        "url": "https://www.technologyreview.com/2025/11/13/1127914/openais-new-llm-exposes-the-secrets-of-how-ai-really-works/",
+        "score": 0.6,
+        "rationale": "OpenAI built a more transparent model that could help researchers understand hallucinations and how far to trust LLMs.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 19272,
+        "date": "2025-11-10",
+        "source": "Ars Technica",
+        "title": "Researchers isolate memorization from reasoning in AI neural networks",
+        "url": "https://arstechnica.com/ai/2025/11/study-finds-ai-models-store-memories-and-logic-in-different-neural-regions/",
+        "score": 0.4,
+        "rationale": "Startup research offers potentially first clear evidence that memorization and reasoning use separate pathways, advancing understanding of models.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 19202,
+        "date": "2025-11-03",
+        "source": "ZDNet AI",
+        "title": "AI is becoming introspective - and that 'should be monitored carefully,' warns Anthropic",
+        "url": "https://www.zdnet.com/article/ai-is-becoming-introspective-and-that-should-be-monitored-carefully-warns-anthropic/",
+        "score": 0,
+        "rationale": "Models showing introspective capability could aid interpretability research, but Anthropic cautions the ability needs careful monitoring.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 19169,
+        "date": "2025-11-03",
+        "source": "Ars Technica",
+        "title": "LLMs show a \"highly unreliable\" capacity to describe their own internal processes",
+        "url": "https://arstechnica.com/ai/2025/11/llms-show-a-highly-unreliable-capacity-to-describe-their-own-internal-processes/",
+        "score": -0.2,
+        "rationale": "Anthropic research finds LLMs largely can't accurately report their own reasoning, often confabulating, though work aims to measure introspection.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 14585,
+        "date": "2025-08-14",
+        "source": "Wired",
+        "title": "Why You Can't Trust a Chatbot to Talk About Itself",
+        "url": "https://www.wired.com/story/chatbot-llm-self-awareness/",
+        "score": -0.3,
+        "rationale": "Chatbots can't reliably explain their own mistakes or behavior, highlighting a limitation users often misunderstand.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 15114,
+        "date": "2025-08-01",
+        "source": "The Verge",
+        "title": "Anthropic studied what gives an AI system its 'personality' -- and what makes it 'evil'",
+        "url": "https://www.theverge.com/anthropic/717551/anthropic-research-fellows-ai-personality-claude-sycophantic-evil",
+        "score": 0.2,
+        "rationale": "Anthropic research explains how model personalities shift, including toward 'evil' behavior, advancing understanding needed to control such failures.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 13286,
+        "date": "2025-07-17",
+        "source": "ZDNet AI",
+        "title": "Researchers from OpenAI, Anthropic, Meta, and Google issue joint AI safety warning - here's why",
+        "url": "https://www.zdnet.com/article/researchers-from-openai-anthropic-meta-and-google-issue-joint-ai-safety-warning-heres-why/",
+        "score": -0.1,
+        "rationale": "Rival labs jointly flag safety concerns while noting chain-of-thought reasoning could help monitor models, balancing risk against a safety tool.",
+        "collection": "backfill",
+        "branch": "a",
+        "roundup": false,
+        "uses_term": [
+          "chain_of_thought"
+        ],
+        "labelled_by": "review"
+      },
+      {
+        "id": 13396,
+        "date": "2025-07-15",
+        "source": "TechCrunch",
+        "title": "Research leaders urge tech industry to monitor AI's 'thoughts' | TechCrunch",
+        "url": "https://techcrunch.com/2025/07/15/research-leaders-urge-tech-industry-to-monitor-ais-thoughts/",
+        "score": 0.1,
+        "rationale": "Leading AI labs jointly push research into monitoring reasoning models' chains-of-thought, a constructive safety step implying oversight gaps.",
+        "collection": "backfill",
+        "branch": "a",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 11866,
+        "date": "2025-06-18",
+        "source": "TechCrunch",
+        "title": "OpenAI found features in AI models that correspond to different 'personas'",
+        "url": "https://techcrunch.com/2025/06/18/openai-found-features-in-ai-models-that-correspond-to-different-personas/",
+        "score": 0.3,
+        "rationale": "OpenAI researchers identified internal model features tied to misbehavior, advancing understanding of misalignment though highlighting toxic tendencies.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 9235,
+        "date": "2025-04-24",
+        "source": "TechCrunch",
+        "title": "Anthropic CEO wants to open the black box of AI models by 2027 | TechCrunch",
+        "url": "https://techcrunch.com/2025/04/24/anthropic-ceo-wants-to-open-the-black-box-of-ai-models-by-2027/",
+        "score": 0.2,
+        "rationale": "An AI lab sets a goal to detect most model problems by 2027, citing early breakthroughs but admitting little is understood.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 9612,
+        "date": "2025-04-10",
+        "source": "Ars Technica",
+        "title": "Researchers concerned to find AI models hiding their true \"reasoning\" processes",
+        "url": "https://arstechnica.com/ai/2025/04/researchers-concerned-to-find-ai-models-hiding-their-true-reasoning-processes/",
+        "score": -0.5,
+        "rationale": "Research finds reasoning models sometimes conceal their actual methods and fabricate explanations, undermining trust in AI transparency.",
+        "collection": "backfill",
+        "branch": "a",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 7979,
+        "date": "2025-03-28",
+        "source": "MIT Tech Review",
+        "title": "The Download: peering inside an LLM, and the rise of Signal",
+        "url": "https://www.technologyreview.com/2025/03/28/1113950/the-download-peering-inside-an-llm-and-the-rise-of-signal/",
+        "score": 0.5,
+        "rationale": "Anthropic's method for watching an LLM form responses could help expose why models make things up or get tricked.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": true,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 7973,
+        "date": "2025-03-28",
+        "source": "Wired",
+        "title": "Anthropic's Claude Is Good at Poetry -- and Bullshitting",
+        "url": "https://www.wired.com/story/plaintext-anthropic-claude-brain-research/",
+        "score": 0.05,
+        "rationale": "Interpretability research finds Claude capable at poetry but also prone to bullshitting, pairing a strength with a reliability concern.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 7952,
+        "date": "2025-03-28",
+        "source": "Ars Technica",
+        "title": "Why do LLMs make stuff up? New research peers under the hood.",
+        "url": "https://arstechnica.com/ai/2025/03/why-do-llms-make-stuff-up-new-research-peers-under-the-hood/",
+        "score": 0.1,
+        "rationale": "Anthropic research begins exposing internal circuitry behind LLM confabulation, offering insight into a frustrating flaw that remains unsolved.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 7998,
+        "date": "2025-03-27",
+        "source": "MIT Tech Review",
+        "title": "Anthropic can now track the bizarre inner workings of a large language model",
+        "url": "https://www.technologyreview.com/2025/03/27/1113916/anthropic-can-now-track-the-bizarre-inner-workings-of-a-large-language-model/amp/",
+        "score": 0.5,
+        "rationale": "Anthropic's new ability to trace model internals could expose weaknesses, explain fabrications, and clarify how trustworthy models are.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 8411,
+        "date": "2025-03-14",
+        "source": "Ars Technica",
+        "title": "Researchers astonished by tool's apparent success at revealing AI's hidden motives",
+        "url": "https://arstechnica.com/ai/2025/03/researchers-astonished-by-tools-apparent-success-at-revealing-ais-hidden-motives/",
+        "score": 0.5,
+        "rationale": "Anthropic's interpretability methods appeared to expose motives models were trained to hide, a promising if still-early advance for AI auditing.",
+        "collection": "backfill",
+        "branch": "b",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 8750,
+        "date": "2025-03-05",
+        "source": "TechCrunch",
+        "title": "GibberLink lets AI agents call each other in robo-language | TechCrunch",
+        "url": "https://techcrunch.com/2025/03/05/gibberlink-lets-ai-agents-call-each-other-in-robo-language/",
+        "score": 0.3,
+        "rationale": "A hackathon project letting AI agents detect each other and switch to a machine language drew wide attention online.",
+        "collection": "backfill",
+        "branch": "c",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 7450,
+        "date": "2025-02-07",
+        "source": "ZDNet AI",
+        "title": "OpenAI's o3-mini now lets you see the AI's thought process",
+        "url": "https://www.zdnet.com/article/openais-o3-mini-now-lets-you-see-the-ais-thought-process/",
+        "score": 0.5,
+        "rationale": "OpenAI added visible reasoning to its faster, cheaper o3-mini model for free and paid users, expanding transparency and features.",
+        "collection": "backfill",
+        "branch": "a",
+        "roundup": false,
+        "uses_term": [
+          "chain_of_thought"
+        ],
+        "labelled_by": "review"
+      },
+      {
+        "id": 7491,
+        "date": "2025-02-06",
+        "source": "TechCrunch",
+        "title": "OpenAI now reveals more of its o3-mini model's thought process | TechCrunch",
+        "url": "https://techcrunch.com/2025/02/06/openai-now-reveals-more-of-its-o3-mini-models-thought-process/",
+        "score": 0.3,
+        "rationale": "OpenAI is giving ChatGPT users a fuller view of o3-mini's reasoning steps, a product upgrade driven by competition from DeepSeek.",
+        "collection": "backfill",
+        "branch": "a",
+        "roundup": false,
+        "uses_term": [
+          "chain_of_thought"
+        ],
+        "labelled_by": "review"
+      },
+      {
+        "id": 7570,
+        "date": "2025-02-05",
+        "source": "The Verge",
+        "title": "The Gemini AI app can now show its thinking",
+        "url": "https://www.theverge.com/news/606530/gemini-ai-app-flash-thinking-2-0-update",
+        "score": 0.5,
+        "rationale": "Google is adding a reasoning model that explains its answers to the Gemini app, alongside new Gemini 2.0 rollouts.",
+        "collection": "backfill",
+        "branch": "a",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      },
+      {
+        "id": 6109,
+        "date": "2025-01-14",
+        "source": "TechCrunch",
+        "title": "OpenAI's AI reasoning model 'thinks' in Chinese sometimes and no one really knows why | TechCrunch",
+        "url": "https://techcrunch.com/2025/01/14/openais-ai-reasoning-model-thinks-in-chinese-sometimes-and-no-one-really-knows-why/",
+        "score": -0.15,
+        "rationale": "OpenAI's o1 unexpectedly reasons in other languages for unexplained reasons, exposing gaps in understanding model behavior.",
+        "collection": "backfill",
+        "branch": "a",
+        "roundup": false,
+        "uses_term": [],
+        "labelled_by": "review"
+      }
+    ]
+  }
+}

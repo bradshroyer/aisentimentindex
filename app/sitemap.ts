@@ -4,6 +4,7 @@ import { summarizeMonths } from "@/lib/recaps";
 import { SITE_URL } from "@/lib/site";
 import { lastCompleteDay, utcToday } from "@/lib/api";
 import { publishedNotes } from "@/lib/weekly";
+import { lastModified as neuraleseModified } from "@/lib/neuralese";
 
 const siteUrl = SITE_URL;
 
@@ -26,6 +27,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/leaderboard`, lastModified: dataModified, changeFrequency: "daily", priority: 0.8 },
     { url: `${siteUrl}/findings`, lastModified: dataModified, changeFrequency: "daily", priority: 0.8 },
     { url: `${siteUrl}/monthly`, lastModified: dataModified, changeFrequency: "daily", priority: 0.8 },
+    // Built from data/neuralese/, not from daily_scores: the later of the explainer's
+    // revision date and the tracker's last day, the same date as the page's dateModified.
+    {
+      url: `${siteUrl}/neuralese`,
+      lastModified: new Date(neuraleseModified() + "T12:00:00Z"),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
     { url: `${siteUrl}/data`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/methodology`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteUrl}/about`, changeFrequency: "monthly", priority: 0.5 },

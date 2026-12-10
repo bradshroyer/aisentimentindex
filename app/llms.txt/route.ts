@@ -7,6 +7,7 @@ import { LAST_BACKFILL_DAY, RSS_INGEST_START, outletRanking, periodStats } from 
 import { ACTIVE_SOURCE_COUNT, SOURCES } from "@/lib/types";
 import { SCORER_NAME, SITE_URL } from "@/lib/site";
 import { publishedNotes } from "@/lib/weekly";
+import { CURATED, TRACKER } from "@/lib/neuralese";
 
 // /llms.txt: a plain-text guide to the site for language models, with a
 // "current state" block computed from daily_scores through the last
@@ -79,6 +80,7 @@ export async function GET() {
           `- [Weekly notes](${SITE_URL}/weekly): one note per week (Monday to Sunday, UTC) on what the coverage contained, at /weekly/YYYY-Www. Drafted by Claude from that week's data and checked by an automatic review, with every story tied to a scored headline. Latest: ${notes[0].label} (${SITE_URL}/weekly/${notes[0].week})`,
         ]
       : []),
+    `- [Neuralese](${SITE_URL}/neuralese): what the word means, drafted by Claude with numbered sources, and a dated snapshot of where things stood (last revised ${longDate(CURATED.reviewed)}), plus a weekly tracker of the headlines the index collects from its outlets on whether people can read how AI models reason (through ${longDate(TRACKER.through)})`,
     `- [Methodology](${SITE_URL}/methodology): scoring approach, model choice, pipeline, collection eras, weighting, limitations`,
     `- [Data & API](${SITE_URL}/data): endpoint documentation, fields, license`,
     `- [About](${SITE_URL}/about): who runs it, independence, changelog`,
