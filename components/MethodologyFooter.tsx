@@ -133,6 +133,10 @@ export function MethodologyFooter({
             About
           </Link>
           {" · "}
+          <Link href="/neuralese" className={FOOT_LINK}>
+            Neuralese
+          </Link>
+          {" · "}
           {weeklyNotes && (
             <>
               <Link href="/weekly" className={FOOT_LINK}>

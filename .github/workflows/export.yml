@@ -3,6 +3,7 @@ name: Export dataset
 # Weekly dump of both Supabase tables, committed to data/export/. Doubles as
 # the backup for the headlines table (RSS has no backfill — the DB is the
 # only copy) and as the public dataset linked from the methodology page.
+# The same run refreshes data/neuralese/ (the /neuralese page) from that export.
 
 on:
   schedule:
@@ -11,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   export:
@@ -34,9 +36,67 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python scripts/export_data.py
 
+      # Rebuild data/neuralese/tracker.json from the export just written (no
+      # database query) and judge the new candidate headlines: one model call
+      # each, bounded three ways (at most 200 rows, a $1 budget, and no new
+      # call after 180s, so a slow or failing API still leaves time to write
+      # the files inside the 5-minute timeout; a normal week has ~30
+      # candidates, a busy one over 100). Never fails the run: the export is
+      # the backup and must still be committed. The script exits nonzero when
+      # most of its calls fail or it cannot call the model at all; the last
+      # step turns that into a neuralese-tracker issue. Whatever it wrote is
+      # committed, and unjudged rows stay pending for next week's run.
+      - name: Refresh neuralese tracker
+        id: neuralese
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/neuralese_tracker.py --apply --limit 200 --budget 1.00 --max-seconds 180
+
       - name: Commit dataset
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/export
+          git add data/export data/neuralese
           git diff --staged --quiet || (git commit -m "Weekly dataset export" && git push)
+
+      # The tracker step can't fail the run (continue-on-error), so without
+      # this a revoked key or spent credit would leave /neuralese quietly
+      # falling behind. Same dedupe as the alerts in update.yml: one open
+      # issue per label, later failures add a comment.
+      - name: Alert on neuralese tracker failure
+        if: ${{ !cancelled() && steps.neuralese.outcome == 'failure' }}
+        continue-on-error: true
+        uses: actions/github-script@v7
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          script: |
+            const label = 'neuralese-tracker';
+            const body = `The neuralese tracker refresh failed (the dataset export is a separate step).\n\nRun: ${process.env.RUN_URL}\n\nUnjudged candidates stay pending and the next weekly run retries them. By hand, after pulling: \`python3 scripts/neuralese_tracker.py --apply --limit 200 --budget 1.00\`.`;
+
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: label,
+              per_page: 1,
+            });
+
+            if (existing.data.length > 0) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.data[0].number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: 'Neuralese tracker refresh failing',
+                body,
+                labels: [label],
+              });
+            }

@@ -11,7 +11,7 @@ Next.js 16 (App Router) → Vercel
 Supabase (Postgres)     → headlines + daily_scores + feed_health tables
 Python scripts          → fetch/score/export → write to Supabase
 GitHub Actions          → ingest + topic tagging several times a day (cron) + weekly dataset export to data/export/
-                          + daily audit of the published weekly notes
+                          (the same run refreshes data/neuralese/) + daily audit of the published weekly notes
 ```
 
 ### Frontend
@@ -33,7 +33,7 @@ GitHub Actions          → ingest + topic tagging several times a day (cron) + 
   table, headline list, month bars, collection-era note, JSON-LD) shared by the
   content pages below
 - `components/SiteNav.tsx` — at most six items (Dashboard, Leaderboard, Findings,
-  Monthly, Data, Methodology); About and the weekly notes are linked from the footer
+  Monthly, Data, Methodology); About, Neuralese and the weekly notes are linked from the footer
 
 ### Content pages (crawlable, zero client JS of their own)
 - `app/day/[date]/page.tsx` — One page per day: reading, generated summary, outlet
@@ -61,6 +61,8 @@ GitHub Actions          → ingest + topic tagging several times a day (cron) + 
   the page that shows its number, plus common questions. No FAQPage markup (Google
   shows FAQ results only for gov/health sites). Lead finding per decision D9: every
   outlet lower in 2026 than 2025, always with the collection-era caveat.
+- `app/neuralese/page.tsx` — Explainer of the word plus a tracker of the index's own
+  coverage of "reasoning transparency", from two committed files. See "Neuralese tracker" below.
 - `app/about/page.tsx` — Who runs it, independence, changelog of everything that moved
   the numbers (add an entry when that happens), corrections. ProfilePage JSON-LD.
 - `app/data/page.tsx` — Data & API docs.
@@ -120,6 +122,62 @@ service-role key if that is missing. Redrafting a week writes
   `WEEKLY_PREVIEW=1 npm run dev`.
 - Displayed figures come from the record's frozen display strings (`mean_display`,
   `delta_display`), not recomputed floats, so a table can't disagree with the note's text.
+
+### Neuralese tracker (`/neuralese`)
+One page, `revalidate = 86400`, **no database query** (so `<MethodologyFooter />` without
+dataset props, and no `credit`: no VD link). `lib/neuralese.ts` (server-only) imports two
+committed files from `data/neuralese/`, checks them at module load and fails the build with a
+named error when they don't fit (a cited source id that isn't in `sources`, a bad date, a
+definition mismatch):
+
+- `curated.json` (hand-edited; `reviewed` is the date of the last revision, shown as "last
+  revised"; `first_drafted` is fixed and must not be later) → the header
+  definition, the explainer, the "what gets confused with neuralese" table, the dated snapshot, key dates,
+  "tracked elsewhere" links, the questions and the numbered source list. Sources are numbered
+  in order of first citation on the page; every `sources` id in the text must exist. Each
+  source has `verification` (`primary`/`secondary` + `via`) and a `checked` date. The snapshot
+  is past tense and dated on purpose; edit the file and bump `reviewed` to revise it.
+- `tracker.json` (written by `scripts/neuralese_tracker.py`, never by hand) → the two count
+  tiles, the term table and its generated sentence (`wordSentence()`, with a zero-match and an
+  n ≥ 1 form), and the coverage section: count, round-ups, pending, quarter and outlet tables,
+  the story list, and "How it reads".
+- `labels.json` is the script's decision cache; the page does not import it. The Method
+  section's facts about the 2026-12-10 review (one duplicate taken out by hand, one story
+  outside the candidate rule added by hand, two MIT Technology Review stories counted on other
+  rows' text) are hard-coded copy, and the `--eval` result quoted in Limits is in `REVIEW.eval`:
+  revisit them when `labels.json` changes in those respects.
+
+Rules:
+- Every number on the page is read from one of the two files; the page only formats. The
+  exception is `REVIEW` in `lib/neuralese.ts` (2,242 candidates, 113 shortlisted, so 2,129
+  first-pass rejections): fixed facts about the 2026-12-10 review, copied from the `note` in
+  `labels.json`. Counts are of what the index collected (the word count says so: a Fox News
+  live page outside its feed used the word on 2026-12-09).
+- **Definition version.** The printed definition of what is counted is `DEFINITION` in
+  `lib/neuralese.ts`, a plain-language copy of `DEFINITION` in the script (the model prompt).
+  `DEFINITION_VERSION` there must equal `tracker.definition_version` and the branch keys and
+  labels must match, or the build fails. Change the script's definition → bump its version,
+  re-check the labels (`--eval`), rewrite the page's copy and bump its number in the same commit.
+  `JUDGE_MODEL_ID` likewise mirrors `JUDGE_MODEL` in the script.
+- The tracked stories' mean (and the pos/neu/neg bar) shows only from
+  `MIN_STORIES_FOR_MEAN` (30) stories, as a simple mean beside the simple mean of all on-topic
+  headlines, with the stance-toward-AI caveat, a branch breakdown, and (when
+  `meanGapIsNoise()`: the gap is under two standard errors of the stories' scores) a sentence
+  that the gap shows nothing. No mean tile, no period or year-over-year
+  comparison; the quarter table always carries the collection-era caveat (counts across
+  2026-04-23 are not comparable).
+- `covered_by` ids on a key date link to `/day/<date>` only when the id is one of the tracked
+  stories (the page knows no other headline's date); the rest link nothing.
+- Staleness is the one thing that depends on the render date: if `through` is more than `STALE_AFTER_DAYS`
+  (21) old, a banner says so. That is why the page is daily ISR and not fully static.
+- Registered in `app/sitemap.ts` (`lastModified()` from `lib/neuralese.ts`: the later of
+  `reviewed` and `through`, same as the page's JSON-LD `dateModified`), `app/llms.txt/route.ts` and
+  the footer (a plain link; the page always exists, so no `SiteFlags` entry). Not in
+  `SiteNav` (at its cap), the feed, the about changelog or the API.
+- Table wrappers there are `relative overflow-x-auto`: an `sr-only` span inside a table wider
+  than a phone otherwise escapes the scroll box and widens the page. The term table overflows at
+  390, so its wrapper is `tabIndex={0} role="region" aria-label` (axe `scrollable-region-focusable`).
+  JSX: write the space after an expression as `{" "}` (a plain space there has been dropped).
 
 ### Attribution and Veteran Design links
 The index is a personal project credited to Veteran Design (VD). VD links are built with
@@ -246,6 +304,38 @@ nonzero, since a dark feed fails every run while the other outlets' rows are sti
   month) plus ~$1.80 in prompt-cache writes (one 3,009-token write per run that has rows to tag).
   The monthly pages read the tags (`lib/topics.ts`).
   Tests: `python3 -m unittest scripts/test_tag_topics.py`.
+- `neuralese_tracker.py` — builds the data behind `/neuralese` from an export file on disk
+  (`data/export/headlines.json` by default; `--export PATH`), never the database. Counts the
+  literal terms (`TERMS`) over title + summary, picks candidates (topics `safety`/`science`, or
+  two keyword regexes over title + summary + rationale), judges every candidate with no label,
+  whatever its date (one Opus 5.5 low-effort call each over title, summary and rationale,
+  structured output, cached prompt; Haiku 5.5 on a refusal) against `DEFINITION`, and rebuilds
+  `data/neuralese/tracker.json`. `through` = the earliest of the export's latest date, the day
+  before its newest ingest `timestamp` and the day before `--today`: the last day that was
+  complete when the export was taken, so a later hand rerun on the same file gives the same
+  answer (the Sunday run usually ends on Friday, on Saturday only if an ingest landed after
+  midnight). `data/neuralese/labels.json` is the decision cache, with an entry for every
+  candidate through `reviewed_through` (2026-12-09): `by: "review"` (112, the 2026-12-10
+  vote on the 113 shortlisted), `"first-pass"` (2,129, rejected by one reader at the recall
+  pass, never voted on; `--eval` does not sample them), `"hand"` (an override with a required
+  `reason`, never rejudged; two so far: #21374, a duplicate taken out, and #39791, added from
+  outside the candidate rule), a model id (later runs), `"term"` (title or summary uses the
+  word "neuralese": in without a call). A candidate with no entry is pending. Entries are
+  checked (`label_problem()`) before any model call. Round-ups ("The Download: …") are listed
+  but not counted. Dry run by default (still calls the model for up to 20 rows unless
+  `--no-model`); `--apply` to write, `--limit`, `--budget`, `--max-seconds` (no new call after
+  N seconds; the rest stay pending), `--today`, `--eval` (re-judge the review labels, all
+  matches and as many rejections, `--limit` split evenly; prints agreement, writes nothing; run
+  2026-12-10: 89/92 agreed for $0.24, figures in `REVIEW.eval`; rerun after changing the
+  definition, model or effort). `--apply` refuses to move
+  `tracker.json` to an earlier `through` (pull the latest export first) and refuses an export
+  without topic tags (exit 1; a dry run only warns). About $0.0035 a call (a normal week has
+  ~30 candidates, a busy one over 100). Runs weekly in `export.yml` between the export and its
+  commit (`--apply --limit 200 --budget 1.00 --max-seconds 180`, `continue-on-error`, 5-minute
+  timeout; the commit adds `data/neuralese`); the script exits nonzero when most calls fail or
+  it cannot call the model, and the workflow then opens (or comments on) a `neuralese-tracker`
+  issue. Tests: `python3 -m unittest scripts/test_neuralese_tracker.py`
+  (includes validators for the committed `curated.json`, `labels.json` and `tracker.json`).
 - `schema.sql` — Supabase table definitions + RLS policies
 - `migrations/` — incremental SQL migrations applied via Supabase SQL editor
 
