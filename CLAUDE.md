@@ -172,7 +172,9 @@ Rules:
   (21) old, a banner says so. That is why the page is daily ISR and not fully static.
 - Registered in `app/sitemap.ts` (`lastModified()` from `lib/neuralese.ts`: the later of
   `reviewed` and `through`, same as the page's JSON-LD `dateModified`), `app/llms.txt/route.ts` and
-  the footer (a plain link; the page always exists, so no `SiteFlags` entry). Not in
+  the footer (a plain link; the page always exists, so no `SiteFlags` entry). Also linked from the
+  homepage (`ThisWeek`), `/findings` and `/data` (the `data/neuralese` folder). Own share card
+  (`app/neuralese/opengraph-image.tsx` + `twitter-image.tsx`, static, from `tracker.json`). Not in
   `SiteNav` (at its cap), the feed, the about changelog or the API.
 - Table wrappers there are `relative overflow-x-auto`: an `sr-only` span inside a table wider
   than a phone otherwise escapes the scroll box and widens the page. The term table overflows at

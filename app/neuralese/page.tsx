@@ -65,7 +65,7 @@ const CRUMBS: Crumb[] = [{ label: "Dashboard", href: "/" }, { label: "Neuralese"
 const REPO_DATA_URL = "https://github.com/bradshroyer/aisentimentindex/tree/main/data/neuralese";
 
 export const metadata: Metadata = {
-  ...pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH }),
+  ...pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH, image: `${PATH}/opengraph-image` }),
   title: { absolute: `${TITLE} · ${SITE_NAME}` },
 };
 
@@ -408,7 +408,7 @@ export default function NeuralesePage() {
       <SiteHeader
         className="mb-10"
         ownHeading
-        tagline={<>Neuralese &mdash; what the word means, and how the tracked outlets cover it.</>}
+        tagline={<>Neuralese: what the word means, and how the tracked outlets cover it.</>}
       />
 
       <article className="max-w-3xl mx-auto space-y-14">
