@@ -6,7 +6,7 @@ import { isValidDate, longDate } from "./format";
 // The /neuralese page's data: two committed files in data/neuralese/.
 //
 //   curated.json   the explainer, the "what it is not" table, the dated
-//                  snapshot, key dates, questions and the source list.
+//                  snapshot, key dates and the source list.
 //                  Edited by hand; `reviewed` is the date of the last pass.
 //   tracker.json   written by scripts/neuralese_tracker.py from the weekly
 //                  export: term counts and the tracked stories.
@@ -76,12 +76,6 @@ export interface ElsewhereLink {
   note: string;
 }
 
-export interface NeuraleseQuestion {
-  q: string;
-  a: string;
-  sources: string[];
-}
-
 export interface Curated {
   version: number;
   reviewed: string;
@@ -95,7 +89,6 @@ export interface Curated {
   snapshot: CitedText[];
   key_dates: KeyDate[];
   elsewhere: ElsewhereLink[];
-  questions: NeuraleseQuestion[];
 }
 
 // ── tracker.json ──
@@ -275,7 +268,6 @@ const RESERVED_IDS = new Set([
   "outlets",
   "stories",
   "tone",
-  "questions",
   "method",
   "limits",
   "sources",
@@ -326,7 +318,6 @@ function validate(curated: Curated, tracker: Tracker): void {
     if (!isValidDate(k.date)) fail(`key date "${k.label}" has a bad date`);
     cited(`key date ${k.date}`, [k.source]);
   });
-  curated.questions.forEach((q) => cited(`question "${q.q}"`, q.sources));
 
   if (tracker.definition_version !== DEFINITION_VERSION) {
     fail(
@@ -355,7 +346,6 @@ function citationsInPageOrder(curated: Curated): string[] {
     ...curated.not_this.flatMap((r) => r.sources),
     ...curated.snapshot.flatMap((b) => b.sources),
     ...curated.key_dates.map((k) => k.source),
-    ...curated.questions.flatMap((q) => q.sources),
   ];
 }
 

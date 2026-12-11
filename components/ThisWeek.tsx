@@ -7,6 +7,7 @@ import { formatMagnitude, formatScore, longDate, monthLabel, shortDate, toneClas
 import { MIN_HEADLINES_FOR_MONTH_SOURCE } from "@/lib/recaps";
 import { periodStats } from "@/lib/stats";
 import { publishedNotes } from "@/lib/weekly";
+import { TRACKER } from "@/lib/neuralese";
 
 // "This week" on the homepage: a server component handed to the client
 // Dashboard as a slot, so it adds HTML (and crawlable links into the day
@@ -105,6 +106,16 @@ export function ThisWeek({ dailyScores, todayUtc }: { dailyScores: DailyScore[];
       )}
 
       <p className={`${latestNote ? "mt-2" : "mt-4"} text-xs text-text-secondary leading-relaxed`}>
+        Explainer:{" "}
+        <Link href="/neuralese" className={LINK}>
+          What is neuralese?
+        </Link>{" "}
+        AI that reasons in numbers instead of words, and a weekly count of the{" "}
+        {TRACKER.coverage.count.toLocaleString("en-US")} stories these outlets have run on whether people can
+        still read AI reasoning.
+      </p>
+
+      <p className="mt-2 text-xs text-text-secondary leading-relaxed">
         More:{" "}
         <Link prefetch={false} href={`/monthly/${month}`} className={LINK}>
           {monthLabel(month)}

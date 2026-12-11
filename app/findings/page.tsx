@@ -299,6 +299,12 @@ export default async function FindingsPage() {
           </section>
         )}
 
+        <p className="text-sm text-text-secondary leading-relaxed">
+          Also from the index: <Link href="/neuralese" className={LINK_CLASS}>what is neuralese?</Link>, an
+          explainer of AI models that reason in numbers instead of words, with a weekly count of how the tracked
+          outlets cover whether people can still read AI reasoning.
+        </p>
+
         {f?.checks && (
           <p className="text-xs text-text-secondary leading-relaxed border-l-2 border-accent/60 pl-3">
             <span className="text-text-primary">About the year-over-year numbers:</span> {eraCaveat(prevYear)} See{" "}

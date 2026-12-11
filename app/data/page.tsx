@@ -234,6 +234,22 @@ const { date, mean } = await fetch("${SITE_URL}/api/v1/latest").then((r) => r.js
             flagged (<Mono>about_ai = false</Mono>) so you can audit the filter;
             they are excluded from the index.
           </p>
+          <p className="text-sm text-text-secondary leading-relaxed mt-4">
+            The data behind the{" "}
+            <Link href="/neuralese" className={LINK_CLASS}>
+              neuralese tracker
+            </Link>{" "}
+            (every decision on which stories count, and the sources the explainer cites) is in{" "}
+            <a
+              href={`${REPO}/tree/main/data/neuralese`}
+              className={LINK_CLASS}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              data/neuralese
+            </a>
+            .
+          </p>
         </section>
 
         <section id="license" className="animate-in delay-4 scroll-mt-10">

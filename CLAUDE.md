@@ -133,7 +133,8 @@ definition mismatch):
 - `curated.json` (hand-edited; `reviewed` is the date of the last revision, shown as "last
   revised"; `first_drafted` is fixed and must not be later) → the header
   definition, the explainer, the "what gets confused with neuralese" table, the dated snapshot, key dates,
-  "tracked elsewhere" links, the questions and the numbered source list. Sources are numbered
+  "tracked elsewhere" links and the numbered source list (the Common questions section was cut
+  on 2026-12-11: it repeated the explainer, whose headings are already questions). Sources are numbered
   in order of first citation on the page; every `sources` id in the text must exist. Each
   source has `verification` (`primary`/`secondary` + `via`) and a `checked` date. The snapshot
   is past tense and dated on purpose; edit the file and bump `reviewed` to revise it.
@@ -144,8 +145,13 @@ definition mismatch):
 - `labels.json` is the script's decision cache; the page does not import it. The Method
   section's facts about the 2026-12-10 review (one duplicate taken out by hand, one story
   outside the candidate rule added by hand, two MIT Technology Review stories counted on other
-  rows' text) are hard-coded copy, and the `--eval` result quoted in Limits is in `REVIEW.eval`:
+  rows' text) are hard-coded copy, and the `--eval` result quoted under "Full method" is in `REVIEW.eval`:
   revisit them when `labels.json` changes in those respects.
+- Layout after the 2026-12-11 trim: the story list shows the newest `STORIES_SHOWN` (10) and folds
+  the rest into a `<details>`; Method is one summary paragraph plus four Limits, with the full
+  account (candidates, history, new stories, explainer drafting, judgment calls, the eval) in a
+  `<details>`. Folded text stays in the HTML. Keep `curated.json` prose tight: every source must
+  still be cited somewhere (the test fails on an uncited source).
 
 Rules:
 - Every number on the page is read from one of the two files; the page only formats. The
@@ -172,7 +178,9 @@ Rules:
   (21) old, a banner says so. That is why the page is daily ISR and not fully static.
 - Registered in `app/sitemap.ts` (`lastModified()` from `lib/neuralese.ts`: the later of
   `reviewed` and `through`, same as the page's JSON-LD `dateModified`), `app/llms.txt/route.ts` and
-  the footer (a plain link; the page always exists, so no `SiteFlags` entry). Not in
+  the footer (a plain link; the page always exists, so no `SiteFlags` entry). Also linked from the
+  homepage (`ThisWeek`), `/findings` and `/data` (the `data/neuralese` folder). Own share card
+  (`app/neuralese/opengraph-image.tsx` + `twitter-image.tsx`, static, from `tracker.json`). Not in
   `SiteNav` (at its cap), the feed, the about changelog or the API.
 - Table wrappers there are `relative overflow-x-auto`: an `sr-only` span inside a table wider
   than a phone otherwise escapes the scroll box and widens the page. The term table overflows at

@@ -397,11 +397,11 @@
           ]
         },
         {
-          "text": "The name was later reused for language models that reason in vectors; a March 2025 LessWrong post said people often called it that. The older sense stayed in use alongside it: Microsoft AI's draft code of conduct, published in September 2026, applied the word both to a model's chain of thought and to its communication with other agents or AI systems. In April 2025 the AI 2027 scenario, a forecast written as a story, had a fictional lab add neuralese to its models in March 2027. Its authors added that, as far as they knew, none of the leading AI companies had yet built the idea into a frontier model; they named Meta, Google DeepMind, OpenAI and Anthropic.",
+          "text": "The name was later reused for language models that reason in vectors; a March 2025 LessWrong post said people often called it that. In April 2025 the AI 2027 scenario, a forecast written as a story, had a fictional lab add neuralese to its models in March 2027. The older sense stayed in use: Microsoft AI's draft code of conduct, published in September 2026, applied the word both to a model's chain of thought and to its communication with other agents or AI systems.",
           "sources": [
             "blair-2025",
-            "msft-code",
-            "ai-2027"
+            "ai-2027",
+            "msft-code"
           ]
         }
       ]
@@ -429,13 +429,13 @@
       "heading": "How close is it?",
       "paragraphs": [
         {
-          "text": "Established: the published Coconut results are small in scale. The paper's main experiments used GPT-2, a small model by current standards. With GPT-2, Coconut beat written reasoning on a logic test the authors built (97.0% against 77.5%) and lost on a math test (34.1% against 42.9%). A later version of the paper added a brief test on two larger models. There, Coconut beat models that wrote no reasoning, though by smaller margins than with GPT-2, and it was not compared against written reasoning.",
+          "text": "Established: the published Coconut results are small in scale. The paper's main experiments used GPT-2, a small model by current standards, where Coconut beat written reasoning on a logic test the authors built (97.0% against 77.5%) and lost on a math test (34.1% against 42.9%).",
           "sources": [
             "coconut"
           ]
         },
         {
-          "text": "Disputed: whether a related design that reached released models in late 2026 counts as neuralese (see the next section). Inkling 2 Mini from Thinking Machines and, according to VentureBeat, Z.ai's GLM-5.4 run some layers more than once per token. Thinking Machines said looping lets a model do more computation without reasoning in visible tokens. Inkling 2 Mini still writes a chain of thought. In preliminary tests that ran a companion research model at one to five loops, its makers reported that the written reasoning got shorter with more loops but stayed legible.",
+          "text": "Disputed: whether looped layers, a related design that reached released models in late 2026, count as neuralese (see the next section). Inkling 2 Mini from Thinking Machines and, according to VentureBeat, Z.ai's GLM-5.4 run some layers more than once per token. Inkling 2 Mini still writes a chain of thought, and in preliminary tests on a companion research model its makers reported that the written reasoning got shorter with more loops but stayed legible.",
           "sources": [
             "inkling-card",
             "inkling-post",
@@ -443,7 +443,7 @@
           ]
         },
         {
-          "text": "Unknown: whether reasoning purely in vectors works at the scale of the largest models, and whether labs will adopt it. In November 2025, a LessWrong post by Rauno Arike said no neuralese model worked at scale, listed six arguments that the shift will happen and seven against, and reached no confident view. This page gives no forecast and no probability.",
+          "text": "Unknown: whether reasoning purely in vectors works at the scale of the largest models, and whether labs will adopt it. A November 2025 LessWrong post by Rauno Arike said no neuralese model worked at scale, listed six arguments that the shift will happen and seven against, and reached no confident view. This page gives no forecast.",
           "sources": [
             "arike-13"
           ]
@@ -455,38 +455,23 @@
       "heading": "Is looping neuralese?",
       "paragraphs": [
         {
-          "text": "Looping alone does not meet this page's definition, which is the narrower of the ones in use, and sources disagree about whether it counts. In the default design of a 2025 research paper that built a looped model, each token's loop starts from a fresh state, not from the previous token's final state, and Inkling 2 Mini, whose own documentation we read, still writes a chain of thought. Leaving it out is a choice of definition, not a finding about any model: by the wider usage described below, models that count have already shipped. The line is thin: the same paper showed its model could, without retraining, start each token's loop from the previous token's final state, which does carry reasoning forward as vectors.",
+          "text": "This page does not count looping alone, and sources disagree about it. In the default design of a 2025 research paper that built a looped model, each token's loop starts from a fresh state, not from the previous token's final state, and Inkling 2 Mini still writes a chain of thought. That is a choice of definition, not a finding about any model, and the line is thin: the same paper showed its model could, without retraining, start each loop from the previous token's final state. TechCrunch's AI glossary and a Metaculus forecasting question define neuralese in ways that leave looping out, and Transformer reported that OpenAI sought to clarify that its Astra model, which The Information reported would use looping, according to TechCrunch, was not a neuralese model.",
           "sources": [
             "geiping-2025",
-            "inkling-card"
-          ]
-        },
-        {
-          "text": "Some sources do not count looping as neuralese, or define the term in a way that leaves it out. The Information reported that OpenAI's Astra model would use a technique called recurrent depth, a form of looped layers, according to TechCrunch, which also reported that OpenAI pushed back against any suggestion that it would shift to neuralese. Transformer reported that OpenAI sought to clarify that Astra was not a neuralese model and that its chief scientist did not deny the use of recurrence. TechCrunch's AI glossary, dated September 7, 2026, defined neuralese as a model reasoning entirely in its internal numeric representations, said no shipped model did that, and said safety researchers saw Astra's looping as a first step in that direction. A Metaculus forecasting question, written in June 2025 before these models, counts only internal state carried from one complete forward pass to the next without being written as tokens, and excludes activations carried within a single forward pass; it does not mention looped layers.",
-          "sources": [
-            "tc-astra",
-            "transformer-astra",
+            "inkling-card",
             "tc-glossary",
-            "metaculus-38598"
+            "metaculus-38598",
+            "transformer-astra",
+            "tc-astra"
           ]
         },
         {
-          "text": "Two writers put looping in the middle. Scott Alexander, a co-author of the AI 2027 scenario, placed looped models between text reasoning and what he called true neuralese. He wrote that nobody had so far invented true neuralese in real life, apart from a research architecture, Coconut, that he called not very good. A LessWrong analysis by Rauno Arike described looped transformers as not the scariest version of neuralese, but as a step toward more opaque reasoning, and said the important question was how big a step.",
+          "text": "Others put looping in the middle or count it. Scott Alexander, a co-author of the AI 2027 scenario, placed looped models between text reasoning and what he called true neuralese, and a LessWrong analysis by Rauno Arike called them a step toward more opaque reasoning. Fortune reported that AI researchers sometimes use the word for the output of a looped block, and the independent ai2027-tracker.com marked the scenario's neuralese prediction \"Confirmed\" at 75% confidence after GLM-5.4, while saying this did not establish the scenario's wider claims. On the effect, an October 2026 preprint on small open models found that more loops reduced chain-of-thought monitorability on some tasks under stress tests, but no evidence that looped models are systematically less monitorable than comparable standard ones.",
           "sources": [
             "acx-specter",
-            "arike-astra"
-          ]
-        },
-        {
-          "text": "Others count it. Fortune reported that AI researchers sometimes use the word for the output of a looped block, which is fed back into the block without being written out, and the independent ai2027-tracker.com marked the AI 2027 scenario's neuralese prediction \"Confirmed\" at 75% confidence after GLM-5.4, counting looped layers as the non-text recurrent reasoning its test asks for while saying this did not establish the scenario's wider claims.",
-          "sources": [
+            "arike-astra",
             "fortune-astra",
-            "ai2027-tracker"
-          ]
-        },
-        {
-          "text": "On the effect of looping, an October 2026 preprint that tested small open models found that running more loops reduced chain-of-thought monitorability on some tasks under stress tests, but found no evidence that looped models are systematically less monitorable than comparable standard ones.",
-          "sources": [
+            "ai2027-tracker",
             "wang-looped"
           ]
         }
@@ -496,8 +481,8 @@
   "not_this": [
     {
       "term": "Hidden or summarized reasoning in products",
-      "what": "Reasoning that a model writes as text but that the company withholds or shows only as a summary. OpenAI's API documentation says raw reasoning tokens are not exposed and summaries are opt-in. Anthropic's says the thinking text it returns is a summary, never the raw chain of thought, and is omitted by default on its newest models.",
-      "difference": "The reasoning exists as text and access to it is restricted. Neuralese would mean the reasoning was never text.",
+      "what": "Reasoning a model writes as text but that the company withholds or shows only as a summary. OpenAI's API documentation says raw reasoning tokens are not exposed; Anthropic's says the thinking text it returns is a summary, never the raw chain of thought.",
+      "difference": "The reasoning exists as text and access to it is restricted. Neuralese would mean it was never text.",
       "sources": [
         "openai-reasoning-docs",
         "anthropic-thinking-docs"
@@ -505,7 +490,7 @@
     },
     {
       "term": "Unfaithful reasoning",
-      "what": "Written reasoning that leaves out what actually drove the answer. A 2023 study found that features which biased a model's answers went unmentioned in its explanations. In a 2025 Anthropic test, Claude 3.7 Sonnet mentioned a hint it had used about 25% of the time.",
+      "what": "Written reasoning that leaves out what actually drove the answer. A 2023 study found that features which biased a model's answers went unmentioned in its explanations, and in a 2025 Anthropic test Claude 3.7 Sonnet mentioned a hint it had used about 25% of the time.",
       "difference": "The text is readable but can be incomplete or misleading. Neuralese is about whether there is text at all.",
       "sources": [
         "turpin-2023",
@@ -514,7 +499,7 @@
     },
     {
       "term": "Steganography (encoded reasoning)",
-      "what": "Text that looks normal but carries hidden information. A 2023 paper showed that models can be trained to encode reasoning this way. It also found that, under the right conditions, having a second model reword the text left the researchers' best hiding schemes almost no capacity: at most 3 bits per kilobyte of text.",
+      "what": "Text that looks normal but carries hidden information. A 2023 paper showed that models can be trained to encode reasoning this way, and that, under the right conditions, having a second model reword the text cut the best hiding schemes to at most 3 bits per kilobyte.",
       "difference": "A hidden message inside readable text. Neuralese is not text.",
       "sources": [
         "roger-greenblatt-2023"
@@ -522,8 +507,8 @@
     },
     {
       "term": "Looped layers (recurrent depth, looped transformers, opaque recurrence)",
-      "what": "Running the same block of layers two or more times for each token, so the model computes more between written words. A 2025 research paper built a 3.5-billion-parameter model this way. Thinking Machines' Inkling 2 Mini does it. VentureBeat reported the same of Z.ai's GLM-5.4. The Information reported that OpenAI's Astra model would use the technique, according to TechCrunch and Fortune.",
-      "difference": "Disputed. In the 2025 paper's default design each token's loop starts from a fresh state, and Inkling 2 Mini still writes a chain of thought, so this page does not count looping alone as neuralese. Some sources count it anyway; the section \"Is looping neuralese?\" above sets out who says what.",
+      "what": "Running the same block of layers two or more times for each token, so the model computes more between written words. A 2025 research paper built a model this way, and Thinking Machines' Inkling 2 Mini does it. VentureBeat reported the same of Z.ai's GLM-5.4, and The Information reported that OpenAI's Astra model would use it, according to TechCrunch and Fortune.",
+      "difference": "Disputed. This page does not count looping alone; \"Is looping neuralese?\" above sets out who says what.",
       "sources": [
         "geiping-2025",
         "inkling-card",
@@ -534,8 +519,8 @@
     },
     {
       "term": "\"AIs inventing their own language\" stories",
-      "what": "In 2017, Facebook researchers wrote that when two negotiation bots both kept learning as they practiced against each other, the bots drifted away from human language, so the researchers kept one bot fixed. CNBC reported that the bots' chatter at times deviated from standard English, that the researchers finished the experiment, and that one of them called some of the alarmed coverage irresponsible. In 2025, GibberLink, a hackathon demo, had two voice agents switch from speech to GGWave, an open-source data-over-sound library, TechCrunch reported.",
-      "difference": "Neither is a model's internal reasoning, and neither uses the learned vectors that Andreas, Dragan and Klein's 2017 paper named neuralese: the Facebook bots exchanged text, and GibberLink uses a sound protocol that people designed. Messages between agents are, though, the word's original sense.",
+      "what": "In 2017, Facebook researchers wrote that two negotiation bots drifted away from human language when both kept learning, and CNBC reported that one of the researchers called some of the alarmed coverage irresponsible. In 2025, GibberLink, a hackathon demo, had two voice agents switch from speech to a data-over-sound library, TechCrunch reported.",
+      "difference": "Neither is a model's internal reasoning, and neither uses learned vectors: the Facebook bots exchanged text, and GibberLink uses a sound protocol that people designed. Messages between agents are, though, the word's original sense.",
       "sources": [
         "lewis-2017",
         "cnbc-facebook-2017",
@@ -546,21 +531,21 @@
   ],
   "snapshot": [
     {
-      "text": "As of December 10, 2026, we found no public confirmation from any AI developer that a released frontier model carried its reasoning from token to token as vectors instead of text. TechCrunch's AI glossary, dated September 7, 2026, defined neuralese as a model reasoning entirely in its internal numeric representations and said no shipped model did that. Neuralese.wiki, last updated December 10, said the big chatbots still wrote their reasoning in words as far as anyone had shown.",
+      "text": "As of December 10, 2026, we found no public confirmation from any AI developer that a released frontier model carried its reasoning from token to token as vectors instead of text. TechCrunch's AI glossary, dated September 7, said no shipped model reasoned entirely in its internal representations, and Neuralese.wiki, last updated December 10, said the big chatbots still wrote their reasoning in words as far as anyone had shown.",
       "sources": [
         "tc-glossary",
         "neuralese-wiki"
       ]
     },
     {
-      "text": "Looped layers had shipped in at least two released models. Thinking Machines published Inkling 2 Mini with open weights on November 20, 2026, and said it found the model materially below frontier capabilities in its loss-of-control evaluations. Z.ai's GLM-5.4 was reported by VentureBeat on November 23, 2026, from Z.ai's announcement.",
+      "text": "Looped layers had shipped in at least two released models: Thinking Machines' Inkling 2 Mini, published with open weights on November 20, 2026, and Z.ai's GLM-5.4, reported by VentureBeat on November 23.",
       "sources": [
         "inkling-card",
         "glm-5-4"
       ]
     },
     {
-      "text": "The Information had reported on September 1, 2026, that OpenAI's Astra model would use a looping technique called recurrent depth; we did not read that report itself and rely on TechCrunch, Fortune and Transformer for it. OpenAI's chief scientist, Jakub Pachocki, responded in a post on X, which we read only as quoted by others. Fortune reported that he and other OpenAI researchers criticized the report as causing undue alarm and said OpenAI had limited how far the looped design was used so that the model's reasoning stayed legible. Transformer reported that he did not deny the use of recurrence and offered one figure as evidence that Astra could still be monitored: that the depth of its computation, a measure of how much a model can work out in one step before it has to write something down, was within a factor of two of GPT-4's. We did not find a first-hand OpenAI document describing Astra's architecture; the GPT-6 Astra system card, published September 3, did not describe it.",
+      "text": "The Information reported on September 1, 2026, that OpenAI's Astra model would use a looping technique called recurrent depth. Fortune reported that OpenAI's chief scientist, Jakub Pachocki, and other OpenAI researchers criticized the report as causing undue alarm and said OpenAI had limited how far the looped design was used so that the model's reasoning stayed legible; Transformer reported that he did not deny the use of recurrence. Astra's system card, published September 3, did not describe its architecture.",
       "sources": [
         "tc-astra",
         "fortune-astra",
@@ -569,7 +554,7 @@
       ]
     },
     {
-      "text": "OpenAI and a government evaluator had reported that monitoring models by reading their chain of thought was becoming less dependable. OpenAI's Astra system card reported lower chain-of-thought monitorability than its previous model in its evaluations; in its standard tests, most of that gap came from shorter and emptier reasoning text. It said OpenAI was still investigating why the model had become better at controlling its own reasoning text, and was \"quite confident\" the change was \"not differentially due to any architectural changes.\" OpenAI's chief scientist wrote on September 6 that the company's ability to rely on this monitoring was diminishing. The UK AI Security Institute wrote on December 2 that several properties that make models monitorable were weakening, some faster than it had anticipated.",
+      "text": "OpenAI and a government evaluator reported that reading a model's chain of thought was becoming a less dependable check. Astra's system card reported lower chain-of-thought monitorability than OpenAI's previous model, in its standard tests mostly from shorter and emptier reasoning text, and said OpenAI was \"quite confident\" the change was \"not differentially due to any architectural changes.\" OpenAI's chief scientist wrote on September 6 that the company's ability to rely on this monitoring was diminishing, and the UK AI Security Institute wrote on December 2 that several properties that make models monitorable were weakening, some faster than it had anticipated.",
       "sources": [
         "astra-card",
         "alien-mind",
@@ -577,7 +562,7 @@
       ]
     },
     {
-      "text": "We found no binding rule against neuralese. Microsoft AI's draft code of conduct, published September 14, 2026, said of its models: \"They do not communicate in neuralese or any form beyond simple human understanding,\" whether in their chain of thought or with other agents or AI systems. The page was still labeled a draft, said consultation closed on November 15 and said the code was not yet used to train models. A Frontier Model Forum brief (January 2026) and an essay by two Google DeepMind researchers giving their own views (September 2026) made recommendations, not rules.",
+      "text": "We found no binding rule against neuralese. Microsoft AI's draft code of conduct, published September 14, 2026, said its models \"do not communicate in neuralese or any form beyond simple human understanding,\" but it was still labeled a draft and said it was not yet used to train models. A Frontier Model Forum brief (January 2026) and an essay by two Google DeepMind researchers giving their own views (September 2026) made recommendations, not rules.",
       "sources": [
         "msft-code",
         "fmf-brief",
@@ -585,7 +570,7 @@
       ]
     },
     {
-      "text": "The word had reached general news. Microsoft president Brad Smith wrote on December 8, 2026, that AI agents were beginning to communicate with one another \"in language that humans don't understand, called neuralese.\" The post did not say which agents or systems it meant and cited no evidence for that statement, and none of its five proposals mentioned neuralese. A white paper Microsoft published with the post said the ability to monitor the most advanced models should be a condition for moving to more autonomous AI research and development, and called keeping models from reasoning or communicating in ways unintelligible to humans \"one important safeguard.\" On December 9, Al Jazeera published an explainer on the word, and Fox News, one of the outlets this index tracks, used it in a headline on a live page that was not in the feed the index reads, so the index's counts do not include it.",
+      "text": "The word reached general news. Microsoft president Brad Smith wrote on December 8, 2026, that AI agents were beginning to communicate with one another \"in language that humans don't understand, called neuralese,\" without saying which agents he meant or citing evidence. A white paper Microsoft published with the post called keeping models from reasoning or communicating in ways unintelligible to humans \"one important safeguard.\" On December 9, Al Jazeera published an explainer on the word, and Fox News, one of the outlets this index tracks, used it on a live page outside the feed the index reads, so the counts here do not include it.",
       "sources": [
         "smith-dec",
         "msft-paper",
@@ -711,58 +696,6 @@
       "label": "Metaculus question 38598",
       "url": "https://www.metaculus.com/questions/38598/",
       "note": "A forecasting question on when a general-purpose model using neuralese recurrence is first released to the public. It was open and unresolved, with 64 forecasters, when read on December 10, 2026. The question page could not be opened, so these details come from Metaculus's public API record of the same question."
-    }
-  ],
-  "questions": [
-    {
-      "q": "Do today's AI models think in neuralese?",
-      "a": "As of December 10, 2026, we found no public confirmation that any released frontier model carries its reasoning as vectors instead of text. Some released models loop internal layers, which adds computation that is never written down. Sources differ on whether that counts as neuralese: TechCrunch's glossary said safety researchers saw looping in OpenAI's Astra model as a first step in that direction, while the independent ai2027-tracker.com counted a looped model as meeting its test for the AI 2027 scenario's neuralese prediction.",
-      "sources": [
-        "tc-glossary",
-        "neuralese-wiki",
-        "inkling-card",
-        "glm-5-4",
-        "ai2027-tracker"
-      ]
-    },
-    {
-      "q": "Is neuralese the same as a model hiding its reasoning?",
-      "a": "No. The hidden or summarized reasoning in OpenAI's and Anthropic's APIs is text that the company withholds or shows only as a summary. Neuralese would mean the reasoning was never text in the first place.",
-      "sources": [
-        "openai-reasoning-docs",
-        "anthropic-thinking-docs"
-      ]
-    },
-    {
-      "q": "Who coined the word?",
-      "a": "Jacob Andreas, Anca Dragan and Dan Klein proposed it in a 2017 paper about messages between cooperating software agents. It was later reused for language models that reason in vectors, including in the AI 2027 scenario in April 2025.",
-      "sources": [
-        "andreas-2017",
-        "blair-2025",
-        "ai-2027"
-      ]
-    },
-    {
-      "q": "Why does it matter for safety?",
-      "a": "In a 2025 OpenAI study, a monitor that read a coding agent's written reasoning caught it gaming its tasks far more often than one that saw only its actions and outputs. A July 2025 paper by 41 researchers called the ability to read models' reasoning new and fragile, and named designs that reason without words as one threat to it.",
-      "sources": [
-        "baker-2025",
-        "cot-monitorability"
-      ]
-    },
-    {
-      "q": "Has any company banned it?",
-      "a": "Not in a binding way that we found. Microsoft AI's draft code of conduct says its models do not communicate in neuralese, but when read on December 10, 2026, it was still a draft and said it was not yet being used to train Microsoft AI's models. Other proposals were recommendations: an industry group's brief urging developers to prefer, all else equal, designs that need written reasoning for multi-step work, and an essay by two Google DeepMind researchers saying regulators or developers could limit how long a model computes without writing readable reasoning.",
-      "sources": [
-        "msft-code",
-        "fmf-brief",
-        "shah-dragan"
-      ]
-    },
-    {
-      "q": "Why does this site track it?",
-      "a": "The AI Sentiment Index tracks how 13 news outlets cover AI. This page tracks how often, and in what tone, those outlets cover whether people can read AI models' reasoning. It measures coverage, not what models do; where the explainer has to pick a definition, it says which one.",
-      "sources": []
     }
   ]
 }
