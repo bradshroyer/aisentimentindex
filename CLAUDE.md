@@ -63,7 +63,7 @@ GitHub Actions          → ingest + topic tagging several times a day (cron) + 
   outlet lower in 2026 than 2025, always with the collection-era caveat.
 - `app/neuralese/page.tsx` — Explainer of the word plus a tracker of the index's own
   coverage of "reasoning transparency", from two committed files. See "Neuralese tracker" below.
-- `app/about/page.tsx` — Who runs it, independence, changelog of everything that moved
+- `app/about/page.tsx` — Who runs it (Veteran Design, and Brad as its founder), independence, changelog of everything that moved
   the numbers (add an entry when that happens), corrections. ProfilePage JSON-LD.
 - `app/data/page.tsx` — Data & API docs.
 - Day and month pages show `EraNote` (components/content.tsx) when the period touches
@@ -188,12 +188,17 @@ Rules:
   JSX: write the space after an expression as `{" "}` (a plain space there has been dropped).
 
 ### Attribution and Veteran Design links
-The index is a personal project credited to Veteran Design (VD). VD links are built with
+The site credits Veteran Design (VD), not a person: the footer on every page reads "Built and
+run by Veteran Design" and links to VD, the homepage `WebSite`/`Dataset` and the weekly notes'
+`Article` name the VD Organization (`ORG`/`ORG_REF` in `lib/site.ts`) as creator/publisher, and
+the citations (`/data`, `CITATION.cff`, `/llms.txt`) name Veteran Design. Brad Shroyer is named
+only on /about, as VD's founder, and that page's `ProfilePage` JSON-LD keeps `PERSON` as its
+`mainEntity`. VD links are built with
 `vdUrl(path, campaign)` in `lib/site.ts`: `utm_source=sentimentindex&utm_medium=referral&
 utm_campaign=<page>`, rendered with `rel="noopener"` and no `noreferrer` (VD's GA4 uses
-the referrer). They appear only on /about, /methodology, /data and in the footer credit
-(`<MethodologyFooter credit />`, off by default). Keep them off the dashboard and the
-day, week, month and year pages — the neutral data surfaces.
+the referrer). Beyond the footer credit they appear only on /about, /methodology and /data.
+Keep any other VD link (the "Veteran Design helps teams..." lines) off the dashboard and the
+day, week, month and year pages: the neutral data surfaces.
 
 ### Accessibility
 Light-mode `--color-positive/negative/accent` are text-strength (AA on white and the

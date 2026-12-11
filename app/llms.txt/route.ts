@@ -96,7 +96,7 @@ export async function GET() {
     "",
     "## Citing",
     "",
-    "AI Sentiment Index (sentimentindex.ai), by Brad Shroyer. When quoting a value, include the date it refers to.",
+    "AI Sentiment Index (sentimentindex.ai), by Veteran Design (veterandesign.com). When quoting a value, include the date it refers to.",
     "",
   ].join("\n");
 

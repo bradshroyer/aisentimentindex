@@ -154,12 +154,11 @@ export default async function AboutPage() {
           <SectionHeading>Who runs it</SectionHeading>
           <p>
             Built and run by{" "}
-            <a href={PERSON.url} className={LINK_CLASS} target="_blank" rel="noopener">
-              Brad Shroyer
+            <a href={vdUrl("/", "about")} className={LINK_CLASS} target="_blank" rel="noopener">
+              Veteran Design
             </a>
-            , a principal product designer with 15+ years in defense and enterprise software and a U.S. Army
-            veteran. He runs Veteran Design, a one-person product design practice in Scottsdale, Arizona. The
-            index is a personal project.
+            , a one-person product design practice in Scottsdale, Arizona. Its founder, Brad Shroyer, is a principal
+            product designer with 15+ years in defense and enterprise software and a U.S. Army veteran.
           </p>
         </section>
 
@@ -205,10 +204,10 @@ export default async function AboutPage() {
             <a href={`${REPO}/issues`} className={LINK_CLASS} target="_blank" rel="noopener noreferrer">
               Open an issue on GitHub
             </a>
-            . Corrections that change the numbers are listed in the changelog above. For anything else, reach
-            Brad through{" "}
-            <a href={PERSON.url} className={LINK_CLASS} target="_blank" rel="noopener">
-              bradshroyer.com
+            . Corrections that change the numbers are listed in the changelog above. For anything else, get in
+            touch through{" "}
+            <a href={vdUrl("/", "about")} className={LINK_CLASS} target="_blank" rel="noopener">
+              veterandesign.com
             </a>
             .
           </p>
@@ -231,7 +230,6 @@ export default async function AboutPage() {
         daysTracked={dailyScores.length}
         firstDate={firstDate}
         lastDate={dailyScores[dailyScores.length - 1]?.date ?? ""}
-        credit
       />
     </main>
   );

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
-import { PERSON, SCORER_MODEL_ID, SCORER_NAME, vdUrl } from "@/lib/site";
+import { SCORER_MODEL_ID, SCORER_NAME, vdUrl } from "@/lib/site";
 import { useSiteFlags } from "./SiteFlags";
 
 interface MethodologyFooterProps {
@@ -16,12 +16,6 @@ interface MethodologyFooterProps {
   daysTracked?: number;
   firstDate?: string;
   lastDate?: string;
-  /**
-   * Credit Veteran Design in the bottom line. Off by default: the dashboard
-   * and the day and month pages are the neutral data surfaces and carry no
-   * VD link. On for /about, /methodology, /data and /findings.
-   */
-  credit?: boolean;
 }
 
 const FOOT_LINK = "text-text-secondary hover:text-accent transition-colors";
@@ -39,7 +33,6 @@ export function MethodologyFooter({
   daysTracked,
   firstDate,
   lastDate,
-  credit = false,
 }: MethodologyFooterProps) {
   const onMethodology = usePathname() === "/methodology";
   const { weeklyNotes } = useSiteFlags();
@@ -109,25 +102,10 @@ export function MethodologyFooter({
 
       <div className="flex flex-wrap items-center justify-between gap-y-5 gap-x-6 pt-5 border-t border-border/70">
         <p className="text-[11px] font-mono text-text-tertiary">
-          {credit ? (
-            <>
-              Built and run by{" "}
-              <a href={PERSON.url} className={FOOT_LINK} target="_blank" rel="noopener">
-                Brad Shroyer
-              </a>{" "}
-              at{" "}
-              <a href={vdUrl("/", "footer")} className={FOOT_LINK} target="_blank" rel="noopener">
-                Veteran Design
-              </a>
-            </>
-          ) : (
-            <>
-              Built by{" "}
-              <a href={PERSON.url} className={FOOT_LINK} target="_blank" rel="noopener">
-                Brad Shroyer
-              </a>
-            </>
-          )}
+          Built and run by{" "}
+          <a href={vdUrl("/", "footer")} className={FOOT_LINK} target="_blank" rel="noopener">
+            Veteran Design
+          </a>
           {" · "}
           <Link href="/about" className={FOOT_LINK}>
             About
