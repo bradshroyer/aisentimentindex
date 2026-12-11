@@ -78,6 +78,12 @@ const TABLE_WRAP = "relative rounded-xl border border-border bg-card card-glow o
 const NOTE = "text-[11px] font-mono text-text-tertiary leading-relaxed";
 const CAVEAT = "text-xs text-text-secondary leading-relaxed border-l-2 border-accent/60 pl-3";
 const SUBHEAD = "font-serif text-xl sm:text-2xl tracking-tight text-text-primary";
+const DETAILS = "group rounded-xl border border-border bg-card px-5 py-4";
+const SUMMARY =
+  "cursor-pointer select-none text-[11px] font-mono uppercase tracking-[0.18em] text-text-secondary hover:text-accent";
+// Stories shown before the rest fold into a disclosure. The folded ones stay in
+// the HTML, so crawlers and find-in-page still see every story.
+const STORIES_SHOWN = 10;
 const TAG = "inline-block rounded border px-1.5 py-px text-[10px] font-mono uppercase tracking-[0.12em]";
 
 function ExternalLink({
@@ -530,9 +536,8 @@ export default function NeuralesePage() {
           delay="delay-3"
         >
           <p className={`${CAVEAT} mb-5`}>
-            <span className="text-text-primary">A dated snapshot:</span> this section records what was found on{" "}
-            {reviewed}, and is not updated continuously. It is written in the past tense so that it stays true. The
-            coverage counts further down are the part of this page that updates.
+            <span className="text-text-primary">A dated snapshot:</span> what was found on {reviewed}, written in the
+            past tense so it stays true. The coverage counts below are the part that updates.
           </p>
           <ul role="list" className="space-y-3">
             {CURATED.snapshot.map((b, i) => (
@@ -729,7 +734,17 @@ export default function NeuralesePage() {
 
             <div>
               <h3 id="stories" className={`${SUBHEAD} mb-3 scroll-mt-10`}>The stories</h3>
-              <StoryList stories={coverage.stories} branchLabel={branchLabel} />
+              <StoryList stories={coverage.stories.slice(0, STORIES_SHOWN)} branchLabel={branchLabel} />
+              {coverage.stories.length > STORIES_SHOWN && (
+                <details className="mt-3">
+                  <summary className={SUMMARY}>
+                    Show the other {n(coverage.stories.length - STORIES_SHOWN)}{" "}stories
+                  </summary>
+                  <div className="mt-3">
+                    <StoryList stories={coverage.stories.slice(STORIES_SHOWN)} branchLabel={branchLabel} />
+                  </div>
+                </details>
+              )}
               <p className={`${NOTE} mt-3`}>
                 Newest first. The figure before each headline is its score, from −1 (critical of AI) to +1 (positive
                 about AI), with the scorer&rsquo;s one-line reason under the title; the date opens that day&rsquo;s
@@ -838,7 +853,43 @@ export default function NeuralesePage() {
         </Section>
 
         <Section id="method" label="08 · Method" heading="How this page is made" delay="delay-5">
-          <div className="space-y-3 text-sm text-text-secondary leading-relaxed">
+          <p className="text-sm text-text-secondary leading-relaxed">
+            A headline is a candidate when the index&rsquo;s topic tags file it under safety or science, or when it
+            matches a keyword rule such as &ldquo;chain of thought&rdquo; or &ldquo;interpretability&rdquo;: through{" "}
+            {throughLong}, {n(coverage.candidates)}{" "}candidates from the {outlets}{" "}tracked outlets. Each is judged
+            against the <a href="#definition" className={LINK_CLASS}>written definition</a>: headlines through{" "}
+            {longDate(coverage.reviewed_through)}{" "}in one review by Claude (a first pass, then a majority vote of three
+            passes over the shortlist), later ones once a week by {JUDGE_MODEL_ID}. Every decision is kept in the{" "}
+            <ExternalLink href={REPO_DATA_URL}>repository</ExternalLink>. The explainer, snapshot and questions are
+            written text, drafted by Claude, Anthropic&rsquo;s AI model, and checked against each cited source.
+          </p>
+
+          <h3 id="limits" className={`${SUBHEAD} mt-10 mb-3 scroll-mt-10`}>Limits</h3>
+          <ul className="list-disc pl-5 space-y-2 text-sm text-text-secondary leading-relaxed marker:text-text-tertiary">
+            <li>
+              The word itself is rare in headlines, so the count follows a subject this site defined, not the word. A
+              different definition would give different counts.
+            </li>
+            <li>
+              Stories are missed. The index keeps only headlines that pass a keyword filter for AI and, since{" "}
+              {rssOnlyFrom}, reads only each outlet&rsquo;s RSS feed. It reads the headline, the summary and its own
+              scoring reason, never the article.
+            </li>
+            <li>
+              The numbers are small, a few outlets supply most of the list (see{" "}
+              <a href="#outlets" className={LINK_CLASS}>by outlet</a>), and the collection method changed partway
+              through (see the note under the quarter table).
+            </li>
+            <li>
+              Scores measure stance toward AI, not stance toward opaque reasoning. Scoring is described in the{" "}
+              <Link href="/methodology" className={LINK_CLASS}>methodology</Link>, and errors can be reported through
+              the <Link href="/about" className={LINK_CLASS}>about page</Link>.
+            </li>
+          </ul>
+
+          <details className={`${DETAILS} mt-6`}>
+            <summary className={SUMMARY}>Full method and review details</summary>
+            <div className="mt-4 space-y-3 text-sm text-text-secondary leading-relaxed">
             <p>
               <span className="text-text-primary">Candidates.</span> The tracker reads the same headlines as the rest
               of the index: on-topic headlines from the {outlets}{" "}tracked outlets, dated {longDate(firstDate)}{" "}onward.
@@ -880,50 +931,24 @@ export default function NeuralesePage() {
               of something that was not read first-hand. The text changes only when it is revised, and the &ldquo;last
               revised&rdquo; date at the top of the page is the last time that happened.
             </p>
-          </div>
-
-          <h3 id="limits" className={`${SUBHEAD} mt-10 mb-3 scroll-mt-10`}>Limits</h3>
-          <ul className="list-disc pl-5 space-y-2 text-sm text-text-secondary leading-relaxed marker:text-text-tertiary">
-            <li>
-              The word itself is rare in headlines, so the coverage count follows a subject this site defined, not
-              the word. A different definition would give different counts.
-            </li>
-            <li>
-              Stories are missed. The index keeps a headline only if it passes a keyword filter for AI, and since{" "}
-              {rssOnlyFrom}, it reads only each outlet&rsquo;s RSS feed (the technology section&rsquo;s feed where
-              there is one), so a story filed elsewhere, or one whose headline and summary never mention AI, is not
-              here. Only the headline, the outlet&rsquo;s summary and the index&rsquo;s own one-line scoring reason
-              (written from those two) are read, never the article.
-            </li>
-            <li>
-              The numbers are small. A quarter holds a handful of stories, so one story more or fewer changes its
-              rate visibly, and the collection method changed partway through (see the note under the quarter table).
-            </li>
-            <li>
-              A few outlets supply most of the list (see <a href="#outlets" className={LINK_CLASS}>by outlet</a>), so
-              it reflects what those outlets choose to cover more than the news as a whole.
-            </li>
-            <li>
-              Inclusion is a judgment made from a headline and summary, so the same event can be counted for one
-              outlet and not for another, depending on how each framed it. Two MIT Technology Review stories, of July
-              13 and October 19, 2026, were counted on the strength of other headlines in the index rather than their
-              own headline and summary alone; their entries in the repository give the reason.
-            </li>
-            <li>
-              History and later stories are judged differently: history in one review session, by several passes and
-              a majority vote, and later headlines by a single model call each. On {longDate(REVIEW.eval.on)}, the
-              weekly judge re-judged {n(REVIEW.eval.compared)}{" "}reviewed headlines (every one the review let in and as
-              many it kept out) and agreed on {n(REVIEW.eval.agreed)}: it let in {n(REVIEW.eval.matchesFound)} of the{" "}
-              {n(REVIEW.eval.matches)} and kept out {n(REVIEW.eval.rejectionsKept)} of the {n(REVIEW.eval.rejections)}.
-              That is close, not identical, so later stories may still be let in a little more or less readily than
-              earlier ones.
-            </li>
-            <li>
-              Scores measure stance toward AI, not stance toward opaque reasoning. Scoring is described in the{" "}
-              <Link href="/methodology" className={LINK_CLASS}>methodology</Link>, and errors can be reported through
-              the <Link href="/about" className={LINK_CLASS}>about page</Link>.
-            </li>
-          </ul>
+            <p>
+                <span className="text-text-primary">Judgment calls.</span> Inclusion is judged from a headline and
+                summary, so the same event can be counted for one outlet and not another, depending on how each
+                framed it. Two MIT Technology Review stories, of July 13 and October 19, 2026, were counted on the
+                strength of other headlines in the index rather than their own headline and summary alone; their
+                entries in the repository give the reason.
+              </p>
+              <p>
+                <span className="text-text-primary">Two ways of judging.</span> History was judged in one review
+                session by several passes and a majority vote, later headlines by a single model call each. On{" "}
+                {longDate(REVIEW.eval.on)}, the weekly judge re-judged {n(REVIEW.eval.compared)}{" "}reviewed headlines
+                (every one the review let in and as many it kept out) and agreed on {n(REVIEW.eval.agreed)}: it let
+                in {n(REVIEW.eval.matchesFound)} of the {n(REVIEW.eval.matches)} and kept out{" "}
+                {n(REVIEW.eval.rejectionsKept)} of the {n(REVIEW.eval.rejections)}. That is close, not identical, so
+                later stories may be let in a little more or less readily than earlier ones.
+              </p>
+            </div>
+          </details>
 
           <h3 id="sources" className={`${SUBHEAD} mt-10 mb-3 scroll-mt-10`}>
             The {n(NUMBERED_SOURCES.length)}{" "}sources this page cites

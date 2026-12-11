@@ -144,8 +144,13 @@ definition mismatch):
 - `labels.json` is the script's decision cache; the page does not import it. The Method
   section's facts about the 2026-12-10 review (one duplicate taken out by hand, one story
   outside the candidate rule added by hand, two MIT Technology Review stories counted on other
-  rows' text) are hard-coded copy, and the `--eval` result quoted in Limits is in `REVIEW.eval`:
+  rows' text) are hard-coded copy, and the `--eval` result quoted under "Full method" is in `REVIEW.eval`:
   revisit them when `labels.json` changes in those respects.
+- Layout after the 2026-12-11 trim: the story list shows the newest `STORIES_SHOWN` (10) and folds
+  the rest into a `<details>`; Method is one summary paragraph plus four Limits, with the full
+  account (candidates, history, new stories, explainer drafting, judgment calls, the eval) in a
+  `<details>`. Folded text stays in the HTML. Keep `curated.json` prose tight: every source must
+  still be cited somewhere (the test fails on an uncited source).
 
 Rules:
 - Every number on the page is read from one of the two files; the page only formats. The
