@@ -697,57 +697,5 @@
       "url": "https://www.metaculus.com/questions/38598/",
       "note": "A forecasting question on when a general-purpose model using neuralese recurrence is first released to the public. It was open and unresolved, with 64 forecasters, when read on December 10, 2026. The question page could not be opened, so these details come from Metaculus's public API record of the same question."
     }
-  ],
-  "questions": [
-    {
-      "q": "Do today's AI models think in neuralese?",
-      "a": "As of December 10, 2026, we found no public confirmation that any released frontier model carries its reasoning as vectors instead of text. Some released models loop internal layers: TechCrunch's glossary called that a first step in that direction, while ai2027-tracker.com counted it.",
-      "sources": [
-        "tc-glossary",
-        "neuralese-wiki",
-        "inkling-card",
-        "glm-5-4",
-        "ai2027-tracker"
-      ]
-    },
-    {
-      "q": "Is neuralese the same as a model hiding its reasoning?",
-      "a": "No. The hidden or summarized reasoning in OpenAI's and Anthropic's APIs is text that the company withholds or shows only as a summary. Neuralese would mean the reasoning was never text in the first place.",
-      "sources": [
-        "openai-reasoning-docs",
-        "anthropic-thinking-docs"
-      ]
-    },
-    {
-      "q": "Who coined the word?",
-      "a": "Jacob Andreas, Anca Dragan and Dan Klein, in a 2017 paper about messages between cooperating software agents. It was later reused for language models that reason in vectors, including in the AI 2027 scenario.",
-      "sources": [
-        "andreas-2017",
-        "blair-2025",
-        "ai-2027"
-      ]
-    },
-    {
-      "q": "Why does it matter for safety?",
-      "a": "Reading a model's written reasoning is a working safety check: in a 2025 OpenAI study, a monitor that read it caught a coding agent gaming its tasks far more often than one that saw only its actions. A model reasoning in vectors would leave no text to read.",
-      "sources": [
-        "baker-2025",
-        "cot-monitorability"
-      ]
-    },
-    {
-      "q": "Has any company banned it?",
-      "a": "Not in a binding way that we found. Microsoft AI's draft code of conduct says its models do not communicate in neuralese, but on December 10, 2026, it was still a draft; other proposals were recommendations.",
-      "sources": [
-        "msft-code",
-        "fmf-brief",
-        "shah-dragan"
-      ]
-    },
-    {
-      "q": "Why does this site track it?",
-      "a": "The AI Sentiment Index tracks how 13 news outlets cover AI. This page tracks how often, and in what tone, they cover whether people can read AI models' reasoning. It measures coverage, not what models do.",
-      "sources": []
-    }
   ]
 }

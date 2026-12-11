@@ -133,7 +133,8 @@ definition mismatch):
 - `curated.json` (hand-edited; `reviewed` is the date of the last revision, shown as "last
   revised"; `first_drafted` is fixed and must not be later) → the header
   definition, the explainer, the "what gets confused with neuralese" table, the dated snapshot, key dates,
-  "tracked elsewhere" links, the questions and the numbered source list. Sources are numbered
+  "tracked elsewhere" links and the numbered source list (the Common questions section was cut
+  on 2026-12-11: it repeated the explainer, whose headings are already questions). Sources are numbered
   in order of first citation on the page; every `sources` id in the text must exist. Each
   source has `verification` (`primary`/`secondary` + `via`) and a `checked` date. The snapshot
   is past tense and dated on purpose; edit the file and bump `reviewed` to revise it.

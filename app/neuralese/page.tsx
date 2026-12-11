@@ -838,21 +838,7 @@ export default function NeuralesePage() {
           )}
         </Section>
 
-        <Section id="questions" label="07 · Questions" heading="Common questions" delay="delay-5">
-          <div className="space-y-10">
-            {CURATED.questions.map((q) => (
-              <div key={q.q} className="space-y-2">
-                <h3 className={SUBHEAD}>{q.q}</h3>
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  {q.a}
-                  <Cites ids={q.sources} />
-                </p>
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="method" label="08 · Method" heading="How this page is made" delay="delay-5">
+        <Section id="method" label="07 · Method" heading="How this page is made" delay="delay-5">
           <p className="text-sm text-text-secondary leading-relaxed">
             A headline is a candidate when the index&rsquo;s topic tags file it under safety or science, or when it
             matches a keyword rule such as &ldquo;chain of thought&rdquo; or &ldquo;interpretability&rdquo;: through{" "}
@@ -860,7 +846,7 @@ export default function NeuralesePage() {
             against the <a href="#definition" className={LINK_CLASS}>written definition</a>: headlines through{" "}
             {longDate(coverage.reviewed_through)}{" "}in one review by Claude (a first pass, then a majority vote of three
             passes over the shortlist), later ones once a week by {JUDGE_MODEL_ID}. Every decision is kept in the{" "}
-            <ExternalLink href={REPO_DATA_URL}>repository</ExternalLink>. The explainer, snapshot and questions are
+            <ExternalLink href={REPO_DATA_URL}>repository</ExternalLink>. The explainer and snapshot are
             written text, drafted by Claude, Anthropic&rsquo;s AI model, and checked against each cited source.
           </p>
 
@@ -920,8 +906,8 @@ export default function NeuralesePage() {
               &ldquo;neuralese&rdquo; is included without a judgment. Each decision is added to the same file.
             </p>
             <p>
-              <span className="text-text-primary">Explainer and snapshot.</span>{" "}The explainer, the comparison table,
-              the snapshot and the questions are written text kept in the same folder, not generated from the
+              <span className="text-text-primary">Explainer and snapshot.</span>{" "}The explainer, the comparison table
+              and the snapshot are written text kept in the same folder, not generated from the
               index&rsquo;s data. They were first drafted on {longDate(CURATED.first_drafted)}{" "}by Claude,
               Anthropic&rsquo;s AI model, in an editing session, from sources it opened that day. A second pass by
               the same model then reopened each source and checked every passage that cites it, and passages that
