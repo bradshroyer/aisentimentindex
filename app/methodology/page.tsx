@@ -749,7 +749,6 @@ export default async function MethodologyPage() {
         daysTracked={w.days}
         firstDate={w.first}
         lastDate={w.last}
-        credit
       />
     </main>
   );

@@ -270,7 +270,7 @@ const { date, mean } = await fetch("${SITE_URL}/api/v1/latest").then((r) => r.js
             the index, a link back is all that is asked:
           </p>
           <div className="mt-4">
-            <Code label="Citation">{`Shroyer, B. (${year}). AI Sentiment Index: daily media sentiment toward AI.
+            <Code label="Citation">{`Veteran Design. (${year}). AI Sentiment Index: daily media sentiment toward AI.
 ${SITE_URL}`}</Code>
           </div>
           <p className="text-sm text-text-secondary leading-relaxed mt-4">
@@ -290,7 +290,7 @@ ${SITE_URL}`}</Code>
         </section>
 
         <p className="text-xs text-text-tertiary leading-relaxed">
-          The index is built and run at Veteran Design, which also helps teams{" "}
+          The index is built and run by Veteran Design, which also helps teams{" "}
           <a
             href={vdUrl("/ai-integration", "data")}
             className="text-text-secondary hover:text-accent transition-colors underline decoration-border underline-offset-2"
@@ -308,7 +308,6 @@ ${SITE_URL}`}</Code>
         daysTracked={dailyScores.length}
         firstDate={dailyScores[0]?.date ?? ""}
         lastDate={dailyScores[dailyScores.length - 1]?.date ?? ""}
-        credit
       />
     </main>
   );

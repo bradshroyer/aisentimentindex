@@ -7,8 +7,8 @@ import type { Metadata } from "next";
 import { utcToday } from "@/lib/api";
 import {
   OG_SITE_NAME,
-  PERSON,
-  PERSON_REF,
+  ORG,
+  ORG_REF,
   SCORER_NAME,
   SITE_NAME,
   SITE_URL,
@@ -39,13 +39,13 @@ export const metadata: Metadata = {
 // Dataset markup gets the index into Google Dataset Search; WebSite ties the
 // pages together for regular search. Rebuilt on each ISR revalidation so the
 // temporal coverage tracks the data.
-// The Person node carries the same @id as on veterandesign.com, so the two
-// sites' graphs resolve to one person.
+// The Organization node carries the same @id as on veterandesign.com, so the
+// two sites' graphs resolve to one organization.
 function buildJsonLd(firstDate: string | null, lastDate: string | null) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      PERSON,
+      ORG,
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
@@ -54,7 +54,7 @@ function buildJsonLd(firstDate: string | null, lastDate: string | null) {
         alternateName: ["sentimentindex.ai", "AI News Sentiment Index"],
         description:
           `A daily index of media sentiment toward AI across ${ACTIVE_SOURCE_COUNT} major news outlets.`,
-        publisher: PERSON_REF,
+        publisher: ORG_REF,
       },
       {
         "@type": "Dataset",
@@ -64,8 +64,8 @@ function buildJsonLd(firstDate: string | null, lastDate: string | null) {
           `Daily mean sentiment scores (−1.0 anti-AI to +1.0 pro-AI) for AI news coverage across ${ACTIVE_SOURCE_COUNT} major outlets including NYT, TechCrunch, The Verge, Wired, Bloomberg and BBC. Each headline is scored for its stance toward AI by ${SCORER_NAME}; updated several times a day.`,
         url: SITE_URL,
         sameAs: "https://github.com/bradshroyer/aisentimentindex",
-        creator: PERSON_REF,
-        publisher: PERSON_REF,
+        creator: ORG_REF,
+        publisher: ORG_REF,
         ...(firstDate && lastDate
           ? { temporalCoverage: `${firstDate}/${lastDate}` }
           : {}),

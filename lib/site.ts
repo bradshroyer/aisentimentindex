@@ -18,8 +18,8 @@ export const SCORER_MODEL_ID = "claude-opus-5-5";
 // ── Identity (JSON-LD) ──
 // The same @ids Veteran Design's site uses (veterandesign/src/lib/seo.ts), so
 // search engines join the two graphs into one person and one organization.
-// The index is a personal project: Brad is its creator and publisher; Veteran
-// Design is only where he works.
+// Veteran Design is the index's creator and publisher, and the name the site
+// credits. PERSON stays for the /about profile, which says who runs it.
 
 const VD_SITE = "https://www.veterandesign.com";
 
@@ -44,7 +44,10 @@ export const PERSON = {
   ],
 } as const;
 
-/** A JSON-LD reference to PERSON, for creator/publisher/author fields. */
+/** A JSON-LD reference to ORG, for creator/publisher fields. */
+export const ORG_REF = { "@id": ORG["@id"] } as const;
+
+/** A JSON-LD reference to PERSON, for the /about profile. */
 export const PERSON_REF = { "@id": PERSON["@id"] } as const;
 
 /**
@@ -52,8 +55,9 @@ export const PERSON_REF = { "@id": PERSON["@id"] } as const;
  * attribute the visit: utm_source=sentimentindex, utm_medium=referral, and
  * utm_campaign naming the page the link sits on (about, footer, methodology,
  * data). Render these with rel="noopener" but not "noreferrer", which would
- * strip the referrer VD's analytics also uses. VD links stay off the
- * dashboard and the day and month pages, the index's neutral data surfaces.
+ * strip the referrer VD's analytics also uses. The footer credit carries one
+ * on every page; other VD links stay off the dashboard and the day, week,
+ * month and year pages, the index's neutral data surfaces.
  */
 export function vdUrl(path: "/" | "/ai-integration" | `/notes/${string}`, campaign: string): string {
   const q = new URLSearchParams({

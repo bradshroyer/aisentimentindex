@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { longDate, monthLabel, shortDate, toneClass } from "@/lib/format";
 import { metaDescription } from "@/lib/recaps";
-import { PERSON, SITE_NAME, SITE_URL, pageMeta } from "@/lib/site";
+import { ORG, SITE_NAME, SITE_URL, pageMeta } from "@/lib/site";
 import {
   citedHeadlines,
   getNote,
@@ -314,7 +314,7 @@ export default async function WeeklyNotePage({ params }: Props) {
     isPartOf: { "@id": `${SITE_URL}/#website` },
     // The text is machine-drafted; the site, not a person, is its author.
     author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-    publisher: { "@type": "Person", "@id": PERSON["@id"], name: PERSON.name, url: PERSON.url },
+    publisher: ORG,
     creditText:
       "Drafted by Claude (Anthropic) from the AI Sentiment Index's data for the week and checked by an automatic review.",
   };

@@ -3,9 +3,8 @@ message: "If you use this dataset or the index, please cite it as below."
 title: "AI Sentiment Index: daily media sentiment toward AI"
 type: dataset
 authors:
-  - family-names: Shroyer
-    given-names: Brad
-    website: "https://www.bradshroyer.com"
+  - name: "Veteran Design"
+    website: "https://www.veterandesign.com"
 url: "https://sentimentindex.ai"
 repository-code: "https://github.com/bradshroyer/aisentimentindex"
 license: MIT
