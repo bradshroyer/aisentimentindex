@@ -2245,6 +2245,17 @@
     "39751": {"match": false, "by": "first-pass", "on": "2026-12-10"},
     "39764": {"match": false, "by": "first-pass", "on": "2026-12-10"},
     "39785": {"match": false, "by": "first-pass", "on": "2026-12-10"},
-    "39791": {"match": true, "by": "hand", "on": "2026-12-10", "branch": "b", "reason": "Outside the candidate rule (tagged robotics and markets). Interpretability coverage on the same footing as 22490 and 24880; added in the 2026-12-10 review."}
+    "39791": {"match": true, "by": "hand", "on": "2026-12-10", "branch": "b", "reason": "Outside the candidate rule (tagged robotics and markets). Interpretability coverage on the same footing as 22490 and 24880; added in the 2026-12-10 review."},
+    "39815": {"match": false, "by": "claude-opus-5-5", "on": "2026-12-13", "reason": "UK proposal for nuclear-style AI oversight is general safety policy and regulation, not about readability of model reasoning or internals."},
+    "39821": {"match": false, "by": "claude-opus-5-5", "on": "2026-12-13", "reason": "Newsletter round-up about an AI doom forecast report and gas stations; general existential-risk coverage, not about readability of model reasoning."},
+    "39852": {"match": true, "by": "term", "on": "2026-12-13", "branch": "c"},
+    "39865": {"match": false, "by": "claude-opus-5-5", "on": "2026-12-13", "reason": "Interview about AI leaders urging slower development and safety concerns; general AI-safety discussion, not about readability of model reasoning or internals."},
+    "39867": {"match": false, "by": "claude-opus-5-5", "on": "2026-12-13", "reason": "An engineer resigned over Google's AI weapons stance and development pace; this is general AI-safety backlash, not reasoning transparency."},
+    "39887": {"match": false, "by": "claude-opus-5-5", "on": "2026-12-13", "reason": "About UK diplomacy brokering a US-China AI safety accord with company inspections; general safety policy, not model reasoning transparency."},
+    "39911": {"match": false, "by": "claude-opus-5-5", "on": "2026-12-13", "reason": "A Bloomberg segment on Nvidia chip controls, Wall Street AI adoption and general safety rules; reasoning transparency is never the subject, so it is out."},
+    "39912": {"match": false, "by": "claude-opus-5-5", "on": "2026-12-13", "reason": "Microsoft AI chief warns about deceptive AI and calls for regulation; misbehaviour and policy without focus on reading model reasoning or internals, so out."},
+    "39919": {"match": false, "by": "claude-opus-5-5", "on": "2026-12-13", "reason": "Podcast on AI and quantum computing threatening encryption and outsmarting humans; it concerns security risks, not readability of model reasoning or internals."},
+    "39921": {"match": false, "by": "claude-opus-5-5", "on": "2026-12-13", "reason": "About DeepMind's AI model running simulations to find cancer drug candidates; nothing concerns the readability of model reasoning or internals, so it is out."},
+    "39955": {"match": false, "by": "claude-opus-5-5", "on": "2026-12-13", "reason": "Former lab safety staff lobbying for AI legislation is general safety policy; reasoning transparency is not the subject, so it is out."}
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-10T16:26:35Z",
+  "generated_at": "2026-12-13T18:30:34Z",
   "definition_version": 1,
   "definition": {
     "name": "reasoning transparency",
@@ -33,9 +33,9 @@
     "roundups": "A newsletter round-up (e.g. MIT Technology Review's \"The Download: …\") that repeats a story that is in is listed on the page but left out of the counts."
   },
   "first_date": "2025-01-01",
-  "through": "2026-12-09",
+  "through": "2026-12-12",
   "universe": {
-    "headlines": 30175,
+    "headlines": 30314,
     "mean": 0.09
   },
   "terms": [
@@ -43,11 +43,13 @@
       "key": "neuralese",
       "label": "neuralese",
       "pattern": "\\bneuralese\\b",
-      "matches": 0,
-      "in_title": 0,
-      "first": null,
-      "latest": null,
-      "story_ids": []
+      "matches": 1,
+      "in_title": 1,
+      "first": "2026-12-10",
+      "latest": "2026-12-10",
+      "story_ids": [
+        39852
+      ]
     },
     {
       "key": "chain_of_thought",
@@ -93,15 +95,15 @@
     }
   ],
   "coverage": {
-    "count": 40,
+    "count": 41,
     "roundups": 7,
     "pending": 0,
     "reviewed_through": "2026-12-09",
-    "candidates": 2242,
-    "mean": 0.13,
+    "candidates": 2253,
+    "mean": 0.11,
     "pos": 24,
     "neu": 4,
-    "neg": 12,
+    "neg": 13,
     "by_branch": [
       {
         "branch": "a",
@@ -116,7 +118,7 @@
       {
         "branch": "c",
         "label": "Unreadable reasoning or communication",
-        "count": 6
+        "count": 7
       }
     ],
     "by_quarter": [
@@ -177,7 +179,7 @@
       {
         "quarter": "2026-Q3",
         "count": 7,
-        "universe": 4586,
+        "universe": 4587,
         "per_1000": 1.53,
         "backfill": 0,
         "rss": 7,
@@ -185,11 +187,11 @@
       },
       {
         "quarter": "2026-Q4",
-        "count": 6,
-        "universe": 3382,
-        "per_1000": 1.77,
+        "count": 7,
+        "universe": 3520,
+        "per_1000": 1.99,
         "backfill": 0,
-        "rss": 6,
+        "rss": 7,
         "partial": true
       }
     ],
@@ -203,11 +205,11 @@
         "count": 8
       },
       {
-        "source": "Ars Technica",
-        "count": 6
+        "source": "Wired",
+        "count": 7
       },
       {
-        "source": "Wired",
+        "source": "Ars Technica",
         "count": 6
       },
       {
@@ -248,6 +250,22 @@
       }
     ],
     "stories": [
+      {
+        "id": 39852,
+        "date": "2026-12-10",
+        "source": "Wired",
+        "title": "Only AI Can Understand 'Neuralese.' That's a Problem for Humans",
+        "url": "https://www.wired.com/story/great-the-robots-are-speaking-in-tongues-now/",
+        "score": -0.6,
+        "rationale": "Smarter AI models increasingly use a machine-only language humans can't read, raising growing risks of opaque AI reasoning.",
+        "collection": "rss",
+        "branch": "c",
+        "roundup": false,
+        "uses_term": [
+          "neuralese"
+        ],
+        "labelled_by": "term"
+      },
       {
         "id": 39791,
         "date": "2026-12-09",
