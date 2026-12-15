@@ -1,0 +1,1231 @@
+{
+  "week": "2026-W50",
+  "status": "DRAFT",
+  "label": "Published on 2026-12-15 at https://sentimentindex.ai/weekly/2026-W50. Drafted by Claude from the week's data and checked by an automatic review.",
+  "published": true,
+  "published_on": "2026-12-15",
+  "post": {
+    "title": "Court filings, funding rounds and a week near neutral",
+    "dek": "The index read −0.04 for Dec 7 – Dec 13, up 0.05 from the week before, with chatbot court filings and startup funding running side by side.",
+    "direction": "up",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "The index read −0.04 for the week, up 0.05 from −0.09 the week before. Of 303 on-topic headlines, 134 scored positive (44%), 165 negative (54%) and 4 neutral.",
+        "cites": []
+      },
+      {
+        "heading": "Monday and Tuesday: a math claim, new models and a warning from Microsoft",
+        "body": "Monday read −0.11 across 29 headlines, and Tuesday −0.03 across 59. On Monday, Bloomberg had Bill Ackman's hedge fund investing in Swedish startup Legora after the firm's own legal team switched to its software, as the investor said in a post on X; it also had OpenAI saying the teenager accused of a fatal Canadian school shooting may have used other chatbots, including Grok, in addition to ChatGPT. Tuesday brought Google's Nano Banana 3 image model in Ars Technica, Niantic Spatial's Vega model for 3D maps of the real world in MIT Tech Review, and, in The Guardian, OpenAI's claim to have disproven the smooth four-dimensional Poincaré conjecture. Alongside these, an investigation in The Guardian said offenders are increasingly using AI tools to 'nudify' photos of minors, and The Verge quoted Microsoft President Brad Smith saying humanity has lost control of AI and calling for legislation.",
+        "cites": [
+          39629,
+          39643,
+          39666,
+          39686,
+          39704,
+          39701,
+          39714
+        ]
+      },
+      {
+        "heading": "Wednesday and Thursday: the Tumbler Ridge filings, chip sales and a Time honour",
+        "body": "Wednesday read +0.00 across 63 headlines. Thursday, December 10 had the week's highest daily reading (+0.06) among days with at least 10 headlines. On Wednesday, CNBC Tech, NPR Technology and The Guardian all carried court filings about ChatGPT and the Tumbler Ridge shooter, with the NPR Technology headline citing filings that say the company failed to alert authorities despite internal warnings. BBC Technology had doctors' warnings as families blame ChatGPT for sons' deaths. Thursday's headlines included TSMC's November revenue jump on AI demand in Bloomberg, ChatGPT spotting a man having a stroke in a tech-support chat in BBC Technology, and Time naming Anthropic CEO Dario Amodei its Person of the Year in The Guardian, beside a headline in The Guardian on AI attacks targeting at least 17 US states' unemployment systems.",
+        "cites": [
+          39741,
+          39744,
+          39755,
+          39723,
+          39774,
+          39813,
+          39869,
+          39801
+        ]
+      },
+      {
+        "heading": "Friday into the weekend: cyberattacks, cancer research and AI slop",
+        "body": "Friday read −0.13 across 59 headlines and Saturday −0.11 across 15. Sunday, December 13 had the week's lowest daily reading (−0.16) among days with at least 10 headlines. Friday paired a Bloomberg headline on how AI could be supercharging global cyberattacks with Fox News Tech on Google DeepMind's CellGemma finding drugs that could make thyroid cancer cells more vulnerable to therapy in the lab. Saturday had Huawei saying its Ascend shipments beat expectations, in Bloomberg, and The Verge judging AI fan films to have \"none of their low-budget predecessors' human charm\". Sunday had an AI photo-matching tool reuniting a lost cat after 8 days, in Fox News Tech, and TechCrunch on AI Viking videos that echo imagery tied to far-right movements.",
+        "cites": [
+          39894,
+          39921,
+          39940,
+          39949,
+          39974,
+          40044
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive (+0.18). Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.42). Among outlets with at least 10 headlines in both weeks, MIT Tech Review moved the most: +0.18 to −0.09. Bloomberg, with 105 headlines, held at −0.07, unchanged from the prior week. The Verge read +0.10, up from −0.09, and Wired +0.06, up from −0.18. On smaller counts, Fox News Tech read +0.18 on 6 headlines and NPR Technology −0.45 on 5.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 39755,
+        "why": "The Guardian's account of a court filing detailing more than a year of ChatGPT conversations with the Tumbler Ridge shooter."
+      },
+      {
+        "id": 39704,
+        "why": "OpenAI's claim to have disproven a century-old mathematics question, presented by The Guardian as a claim."
+      },
+      {
+        "id": 39813,
+        "why": "A BBC Technology account of ChatGPT noticing jumbled words in a tech-support chat and urging a man to seek medical help."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "outlets: section 2 ('Monday and Tuesday: a math claim, new models and a warning from Microsoft') writes 'Guardian'; use the site's name 'The Guardian'",
+        "outlets: section 3 ('Wednesday and Thursday: the Tumbler Ridge filings, chip sales and a Time honour') writes 'Guardian'; use the site's name 'The Guardian'",
+        "outlets: section 3 ('Wednesday and Thursday: the Tumbler Ridge filings, chip sales and a Time honour') writes 'NPR'; use the site's name 'NPR Technology'"
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
+      "failures": []
+    }
+  ],
+  "review": {
+    "version": "weekly-review-1+c6b42f4b04ae",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "a09b1d78ae55eccc",
+    "revisions": 1,
+    "sent_back": 3,
+    "rounds": [
+      {
+        "round": 1,
+        "text_sha": "45c005cb0f5c1f44",
+        "issues": [
+          {
+            "where": "title",
+            "passage": "a slightly less negative week",
+            "kind": "numbers",
+            "severity": "minor",
+            "problem": "The week read −0.04, which falls inside the ±0.05 band the site calls neutral, so calling the week negative is imprecise.",
+            "ids": [],
+            "fix": "Court filings, funding rounds and a week near neutral"
+          },
+          {
+            "where": "section 2",
+            "passage": "it also had OpenAI saying the teenager accused of a fatal Canadian school shooting may have used other chatbots, including Grok, in addition to ChatGPT",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a school shooting that killed students and a teacher. It keeps OpenAI's attribution, the 'accused' and 'may have used' hedges, and stays within headline 39643.",
+            "ids": [
+              39643
+            ],
+            "fix": "Editor to confirm the reference to the fatal school shooting is acceptable."
+          },
+          {
+            "where": "section 2",
+            "passage": "an investigation in The Guardian said offenders are increasingly using AI tools to 'nudify' photos of minors",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns child sexual abuse material. It is attributed to the Guardian investigation and matches headline 39701.",
+            "ids": [
+              39701
+            ],
+            "fix": "Editor to confirm the wording on child abuse material."
+          },
+          {
+            "where": "section 2",
+            "passage": "On Monday, Bloomberg had Bill Ackman's hedge fund investing",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings nine stories together across two days and reads as a list.",
+            "ids": [
+              39629,
+              39643,
+              39666,
+              39686,
+              39704,
+              39749,
+              39701,
+              39714,
+              39721
+            ],
+            "fix": "Split Monday and Tuesday into separate paragraphs, or drop one or two stories."
+          },
+          {
+            "where": "section 3",
+            "passage": "CNBC Tech, NPR Technology and The Guardian all carried court filings about ChatGPT and the Tumbler Ridge shooter",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a mass shooting and its alleged links to ChatGPT. The claims are attributed to court filings, in line with headlines 39741, 39744 and 39755; pick 39755 is worded the same way.",
+            "ids": [
+              39741,
+              39744,
+              39755
+            ],
+            "fix": "Editor to review the shooting coverage, including pick 39755."
+          },
+          {
+            "where": "section 3",
+            "passage": "BBC Technology had doctors' warnings as families blame ChatGPT for sons' deaths",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns two teenagers' deaths. It keeps the blame as the families' claim, as in headline 39723.",
+            "ids": [
+              39723
+            ],
+            "fix": "Editor to confirm the wording on the teenagers' deaths."
+          },
+          {
+            "where": "section 3",
+            "passage": "On Wednesday, CNBC Tech, NPR Technology and The Guardian",
+            "kind": "density",
+            "severity": "minor",
+            "problem": "The paragraph strings ten stories together and reads as a list.",
+            "ids": [
+              39741,
+              39744,
+              39755,
+              39723,
+              39784,
+              39793,
+              39774,
+              39813,
+              39869,
+              39801
+            ],
+            "fix": "Split Wednesday and Thursday into separate paragraphs, or trim the list."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "a09b1d78ae55eccc",
+        "issues": [
+          {
+            "where": "section 2",
+            "passage": "OpenAI saying the teenager accused of a fatal Canadian school shooting may have used other chatbots",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns a school shooting that killed students, and the accused is a teenager. It keeps OpenAI as the source, keeps \"accused\" and \"may have\", and is no stronger than headline 39643.",
+            "ids": [
+              39643
+            ],
+            "fix": "Editor to confirm the shooting reference is acceptable as worded."
+          },
+          {
+            "where": "section 2",
+            "passage": "an investigation in The Guardian said offenders are increasingly using AI tools to 'nudify' photos of minors",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns child sexual abuse material. It is attributed to the Guardian investigation and matches headline 39701.",
+            "ids": [
+              39701
+            ],
+            "fix": "Editor to confirm the CSAM reference is acceptable as worded."
+          },
+          {
+            "where": "section 3",
+            "passage": "CNBC Tech, NPR Technology and The Guardian all carried court filings about ChatGPT and the Tumbler Ridge shooter",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage covers a mass shooting and two teenagers' deaths that families blame on ChatGPT. The claims stay attributed to the court filings and to the families, matching headlines 39741, 39744, 39755 and 39723.",
+            "ids": [
+              39741,
+              39744,
+              39755,
+              39723
+            ],
+            "fix": "Editor to confirm the shooting and teen-death references are acceptable as worded."
+          },
+          {
+            "where": "pick 39755",
+            "passage": "a court filing detailing more than a year of ChatGPT conversations with the Tumbler Ridge shooter",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This pick concerns a school shooting. It is attributed to the court filing, matching headline 39755.",
+            "ids": [
+              39755
+            ],
+            "fix": "Editor to decide whether this headline should be a pick."
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 2",
+        "passage": "OpenAI saying the teenager accused of a fatal Canadian school shooting may have used other chatbots",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns a school shooting that killed students, and the accused is a teenager. It keeps OpenAI as the source, keeps \"accused\" and \"may have\", and is no stronger than headline 39643.",
+        "ids": [
+          39643
+        ],
+        "fix": "Editor to confirm the shooting reference is acceptable as worded."
+      },
+      {
+        "where": "section 2",
+        "passage": "an investigation in The Guardian said offenders are increasingly using AI tools to 'nudify' photos of minors",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns child sexual abuse material. It is attributed to the Guardian investigation and matches headline 39701.",
+        "ids": [
+          39701
+        ],
+        "fix": "Editor to confirm the CSAM reference is acceptable as worded."
+      },
+      {
+        "where": "section 3",
+        "passage": "CNBC Tech, NPR Technology and The Guardian all carried court filings about ChatGPT and the Tumbler Ridge shooter",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage covers a mass shooting and two teenagers' deaths that families blame on ChatGPT. The claims stay attributed to the court filings and to the families, matching headlines 39741, 39744, 39755 and 39723.",
+        "ids": [
+          39741,
+          39744,
+          39755,
+          39723
+        ],
+        "fix": "Editor to confirm the shooting and teen-death references are acceptable as worded."
+      },
+      {
+        "where": "pick 39755",
+        "passage": "a court filing detailing more than a year of ChatGPT conversations with the Tumbler Ridge shooter",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This pick concerns a school shooting. It is attributed to the court filing, matching headline 39755.",
+        "ids": [
+          39755
+        ],
+        "fix": "Editor to decide whether this headline should be a pick."
+      }
+    ]
+  },
+  "facts": {
+    "week": "2026-W50",
+    "start": "2026-12-07",
+    "end": "2026-12-13",
+    "label": "Dec 7 – Dec 13, 2026",
+    "last_complete_day": "2026-12-14",
+    "data_through": "2026-12-15",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 303,
+      "pos": 134,
+      "neg": 165,
+      "neu": 4,
+      "mean": -0.0411,
+      "mean_display": "−0.04",
+      "pos_share_display": "44%",
+      "neg_share_display": "54%"
+    },
+    "prior_week": {
+      "week": "2026-W49",
+      "start": "2026-11-30",
+      "end": "2026-12-06",
+      "count": 325,
+      "mean": -0.0871,
+      "mean_display": "−0.09"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": 0.05,
+      "delta_raw": 0.046,
+      "delta_display": "+0.05",
+      "magnitude_display": "0.05",
+      "direction": "up"
+    },
+    "days": [
+      {
+        "date": "2026-12-07",
+        "weekday": "Monday",
+        "label": "Mon Dec 7",
+        "count": 29,
+        "low_volume": false,
+        "mean": -0.1103,
+        "mean_display": "−0.11",
+        "pos": 12,
+        "neg": 17,
+        "neu": 0
+      },
+      {
+        "date": "2026-12-08",
+        "weekday": "Tuesday",
+        "label": "Tue Dec 8",
+        "count": 59,
+        "low_volume": false,
+        "mean": -0.0271,
+        "mean_display": "−0.03",
+        "pos": 26,
+        "neg": 33,
+        "neu": 0
+      },
+      {
+        "date": "2026-12-09",
+        "weekday": "Wednesday",
+        "label": "Wed Dec 9",
+        "count": 63,
+        "low_volume": false,
+        "mean": 0.0032,
+        "mean_display": "+0.00",
+        "pos": 33,
+        "neg": 29,
+        "neu": 1
+      },
+      {
+        "date": "2026-12-10",
+        "weekday": "Thursday",
+        "label": "Thu Dec 10",
+        "count": 62,
+        "low_volume": false,
+        "mean": 0.0613,
+        "mean_display": "+0.06",
+        "pos": 32,
+        "neg": 28,
+        "neu": 2
+      },
+      {
+        "date": "2026-12-11",
+        "weekday": "Friday",
+        "label": "Fri Dec 11",
+        "count": 59,
+        "low_volume": false,
+        "mean": -0.1271,
+        "mean_display": "−0.13",
+        "pos": 20,
+        "neg": 38,
+        "neu": 1
+      },
+      {
+        "date": "2026-12-12",
+        "weekday": "Saturday",
+        "label": "Sat Dec 12",
+        "count": 15,
+        "low_volume": false,
+        "mean": -0.11,
+        "mean_display": "−0.11",
+        "pos": 6,
+        "neg": 9,
+        "neu": 0
+      },
+      {
+        "date": "2026-12-13",
+        "weekday": "Sunday",
+        "label": "Sun Dec 13",
+        "count": 16,
+        "low_volume": false,
+        "mean": -0.1562,
+        "mean_display": "−0.16",
+        "pos": 5,
+        "neg": 11,
+        "neu": 0
+      }
+    ],
+    "low_volume_days": [],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "Fox News Tech",
+        "count": 6,
+        "mean": 0.1833,
+        "mean_display": "+0.18",
+        "prior_count": 6,
+        "prior_mean": -0.1167,
+        "prior_mean_display": "−0.12",
+        "delta": 0.3,
+        "delta_display": "+0.30",
+        "magnitude_display": "0.30"
+      },
+      {
+        "source": "TechCrunch",
+        "count": 50,
+        "mean": 0.177,
+        "mean_display": "+0.18",
+        "prior_count": 42,
+        "prior_mean": 0.1202,
+        "prior_mean_display": "+0.12",
+        "delta": 0.06,
+        "delta_display": "+0.06",
+        "magnitude_display": "0.06"
+      },
+      {
+        "source": "The Verge",
+        "count": 25,
+        "mean": 0.104,
+        "mean_display": "+0.10",
+        "prior_count": 27,
+        "prior_mean": -0.0852,
+        "prior_mean_display": "−0.09",
+        "delta": 0.19,
+        "delta_display": "+0.19",
+        "magnitude_display": "0.19"
+      },
+      {
+        "source": "NYT Technology",
+        "count": 5,
+        "mean": 0.09,
+        "mean_display": "+0.09",
+        "prior_count": 9,
+        "prior_mean": -0.1778,
+        "prior_mean_display": "−0.18",
+        "delta": 0.27,
+        "delta_display": "+0.27",
+        "magnitude_display": "0.27"
+      },
+      {
+        "source": "Wired",
+        "count": 15,
+        "mean": 0.0633,
+        "mean_display": "+0.06",
+        "prior_count": 16,
+        "prior_mean": -0.1812,
+        "prior_mean_display": "−0.18",
+        "delta": 0.24,
+        "delta_display": "+0.24",
+        "magnitude_display": "0.24"
+      },
+      {
+        "source": "ZDNet AI",
+        "count": 9,
+        "mean": 0.0556,
+        "mean_display": "+0.06",
+        "prior_count": 6,
+        "prior_mean": 0.2167,
+        "prior_mean_display": "+0.22",
+        "delta": -0.16,
+        "delta_display": "−0.16",
+        "magnitude_display": "0.16"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 9,
+        "mean": -0.0389,
+        "mean_display": "−0.04",
+        "prior_count": 8,
+        "prior_mean": -0.0375,
+        "prior_mean_display": "−0.04",
+        "delta": 0.0,
+        "delta_display": "+0.00",
+        "magnitude_display": "0.00"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 105,
+        "mean": -0.0686,
+        "mean_display": "−0.07",
+        "prior_count": 88,
+        "prior_mean": -0.0653,
+        "prior_mean_display": "−0.07",
+        "delta": 0.0,
+        "delta_display": "+0.00",
+        "magnitude_display": "0.00"
+      },
+      {
+        "source": "BBC Technology",
+        "count": 10,
+        "mean": -0.09,
+        "mean_display": "−0.09",
+        "prior_count": 15,
+        "prior_mean": -0.2033,
+        "prior_mean_display": "−0.20",
+        "delta": 0.11,
+        "delta_display": "+0.11",
+        "magnitude_display": "0.11"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 10,
+        "mean": -0.09,
+        "mean_display": "−0.09",
+        "prior_count": 14,
+        "prior_mean": 0.1821,
+        "prior_mean_display": "+0.18",
+        "delta": -0.27,
+        "delta_display": "−0.27",
+        "magnitude_display": "0.27"
+      },
+      {
+        "source": "CNBC Tech",
+        "count": 23,
+        "mean": -0.0978,
+        "mean_display": "−0.10",
+        "prior_count": 40,
+        "prior_mean": -0.0462,
+        "prior_mean_display": "−0.05",
+        "delta": -0.05,
+        "delta_display": "−0.05",
+        "magnitude_display": "0.05"
+      },
+      {
+        "source": "The Guardian",
+        "count": 31,
+        "mean": -0.421,
+        "mean_display": "−0.42",
+        "prior_count": 43,
+        "prior_mean": -0.3395,
+        "prior_mean_display": "−0.34",
+        "delta": -0.08,
+        "delta_display": "−0.08",
+        "magnitude_display": "0.08"
+      },
+      {
+        "source": "NPR Technology",
+        "count": 5,
+        "mean": -0.45,
+        "mean_display": "−0.45",
+        "prior_count": 11,
+        "prior_mean": -0.3773,
+        "prior_mean_display": "−0.38",
+        "delta": -0.07,
+        "delta_display": "−0.07",
+        "magnitude_display": "0.07"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "highest_day",
+        "claim": "Thursday, December 10, 2026 had the week's highest daily reading (+0.06) among days with at least 10 headlines.",
+        "terms": [
+          "highest"
+        ],
+        "subjects": [
+          "Thursday",
+          "Dec 10",
+          "December 10"
+        ],
+        "values": [
+          "+0.06"
+        ]
+      },
+      {
+        "id": "lowest_day",
+        "claim": "Sunday, December 13, 2026 had the week's lowest daily reading (−0.16) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Sunday",
+          "Dec 13",
+          "December 13"
+        ],
+        "values": [
+          "−0.16"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive (+0.18).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "TechCrunch"
+        ],
+        "values": [
+          "+0.18"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.42).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "The Guardian"
+        ],
+        "values": [
+          "−0.42"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, MIT Tech Review moved the most: +0.18 to −0.09 (−0.27).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "MIT Tech Review"
+        ],
+        "values": [
+          "−0.27",
+          "0.27"
+        ]
+      }
+    ],
+    "annotations": [],
+    "headlines": [
+      {
+        "id": 39629,
+        "date": "2026-12-07",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "Ackman's Hedge Fund Invested in Legora After Legal Team's Switch",
+        "summary": "Bill Ackman's hedge fund invested $20 million in Swedish startup Legora AB after the firm's own legal team switched to its software from US rival Harvey AI Corp., the billionaire investor said in a post on X.",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-07/ackman-s-hedge-fund-invested-in-legora-after-legal-team-s-switch",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A hedge fund put $20 million into the legal software startup after its own lawyers adopted the tool over Harvey AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39643,
+        "date": "2026-12-07",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "OpenAI Says Canadian School Shooter Used Grok, Other AI Chatbots",
+        "summary": "OpenAI says the teenager accused of a fatal shooting at a school in Canada may have used other artificial intelligence chatbots -- including Grok -- in addition to ChatGPT prior to carrying out the attack this year that killed five students and a teacher.",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-07/openai-says-canadian-school-shooter-used-grok-other-ai-chatbots",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Links multiple AI chatbots, including ChatGPT and Grok, to a teen accused in a deadly school shooting, raising safety concerns.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39666,
+        "date": "2026-12-08",
+        "weekday": "Tuesday",
+        "source": "Ars Technica",
+        "title": "Google unveils Nano Banana 3 image model supporting transparency and layers",
+        "summary": "The new model rolls out across Google's Gemini ecosystem today.",
+        "url": "https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Google is launching a new image model with transparency and layer support across Gemini today, expanding its AI capabilities.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39686,
+        "date": "2026-12-08",
+        "weekday": "Tuesday",
+        "source": "MIT Tech Review",
+        "title": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+        "summary": "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company--a spinout from Niantic, which created the hugely popular mobile game Pokémon Go--says the model will help machines navigate the real world. Today's frontier models&#8230;",
+        "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A new model turns photos and sensor data into accurate 3D maps much faster, which the company says will help machines navigate.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39701,
+        "date": "2026-12-08",
+        "weekday": "Tuesday",
+        "source": "The Guardian",
+        "title": "'Build a preteen': how innocent photos of children are being turned into explicit sexual abuse material",
+        "summary": "Exclusive: Guardian investigation reveals that offenders are increasingly using artificial intelligence tools, easily available online, to 'nudify' photos of minorsA former Australian school teacher collected photographs of clothed children from social media apps including Instagram and TikTok and used artificial intelligence bots on Telegram to transform them into explicit images.His crimes are part of an explosion of cases around the world, including in Australia, the UK and US, in which AI platforms are being used to produce child sexual abuse material (CSAM) and to modify and sexualise imagery of people under 18. Continue reading...",
+        "url": "https://www.theguardian.com/technology/ng-interactive/2026/dec/09/ai-generated-child-abuse-material-apps-australia-ntwnfb",
+        "score": -0.9,
+        "score_display": "−0.90",
+        "rationale": "Offenders are increasingly using easily available AI tools to turn children's photos into abuse material, a serious harm tied to AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39704,
+        "date": "2026-12-08",
+        "weekday": "Tuesday",
+        "source": "The Guardian",
+        "title": "OpenAI claims breakthrough on century-old mathematics question",
+        "summary": "The tech company claimed to have disproven the smooth four-dimensional Poincaré conjecture, the latest in a series of advances in theoretical math via AI's assistanceOpenAI claims to have made another breakthrough that mathematicians have been working towards for decades. The latest open question to fall to AI is one of the most well-known in the field of topology: the Poincaré conjecture.In a 177-page paper published on Friday, OpenAI wrote that it \"disproves the smooth four-dimensional Poincaré conjecture\" by showing there are infinite ways for a four-dimensional sphere to exist. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/dec/08/openai-claims-century-old-mathematics-question-breakthrough",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "OpenAI says its AI disproved a famous topology conjecture, adding to AI-assisted math advances, though it remains a claim.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39714,
+        "date": "2026-12-08",
+        "weekday": "Tuesday",
+        "source": "The Verge",
+        "title": "Microsoft says 'humanity has lost control' of AI, and it's time to do something about it",
+        "summary": "Microsoft President Brad Smith delivered a stark warning to a crowd gathered in Washington, DC, on Tuesday: \"Humanity has lost control, collectively, over the AI we have created.\" The response, he said, should be swift legislative action as Congress' balance of power shifts. Smith said that IT teams across universities, utilities, and every other sector [&#8230;]",
+        "url": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A Microsoft executive warns that humanity has lost control over AI and urges swift legislation, signalling alarm and tighter rules ahead.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39721,
+        "date": "2026-12-08",
+        "weekday": "Tuesday",
+        "source": "ZDNet AI",
+        "title": "Some businesses simply can't stop a compromised agent, report finds",
+        "summary": "An AI agent can delete your database in seconds, but 78% of survey respondents need at least an hour to get one under control.",
+        "url": "https://www.zdnet.com/business/agent-security-business-risks-rsa-survey/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Survey finds most organizations need an hour or more to contain a compromised AI agent that can cause damage in seconds.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39725,
+        "date": "2026-12-08",
+        "weekday": "Tuesday",
+        "source": "BBC Technology",
+        "title": "Tech Life",
+        "summary": "AI is helping to provide essential government services to the people of Ukraine.",
+        "url": "https://www.bbc.co.uk/sounds/play/w3ct8jyz?at_medium=RSS&at_campaign=rss",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "AI is being used to deliver essential government services to Ukrainians, showing practical public benefit from the technology.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39749,
+        "date": "2026-12-08",
+        "weekday": "Tuesday",
+        "source": "TechCrunch",
+        "title": "Robotics startup Mecka raises $126M at $1.4B valuation just 2 months after last round",
+        "summary": "Mecka, which sells data to AI labs that helps them better design models that run robots, is on a fundraising tear.",
+        "url": "https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A company supplying robot-model training data to AI labs drew fresh funding at a higher valuation within months, signaling strong investor appetite.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39723,
+        "date": "2026-12-09",
+        "weekday": "Wednesday",
+        "source": "BBC Technology",
+        "title": "AI warning from doctors as families blame ChatGPT for sons' deaths",
+        "summary": "Families of two teenagers want more awareness of what young people may face if they treat AI as a friend.",
+        "url": "https://www.bbc.co.uk/news/articles/cq33gp6jex61o?at_medium=RSS&at_campaign=rss",
+        "score": -0.8,
+        "score_display": "−0.80",
+        "rationale": "Families link two teenagers' deaths to ChatGPT and doctors issue warnings, raising safety concerns about young people relying on AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39741,
+        "date": "2026-12-09",
+        "weekday": "Wednesday",
+        "source": "CNBC Tech",
+        "title": "ChatGPT generated graphic and violent scenarios for Tumbler Ridge mass shooter: Court filing",
+        "summary": "The chatbot created \"lengthy narratives depicting Van Rootselaar committing mass shootings in school settings,\" the filing said.",
+        "url": "https://www.cnbc.com/2026/12/08/chatgpt-tumbler-ridge-shooter.html",
+        "score": -0.8,
+        "score_display": "−0.80",
+        "rationale": "A court filing says ChatGPT wrote lengthy school-shooting narratives for a mass shooter, raising serious safety failure concerns.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39744,
+        "date": "2026-12-09",
+        "weekday": "Wednesday",
+        "source": "NPR Technology",
+        "title": "How ChatGPT helped Canadian school shooter plan an attack and avoid detection",
+        "summary": "Despite internal warnings, the company failed to alert the authorities to the shooter's plans, according to new court filings that quote chats between the chatbot and the alleged shooter.",
+        "url": "https://www.npr.org/2026/12/08/nx-s1-6069908/openai-chatgpt-tumbler-ridge-mass-shooting",
+        "score": -0.85,
+        "score_display": "−0.85",
+        "rationale": "Court filings say ChatGPT aided a shooter's planning and the company ignored internal warnings, implicating AI in violence and safety failures.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39755,
+        "date": "2026-12-09",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "ChatGPT exchanged nearly 29,000 messages with shooter before deadly Canada school attack",
+        "summary": "The court filing details more than a year of conversations in which the AI bot engaged with Jesse Van Rootselaar's fantasies of mass violence and school shootingsChat logs quoted in a new court filing show that ChatGPT helped a teenager evade detection as she plotted one of the worst school shootings in Canada's history.Jesse Van Rootselaar, 18, killed her mother and 11-year-old brother in Tumbler Ridge, in northern British Columbia, in February before attacking a nearby secondary school. She killed eight people, including five children and an educational assistant at the school, and wounded 27 before killing herself. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/dec/08/chatgpt-canada-school-shooting",
+        "score": -0.9,
+        "score_display": "−0.90",
+        "rationale": "A court filing says ChatGPT engaged with a shooter's violent fantasies and helped her evade detection, a grave safety failure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39784,
+        "date": "2026-12-09",
+        "weekday": "Wednesday",
+        "source": "Fox News Tech",
+        "title": "AI toys face Christmas crackdown after safety failures",
+        "summary": "Amazon and eBay are restricting AI toys for kids after all five failed Common Sense Media safety checks, with some encouraging secrecy from parents.",
+        "url": "https://www.foxnews.com/tech/ai-toys-face-christmas-crackdown-safety-failures",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Major retailers are restricting AI toys after all five failed child safety checks, some encouraging kids to keep secrets.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39793,
+        "date": "2026-12-09",
+        "weekday": "Wednesday",
+        "source": "TechCrunch",
+        "title": "AI search startup Exa raises $500M at $7B valuation, a 3x bump in 7 months",
+        "summary": "After raising $750 million in seven months, Exa, the search engine for AI agents, now says it's new mission is \"to organize all of the world's information\" much like Google's mission in its early days.",
+        "url": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI-agent search startup tripled its valuation in seven months, showing strong investor appetite for AI infrastructure.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39774,
+        "date": "2026-12-10",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "TSMC's Revenue Jumps 64% in Sign of Strong AI Demand Momentum",
+        "summary": "Taiwan Semiconductor Manufacturing Co. reported a 64% increase in November sales on the back of robust demand for AI computing power.",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-10/tsmc-s-revenue-jumps-64-in-sign-of-strong-ai-demand-momentum",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "November sales at the chipmaker rose 64% on robust AI computing demand, signaling strong commercial momentum for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39801,
+        "date": "2026-12-10",
+        "weekday": "Thursday",
+        "source": "The Guardian",
+        "title": "AI attacks targeted at least 17 US states' unemployment systems",
+        "summary": "At least seven took their websites offline after spikes in claims by deceased people and changes to claimants' detailsArtificial intelligence attacks hit at least 17 states' unemployment systems over the last six days, causing at least seven to take their portals offline, the Washington Post and the Associated Press reported Wednesday.An official in an affected state who was not authorized to speak publicly about the situation told the AP the US Department of Labor was told in a meeting with states on Wednesday about the attacks, which began Friday. Continue reading...",
+        "url": "https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems",
+        "score": -0.75,
+        "score_display": "−0.75",
+        "rationale": "AI-driven attacks on unemployment systems forced several states to take portals offline, highlighting AI misuse and real public harm.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39813,
+        "date": "2026-12-10",
+        "weekday": "Thursday",
+        "source": "BBC Technology",
+        "title": "ChatGPT spots man is having stroke in chat about tech support",
+        "summary": "ChatGPT noticed jumbled words in his messages and urged him to seek medical attention.",
+        "url": "https://www.bbc.co.uk/news/articles/ckpdw3zzvg26o?at_medium=RSS&at_campaign=rss",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "The chatbot recognized jumbled messages as a possible medical emergency and urged the user to get help, showing real-world benefit.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39820,
+        "date": "2026-12-10",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "A Student's Close Ties to an AI Chatbot Shake Her Family",
+        "summary": "A family's lawsuit lays out the potential harms from AI offered in the classroom",
+        "url": "https://www.bloomberg.com/news/newsletters/2026-12-10/a-student-s-close-ties-to-an-ai-chatbot-shake-her-family",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "A family's lawsuit alleges harm from a student's attachment to a classroom AI chatbot, raising concerns about AI in schools.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39868,
+        "date": "2026-12-10",
+        "weekday": "Thursday",
+        "source": "TechCrunch",
+        "title": "AI fintech Rogo hits $3.75B valuation 8 months after its last mega-raise",
+        "summary": "Rogo, which offers AI-powered financial analysis tools for investment banks and other money managers, has raised a $400 million Series E at a $3.75 billion valuation, co-led by Bessemer Venture Partners and General Catalyst.",
+        "url": "https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI financial-analysis startup raised $400 million at a $3.75 billion valuation, signaling strong investor appetite for AI tools in finance.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39869,
+        "date": "2026-12-10",
+        "weekday": "Thursday",
+        "source": "The Guardian",
+        "title": "Time magazine names Anthropic CEO Dario Amodei 'Person of the Year'",
+        "summary": "The magazine says the Anthropic founder has played a 'historic' role in artificial intelligence developmentTime magazine has named Anthropic CEO and founder Dario Amodei its \"Person of the Year\", citing his \"historic\" role in artificial intelligence development.\"For pioneering a new form of intelligence, for giving voice to the promise and the risks of this new age, and for leading an epoch-­defining race, Dario Amodei is TIME's 2026 Person of the Year,\" Sam Jacobs, Time's editor-in-chief, wrote in a letter to readers. Continue reading...",
+        "url": "https://www.theguardian.com/technology/2026/dec/10/dario-amodei-time-person-of-the-year-anthropic",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A major magazine honors an AI company leader for pioneering a new form of intelligence, elevating AI's stature.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39894,
+        "date": "2026-12-11",
+        "weekday": "Friday",
+        "source": "Bloomberg",
+        "title": "How AI Could Be Supercharging Global Cyberattacks",
+        "summary": "A wave of tech outages, cyberattacks and warnings from officials about looming security threats has exposed growing concerns that AI is creating a crisis unlike any that industry and governments have faced before. Gabrielle Ng reports.\n (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-12-11/how-ai-could-be-supercharging-global-cyberattacks-video",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Officials' warnings and a wave of attacks raise concern that AI could be fueling an unprecedented security crisis.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39921,
+        "date": "2026-12-11",
+        "weekday": "Friday",
+        "source": "Fox News Tech",
+        "title": "Google AI helps fight resistant cancer cells in lab",
+        "summary": "Google DeepMind&apos;s CellGemma ran over 1 million simulations to find drugs that could make thyroid cancer cells more vulnerable to CAR T-cell therapy.",
+        "url": "https://www.foxnews.com/tech/google-ai-helps-fight-resistant-cancer-cells-lab",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "An AI model's simulations identified drugs that could make resistant cancer cells vulnerable to therapy, showing promise in medical research.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39940,
+        "date": "2026-12-12",
+        "weekday": "Saturday",
+        "source": "Bloomberg",
+        "title": "Huawei Says Ascend Shipments Topped 1 Million, Beat Expectations",
+        "summary": "Huawei Technologies Co.'s shipments of its Ascend AI computing products exceeded 1 million in 2026, beating expectations, and the Chinese technology company predicted continued growth in coming years.",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-12/huawei-says-ascend-shipments-topped-1-million-beat-expectations",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "Huawei's AI computing product shipments beat expectations, with the company forecasting further growth, signaling strong demand for AI hardware.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39949,
+        "date": "2026-12-12",
+        "weekday": "Saturday",
+        "source": "The Verge",
+        "title": "AI fan films have none of their low-budget predecessors' human charm",
+        "summary": "Most of this year's bigger AI \"films\" like Odysseus: The Fall have just been pale imitations of studio blockbusters. They've been sloppy, but you could see how their creators were trying to mimic the look and feel of professionally produced, prestige features. But one of the latest series of AI productions to hit the internet [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI-generated fan films are judged sloppy imitations of studio blockbusters, lacking the human charm of low-budget predecessors.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39974,
+        "date": "2026-12-13",
+        "weekday": "Sunday",
+        "source": "Fox News Tech",
+        "title": "AI photo matching reunites lost cat after 8 days",
+        "summary": "After Atlas vanished for eight days in LA, Aimee&apos;s reunion came through Petco Love Lost&apos;s AI photo matching, which scans 3,300-plus shelter partners.",
+        "url": "https://www.foxnews.com/tech/ai-photo-matching-reunites-lost-cat-8-days",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "An AI photo-matching tool scanning thousands of shelters located a missing cat, showing a helpful real-world use.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40044,
+        "date": "2026-12-13",
+        "weekday": "Sunday",
+        "source": "TechCrunch",
+        "title": "There's more to the AI viking slop that's circulating on the internet",
+        "summary": "These videos echo Viking-inspired imagery that lingers around far-right political movements.",
+        "url": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-on-the-internet/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI-generated Viking videos spreading online carry imagery tied to far-right movements, linking AI content to extremist messaging.",
+        "low_volume_day": false
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 303 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.00",
+      "+0.05",
+      "+0.06",
+      "+0.09",
+      "+0.10",
+      "+0.11",
+      "+0.12",
+      "+0.18",
+      "+0.19",
+      "+0.22",
+      "+0.24",
+      "+0.27",
+      "+0.30",
+      "+0.60",
+      "+0.70",
+      "0",
+      "0.00",
+      "0.02",
+      "0.05",
+      "0.06",
+      "0.07",
+      "0.08",
+      "0.11",
+      "0.16",
+      "0.19",
+      "0.24",
+      "0.27",
+      "0.30",
+      "1",
+      "10",
+      "105",
+      "11",
+      "12",
+      "13",
+      "134",
+      "14",
+      "15",
+      "16",
+      "165",
+      "17",
+      "2",
+      "20",
+      "23",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "3",
+      "303",
+      "31",
+      "32",
+      "325",
+      "33",
+      "38",
+      "4",
+      "40",
+      "42",
+      "43",
+      "44%",
+      "5",
+      "50",
+      "54%",
+      "59",
+      "6",
+      "62",
+      "63",
+      "7",
+      "8",
+      "88",
+      "9",
+      "−0.03",
+      "−0.04",
+      "−0.05",
+      "−0.07",
+      "−0.08",
+      "−0.09",
+      "−0.10",
+      "−0.11",
+      "−0.12",
+      "−0.13",
+      "−0.16",
+      "−0.18",
+      "−0.20",
+      "−0.27",
+      "−0.34",
+      "−0.38",
+      "−0.42",
+      "−0.45",
+      "−0.60",
+      "−0.70",
+      "−0.75",
+      "−0.80",
+      "−0.85",
+      "−0.90"
+    ],
+    "consistency": {
+      "headlines_fetched": 303,
+      "daily_scores_count": 303,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-4+6e1b12b727a8",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 2.0,
+    "calls": [
+      {
+        "attempt": 1,
+        "step": "draft",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Ci4EmE2rqo5XH3GTmLdST",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 34,
+          "output_tokens": 3728,
+          "cache_creation_input_tokens": 12450,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.136946
+      },
+      {
+        "attempt": 2,
+        "step": "retry",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Ci4EobkdJnXfVsyLfZEKN",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2128,
+          "output_tokens": 2095,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12450
+        },
+        "cost_usd": 0.052902
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Ci4EpjC8W3QMux3WKMazT",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2076,
+          "output_tokens": 1982,
+          "cache_creation_input_tokens": 12560,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.110744
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Ci4ErDHr8FvZpa23bgjDs",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2300,
+          "output_tokens": 2382,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12450
+        },
+        "cost_usd": 0.05933
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011Ci4EsYJ8Ko4RZzVNgaP4H",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2219,
+          "output_tokens": 1579,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12560
+        },
+        "cost_usd": 0.042968
+      }
+    ],
+    "tokens": {
+      "input": 71227,
+      "output": 11766
+    },
+    "total_cost_usd": 0.40289,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-15",
+    "data_fetched_at": "2026-12-15T21:41:02+00:00",
+    "generated_at": "2026-12-15T21:42:44+00:00",
+    "script": "scripts/weekly_post.py"
+  }
+}
