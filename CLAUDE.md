@@ -101,9 +101,9 @@ Because they read no `daily_scores`, they render `<MethodologyFooter />` without
 dataset figures.
 
 **Publication gate.** A note renders only when its record has `"published": true` *and*
-passes `gateProblems()`: status `DRAFT`, a completed review with nothing open, and a
-`review.text_sha` that still matches the text (a hand edit after the review hides the
-note). `scripts/publish_weekly.py` is the only thing that sets `published`, and only for
+passes `gateProblems()`: status `DRAFT`, a recorded fetch time, a completed review with
+nothing open, and a `review.text_sha` that still matches the text (a hand edit after the
+review hides the note). `scripts/publish_weekly.py` is the only thing that sets `published`, and only for
 a note that passes everything `weekly_post.py WEEK --check` checks against the live data.
 Publishing is a commit; the 31 notes for 2026-W18 to W48 were published on 2026-12-02. The
 Tuesday scheduled task that drafts each new note also runs the publish step when the draft
@@ -116,6 +116,18 @@ runs the same audit daily and opens (or comments on) an issue labelled
 service-role key if that is missing. Redrafting a week writes
 `published: false` again.
 
+**As-of date.** A note's figures are true as of `provenance.data_fetched_at`, the second its
+facts were fetched; the page shows the day ("Figures as of December 2, 2026; later-arriving
+headlines are not included"). Feeds sometimes deliver a story weeks after its date, so the
+audit, `--check`, `--review` and publishing all compare a note with the data as of that moment
+(`facts_for_check()` in `weekly_post.py`): rows whose `timestamp` is later are set aside and
+the days they touch are re-aggregated without them, for the week, the week before and the
+earlier weeks behind the "since" comparisons. A late headline therefore needs no redraft.
+A cited headline deleted or rescored, a dedupe or rescore of older rows that moves a figure,
+and a `daily_scores` row that disagrees with its headlines still fail. Never edit
+`data_fetched_at`: only a redraft moves it. `timestamp` is ingest time for RSS rows only;
+backfill rows hold the publish time, but they end 2026-04-22, before the first note's week.
+
 - Everything that lists notes (sitemap, `feed.xml`, `llms.txt`, the monthly pages, the
   homepage's `ThisWeek`, the footer link) uses `publishedNotes()` and shows nothing until
   one is published. The footer is also rendered inside the client Dashboard, so it learns
@@ -123,7 +135,7 @@ service-role key if that is missing. Redrafting a week writes
 - The feed carries only notes written at the time (not `retrospective` ones), so the 2026
   backfill never lands in a reader as 29 new items.
 - The pages never render the record's `label`, `review` notes, `failures`, `attempts` or
-  `provenance`; those are for the editor.
+  `provenance` (except the as-of day); those are for the editor.
 - `WEEKLY_PREVIEW=1` (local only; ignored when `VERCEL_ENV=production`) also renders
   unpublished notes that pass the gate, with a banner and `noindex`:
   `WEEKLY_PREVIEW=1 npm run dev`.
@@ -318,8 +330,8 @@ nonzero, since a dark feed fails every run while the other outlets' rows are sti
   its cited headlines (attribution, dropped hedges, unsupported details) and sends findings back for up
   to two rewrites; sensitive passages are listed "For the editor" in the .md. About $0.40–0.50 a week
   in all. `--review WEEK` runs that step on a saved draft. The facts go stale whenever the data under
-  them changes (dedupe, rescore, reaggregate), so run `--check WEEK` before merging a note: it rebuilds
-  the facts and lists every visible difference, re-runs the validator on the saved text and requires a
+  them changes (dedupe, rescore, reaggregate; not a headline that arrives late, see "As-of date"), so run
+  `--check WEEK` before merging a note: it rebuilds the facts as of the draft's fetch and lists every visible difference, re-runs the validator on the saved text and requires a
   passed review. Regenerate on drift. The validator also rejects causal claims about the index ("X
   lifted the week") and a superlative that drops its "among outlets with at least 10 headlines".
 - `publish_weekly.py` — the publish step for weekly notes: runs the `--check` conditions against the live
