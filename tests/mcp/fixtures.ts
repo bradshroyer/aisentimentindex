@@ -64,15 +64,14 @@ export function fixtureSource(overrides: Partial<McpDataSource> = {}): FixtureSo
     dayHeadlines: async (date) => (rows.some((r) => r.date === date) ? makeHeadlines(date) : []),
     search: async (s) => {
       searches.push(s);
-      return all
-        .filter(
-          (h) =>
-            h.date >= s.since &&
-            h.date <= s.until &&
-            (s.source === null || h.source === s.source) &&
-            s.terms.every((t) => h.title.toLowerCase().includes(t))
-        )
-        .slice(s.offset, s.offset + s.limit + 1);
+      const matches = all.filter(
+        (h) =>
+          h.date >= s.since &&
+          h.date <= s.until &&
+          (s.source === null || h.source === s.source) &&
+          s.terms.every((t) => h.title.toLowerCase().includes(t))
+      );
+      return { rows: matches.slice(s.offset, s.offset + s.limit + 1), total: matches.length };
     },
     today: () => TODAY,
     ...overrides,

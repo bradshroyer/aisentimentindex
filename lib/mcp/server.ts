@@ -31,7 +31,7 @@ import {
 
 export const SERVER_NAME = "ai-sentiment-index";
 export const SERVER_TITLE = "AI Sentiment Index";
-export const SERVER_VERSION = "1.0.0";
+export const SERVER_VERSION = "1.1.0";
 export const SUPPORT_URL = "https://github.com/bradshroyer/aisentimentindex/issues";
 
 export const INSTRUCTIONS = `The AI Sentiment Index (${SITE_URL}) measures how ${ACTIVE_SOURCE_COUNT} major news outlets cover AI. ${SCORER_NAME} scores each AI-related headline for its stance toward AI, from -1.0 (anti-AI) to +1.0 (pro-AI); a day's index value is the headline-weighted mean. Days are UTC. Every response carries as_of, the last complete day; the current day is partial and flagged in_progress. Headlines dated up to ${LAST_BACKFILL_DAY} came from a different collection method (a news-search backfill) than later ones (RSS), so comparisons across spring 2026 mix method with time; get_methodology explains this and the other caveats. Headline titles belong to their publishers and link to the original articles.`;

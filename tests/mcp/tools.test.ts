@@ -187,7 +187,19 @@ describe("search_headlines", () => {
       pages++;
     } while (cursor && pages < 20);
     expect(pages).toBe(SEARCH_MAX_RESULTS / 25);
-    expect(last.note).toMatch(/Narrow the dates/);
+    expect(last.note).toMatch(/shorter date ranges/);
+  });
+
+  it("gives the total and warns about the cap on the first page", async () => {
+    const ds = fixtureSource();
+    const first = await searchHeadlinesTool(ds, { query: "ai", limit: 25 });
+    expect(first.matching).toBeGreaterThan(SEARCH_MAX_RESULTS);
+    expect(first.note).toContain(`${first.matching} headlines match`);
+    expect(first.note).toContain(`won't reach back to ${first.start}`);
+
+    const small = await searchHeadlinesTool(ds, { query: "OpenAI model", limit: 25 });
+    expect(small.matching).toBeLessThanOrEqual(SEARCH_MAX_RESULTS);
+    expect(small.note).toBeNull();
   });
 
   it("explains empty and unusable queries", async () => {
@@ -207,5 +219,9 @@ describe("get_methodology", () => {
     expect(topics).toEqual(expect.arrayContaining(["What is measured", "Scoring model", "Weighting", "Collection eras", "Limitations"]));
     expect(out.sections.find((s) => s.topic === "Collection eras")?.text).toContain("2026-04-22");
     expect(out.outlets.length).toBeGreaterThan(10);
+    // Claude read the ±0.05 band as a threshold for monthly means, and called
+    // scoring consistency "unverified" (claude.ai test, 2026-12-17).
+    expect(out.sections.find((s) => s.topic === "What is measured")?.text).toMatch(/not a threshold for daily, monthly or yearly means/);
+    expect(out.sections.find((s) => s.topic === "Scoring model")?.text).toMatch(/whole history, back to \d{4}-\d{2}-\d{2}, was rescored/);
   });
 });

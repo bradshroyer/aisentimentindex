@@ -73,7 +73,7 @@ const TOOLS: { name: string; args: string; body: string }[] = [
   {
     name: "search_headlines",
     args: "query (required); start, end, outlet, limit, cursor",
-    body: `Headlines whose titles contain every word of the query, newest first, with score, reason and link. Titles only, not article text. ${SEARCH_PAGE_DEFAULT} per page by default, up to ${SEARCH_PAGE_MAX}; ${SEARCH_MAX_RESULTS} in all.`,
+    body: `Headlines whose titles contain every word of the query, newest first, with score, reason and link. Titles only, not article text. Says how many headlines match in all. ${SEARCH_PAGE_DEFAULT} per page by default, up to ${SEARCH_PAGE_MAX}; pages stop after the newest ${SEARCH_MAX_RESULTS}, and the first page says so when more match.`,
   },
   {
     name: "get_methodology",

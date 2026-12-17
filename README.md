@@ -72,7 +72,7 @@ https://sentimentindex.ai/mcp
 | `get_daily_series` | The index for each day in a range, for all outlets or one |
 | `get_outlet_rankings` | Outlets ranked most positive to most critical over 30 days, 365 days and all time |
 | `get_day` | One day's reading and its headlines, each with its score, the reason for it and a link |
-| `search_headlines` | Headlines whose titles match a query, with score, reason and link |
+| `search_headlines` | Headlines whose titles match a query, with score, reason and link, and how many match in all |
 | `get_methodology` | What the score measures, the collection eras and the known limitations |
 
 Things to ask once it is connected:

@@ -234,6 +234,11 @@ export async function fetchExtremeHeadlines(
   }
 }
 
+export interface HeadlineSearchResult {
+  rows: Headline[];
+  total: number;
+}
+
 export interface HeadlineSearch {
   /** Words that must all appear in the title (case-insensitive substrings). */
   terms: string[];
@@ -250,27 +255,28 @@ export interface HeadlineSearch {
  * first, with `rationale`. Backs the MCP `search_headlines` tool (lib/mcp/).
  * Same row filters as `fetchHeadlinesBetween` (active outlets, about AI).
  * Terms must already be stripped of LIKE wildcards (`%`, `_`, `*`, `\`).
- * Returns up to `limit + 1` rows so the caller can tell whether more exist.
+ * Returns up to `limit + 1` rows so the caller can tell whether more exist,
+ * and `total`, the number of headlines matching in all (one exact count on the
+ * same query, so still one round trip).
  */
-export async function searchHeadlines(s: HeadlineSearch): Promise<Headline[]> {
+export async function searchHeadlines(s: HeadlineSearch): Promise<HeadlineSearchResult> {
   const supabase = getSupabase();
   if (!supabase) {
     const lower = s.terms.map((t) => t.toLowerCase());
-    return loadHeadlinesFromFile()
-      .filter(
-        (h) =>
-          h.date >= s.since &&
-          h.date <= s.until &&
-          (s.source === null || h.source === s.source) &&
-          lower.every((t) => h.title.toLowerCase().includes(t))
-      )
-      .slice(s.offset, s.offset + s.limit + 1);
+    const matches = loadHeadlinesFromFile().filter(
+      (h) =>
+        h.date >= s.since &&
+        h.date <= s.until &&
+        (s.source === null || h.source === s.source) &&
+        lower.every((t) => h.title.toLowerCase().includes(t))
+    );
+    return { rows: matches.slice(s.offset, s.offset + s.limit + 1), total: matches.length };
   }
 
   const run = async (columns: string) => {
     let query = supabase
       .from("headlines")
-      .select(columns)
+      .select(columns, { count: "exact" })
       .gte("date", s.since)
       .lte("date", s.until);
     // Repeated filters on one column are ANDed by PostgREST.
@@ -278,13 +284,14 @@ export async function searchHeadlines(s: HeadlineSearch): Promise<Headline[]> {
     query = s.source
       ? query.eq("source", s.source)
       : query.in("source", SOURCES as string[]);
-    const { data, error } = await query
+    const { data, error, count } = await query
       .not("about_ai", "is", false)
       .order("timestamp", { ascending: false })
       .order("id", { ascending: false })
       .range(s.offset, s.offset + s.limit);
     if (error) throw error;
-    return ((data ?? []) as unknown as Headline[]).map(normalizeHeadline);
+    const rows = ((data ?? []) as unknown as Headline[]).map(normalizeHeadline);
+    return { rows, total: count ?? s.offset + rows.length };
   };
 
   try {

@@ -1,5 +1,5 @@
 import { unstable_cache } from "next/cache";
-import { fetchDailyScores, fetchDayHeadlines, searchHeadlines, type HeadlineSearch } from "../data";
+import { fetchDailyScores, fetchDayHeadlines, searchHeadlines, type HeadlineSearch, type HeadlineSearchResult } from "../data";
 import { API_REVALIDATE_SECONDS, utcToday } from "../api";
 import type { DailyScore, Headline } from "../types";
 
@@ -19,8 +19,8 @@ export interface McpDataSource {
   dailyScores(): Promise<DailyScore[]>;
   /** One day's headlines with `rationale`, newest first. */
   dayHeadlines(date: string): Promise<Headline[]>;
-  /** A title search; returns up to `limit + 1` rows. */
-  search(s: HeadlineSearch): Promise<Headline[]>;
+  /** A title search: up to `limit + 1` rows, and how many match in all. */
+  search(s: HeadlineSearch): Promise<HeadlineSearchResult>;
   /** Today's UTC date, YYYY-MM-DD (injectable for tests). */
   today(): string;
 }
@@ -32,7 +32,9 @@ const OPTIONS = { revalidate: API_REVALIDATE_SECONDS, tags: [MCP_CACHE_TAG] };
 
 const cachedDailyScores = unstable_cache(fetchDailyScores, ["mcp", "daily_scores"], OPTIONS);
 const cachedDayHeadlines = unstable_cache(fetchDayHeadlines, ["mcp", "day_headlines"], OPTIONS);
-const cachedSearch = unstable_cache(searchHeadlines, ["mcp", "search_headlines"], OPTIONS);
+// "v2": the result became { rows, total }. Vercel's data cache outlives a deploy,
+// so a new key keeps old array-shaped entries from being read back.
+const cachedSearch = unstable_cache(searchHeadlines, ["mcp", "search_headlines", "v2"], OPTIONS);
 
 export const productionSource: McpDataSource = {
   dailyScores: () => cachedDailyScores(),
