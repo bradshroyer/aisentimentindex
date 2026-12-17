@@ -174,7 +174,12 @@ export default async function AboutPage() {
             </a>
             , the prompt and every scored headline are public. The scoring model is made by Anthropic, one of the
             AI companies the coverage is about; the API calls are paid for like any other customer&rsquo;s, and
-            Anthropic has no say in the index.
+            Anthropic has no say in the index. We tested whether the model favors its maker and found a small
+            effect;{" "}
+            <Link href="/methodology#name-swap" className={LINK_CLASS}>
+              the methodology has the result
+            </Link>
+            .
           </p>
         </section>
 

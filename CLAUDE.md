@@ -402,6 +402,13 @@ not (it would add ~200KB to the homepage payload). It is in the public export. W
 picked on the gold set by blind judging; rerun `python3 scripts/eval_scorer.py` after any
 prompt change — adding the rationale left sentiment error unchanged (0.06 vs 0.05).
 
+**Maker bias:** `python3 scripts/eval_name_swap.py` reports the 2026-12-16 name-swap test (600 headlines,
+Anthropic ↔ OpenAI; same story +0.015 [+0.009, +0.020] higher as Anthropic; scores in
+`data/eval/name-swap-2026-12.json`). `--run OUT.json` rescores the same headlines (~$2.40, writes nothing to
+the database). Rerun after a model or prompt change and update the figures hard-coded on
+/methodology (`#name-swap` and the Limitations entry). Any page that compares companies treats an
+Anthropic–OpenAI difference of 0.02 or less as no difference.
+
 **Model changes:** Haiku 4.5 → 5.5 happened 2026-10 after a 300-headline comparison against
 Opus 5.5 as reference (5.5 sentiment MAE 0.08 vs 0.14; caught all off-topic rows). Haiku 5.5
 rejects `temperature` and assistant prefill — use `output_config.format`. Haiku 5.5 → Opus 5.5

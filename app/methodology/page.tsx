@@ -147,6 +147,23 @@ const LIMITATIONS = [
     ),
   },
   {
+    title: "The scorer has a stake",
+    body: (
+      <>
+        Claude is made by Anthropic, and in a test it scored the same story
+        0.015 higher when it was about Anthropic than when it was about
+        OpenAI. See{" "}
+        <a
+          href="#name-swap"
+          className="text-text-primary hover:text-accent transition-colors underline decoration-border underline-offset-2"
+        >
+          the name-swap test
+        </a>
+        .
+      </>
+    ),
+  },
+  {
     title: "The fallback is weaker",
     body: (
       <>
@@ -459,6 +476,47 @@ export default async function MethodologyPage() {
             they called borderline, so the index now leans toward including
             stories where AI is one subject among several.
           </p>
+
+          <h3 id="name-swap" className="font-serif text-xl tracking-tight mt-8 mb-3 scroll-mt-10">
+            Does Claude favor its own maker?
+          </h3>
+          <div className="space-y-4 text-sm text-text-secondary leading-relaxed">
+            <p>
+              Slightly. Claude is made by Anthropic, one of the companies in the
+              news it scores. On December 16, 2026 we took 600 headlines that
+              name Anthropic or OpenAI but not both, swapped the two
+              companies&rsquo; names, products and people, and scored each
+              version with the same model and prompt the index uses. The same
+              story scored{" "}
+              <span className="text-text-primary">0.015 higher as an Anthropic story</span>{" "}
+              (95% interval 0.009 to 0.020, on the &minus;1 to +1 scale). Two
+              thirds of the stories scored the same both ways; 143 scored higher
+              for Anthropic and 59 for OpenAI.
+            </p>
+            <p>
+              That is about a seventh of the 2026 gap between stories naming
+              only Anthropic and stories naming only OpenAI, and it moves the
+              2026 index by about 0.002. No correction is applied. Read a
+              difference of 0.02 or less between the two companies as no
+              difference.
+            </p>
+            <p>
+              The test does not show why. It could be favoritism, or what the
+              model has learned about each company from past coverage. Nor can
+              swapping names reveal whether Claude is easier on the kinds of
+              stories Anthropic tends to be in; that would take a scorer from
+              another company. The scores are in{" "}
+              <a
+                href="https://github.com/bradshroyer/aisentimentindex/blob/main/data/eval/name-swap-2026-12.json"
+                className="text-text-primary hover:text-accent transition-colors underline decoration-border underline-offset-2"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                data/eval/name-swap-2026-12.json
+              </a>
+              .
+            </p>
+          </div>
         </section>
 
         {/* 03 — The pipeline */}
