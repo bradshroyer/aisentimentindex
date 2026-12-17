@@ -54,6 +54,35 @@ import pandas as pd
 df = pd.read_csv("https://sentimentindex.ai/api/v1/daily.csv", parse_dates=["date"])
 ```
 
+## MCP server
+
+Ask Claude, or any MCP client, about AI news coverage and get answers from the index itself. The server is remote (Streamable HTTP), read-only and free, with no account or key. Full docs: [sentimentindex.ai/mcp-docs](https://sentimentindex.ai/mcp-docs).
+
+```
+https://sentimentindex.ai/mcp
+```
+
+- **Claude (web, desktop, mobile):** Settings → Connectors → Add custom connector, then paste the URL. Leave the OAuth fields empty.
+- **Claude Code:** `claude mcp add --transport http ai-sentiment-index https://sentimentindex.ai/mcp`
+- **Anything else:** point a Streamable HTTP client at the URL, or try the tools by hand with `npx @modelcontextprotocol/inspector`.
+
+| Tool | Returns |
+|---|---|
+| `get_latest` | The last complete day's reading, the 7- and 30-day means, each outlet's mean that day |
+| `get_daily_series` | The index for each day in a range, for all outlets or one |
+| `get_outlet_rankings` | Outlets ranked most positive to most critical over 30 days, 365 days and all time |
+| `get_day` | One day's reading and its headlines, each with its score, the reason for it and a link |
+| `search_headlines` | Headlines whose titles match a query, with score, reason and link |
+| `get_methodology` | What the score measures, the collection eras and the known limitations |
+
+Things to ask once it is connected:
+
+- "How are the major news outlets covering AI right now, and which ones are the most critical?"
+- "Has AI news coverage gotten more negative since 2025? Tell me anything that would make that comparison misleading."
+- "How has coverage of Nvidia been scored this year? Compare Bloomberg and CNBC."
+
+Every response carries the date it runs through and an attribution line. The server keeps no accounts and stores no tool arguments; see the [privacy policy](https://sentimentindex.ai/privacy). Questions: hello@veterandesign.com, or open an [issue](https://github.com/bradshroyer/aisentimentindex/issues).
+
 ## Dataset
 
 The full dataset — every scored headline and daily aggregate since January 2025 — is exported weekly to [`data/export/`](data/export):
@@ -68,6 +97,7 @@ Field-by-field documentation is in [`data/export/README.md`](data/export/README.
 ```
 app/                     → Next.js app (App Router)
   api/v1/                → public JSON/CSV API (static, ISR-cached)
+  mcp/                   → MCP server endpoint (tools in lib/mcp/)
   day/[date]/            → one page per day
   monthly/               → monthly recaps
 components/              → React components (chart, table, filters, stats)
@@ -80,6 +110,7 @@ scripts/
   schema.sql             → Supabase table definitions
   migrations/            → SQL migrations applied via Supabase SQL editor
 .github/workflows/       → GitHub Actions: ingest cron (several times a day) + weekly export
+server.json              → the MCP server's listing for the official MCP Registry
 ```
 
 ## Running Locally

@@ -285,6 +285,16 @@ through the SDK's default `legacy: 'stateless'`, 2025-era clients that open with
 - Adding or changing a tool: update `/mcp-docs`, the tests and, once listed, tell Anthropic
   (directory policy: material changes may trigger re-review).
 - Tests: `npm test` (vitest; `tests/mcp/`), including a full protocol exchange in both eras.
+- **Listings.** Two separate catalogs. `server.json` (repo root) is the listing for the official
+  MCP Registry, under `io.github.bradshroyer/ai-sentiment-index`; GitHub's MCP Registry, Glama and
+  PulseMCP copy from it. `.github/workflows/publish-mcp.yml` publishes it: manual, main only, no
+  secret (GitHub OIDC proves the repo owner). The registry rejects a version it already holds, so
+  for a new one bump `SERVER_VERSION` and `server.json`'s `version` together
+  (`tests/mcp/registry.test.ts` fails when the file and the code disagree, or when the
+  description passes the schema's 100 characters), merge, then run the workflow. The registry does
+  not put the server in Claude: that is the Connectors Directory, submitted by hand at
+  claude.ai/directory/manage. The README's "MCP server" section repeats the tool list for GitHub
+  readers and the catalogs that index the repo; keep it in step with `/mcp-docs`.
 
 ### Data layer
 - `lib/supabase.ts` — Supabase client (isomorphic; NEXT_PUBLIC vars work in the browser)
