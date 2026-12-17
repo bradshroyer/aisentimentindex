@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Headline } from "@/lib/types";
 import type { Bucket } from "@/lib/bucketing";
 import { SPIKE_ANNOTATIONS } from "@/lib/annotations";
+import { formatMagnitude, formatScore } from "@/lib/format";
 
 interface DayDetailProps {
   bucket: Bucket;
@@ -66,7 +67,7 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
   );
 
   return (
-    <div className="bg-card border border-border rounded-lg overflow-hidden transition-all duration-300 card-glow">
+    <div className="bg-card border border-border rounded-lg overflow-hidden transition-all duration-300">
       {/* Hero block: date → big score → distribution as one unit */}
       <div className="px-5 py-5 sm:px-6 sm:py-6 border-b border-border">
         <div className="flex items-start justify-between gap-4">
@@ -86,12 +87,12 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
               <span
                 className={`text-5xl sm:text-6xl font-mono font-medium tabular-nums tracking-tight leading-none ${scoreColor(mean)}`}
               >
-                {mean >= 0 ? "+" : ""}{mean.toFixed(3)}
+                {formatScore(mean)}
               </span>
               <div className="flex flex-col gap-0.5">
                 {delta !== null && (
                   <span className={`text-sm font-mono tabular-nums ${scoreColor(delta)}`}>
-                    {delta >= 0 ? "\u25B2" : "\u25BC"} {Math.abs(delta).toFixed(3)}
+                    {delta >= 0 ? "\u25B2" : "\u25BC"} {formatMagnitude(delta)}
                     <span className="text-text-tertiary"> vs {nouns.prev}</span>
                   </span>
                 )}
@@ -208,7 +209,7 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
                       )}
                     </div>
                     <span className={`font-mono tabular-nums text-right ${scoreColor(stats.mean)}`}>
-                      {stats.mean >= 0 ? "+" : ""}{stats.mean.toFixed(3)}
+                      {formatScore(stats.mean)}
                     </span>
                   </div>
                 );

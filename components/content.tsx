@@ -133,7 +133,7 @@ export function SourceTable({
     : "grid-cols-[minmax(0,9rem)_1fr_6ch]";
 
   return (
-    <div className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+    <div className="rounded-xl border border-border bg-card overflow-hidden">
       <div
         className={`grid ${grid} gap-3 px-4 py-3 border-b border-border text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary`}
       >
@@ -203,7 +203,7 @@ export function HeadlineList({
   showDate?: boolean;
 }) {
   return (
-    <ul className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+    <ul className="rounded-xl border border-border bg-card overflow-hidden">
       {headlines.map((h) => (
         <li
           key={h.id}
@@ -313,7 +313,7 @@ export function MonthBars({
   const maxAbs = Math.max(0.1, ...months.map((m) => Math.abs(m.mean)), ...markValues.map(Math.abs)) * 1.1;
   const spansYears = months.length > 0 && months[0].month.slice(0, 4) !== months[months.length - 1].month.slice(0, 4);
   return (
-    <div className="rounded-xl border border-border bg-card card-glow px-3 pt-4 pb-3 sm:px-5">
+    <div className="rounded-xl border border-border bg-card px-3 pt-4 pb-3 sm:px-5">
       <div className="relative flex items-stretch gap-[3px] sm:gap-1.5 h-36">
         <span className="absolute left-0 right-0 top-1/2 h-px bg-chart-zero" aria-hidden="true" />
         {months.map((m) => {

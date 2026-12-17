@@ -109,7 +109,7 @@ export default async function DataPage() {
       />
 
       <div className="max-w-2xl mx-auto space-y-14">
-        <header className="animate-in space-y-5">
+        <header className="space-y-5">
           <Breadcrumbs items={CRUMBS} />
           <h1 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">
             Data &amp; API
@@ -132,7 +132,7 @@ export default async function DataPage() {
           )}
         </header>
 
-        <section id="api" className="animate-in delay-1 scroll-mt-10">
+        <section id="api" className="scroll-mt-10">
           <SectionLabel>01 &middot; API</SectionLabel>
           <SectionHeading>Endpoints</SectionHeading>
           <p className="text-sm text-text-secondary leading-relaxed mb-5">
@@ -145,7 +145,7 @@ export default async function DataPage() {
 
           <ul className="space-y-3">
             {ENDPOINTS.map((e) => (
-              <li key={e.path} className="rounded-xl border border-border bg-card card-glow p-4 sm:p-5">
+              <li key={e.path} className="rounded-xl border border-border bg-card p-4 sm:p-5">
                 <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary mb-1.5">
                   {e.title}
                 </p>
@@ -172,10 +172,10 @@ const { date, mean } = await fetch("${SITE_URL}/api/v1/latest").then((r) => r.js
           </div>
         </section>
 
-        <section id="fields" className="animate-in delay-2 scroll-mt-10">
+        <section id="fields" className="scroll-mt-10">
           <SectionLabel>02 &middot; Fields</SectionLabel>
           <SectionHeading>What the numbers mean</SectionHeading>
-          <dl className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+          <dl className="rounded-xl border border-border bg-card overflow-hidden">
             {FIELDS.map(([name, meaning]) => (
               <div
                 key={name}
@@ -197,7 +197,7 @@ const { date, mean } = await fetch("${SITE_URL}/api/v1/latest").then((r) => r.js
           </p>
         </section>
 
-        <section id="download" className="animate-in delay-3 scroll-mt-10">
+        <section id="download" className="scroll-mt-10">
           <SectionLabel>03 &middot; Download</SectionLabel>
           <SectionHeading>The full dataset</SectionHeading>
           <p className="text-sm text-text-secondary leading-relaxed">
@@ -252,7 +252,7 @@ const { date, mean } = await fetch("${SITE_URL}/api/v1/latest").then((r) => r.js
           </p>
         </section>
 
-        <section id="license" className="animate-in delay-4 scroll-mt-10">
+        <section id="license" className="scroll-mt-10">
           <SectionLabel>04 &middot; Terms</SectionLabel>
           <SectionHeading>License and citation</SectionHeading>
           <p className="text-sm text-text-secondary leading-relaxed">

@@ -16,16 +16,26 @@ GitHub Actions          → ingest + topic tagging several times a day (cron) + 
 
 ### Frontend
 - `app/page.tsx` — Server component, fetches data from Supabase, emits JSON-LD (WebSite + Dataset).
-  Passes `components/ThisWeek.tsx` (server-rendered "week to <last complete day>" block:
-  7 days vs the 7 before, outlet extremes, links to the 10 latest day pages) into the
-  client Dashboard as its `summary` slot, so it adds HTML and links but no JS.
+  Order: `components/HomeLead.tsx` (server-rendered: the week in one sentence with the
+  positive and critical shares, the last complete day's strongest story each way with its
+  `rationale`, and the 13 outlets on one scale over the last 90 days, which keeps it inside
+  live RSS), then the client Dashboard, which takes `components/RecentDays.tsx` (links to the
+  10 latest day pages, the weekly note, explainer) as its `summary` slot. The two stories come
+  from `fetchExtremeHeadlines(through, through, 1)`: the only rationales on the homepage.
+  The sentence's wording and thresholds, and the chart's 7-day average, are in `lib/home.ts`;
+  both are headline-weighted, so the number in the text is the one the line ends on. Don't add
+  a second week-over-week figure with another weighting (the old hero did, and disagreed).
 - `app/methodology/page.tsx` — Methodology (scoring, model choice, pipeline, collection
   eras, weighting table computed at render time, limitations)
 - `app/opengraph-image.tsx` — Edge OG image rendering the live index value + 30-day sparkline (static fallback on fetch failure)
 - `components/Dashboard.tsx` — Client component, manages state (selectedDate, selectedSource, selectedRange)
-- `components/SentimentChart.tsx` — Chart.js mixed line+bar chart with click-to-filter + 7-day moving average
+- `components/SentimentChart.tsx` — Chart.js: the 7-day average as the line and single days as
+  dots (week and month views draw one line), with headline volume in its own strip below on the
+  same x axis (stacked axes, never a second scale behind the line). The axis is ±0.4 and steps
+  to ±0.6 or ±1 when a visible point needs it. Click a point to filter
 - `components/HeadlinesTable.tsx` — Paginated headlines, filtered by day/source
 - `components/FilterBar.tsx` — Source dropdown + time range buttons
+- `lib/mark.tsx` — the logo mark (a bar each side of zero), used by `app/icon.tsx` and `app/apple-icon.tsx`
 - `components/LeaderboardView.tsx` — Outlet ranking; rows for every range are precomputed
   server-side (`lib/leaderboard.ts`) so the page doesn't ship full per-source history
 - `components/DayDetail.tsx` — Click a day → score, source breakdown, top movers
@@ -110,7 +120,7 @@ service-role key if that is missing. Redrafting a week writes
 `published: false` again.
 
 - Everything that lists notes (sitemap, `feed.xml`, `llms.txt`, the monthly pages, the
-  homepage's `ThisWeek`, the footer link) uses `publishedNotes()` and shows nothing until
+  homepage's `RecentDays`, the footer link) uses `publishedNotes()` and shows nothing until
   one is published. The footer is also rendered inside the client Dashboard, so it learns
   whether `/weekly` exists from `components/SiteFlags.tsx`, a context the root layout fills.
 - The feed carries only notes written at the time (not `retrospective` ones), so the 2026
@@ -179,7 +189,7 @@ Rules:
 - Registered in `app/sitemap.ts` (`lastModified()` from `lib/neuralese.ts`: the later of
   `reviewed` and `through`, same as the page's JSON-LD `dateModified`), `app/llms.txt/route.ts` and
   the footer (a plain link; the page always exists, so no `SiteFlags` entry). Also linked from the
-  homepage (`ThisWeek`), `/findings` and `/data` (the `data/neuralese` folder). Own share card
+  homepage (`RecentDays`), `/findings` and `/data` (the `data/neuralese` folder). Own share card
   (`app/neuralese/opengraph-image.tsx` + `twitter-image.tsx`, static, from `tracker.json`). Not in
   `SiteNav` (at its cap), the feed, the about changelog or the API.
 - Table wrappers there are `relative overflow-x-auto`: an `sr-only` span inside a table wider
@@ -199,6 +209,12 @@ utm_campaign=<page>`, rendered with `rel="noopener"` and no `noreferrer` (VD's G
 the referrer). Beyond the footer credit they appear only on /about, /methodology and /data.
 Keep any other VD link (the "Veteran Design helps teams..." lines) off the dashboard and the
 day, week, month and year pages: the neutral data surfaces.
+
+### Look
+The theme follows the visitor's system setting until they use the toggle. No decorative
+effects: the noise overlay, glows, hover lift, entrance animations and the ✦ ornament were
+removed in 2026-12 because they read as AI-generated styling and delayed the text. Don't add
+them back. (`/weekly` files may still carry the dead class names; they do nothing.)
 
 ### Accessibility
 Light-mode `--color-positive/negative/accent` are text-strength (AA on white and the
@@ -245,7 +261,9 @@ pages gain nothing from a skeleton anyway.
 Do NOT reintroduce `useSearchParams()` into the initial render path of any component
 under `app/page.tsx` — combined with the implicit Suspense from `loading.tsx`, it
 silently turns the prerendered HTML into the loading skeleton (no indexable content).
-Deep-link params are applied in a post-mount effect in `Dashboard` instead.
+Deep-link params are applied in a post-mount effect in `Dashboard` instead, which also scrolls
+to the chart. State goes back to the URL with `window.history.replaceState`, not
+`router.replace` (that refetched the page per click and reset the scroll).
 
 ### Refresh after ingest (optional)
 `app/api/revalidate/route.ts` — `POST` with `Authorization: Bearer $REVALIDATE_SECRET`

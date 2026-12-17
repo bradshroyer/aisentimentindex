@@ -167,7 +167,7 @@ function MonthCalendar({ month, days }: { month: string; days: DailyScore[] }) {
 function TagTable({ rows, keyLabel, caption }: { rows: TagRow[]; keyLabel: string; caption: string }) {
   const th = "px-2 py-3 font-normal text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary";
   return (
-    <div className="rounded-xl border border-border bg-card card-glow overflow-x-auto">
+    <div className="rounded-xl border border-border bg-card overflow-x-auto">
       <table className="w-full table-fixed text-xs font-mono tabular-nums">
         <caption className="sr-only">{caption}</caption>
         <thead className="border-b border-border">
@@ -256,7 +256,7 @@ export default async function MonthPage({ params }: Props) {
       />
 
       <article className="max-w-3xl mx-auto space-y-12">
-        <header className="animate-in space-y-5">
+        <header className="space-y-5">
           <Breadcrumbs items={crumbs} />
           <h1 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">
             {pageTitle(m)}
@@ -264,7 +264,7 @@ export default async function MonthPage({ params }: Props) {
           <EraNote from={`${month}-01`} to={monthEnd(month)} />
         </header>
 
-        <section className="animate-in delay-1 rounded-xl border border-border bg-card card-glow px-5 py-5 sm:px-6 sm:py-6">
+        <section className="rounded-xl border border-border bg-card px-5 py-5 sm:px-6 sm:py-6">
           <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-text-tertiary">
             Monthly mean
             {m.partial && (
@@ -296,11 +296,11 @@ export default async function MonthPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="animate-in delay-2 space-y-4 text-sm text-text-secondary leading-relaxed">
+        <section className="space-y-4 text-sm text-text-secondary leading-relaxed">
           <p>{summary.join(" ")}</p>
         </section>
 
-        <section className="animate-in delay-3">
+        <section>
           <SectionLabel>Day by day</SectionLabel>
           <SectionHeading>The month at a glance</SectionHeading>
           <MonthCalendar month={month} days={m.days} />
@@ -311,7 +311,7 @@ export default async function MonthPage({ params }: Props) {
         </section>
 
         {events.length > 0 && (
-          <section className="animate-in delay-3">
+          <section>
             <SectionLabel>Notable days</SectionLabel>
             <SectionHeading>What moved the index</SectionHeading>
             <ul className="space-y-2">
@@ -343,7 +343,7 @@ export default async function MonthPage({ params }: Props) {
         )}
 
         {weeklyNotes.length > 0 && (
-          <section className="animate-in delay-3">
+          <section>
             <SectionLabel>Week by week</SectionLabel>
             <SectionHeading>Weekly notes</SectionHeading>
             <WeeklyNoteList notes={weeklyNotes} compact />
@@ -359,7 +359,7 @@ export default async function MonthPage({ params }: Props) {
         )}
 
         {outletRows.length > 1 && (
-          <section className="animate-in delay-4">
+          <section>
             <SectionLabel>By outlet</SectionLabel>
             <SectionHeading>Outlets, most positive to most critical</SectionHeading>
             <SourceTable
@@ -382,7 +382,7 @@ export default async function MonthPage({ params }: Props) {
         )}
 
         {tags.topics.length > 0 && (
-          <section className="animate-in delay-4">
+          <section>
             <SectionLabel>Topics</SectionLabel>
             <SectionHeading>What the coverage was about</SectionHeading>
             <TagTable rows={tags.topics} keyLabel="Topic" caption={`Headlines per topic in ${monthLabel(month)}, with each topic's share of tagged headlines and mean score.`} />
@@ -408,7 +408,7 @@ export default async function MonthPage({ params }: Props) {
         )}
 
         {tags.companies.length > 0 && (
-          <section className="animate-in delay-4">
+          <section>
             <SectionLabel>Companies</SectionLabel>
             <SectionHeading>Most-covered companies this month</SectionHeading>
             <TagTable rows={tags.companies} keyLabel="Company" caption={`The most-covered companies in ${monthLabel(month)}, with each one's share of tagged headlines and mean score.`} />
@@ -423,7 +423,7 @@ export default async function MonthPage({ params }: Props) {
         )}
 
         {(topPositive.length > 0 || topNegative.length > 0) && (
-          <section className="animate-in delay-5 space-y-8">
+          <section className="space-y-8">
             <div>
               <SectionLabel>Headlines</SectionLabel>
               <SectionHeading>The month&rsquo;s strongest readings</SectionHeading>

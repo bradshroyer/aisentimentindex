@@ -33,7 +33,7 @@ export default function NotFound() {
           The page may have moved, or it points at a day the index has no
           data for. These will get you back on the map:
         </p>
-        <ul className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+        <ul className="rounded-xl border border-border bg-card overflow-hidden">
           {LINKS.map((l) => (
             <li key={l.href} className="border-b border-border last:border-b-0">
               <Link

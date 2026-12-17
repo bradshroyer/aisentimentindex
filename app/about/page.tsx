@@ -118,7 +118,7 @@ export default async function AboutPage() {
       <SiteHeader className="mb-10" ownHeading tagline={<>About &mdash; who runs the index, and why.</>} />
 
       <article className="max-w-2xl mx-auto space-y-14">
-        <header className="animate-in space-y-5">
+        <header className="space-y-5">
           <Breadcrumbs items={CRUMBS} />
           <h1 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">About the {SITE_NAME}</h1>
           <p className="font-serif italic text-xl sm:text-2xl text-text-secondary leading-snug">
@@ -127,7 +127,7 @@ export default async function AboutPage() {
           </p>
         </header>
 
-        <section className="animate-in delay-1 space-y-4 text-sm text-text-secondary leading-relaxed">
+        <section className="space-y-4 text-sm text-text-secondary leading-relaxed">
           <SectionLabel>What and why</SectionLabel>
           <SectionHeading>What this is</SectionHeading>
           <p>
@@ -149,7 +149,7 @@ export default async function AboutPage() {
           </p>
         </section>
 
-        <section className="animate-in delay-2 space-y-4 text-sm text-text-secondary leading-relaxed">
+        <section className="space-y-4 text-sm text-text-secondary leading-relaxed">
           <SectionLabel>Who</SectionLabel>
           <SectionHeading>Who runs it</SectionHeading>
           <p>
@@ -162,7 +162,7 @@ export default async function AboutPage() {
           </p>
         </section>
 
-        <section className="animate-in delay-2 space-y-4 text-sm text-text-secondary leading-relaxed">
+        <section className="space-y-4 text-sm text-text-secondary leading-relaxed">
           <SectionLabel>Independence</SectionLabel>
           <SectionHeading>Who pays, and who sees it first</SectionHeading>
           <p>
@@ -183,10 +183,10 @@ export default async function AboutPage() {
           </p>
         </section>
 
-        <section className="animate-in delay-3">
+        <section>
           <SectionLabel>Changelog</SectionLabel>
           <SectionHeading>Changes that affect the numbers</SectionHeading>
-          <ol className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+          <ol className="rounded-xl border border-border bg-card overflow-hidden">
             {CHANGELOG.map((c) => (
               <li key={c.date} className="px-4 py-3 border-b border-border/60 last:border-b-0 sm:grid sm:grid-cols-[8.5rem_1fr] sm:gap-4">
                 <time dateTime={c.date} className="block text-[11px] font-mono text-text-tertiary pt-0.5">
@@ -201,7 +201,7 @@ export default async function AboutPage() {
           </ol>
         </section>
 
-        <section className="animate-in delay-4 space-y-4 text-sm text-text-secondary leading-relaxed">
+        <section className="space-y-4 text-sm text-text-secondary leading-relaxed">
           <SectionLabel>Corrections</SectionLabel>
           <SectionHeading>Corrections and contact</SectionHeading>
           <p>
@@ -221,7 +221,7 @@ export default async function AboutPage() {
           </p>
         </section>
 
-        <p className="animate-in delay-5 text-sm text-text-secondary leading-relaxed border-t border-border/70 pt-6">
+        <p className="text-sm text-text-secondary leading-relaxed border-t border-border/70 pt-6">
           Building something with AI in it? Veteran Design helps teams{" "}
           <a href={vdUrl("/ai-integration", "about")} className={LINK_CLASS} target="_blank" rel="noopener">
             design AI features people can trust

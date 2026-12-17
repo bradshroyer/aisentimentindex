@@ -182,11 +182,10 @@ export function FilterBar({
             type="button"
             onClick={() => onRangeChange(r.days)}
             aria-pressed={selectedRange === r.days}
-            className={`px-3 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer btn-glow
+            className={`px-3 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer
               ${
                 selectedRange === r.days
-                  ? "bg-accent text-on-accent"
-                  : "text-text-secondary hover:text-accent"
+                  ? "bg-accent text-on-accent": "text-text-secondary hover:text-accent"
               }`}
           >
             {r.label}

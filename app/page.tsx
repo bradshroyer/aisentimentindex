@@ -1,10 +1,12 @@
-import { fetchDailyScores, fetchHeadlines, headlinesSince } from "@/lib/data";
+import { fetchDailyScores, fetchExtremeHeadlines, fetchHeadlines, headlinesSince } from "@/lib/data";
 import { Dashboard } from "@/components/Dashboard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { DataFreshness } from "@/components/DataFreshness";
-import { ThisWeek } from "@/components/ThisWeek";
+import { HomeLead } from "@/components/HomeLead";
+import { RecentDays } from "@/components/RecentDays";
 import type { Metadata } from "next";
-import { utcToday } from "@/lib/api";
+import { lastCompleteDay, utcToday } from "@/lib/api";
+import { NEUTRAL_BAND } from "@/lib/format";
 import {
   OG_SITE_NAME,
   ORG,
@@ -145,6 +147,11 @@ export default async function Home() {
   // cached, so the dashboard labels the partial day by its date.
   const todayUtc = utcToday();
   const latestDate = dailyScores[dailyScores.length - 1]?.date ?? null;
+  const through = lastCompleteDay(dailyScores, todayUtc)?.date ?? null;
+  // The only rows that bring their `rationale` to this page: two, not 35 days' worth.
+  const extremes = through ? await fetchExtremeHeadlines(through, through, 1) : null;
+  const positive = extremes?.positive.find((h) => h.score > NEUTRAL_BAND) ?? null;
+  const negative = extremes?.negative.find((h) => h.score < -NEUTRAL_BAND) ?? null;
   const jsonLd = buildJsonLd(
     dailyScores[0]?.date ?? null,
     dailyScores[dailyScores.length - 1]?.date ?? null
@@ -161,23 +168,21 @@ export default async function Home() {
         }}
       />
       <SiteHeader
-        tagline={
-          <>
-            {`Daily media sentiment toward AI across ${ACTIVE_SOURCE_COUNT} news outlets.`}{" "}
-            Each AI headline is scored from &minus;1.0 to +1.0 for its stance
-            toward AI.
-          </>
-        }
+        tagline={`How ${ACTIVE_SOURCE_COUNT} news outlets cover AI, every headline scored daily for its stance toward AI.`}
       >
         {latestDate && <DataFreshness latestDate={latestDate} />}
       </SiteHeader>
+
+      {through && (
+        <HomeLead dailyScores={dailyScores} through={through} positive={positive} negative={negative} />
+      )}
 
       <Dashboard
         dailyScores={dailyScores}
         initialHeadlines={headlines}
         initialSince={since}
         todayUtc={todayUtc}
-        summary={<ThisWeek dailyScores={dailyScores} todayUtc={todayUtc} />}
+        summary={through && <RecentDays dailyScores={dailyScores} through={through} />}
       />
     </main>
   );

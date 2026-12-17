@@ -23,7 +23,7 @@ import Link from "next/link";
 import type { BucketPoint, Granularity } from "@/lib/bucketing";
 import { bucketEnd, bucketLongLabel } from "@/lib/bucketing";
 import { annotationsByBucket, type SpikeAnnotation } from "@/lib/annotations";
-import { shortDate } from "@/lib/format";
+import { formatScore, shortDate } from "@/lib/format";
 
 // ── Event markers ──
 // Notable days (data/spike_annotations.json) get a small triangle on a rail
@@ -188,12 +188,15 @@ ChartJS.register(
 
 interface SentimentChartProps {
   data: BucketPoint[];
-  movingAverage: number[];
+  /** Trailing 7-day average per point; null where there isn't a full week (day view only). */
+  movingAverage: (number | null)[];
   granularity: Granularity;
   selectedDate: string | null;
   onDateSelect: (date: string | null) => void;
   /** True when the newest point includes today's still-filling day. */
   latestInProgress?: boolean;
+  /** True when the view is filtered to one outlet, where a day is often a handful of headlines. */
+  oneOutlet?: boolean;
 }
 
 function useIsDark() {
@@ -213,10 +216,28 @@ function getCSSVar(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
-const BUCKET_NOUN: Record<Granularity, { singular: string; prev: string; volume: string }> = {
-  day: { singular: "day", prev: "prev day", volume: "Headlines" },
-  week: { singular: "week", prev: "prev week", volume: "Headlines (wk)" },
-  month: { singular: "month", prev: "prev month", volume: "Headlines (mo)" },
+/**
+ * Half-height of the sentiment axis. Days rarely leave ±0.3, so it stops at
+ * ±0.4 and steps up only when a visible point needs the room (single outlets
+ * swing much wider). The small margin keeps a dot off the edge.
+ */
+function axisLimit(data: BucketPoint[]): number {
+  const peak = data.reduce((m, d) => Math.max(m, Math.abs(d.mean)), 0) + 0.02;
+  return [0.4, 0.6].find((limit) => peak <= limit) ?? 1;
+}
+
+const DAILY = "Single day";
+const VOLUME = "Headlines";
+const AVERAGE: Record<Granularity, string> = {
+  day: "7-day average",
+  week: "Weekly average",
+  month: "Monthly average",
+};
+
+const BUCKET_NOUN: Record<Granularity, { singular: string; prev: string }> = {
+  day: { singular: "day", prev: "prev day" },
+  week: { singular: "week", prev: "prev week" },
+  month: { singular: "month", prev: "prev month" },
 };
 
 export function SentimentChart({
@@ -226,6 +247,7 @@ export function SentimentChart({
   selectedDate,
   onDateSelect,
   latestInProgress = false,
+  oneOutlet = false,
 }: SentimentChartProps) {
   const isDark = useIsDark();
   const selectedIndex = selectedDate
@@ -235,144 +257,62 @@ export function SentimentChart({
   const isDay = granularity === "day";
   const showMA = isDay && movingAverage.length > 0;
 
-  const chartData: ChartData<"bar" | "line", number[], string> = useMemo(() => {
+  const chartData: ChartData<"bar" | "line", (number | null)[], string> = useMemo(() => {
     // getCSSVar reads the DOM; referencing `isDark` here makes this memo
     // re-run on theme changes so the colors update.
     void isDark;
-    const labels = data.map((d) => d.label);
-    const sentiment = data.map((d) => d.mean);
-    const minArr = data.map((d) => d.min);
-    const maxArr = data.map((d) => d.max);
-    const posCounts = data.map((d) => d.pos);
-    const negCounts = data.map((d) => d.neg);
+    const line = getCSSVar("--color-chart-line");
+    const dot = getCSSVar("--color-chart-dot");
+    const bar = getCSSVar("--color-chart-bar");
+    const surface = getCSSVar("--color-chart-point-border");
+    const at = <T,>(normal: T, selected: T) => data.map((_, i) => (i === selectedIndex ? selected : normal));
 
-    const chartPoint = getCSSVar("--color-chart-point");
-    const chartPointSelected = getCSSVar("--color-chart-point-selected");
-    const chartPointBorder = getCSSVar("--color-chart-point-border");
-    const chartPosBar = getCSSVar("--color-chart-pos-bar");
-    const chartPosBarActive = getCSSVar("--color-chart-pos-bar-active");
-    const chartPosBorder = getCSSVar("--color-chart-pos-border");
-    const chartNegBar = getCSSVar("--color-chart-neg-bar");
-    const chartNegBarActive = getCSSVar("--color-chart-neg-bar-active");
-    const chartNegBorder = getCSSVar("--color-chart-neg-border");
-    const chartLine = getCSSVar("--color-chart-line");
-    const chartLineFill = getCSSVar("--color-chart-line-fill");
-    const chartMa = getCSSVar("--color-chart-ma");
-
-    const pointRadii = data.map((_, i) => (i === selectedIndex ? 8 : isDay ? 4 : 3));
-    const pointBg = data.map((_, i) =>
-      i === selectedIndex ? chartPointSelected : chartPoint
-    );
-    const pointBorder = data.map(() => chartPointBorder);
-
-    const posBarColors = data.map((_, i) =>
-      i === selectedIndex ? chartPosBarActive : chartPosBar
-    );
-    const negBarColors = data.map((_, i) =>
-      i === selectedIndex ? chartNegBarActive : chartNegBar
-    );
-
-    const datasets: ChartData<"bar" | "line", number[], string>["datasets"] = [
+    const datasets: ChartData<"bar" | "line", (number | null)[], string>["datasets"] = [
       {
-        label: "Positive",
-        type: "bar" as const,
-        data: posCounts,
-        backgroundColor: posBarColors,
-        borderColor: chartPosBorder,
-        borderWidth: 1,
-        barPercentage: 0.7,
-        categoryPercentage: 0.85,
-        yAxisID: "y1",
-        order: 3,
-        stack: "headlines",
-      },
-      {
-        label: "Negative",
-        type: "bar" as const,
-        data: negCounts,
-        backgroundColor: negBarColors,
-        borderColor: chartNegBorder,
-        borderWidth: 1,
-        barPercentage: 0.7,
-        categoryPercentage: 0.85,
-        yAxisID: "y1",
-        order: 3,
-        stack: "headlines",
-      },
-    ];
-
-    // Volatility band (week/month only)
-    if (!isDay) {
-      datasets.push(
-        {
-          label: "__band_high",
-          type: "line" as const,
-          data: maxArr,
-          borderColor: "transparent",
-          backgroundColor: "transparent",
-          pointRadius: 0,
-          pointHoverRadius: 0,
-          fill: false,
-          tension: 0.3,
-          yAxisID: "y",
-          order: 5,
-        },
-        {
-          label: "__band_low",
-          type: "line" as const,
-          data: minArr,
-          borderColor: "transparent",
-          backgroundColor: chartLineFill,
-          pointRadius: 0,
-          pointHoverRadius: 0,
-          fill: "-1",
-          tension: 0.3,
-          yAxisID: "y",
-          order: 5,
-        }
-      );
-    }
-
-    datasets.push({
-      label: "Sentiment",
-      type: "line" as const,
-      data: sentiment,
-      borderColor: chartLine,
-      backgroundColor: chartLineFill,
-      fill: false,
-      tension: 0.3,
-      pointRadius: pointRadii,
-      pointHoverRadius: 7,
-      pointBackgroundColor: pointBg,
-      pointBorderColor: pointBorder,
-      pointBorderWidth: 2,
-      borderWidth: 2.75,
-      spanGaps: true,
-      yAxisID: "y",
-      order: 1,
-    });
-
-    if (showMA) {
-      datasets.push({
-        label: "7-day avg",
+        // One line per view: the 7-day average over daily dots, or the weekly
+        // or monthly average itself.
+        label: isDay ? DAILY : AVERAGE[granularity],
         type: "line" as const,
-        data: movingAverage,
-        borderColor: chartMa,
-        borderDash: [6, 3],
-        borderWidth: 1.5,
-        pointRadius: 0,
-        pointHoverRadius: 4,
-        pointBackgroundColor: chartMa,
-        fill: false,
-        tension: 0.3,
-        spanGaps: true,
+        data: data.map((d) => d.mean),
+        showLine: !isDay,
+        borderColor: line,
+        borderWidth: 2,
+        pointRadius: at(isDay ? 4 : 3, 7),
+        pointHoverRadius: 7,
+        pointBackgroundColor: at(isDay ? dot : line, line),
+        pointBorderColor: surface,
+        pointBorderWidth: isDay ? 1 : 2,
         yAxisID: "y",
         order: 2,
+      },
+      {
+        label: VOLUME,
+        type: "bar" as const,
+        data: data.map((d) => d.count),
+        backgroundColor: at(bar, line),
+        barPercentage: 0.7,
+        categoryPercentage: 0.9,
+        borderRadius: 2,
+        yAxisID: "y1",
+        order: 3,
+      },
+    ];
+    if (showMA) {
+      datasets.unshift({
+        label: AVERAGE.day,
+        type: "line" as const,
+        data: movingAverage,
+        borderColor: line,
+        borderWidth: 2.5,
+        pointRadius: 0,
+        pointHoverRadius: 0,
+        pointBackgroundColor: line,
+        yAxisID: "y",
+        order: 1,
       });
     }
-
-    return { labels, datasets };
-  }, [data, movingAverage, selectedIndex, isDark, isDay, showMA]);
+    return { labels: data.map((d) => d.label), datasets };
+  }, [data, movingAverage, selectedIndex, isDark, isDay, showMA, granularity]);
 
   // Note: reading `isDark` here makes these values reactive to theme changes.
   // getCSSVar reads the DOM, which doesn't tie into React's render cycle on its own.
@@ -380,16 +320,15 @@ export function SentimentChart({
   const gridColor = getCSSVar("--color-chart-grid");
   const zeroLineColor = getCSSVar("--color-chart-zero");
   const tickColor = getCSSVar("--color-chart-tick");
-  const legendColor = getCSSVar("--color-chart-legend");
   const tooltipBg = isDark ? "#1C1917" : "#FFFFFF";
   const tooltipTitle = isDark ? "#F5F0EB" : "#1C1917";
   const tooltipBody = isDark ? "#A8A29E" : "#78716C";
   const tooltipBorder = isDark ? "rgba(255, 245, 235, 0.08)" : "rgba(120, 100, 80, 0.10)";
 
-  const monoFont = "'JetBrains Mono', ui-monospace, monospace";
   const sansFont = "'DM Sans', ui-sans-serif, system-ui, sans-serif";
 
   const nouns = BUCKET_NOUN[granularity];
+  const limit = axisLimit(data);
 
   // Notable days that fall in each visible bucket. Weeks and months can hold
   // several, so each bucket keeps its own list for the tooltip.
@@ -446,22 +385,7 @@ export function SentimentChart({
           mixedColor: markerMixed,
         },
         collectionEras: { cutover, color: eraColor },
-        legend: {
-          display: true,
-          position: "top" as const,
-          labels: {
-            usePointStyle: true,
-            boxWidth: 8,
-            font: { size: 11, family: monoFont },
-            color: legendColor,
-            filter: (item) => {
-              const t = item.text ?? "";
-              if (t.startsWith("__band")) return false;
-              if (t === "Positive" || t === "Negative") return false;
-              return true;
-            },
-          },
-        },
+        legend: { display: false }, // drawn in HTML above the canvas
         tooltip: {
           backgroundColor: tooltipBg,
           titleColor: tooltipTitle,
@@ -470,26 +394,14 @@ export function SentimentChart({
           borderWidth: 1,
           cornerRadius: 6,
           titleFont: { family: sansFont, size: 12 },
-          bodyFont: { family: monoFont, size: 11 },
+          bodyFont: { family: sansFont, size: 11 },
           footerColor: tooltipBody,
-          footerFont: { family: monoFont, size: 10, weight: "normal" as const },
+          footerFont: { family: sansFont, size: 10, weight: "normal" as const },
           padding: 10,
-          filter: (item) => !item.dataset.label?.startsWith("__band"),
+          // One row per point, plus the 7-day average where there is one.
+          filter: (item) =>
+            item.dataset.label !== VOLUME && !(item.dataset.label === AVERAGE.day && item.parsed.y === null),
           callbacks: {
-            labelColor: (item) => {
-              // Pre-composited colors that match how the bars actually
-              // render on the chart background per theme.
-              const label = item.dataset.label;
-              const swatch = (dark: string, light: string) => {
-                const c = isDark ? dark : light;
-                return { backgroundColor: c, borderColor: c };
-              };
-              if (label === "Positive") return swatch("#24835F", "#62CFAA");
-              if (label === "Negative") return swatch("#8F434D", "#F6899B");
-              if (label === "Sentiment") return swatch("#F59E0B", "#D97706");
-              if (label === "7-day avg") return swatch("#5C5A57", "#C4C0BA");
-              return { backgroundColor: "transparent", borderColor: "transparent" };
-            },
             title: (items) => {
               if (items.length === 0) return "";
               const idx = items[0].dataIndex;
@@ -511,26 +423,19 @@ export function SentimentChart({
               });
             },
             label: (item) => {
-              if (item.dataset.label === "Positive")
-                return `  Positive headlines: ${item.parsed.y}`;
-              if (item.dataset.label === "Negative")
-                return `  Negative headlines: ${item.parsed.y}`;
-              if (item.dataset.label === "7-day avg")
-                return `  7-day avg: ${(item.parsed.y ?? 0).toFixed(3)}`;
-              if (item.dataset.label === "Sentiment") {
-                const idx = item.dataIndex;
-                const score = item.parsed.y ?? 0;
-                const prevScore = idx > 0 ? data[idx - 1]?.mean : null;
-                const delta = prevScore !== null ? score - prevScore : null;
-                const deltaStr = delta !== null
-                  ? ` (${delta >= 0 ? "+" : ""}${delta.toFixed(3)} vs ${nouns.prev})`
-                  : "";
-                const rangeStr = !isDay
-                  ? `  Range: ${data[idx].min.toFixed(2)} .. ${data[idx].max.toFixed(2)}\n`
-                  : "";
-                return `${rangeStr}  Sentiment: ${score >= 0 ? "+" : ""}${score.toFixed(3)}${deltaStr}`;
-              }
-              return `${item.dataset.label}: ${item.parsed.y}`;
+              const value = formatScore(item.parsed.y ?? 0);
+              if (item.dataset.label === AVERAGE.day) return ` 7-day average ${value}`;
+              const d = data[item.dataIndex];
+              const prev = data[item.dataIndex - 1];
+              const change = prev ? ` (${formatScore(d.mean - prev.mean)} vs ${nouns.prev})` : "";
+              return ` This ${nouns.singular} ${value}${change}`;
+            },
+            afterBody: (items) => {
+              const d = items.length > 0 ? data[items[0].dataIndex] : undefined;
+              if (!d) return [];
+              const lines = [`${d.count} headlines: ${d.pos} positive, ${d.neg} critical`];
+              if (!isDay) lines.push(`Days ranged ${formatScore(d.min)} to ${formatScore(d.max)}`);
+              return lines;
             },
             footer: (items) => {
               if (items.length === 0) return "";
@@ -541,51 +446,61 @@ export function SentimentChart({
         },
       },
       scales: {
+        // Two plots on one x axis, stacked rather than overlaid: sentiment
+        // above, the number of headlines in a strip below. Never one behind
+        // the other, where a bar crossing the line would look like it meant
+        // something. The first axis in a stack is the bottom one.
+        y1: {
+          stack: "plots",
+          stackWeight: 1,
+          offset: true,
+          position: "left" as const,
+          beginAtZero: true,
+          border: { display: false },
+          grid: { display: false },
+          ticks: { display: false },
+          title: {
+            display: true,
+            text: "Headlines",
+            font: { size: 11, family: sansFont },
+            color: tickColor,
+          },
+        },
         y: {
-          min: -1,
-          max: 1,
+          stack: "plots",
+          stackWeight: 6,
+          min: -limit,
+          max: limit,
           position: "left" as const,
           title: {
             display: true,
-            text: "Sentiment (-1 neg / +1 pos)",
+            text: "← more critical    more positive →",
             font: { size: 11, family: sansFont },
             color: tickColor,
           },
           grid: {
             color: (ctx) => (ctx.tick.value === 0 ? zeroLineColor : gridColor),
           },
-          border: {
-            dash: (ctx) => (ctx.tick.value === 0 ? [] : [4, 4]),
-          },
-          ticks: { color: tickColor, font: { size: 10, family: monoFont } },
-        },
-        y1: {
-          position: "right" as const,
-          beginAtZero: true,
-          stacked: true,
-          title: {
-            display: true,
-            text: nouns.volume,
-            font: { size: 11, family: sansFont },
+          ticks: {
             color: tickColor,
+            stepSize: limit > 0.6 ? 0.5 : 0.2,
+            font: { size: 11, family: sansFont },
+            callback: (v) => (Number(v) === 0 ? "0" : formatScore(Number(v), 1)),
           },
-          grid: { drawOnChartArea: false },
-          ticks: { precision: 0, color: tickColor, font: { size: 10, family: monoFont } },
         },
         x: {
-          title: { display: false },
-          stacked: true,
+          grid: { display: false },
           ticks: {
-            maxRotation: 45,
+            maxRotation: 0,
             autoSkip: true,
-            maxTicksLimit: 25,
-            font: { size: 10, family: monoFont },
+            autoSkipPadding: 16,
+            font: { size: 11, family: sansFont },
             color: tickColor,
           },
         },
       },
     }),
-    [data, granularity, isDark, isDay, nouns.prev, nouns.volume, selectedDate, onDateSelect, events, markerUp, markerDown, markerMixed, cutover, eraColor, gridColor, zeroLineColor, tickColor, legendColor, tooltipBg, tooltipTitle, tooltipBody, tooltipBorder, monoFont, sansFont]
+    [data, granularity, isDay, nouns.prev, nouns.singular, limit, selectedDate, onDateSelect, events, markerUp, markerDown, markerMixed, cutover, eraColor, gridColor, zeroLineColor, tickColor, tooltipBg, tooltipTitle, tooltipBody, tooltipBorder, sansFont]
   );
 
   const selectedLabel = selectedDate
@@ -602,8 +517,20 @@ export function SentimentChart({
       : "Sentiment toward AI over time. No data in the selected range.";
 
   return (
-    <div className="bg-card border border-border rounded-lg p-3 sm:p-5 min-h-[340px] sm:min-h-[540px] cursor-pointer chart-glow card-glow">
-      <div className="h-[280px] sm:h-[500px] relative z-10">
+    <div>
+      <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-text-secondary">
+        <span className="inline-flex items-center gap-2">
+          <span className="h-0.5 w-5 bg-chart-line" aria-hidden="true" />
+          {AVERAGE[granularity]}
+        </span>
+        {isDay && (
+          <span className="inline-flex items-center gap-2">
+            <span className="size-2 rounded-full bg-chart-dot" aria-hidden="true" />
+            {DAILY}
+          </span>
+        )}
+      </p>
+      <div className="h-[340px] sm:h-[460px] cursor-pointer">
         <Chart
           key={isDark ? "dark" : "light"}
           type="bar"
@@ -614,7 +541,7 @@ export function SentimentChart({
         />
       </div>
       {selectedLabel ? (
-        <div className="mt-3 text-center">
+        <div className="mt-3">
           <span className="inline-flex items-center gap-2 text-sm text-text-secondary">
             <span className="w-2 h-2 rounded-full bg-accent" />
             Showing headlines for{" "}
@@ -630,9 +557,14 @@ export function SentimentChart({
           </span>
         </div>
       ) : (
-        <div className="mt-3 text-center">
-          <span className="text-xs text-text-tertiary">
-            Click any {nouns.singular} for headlines
+        <div className="mt-3">
+          <span className="text-sm text-text-secondary leading-relaxed">
+            {limit < 1 && "The full scale runs from −1 to +1. "}
+            {isDay &&
+              (oneOutlet
+                ? "One outlet's day is often only a few headlines, so follow the line rather than the dots. "
+                : "One day can move about 0.1 by chance; the line evens that out. ")}
+            Select any {nouns.singular} for its headlines
             {events.markers.length > 0 && (
               <>
                 {" "}&middot;{" "}

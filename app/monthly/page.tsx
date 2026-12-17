@@ -71,7 +71,7 @@ export default async function MonthlyIndexPage() {
       />
 
       <div className="max-w-3xl mx-auto space-y-12">
-        <header className="animate-in space-y-5">
+        <header className="space-y-5">
           <Breadcrumbs items={CRUMBS} />
           <h1 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">
             Monthly recaps: how the media covered AI
@@ -131,16 +131,16 @@ export default async function MonthlyIndexPage() {
         </header>
 
         {months.length > 1 && (
-          <section className="animate-in delay-1">
+          <section>
             <SectionLabel>Every month</SectionLabel>
             <MonthBars months={months} />
           </section>
         )}
 
-        <section className="animate-in delay-2">
+        <section>
           <SectionLabel>Recaps</SectionLabel>
           <SectionHeading>Month by month</SectionHeading>
-          <div className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+          <div className="rounded-xl border border-border bg-card overflow-hidden">
             <div className="grid grid-cols-[1fr_7ch_6ch] sm:grid-cols-[1fr_10ch_7ch_6ch] gap-3 px-4 py-3 border-b border-border text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary">
               <span>Month</span>
               <span className="hidden sm:block text-right">Headlines</span>
@@ -181,7 +181,7 @@ export default async function MonthlyIndexPage() {
         </section>
 
         {events.length > 0 && (
-          <section className="animate-in delay-3">
+          <section>
             <SectionLabel>Notable days</SectionLabel>
             <SectionHeading>The biggest swings, explained</SectionHeading>
             <p className="text-sm text-text-secondary leading-relaxed mb-5">
