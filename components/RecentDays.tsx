@@ -23,7 +23,7 @@ export function RecentDays({ dailyScores, through }: { dailyScores: DailyScore[]
   return (
     <section aria-labelledby="recent-days" className="py-8">
       <h2 id="recent-days" className="font-serif text-2xl tracking-tight mb-4">
-        Recent days
+        Recent days, all outlets
       </h2>
       <ul role="list" className="grid grid-cols-2 sm:grid-cols-5 gap-x-6">
         {recent.map((d) => (

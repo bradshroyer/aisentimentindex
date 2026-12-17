@@ -21,7 +21,7 @@ import {
 import { Chart } from "react-chartjs-2";
 import Link from "next/link";
 import type { BucketPoint, Granularity } from "@/lib/bucketing";
-import { bucketEnd, bucketLongLabel } from "@/lib/bucketing";
+import { bucketEnd, bucketLongLabel, prevBucketKey } from "@/lib/bucketing";
 import { annotationsByBucket, type SpikeAnnotation } from "@/lib/annotations";
 import { formatScore, shortDate } from "@/lib/format";
 
@@ -426,14 +426,20 @@ export function SentimentChart({
               const value = formatScore(item.parsed.y ?? 0);
               if (item.dataset.label === AVERAGE.day) return ` 7-day average ${value}`;
               const d = data[item.dataIndex];
-              const prev = data[item.dataIndex - 1];
+              // Days an outlet didn't publish are missing from the axis, so the
+              // point to the left isn't always the day before.
+              const left = data[item.dataIndex - 1];
+              const prev = left?.date === prevBucketKey(d.date, granularity) ? left : null;
               const change = prev ? ` (${formatScore(d.mean - prev.mean)} vs ${nouns.prev})` : "";
               return ` This ${nouns.singular} ${value}${change}`;
             },
             afterBody: (items) => {
               const d = items.length > 0 ? data[items[0].dataIndex] : undefined;
               if (!d) return [];
-              const lines = [`${d.count} headlines: ${d.pos} positive, ${d.neg} critical`];
+              // One outlet's split is counted from loaded headlines, which lag
+              // the score on long ranges: leave it out until it adds up.
+              const split = d.pos + d.neg + d.neu === d.count ? `: ${d.pos} positive, ${d.neg} critical` : "";
+              const lines = [`${d.count.toLocaleString("en-US")} headline${d.count === 1 ? "" : "s"}${split}`];
               if (!isDay) lines.push(`Days ranged ${formatScore(d.min)} to ${formatScore(d.max)}`);
               return lines;
             },
@@ -563,7 +569,7 @@ export function SentimentChart({
             {isDay &&
               (oneOutlet
                 ? "One outlet's day is often only a few headlines, so follow the line rather than the dots. "
-                : "One day can move about 0.1 by chance; the line evens that out. ")}
+                : "One day can move about 0.1 by chance, or 0.2 on a quiet weekend; the line evens that out. ")}
             Select any {nouns.singular} for its headlines
             {events.markers.length > 0 && (
               <>
@@ -571,6 +577,12 @@ export function SentimentChart({
                 <span className="text-positive" aria-hidden="true">▲</span>
                 <span className="text-negative" aria-hidden="true">▼</span>{" "}
                 mark notable days
+                {events.markers.some((m) => m.direction === "mixed") && (
+                  <>
+                    {", "}
+                    <span aria-hidden="true">◆</span> a {nouns.singular} with both
+                  </>
+                )}
               </>
             )}
             {showsBackfill && (

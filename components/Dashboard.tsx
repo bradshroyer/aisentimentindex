@@ -107,6 +107,22 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUt
     window.history.replaceState(null, "", url);
   }, [urlApplied, selectedSource, selectedRange, selectedDate]);
 
+  // A click on a home link while already here means "back to the default view".
+  // Next treats it as no navigation, so without this the filters would stay.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!(e.target instanceof Element) || !e.target.closest('a[href="/"]')) return;
+      e.preventDefault();
+      setSelectedSource("All");
+      setSelectedRange(30);
+      setSelectedDate(null);
+      window.scrollTo(0, 0);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+
   const granularity = useMemo(() => getGranularity(selectedRange), [selectedRange]);
 
   // Earliest day the current view needs headlines for. Mirrors the window

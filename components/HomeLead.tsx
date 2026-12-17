@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { DailyScore, Headline } from "@/lib/types";
 import { addDays } from "@/lib/bucketing";
-import { formatScore, shortDate, toneClass, weekday } from "@/lib/format";
+import { formatScore, joinList, shortDate, toneClass, weekday } from "@/lib/format";
 import { weekLead } from "@/lib/home";
 import { EQUAL_WEIGHT_MIN_HEADLINES, periodStats } from "@/lib/stats";
 
@@ -14,7 +14,15 @@ import { EQUAL_WEIGHT_MIN_HEADLINES, periodStats } from "@/lib/stats";
 const OUTLET_DAYS = 90;
 /** Half-width of the outlet scale; it widens if an outlet ever passes it. */
 const OUTLET_SCALE = 0.4;
+/** Outlets this close in score share the heading. */
+const TIE = 0.02;
 const LINK = "text-text-primary hover:text-accent transition-colors underline decoration-border underline-offset-2";
+
+export interface LeadStory {
+  headline: Headline;
+  /** Another story that day has the same score. */
+  tied: boolean;
+}
 
 function Story({ label, story }: { label: string; story: Headline }) {
   return (
@@ -44,16 +52,18 @@ function OutletScale({ dailyScores, through }: { dailyScores: DailyScore[]; thro
     (o) => o.count >= EQUAL_WEIGHT_MIN_HEADLINES
   );
   if (rows.length < 2) return null;
-  const top = rows[0];
-  const bottom = rows[rows.length - 1];
+  // Outlets within a hair of the end are named together rather than ranked.
+  const top = rows.filter((o) => rows[0].mean - o.mean <= TIE);
+  const bottom = rows.filter((o) => o.mean - rows[rows.length - 1].mean <= TIE).reverse();
   const scale = Math.max(OUTLET_SCALE, ...rows.map((o) => Math.ceil(Math.abs(o.mean) * 10) / 10));
   const at = (mean: number) => 50 + (mean / scale) * 50;
 
   return (
     <section aria-labelledby="outlets">
       <h2 id="outlets" className="font-serif text-2xl tracking-tight leading-snug">
-        {bottom.source} is the {bottom.mean > 0.05 ? "least positive about" : "most critical of"} AI, {top.source} the{" "}
-        {top.mean < -0.05 ? "least critical" : "most positive"}
+        {joinList(bottom.map((o) => o.source))} {bottom.length > 1 ? "are" : "is"} the{" "}
+        {bottom[0].mean > 0.05 ? "least positive about" : "most critical of"} AI, {joinList(top.map((o) => o.source))}{" "}
+        the {top[0].mean < -0.05 ? "least critical" : "most positive"}
       </h2>
       <div className="mt-4 flex justify-between pl-[8.25rem] pr-[3.25rem] text-xs text-text-tertiary" aria-hidden="true">
         <span>more critical</span>
@@ -102,8 +112,8 @@ export function HomeLead({
   /** The last complete day. */
   through: string;
   /** That day's strongest story each way, with `rationale`; null when none qualifies. */
-  positive: Headline | null;
-  negative: Headline | null;
+  positive: LeadStory | null;
+  negative: LeadStory | null;
 }) {
   const lead = weekLead(dailyScores, through);
   if (!lead) return null;
@@ -119,7 +129,8 @@ export function HomeLead({
         <p className="mt-4 text-base text-text-secondary leading-relaxed">
           {lead.count.toLocaleString("en-US")} headlines in the week to {shortDate(through, true)}.{" "}
           {lead.change && <>{lead.change} </>}
-          The index averaged <span className="text-text-primary tabular-nums">{formatScore(lead.mean)}</span>, where
+          The average headline scored{" "}
+          <span className="text-text-primary tabular-nums">{formatScore(lead.mean)}</span>, where
           &minus;1 is critical of AI and +1 is positive about it.
         </p>
       </section>
@@ -131,8 +142,12 @@ export function HomeLead({
               The strongest stories on {day}
             </h2>
             <div className="space-y-6">
-              {positive && <Story label="Most positive" story={positive} />}
-              {negative && <Story label="Most critical" story={negative} />}
+              {positive && (
+                <Story label={positive.tied ? "Among the most positive" : "Most positive"} story={positive.headline} />
+              )}
+              {negative && (
+                <Story label={negative.tied ? "Among the most critical" : "Most critical"} story={negative.headline} />
+              )}
             </div>
             <p className="mt-5 text-sm text-text-secondary">
               <Link prefetch={false} href={`/day/${through}`} className={LINK}>

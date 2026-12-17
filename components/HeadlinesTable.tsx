@@ -62,9 +62,11 @@ export function HeadlinesTable({
             <>
               Headlines for{" "}
               <span className="text-accent">{selectedLabel ?? selectedDate}</span>
-              <span className="text-sm font-normal text-text-secondary ml-2">
-                ({headlines.length} article{headlines.length !== 1 ? "s" : ""})
-              </span>
+              {!(loading && headlines.length === 0) && (
+                <span className="text-sm font-normal text-text-secondary ml-2">
+                  ({headlines.length.toLocaleString("en-US")} headline{headlines.length !== 1 ? "s" : ""})
+                </span>
+              )}
             </>
           ) : (
             "Latest headlines"

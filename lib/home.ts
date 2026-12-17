@@ -6,10 +6,14 @@ import { between, periodStats } from "./stats";
 // chart's 7-day line. Pure functions over daily_scores.
 
 export const LEAD_DAYS = 7;
-/** Shares this close (in points) are called a split, not a lean. */
-const SPLIT_POINTS = 5;
+/**
+ * Shares this close (in points) are called a split, not a lean. A week holds
+ * 230–480 headlines, so two standard errors on either gap is 8–10 points;
+ * anything smaller is not worth a sentence.
+ */
+const SPLIT_POINTS = 10;
 /** A smaller week-to-week move in the critical share is called "about the same". */
-const CHANGE_POINTS = 3;
+const CHANGE_POINTS = 8;
 
 export interface WeekLead {
   from: string;
@@ -40,9 +44,11 @@ export function weekLead(dailyScores: DailyScore[], through: string): WeekLead |
   const { positive, critical } = shares(between(dailyScores, from, through));
 
   const lean = positive - critical;
+  // The mean printed under the claim must not contradict it.
+  const agrees = Math.sign(Math.round(week.headlineWeighted * 100)) === Math.sign(lean);
   const claim =
-    Math.abs(lean) < SPLIT_POINTS
-      ? "AI coverage is evenly split"
+    Math.abs(lean) < SPLIT_POINTS || !agrees
+      ? "AI coverage is split"
       : lean > 0
         ? "AI coverage leans positive"
         : "AI coverage leans critical";

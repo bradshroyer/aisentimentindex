@@ -51,6 +51,9 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
   const negPct = (neg / total) * 100;
   const neuPct = (neu / total) * 100;
 
+  // One outlet's split is counted from loaded headlines, which lag on long ranges.
+  const splitKnown = pos + neg + neu === count;
+
   const spread = max - min;
   const showSpread = granularity !== "day" && spread > 0.0005;
 
@@ -105,6 +108,7 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
             </div>
 
             <div className="mt-5">
+              {splitKnown && (
               <div className="flex h-1.5 rounded-sm overflow-hidden bg-surface-alt">
                 {posPct > 0 && (
                   <div
@@ -125,13 +129,18 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
                   />
                 )}
               </div>
-              <div className="mt-2 flex items-center gap-4 text-[11px] font-mono tabular-nums">
+              )}
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono tabular-nums">
                 <span className="text-text-secondary">
                   {count} headlines{granularity !== "day" ? ` this ${nouns.unit}` : ""}
                 </span>
-                <span className="text-positive">{pos} pos</span>
-                <span className="text-neutral">{neu} neu</span>
-                <span className="text-negative">{neg} neg</span>
+                {splitKnown && (
+                  <>
+                <span className="text-positive">{pos} positive</span>
+                <span className="text-neutral">{neu} neutral</span>
+                <span className="text-negative">{neg} critical</span>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -249,7 +258,7 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
           )}
           {topNegative.length > 0 && (
             <div>
-              <h2 className="text-xs font-medium text-text-secondary uppercase tracking-wider mb-2 font-mono">Most negative</h2>
+              <h2 className="text-xs font-medium text-text-secondary uppercase tracking-wider mb-2 font-mono">Most critical</h2>
               <div className="space-y-2">
                 {topNegative.map((h) => (
                   <div key={h.id} className="flex items-start gap-2">

@@ -2,7 +2,7 @@ import { fetchDailyScores, fetchExtremeHeadlines, fetchHeadlines, headlinesSince
 import { Dashboard } from "@/components/Dashboard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { DataFreshness } from "@/components/DataFreshness";
-import { HomeLead } from "@/components/HomeLead";
+import { HomeLead, type LeadStory } from "@/components/HomeLead";
 import { RecentDays } from "@/components/RecentDays";
 import type { Metadata } from "next";
 import { lastCompleteDay, utcToday } from "@/lib/api";
@@ -15,7 +15,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/site";
-import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
+import { ACTIVE_SOURCE_COUNT, type Headline } from "@/lib/types";
 
 const HOME_TITLE = `${SITE_NAME}: How ${ACTIVE_SOURCE_COUNT} News Outlets Cover AI, Daily`;
 const HOME_DESCRIPTION = `A daily index of media sentiment toward AI. Claude scores every AI headline from ${ACTIVE_SOURCE_COUNT} outlets — NYT, TechCrunch, The Verge, Wired, Bloomberg, BBC and more — on a −1 to +1 scale, updated several times a day.`;
@@ -148,10 +148,15 @@ export default async function Home() {
   const todayUtc = utcToday();
   const latestDate = dailyScores[dailyScores.length - 1]?.date ?? null;
   const through = lastCompleteDay(dailyScores, todayUtc)?.date ?? null;
-  // The only rows that bring their `rationale` to this page: two, not 35 days' worth.
-  const extremes = through ? await fetchExtremeHeadlines(through, through, 1) : null;
-  const positive = extremes?.positive.find((h) => h.score > NEUTRAL_BAND) ?? null;
-  const negative = extremes?.negative.find((h) => h.score < -NEUTRAL_BAND) ?? null;
+  // The only rows that bring their `rationale` to this page, not 35 days' worth.
+  // Two each way: the second only tells whether the first is tied.
+  const extremes = through ? await fetchExtremeHeadlines(through, through, 2) : null;
+  const strongest = (rows: Headline[] = [], sign: 1 | -1): LeadStory | null =>
+    rows[0] && rows[0].score * sign > NEUTRAL_BAND
+      ? { headline: rows[0], tied: rows[1]?.score === rows[0].score }
+      : null;
+  const positive = strongest(extremes?.positive, 1);
+  const negative = strongest(extremes?.negative, -1);
   const jsonLd = buildJsonLd(
     dailyScores[0]?.date ?? null,
     dailyScores[dailyScores.length - 1]?.date ?? null
