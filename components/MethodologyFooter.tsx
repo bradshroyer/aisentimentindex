@@ -115,6 +115,10 @@ export function MethodologyFooter({
             Neuralese
           </Link>
           {" · "}
+          <Link href="/mcp-docs" className={FOOT_LINK}>
+            Claude connector
+          </Link>
+          {" · "}
           {weeklyNotes && (
             <>
               <Link href="/weekly" className={FOOT_LINK}>
@@ -131,6 +135,10 @@ export function MethodologyFooter({
           >
             Source
           </a>
+          {" · "}
+          <Link href="/privacy" className={FOOT_LINK}>
+            Privacy
+          </Link>
         </p>
 
         <div className="flex items-center gap-3">

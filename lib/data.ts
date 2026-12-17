@@ -234,6 +234,67 @@ export async function fetchExtremeHeadlines(
   }
 }
 
+export interface HeadlineSearch {
+  /** Words that must all appear in the title (case-insensitive substrings). */
+  terms: string[];
+  since: string;
+  until: string;
+  /** One outlet, or null for every active outlet. */
+  source: string | null;
+  offset: number;
+  limit: number;
+}
+
+/**
+ * Headlines whose title contains every term, dated in [since, until], newest
+ * first, with `rationale`. Backs the MCP `search_headlines` tool (lib/mcp/).
+ * Same row filters as `fetchHeadlinesBetween` (active outlets, about AI).
+ * Terms must already be stripped of LIKE wildcards (`%`, `_`, `*`, `\`).
+ * Returns up to `limit + 1` rows so the caller can tell whether more exist.
+ */
+export async function searchHeadlines(s: HeadlineSearch): Promise<Headline[]> {
+  const supabase = getSupabase();
+  if (!supabase) {
+    const lower = s.terms.map((t) => t.toLowerCase());
+    return loadHeadlinesFromFile()
+      .filter(
+        (h) =>
+          h.date >= s.since &&
+          h.date <= s.until &&
+          (s.source === null || h.source === s.source) &&
+          lower.every((t) => h.title.toLowerCase().includes(t))
+      )
+      .slice(s.offset, s.offset + s.limit + 1);
+  }
+
+  const run = async (columns: string) => {
+    let query = supabase
+      .from("headlines")
+      .select(columns)
+      .gte("date", s.since)
+      .lte("date", s.until);
+    // Repeated filters on one column are ANDed by PostgREST.
+    for (const term of s.terms) query = query.ilike("title", `%${term}%`);
+    query = s.source
+      ? query.eq("source", s.source)
+      : query.in("source", SOURCES as string[]);
+    const { data, error } = await query
+      .not("about_ai", "is", false)
+      .order("timestamp", { ascending: false })
+      .order("id", { ascending: false })
+      .range(s.offset, s.offset + s.limit);
+    if (error) throw error;
+    return ((data ?? []) as unknown as Headline[]).map(normalizeHeadline);
+  };
+
+  try {
+    return await run(DAY_HEADLINE_COLUMNS);
+  } catch (err) {
+    if ((err as { code?: string } | null)?.code !== UNDEFINED_COLUMN) throw err;
+    return run(HEADLINE_COLUMNS);
+  }
+}
+
 // --- Local file fallback for dev without Supabase ---
 
 type DailyScoreRaw = {

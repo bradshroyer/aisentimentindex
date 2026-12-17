@@ -33,7 +33,8 @@ GitHub Actions          → ingest + topic tagging several times a day (cron) + 
   table, headline list, month bars, collection-era note, JSON-LD) shared by the
   content pages below
 - `components/SiteNav.tsx` — at most six items (Dashboard, Leaderboard, Findings,
-  Monthly, Data, Methodology); About, Neuralese and the weekly notes are linked from the footer
+  Monthly, Data, Methodology); About, Neuralese, the weekly notes, the Claude connector
+  (`/mcp-docs`) and Privacy are linked from the footer
 
 ### Content pages (crawlable, zero client JS of their own)
 - `app/day/[date]/page.tsx` — One page per day: reading, generated summary, outlet
@@ -66,6 +67,12 @@ GitHub Actions          → ingest + topic tagging several times a day (cron) + 
 - `app/about/page.tsx` — Who runs it (Veteran Design, and Brad as its founder), independence, changelog of everything that moved
   the numbers (add an entry when that happens), corrections. ProfilePage JSON-LD.
 - `app/data/page.tsx` — Data & API docs.
+- `app/mcp-docs/page.tsx` — MCP server docs: setup (Claude, Claude Code, Inspector), the six
+  tools, three example prompts, limits, troubleshooting. Static; limits and page sizes are
+  imported from `lib/mcp/` so the page can't drift from the server.
+- `app/privacy/page.tsx` — Privacy policy for the site, API and MCP server (required for the
+  connector directory). It describes what the code does: if analytics, logging, the data
+  cache or the rate limiter change, change this page in the same commit and bump `UPDATED`.
 - Day and month pages show `EraNote` (components/content.tsx) when the period touches
   the backfill; the year page has its own collection note.
 - `lib/recaps.ts` — aggregation + the generated sentences (every clause restates a
@@ -218,6 +225,38 @@ cost model — **handlers must not read the request** (query params, headers), w
 would make the route dynamic and put the database behind an open endpoint. Add a new
 static route rather than a parameter. Shared envelope/headers in `lib/api.ts`; CORS is
 also set in `next.config.ts` so cached responses carry it.
+
+### MCP server (`/mcp`, `lib/mcp/`)
+A remote MCP server (Streamable HTTP, stateless, read-only, no auth) on
+`@modelcontextprotocol/server` v2, documented at `/mcp-docs`. It serves 2026-07-28 clients and,
+through the SDK's default `legacy: 'stateless'`, 2025-era clients that open with `initialize`
+(those get their answer as one SSE event; that is normal).
+- `app/mcp/route.ts` mounts `createMcpHandler` for POST/GET/DELETE (GET and DELETE answer 405)
+  plus OPTIONS, behind the Origin check and rate limit in `lib/mcp/guard.ts`.
+- `lib/mcp/tools.ts` — the six tools as plain functions over an `McpDataSource`, with zod input and
+  output schemas: `get_latest`, `get_daily_series`, `get_outlet_rankings`, `get_day`,
+  `search_headlines`, `get_methodology`. They reuse `lib/stats.ts`, `lib/recaps.ts` and
+  `lib/leaderboard.ts`. Every response carries `as_of` (the last complete day; summary figures
+  never include the in-progress day) and `attribution`. Headlines are title, outlet, date, score,
+  reason and URL: **never the RSS summary** (the publisher's text; a deliberate rights decision,
+  2026-12-16). Anything that can grow pages with an opaque cursor.
+- `lib/mcp/server.ts` — registration: every tool has a `title` and `readOnlyHint: true` (the
+  directory rejects tools without them), descriptions say what the tool does and never tell the
+  model how to behave. Thrown errors become an actionable `isError` result; never a bare 500.
+- **The one exception to the static-API cost model.** MCP calls are POSTs with arguments, so the
+  route is dynamic. Every read goes through `unstable_cache` in `lib/mcp/source.ts` (6h, keyed by
+  arguments, tag `index-data`, cleared by `/api/revalidate`), so Supabase sees one `daily_scores`
+  read per 6h, one read per distinct day and one per distinct search. `searchHeadlines()` in
+  `lib/data.ts` is the only new query (title `ilike`, every word ANDed, wildcards stripped).
+- Rate limit: per IP, 60/minute and 600/hour, in memory per instance (best effort). Anthropic's
+  outbound ranges (claude.ai and Desktop connectors; every Claude user arrives from them) share one
+  larger bucket. Don't add a per-IP limit anywhere (Vercel WAF included) that doesn't exempt those
+  ranges, or one busy hour locks every Claude user out.
+- Origin: requests with no Origin pass; browsers must come from claude.ai, claude.com, this site
+  or localhost (Inspector).
+- Adding or changing a tool: update `/mcp-docs`, the tests and, once listed, tell Anthropic
+  (directory policy: material changes may trigger re-review).
+- Tests: `npm test` (vitest; `tests/mcp/`), including a full protocol exchange in both eras.
 
 ### Data layer
 - `lib/supabase.ts` — Supabase client (isomorphic; NEXT_PUBLIC vars work in the browser)
@@ -455,6 +494,9 @@ pip install -r requirements.txt
 
 # Dev server (uses Supabase if env vars set, falls back to data.json)
 npm run dev
+
+# TypeScript tests (MCP server)
+npm test
 
 # Fetch new headlines
 python scripts/fetch_and_build.py
