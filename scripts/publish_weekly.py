@@ -5,8 +5,8 @@ The site shows a weekly note (/weekly/2026-W49) only when its record says
 "published": true (lib/weekly.ts). This script is the only thing that sets it,
 and it sets it only for a note that passes everything
 `weekly_post.py WEEK --check` checks: the frozen facts still match the live
-data, the status is DRAFT, today's validator accepts the text, and the review
-passed this exact text. Dry run by default; --apply writes. Publishing is a
+data as of when they were fetched, the status is DRAFT, today's validator
+accepts the text, and the review passed this exact text. Dry run by default; --apply writes. Publishing is a
 commit: the note goes live with the deploy that carries the changed file.
 
     python3 scripts/publish_weekly.py 2026-W49            # is it ready?
@@ -20,7 +20,9 @@ commit: the note goes live with the deploy that carries the changed file.
 A published note that stops passing (a dedupe, rescore or reaggregate moved
 the data under it) is reported, and with --apply it is taken down
 ("published": false) until it is drafted again. Run the audit after any of
-those. Exit 1 when a note that was named, or one that is published, fails.
+those. A headline that was ingested after the note's facts were fetched is not
+a failure: the note says what date its figures are from. Exit 1 when a note
+that was named, or one that is published, fails.
 
 Reads Supabase with the public anon key, like weekly_post.py --check. No API
 call, no cost. --unpublish needs no network.
@@ -120,10 +122,9 @@ def main() -> int:
     failed = 0
     counts: dict = {}
     for w, r in records.items():
-        start, end = wp.week_bounds(w)
+        late = 0
         try:
-            headlines = wp.fetch_week_headlines(sb, start, end, sources)
-            facts = wp.build_facts(w, daily, headlines, sources, annotations, today)
+            facts, headlines, late = wp.facts_for_check(sb, r, daily, sources, annotations, today)
             problems = wp.check_problems(r, facts, headlines)
         except wp.IncompleteWeek as e:
             problems = [str(e)]
@@ -142,9 +143,9 @@ def main() -> int:
         elif action == "not ready":
             print(f"{w}: NOT READY, left unpublished")
         elif action == "keep":
-            print(f"{w}: published, still passes")
+            print(f"{w}: published, still passes{wp.late_note(late)}")
         else:
-            print(f"{w}: ready")
+            print(f"{w}: ready{wp.late_note(late)}")
         for x in problems:
             print(f"    - {x}")
 
