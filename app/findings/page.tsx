@@ -96,7 +96,7 @@ export default async function FindingsPage() {
       />
 
       <article className="max-w-3xl mx-auto space-y-14">
-        <header className="animate-in space-y-5">
+        <header className="space-y-5">
           <Breadcrumbs items={CRUMBS} />
           <h1 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">{H1}</h1>
           {f ? (
@@ -114,7 +114,7 @@ export default async function FindingsPage() {
         </header>
 
         {findings.length > 0 && (
-          <section className="animate-in delay-1" aria-labelledby="key-findings">
+          <section aria-labelledby="key-findings">
             <SectionLabel>As of {asOf}</SectionLabel>
             <SectionHeading>
               <span id="key-findings">Key findings</span>
@@ -124,7 +124,7 @@ export default async function FindingsPage() {
                 <li
                   key={x.id}
                   id={x.id}
-                  className="rounded-xl border border-border bg-card card-glow px-5 py-4 flex gap-4 scroll-mt-10"
+                  className="rounded-xl border border-border bg-card px-5 py-4 flex gap-4 scroll-mt-10"
                 >
                   <span className="font-mono text-xs text-text-tertiary tabular-nums pt-0.5" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
@@ -147,7 +147,7 @@ export default async function FindingsPage() {
         )}
 
         {f && (
-          <section className="animate-in delay-2 space-y-10" aria-labelledby="questions">
+          <section className="space-y-10" aria-labelledby="questions">
             <div>
               <SectionLabel>Questions</SectionLabel>
               <SectionHeading>

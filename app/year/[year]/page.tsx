@@ -203,7 +203,7 @@ function WeightingTable({ year, label, stats, prev }: { year: number; label: str
   const val = (v: number | null) =>
     v === null ? <span className="text-text-tertiary">—</span> : <span className={toneClass(v)}>{formatScore(v, 3)}</span>;
   return (
-    <div className="rounded-xl border border-border bg-card card-glow overflow-x-auto">
+    <div className="rounded-xl border border-border bg-card overflow-x-auto">
       <table className="w-full text-xs font-mono tabular-nums">
         <caption className="sr-only">
           The {label} mean under three weightings{prev ? `, next to ${year - 1}` : ""}.
@@ -265,7 +265,7 @@ const CHECK_NAMES: Record<MethodCheck["key"], { name: string; detail: string }> 
 function MethodChecks({ checks }: { checks: MethodCheck[] }) {
   const th = "px-2 py-3 font-normal text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary";
   return (
-    <div className="rounded-xl border border-border bg-card card-glow overflow-x-auto">
+    <div className="rounded-xl border border-border bg-card overflow-x-auto">
       <table className="w-full text-xs font-mono tabular-nums">
         <caption className="sr-only">
           The change in the index and the number of outlets that read lower, under the published comparison
@@ -407,7 +407,7 @@ function OutletTable({
     );
   const th = "px-2 py-3 font-normal text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary";
   return (
-    <div className="rounded-xl border border-border bg-card card-glow overflow-x-auto">
+    <div className="rounded-xl border border-border bg-card overflow-x-auto">
       <table className="w-full text-xs font-mono tabular-nums">
         <caption className="sr-only">
           Each outlet&rsquo;s average sentiment toward AI in {leftLabel}
@@ -504,14 +504,14 @@ export default async function YearPage({ params }: Props) {
       />
 
       <article className="max-w-3xl mx-auto space-y-12">
-        <header className="animate-in space-y-5">
+        <header className="space-y-5">
           <Breadcrumbs items={crumbs} />
           <h1 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">{citeTitle}</h1>
           {lead && <p className="font-serif text-lg sm:text-xl text-text-primary leading-snug">{lead}</p>}
           <CollectionNote year={year} hasPrev={prev !== null} />
         </header>
 
-        <section className="animate-in delay-1 rounded-xl border border-border bg-card card-glow px-5 py-5 sm:px-6 sm:py-6">
+        <section className="rounded-xl border border-border bg-card px-5 py-5 sm:px-6 sm:py-6">
           <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-text-tertiary">
             Yearly mean, headline-weighted
             {partial && <span className="text-accent"> &middot; through {longDate(through)}</span>}
@@ -540,13 +540,13 @@ export default async function YearPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="animate-in delay-2 space-y-5">
+        <section className="space-y-5">
           <p className="text-sm text-text-secondary leading-relaxed">{rest.join(" ")}</p>
           <WeightingTable year={year} label={label} stats={stats} prev={prev} />
         </section>
 
         {checks && (
-          <section className="animate-in delay-2" aria-labelledby="checks">
+          <section aria-labelledby="checks">
             <SectionLabel>Robustness</SectionLabel>
             <SectionHeading>
               <span id="checks">Is the drop an artifact of the collection switch?</span>
@@ -562,7 +562,7 @@ export default async function YearPage({ params }: Props) {
           </section>
         )}
 
-        <section className="animate-in delay-3">
+        <section>
           <SectionLabel>Month by month</SectionLabel>
           <SectionHeading>{label}, one bar per month</SectionHeading>
           <MonthBars months={months} marks={equalWeightByMonth} />
@@ -572,7 +572,7 @@ export default async function YearPage({ params }: Props) {
             {months.some((m) => m.partial) && " The faded bar is the month in progress."} Select a month for
             its recap.
           </p>
-          <div className="mt-4 rounded-xl border border-border bg-card card-glow overflow-x-auto">
+          <div className="mt-4 rounded-xl border border-border bg-card overflow-x-auto">
             <table className="w-full text-xs font-mono tabular-nums">
               <caption className="sr-only">Monthly means for {label} under two weightings, with headline counts.</caption>
               <thead className="border-b border-border">
@@ -608,7 +608,7 @@ export default async function YearPage({ params }: Props) {
         </section>
 
         {outletRows.length > 0 && (
-          <section className="animate-in delay-3">
+          <section>
             <SectionLabel>By outlet</SectionLabel>
             <SectionHeading>
               {pairLabels[1] ? `Every outlet, ${pairLabels[0]} against ${pairLabels[1]}` : `Every outlet in ${label}`}
@@ -624,7 +624,7 @@ export default async function YearPage({ params }: Props) {
                     </>
                   )}
                 </p>
-                <div className="rounded-xl border border-border bg-card card-glow px-3 py-4 sm:px-5 mb-4">
+                <div className="rounded-xl border border-border bg-card px-3 py-4 sm:px-5 mb-4">
                   <SlopeChart rows={slopeRows} leftLabel={pairLabels[0]} rightLabel={pairLabels[1]} />
                 </div>
               </>
@@ -641,7 +641,7 @@ export default async function YearPage({ params }: Props) {
         )}
 
         {events.length > 0 && (
-          <section className="animate-in delay-4">
+          <section>
             <SectionLabel>Notable days</SectionLabel>
             <SectionHeading>The days that moved the index</SectionHeading>
             <p className="text-sm text-text-secondary leading-relaxed mb-5">
@@ -677,7 +677,7 @@ export default async function YearPage({ params }: Props) {
         )}
 
         {(topPositive.length > 0 || topNegative.length > 0) && (
-          <section className="animate-in delay-4 space-y-8">
+          <section className="space-y-8">
             <div>
               <SectionLabel>Headlines</SectionLabel>
               <SectionHeading>The year&rsquo;s strongest readings</SectionHeading>
@@ -701,7 +701,7 @@ export default async function YearPage({ params }: Props) {
           </section>
         )}
 
-        <section className="animate-in delay-5 rounded-xl border border-border bg-card px-5 py-5 sm:px-6 space-y-3 text-sm text-text-secondary leading-relaxed">
+        <section className="rounded-xl border border-border bg-card px-5 py-5 sm:px-6 space-y-3 text-sm text-text-secondary leading-relaxed">
           <SectionLabel>Methods</SectionLabel>
           <p>
             {SCORER_NAME} scores each AI headline from {ACTIVE_SOURCE_COUNT} outlets for its stance toward AI, from −1
@@ -719,7 +719,7 @@ export default async function YearPage({ params }: Props) {
           </p>
         </section>
 
-        <section className="animate-in delay-5">
+        <section>
           <SectionLabel>How to cite</SectionLabel>
           <p className="rounded-xl border border-border bg-surface-alt/60 px-4 py-3 text-xs font-mono text-text-secondary leading-relaxed break-words">
             {SITE_NAME}, &ldquo;{citeTitle}&rdquo;, data through {longDate(through)}. {SITE_HOST}

@@ -127,7 +127,7 @@ export function LeaderboardView({ leaderboards }: Props) {
 
   return (
     <div className="space-y-4">
-      <div className="animate-in delay-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <p className="text-xs font-mono text-text-secondary">
           <span className="text-text-primary font-medium">{rows.length} outlets</span>{" "}
           · {totalHeadlines.toLocaleString("en-US")} headlines · spread{" "}
@@ -143,10 +143,9 @@ export function LeaderboardView({ leaderboards }: Props) {
               onClick={() => setRange(r.days)}
               aria-pressed={range === r.days}
               title={RANGE_NAMES[r.days]}
-              className={`px-3 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer btn-glow ${
+              className={`px-3 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer ${
                 range === r.days
-                  ? "bg-accent text-on-accent"
-                  : "text-text-secondary hover:text-accent"
+                  ? "bg-accent text-on-accent": "text-text-secondary hover:text-accent"
               }`}
             >
               {r.label}
@@ -155,7 +154,7 @@ export function LeaderboardView({ leaderboards }: Props) {
         </div>
       </div>
 
-      <div className="animate-in delay-2 rounded-xl border border-border bg-card card-glow overflow-hidden">
+      <div className="rounded-xl border border-border bg-card overflow-hidden">
         <table className="w-full table-fixed text-xs font-mono">
           <caption className="sr-only">
             News outlets ranked by average sentiment toward AI, {RANGE_NAMES[range]}, most

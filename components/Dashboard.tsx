@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
 import type { Headline, DailyScore } from "@/lib/types";
 import { SOURCES, TIME_RANGES } from "@/lib/types";
 import { fetchHeadlinesRange } from "@/lib/clientData";
+import { trailingAverage } from "@/lib/home";
+import { isHomeClick, takeHomeRequest } from "@/lib/homeLink";
 import { formatScore, shortDate, toneClass } from "@/lib/format";
 import {
   getGranularity,
@@ -34,13 +35,24 @@ interface DashboardProps {
    * server HTML. Rows dated on or after it are still being collected.
    */
   todayUtc: string;
-  /** Server-rendered block shown above the headlines (components/ThisWeek). */
+  /** Server-rendered block shown above the headlines (components/RecentDays). */
   summary?: React.ReactNode;
 }
 
-export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUtc, summary }: DashboardProps) {
-  const router = useRouter();
+/** "Dec 15: +0.07 across 67 headlines" */
+function Reading({ stat, soFar = false }: { stat: { date: string; mean: number; count: number }; soFar?: boolean }) {
+  return (
+    <>
+      {shortDate(stat.date)}
+      {soFar && " so far"}:{" "}
+      <span className={`tabular-nums ${toneClass(stat.mean)}`}>{formatScore(stat.mean)}</span> across{" "}
+      {stat.count.toLocaleString("en-US")} headline{stat.count === 1 ? "" : "s"}
+      {soFar && ", still being collected"}
+    </>
+  );
+}
 
+export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUtc, summary }: DashboardProps) {
   // Deep-link params (?source/?range/?date) are applied in an effect below
   // rather than via useSearchParams() — reading search params during the
   // first render opts the whole page out of static rendering, leaving
@@ -55,6 +67,7 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUt
   const [headlines, setHeadlines] = useState<Headline[]>(initialHeadlines);
   const [loadedSince, setLoadedSince] = useState(initialSince);
   const fetchInFlight = useRef(false);
+  const chartRef = useRef<HTMLElement>(null);
 
   /* eslint-disable react-hooks/set-state-in-effect -- one-time sync FROM an
      external system (the URL) after hydration. The cascading render is the
@@ -62,7 +75,7 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUt
      one. Reading the URL during the first render would either bail out of
      static rendering (useSearchParams) or mismatch the server HTML. */
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(takeHomeRequest() ? "" : window.location.search);
     const src = params.get("source");
     if (src && (SOURCES as readonly string[]).includes(src)) setSelectedSource(src);
     const r = params.get("range");
@@ -75,6 +88,8 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUt
       setSelectedDate(date);
     }
     setUrlApplied(true);
+    // A shared view is about the chart, which sits below the page's opening.
+    if (src || r || date) chartRef.current?.scrollIntoView();
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
@@ -88,8 +103,25 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUt
     if (selectedDate) params.set("date", selectedDate);
     const qs = params.toString();
     const url = qs ? `?${qs}` : "/";
-    router.replace(url, { scroll: false });
-  }, [urlApplied, selectedSource, selectedRange, selectedDate, router]);
+    // Not router.replace(): that refetches this page from the server on every
+    // click, and its scroll handling would undo the jump to the chart above.
+    window.history.replaceState(null, "", url);
+  }, [urlApplied, selectedSource, selectedRange, selectedDate]);
+
+  // A click on a home link while already here means "back to the default view".
+  // Next treats it as no navigation, so without this the filters would stay.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (!isHomeClick(e)) return;
+      e.preventDefault();
+      setSelectedSource("All");
+      setSelectedRange(30);
+      setSelectedDate(null);
+      window.scrollTo(0, 0);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   const granularity = useMemo(() => getGranularity(selectedRange), [selectedRange]);
 
@@ -199,14 +231,16 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUt
     setSelectedDate(null);
   }
 
-  // 7-day moving average (only meaningful at day granularity)
-  const movingAverage = useMemo(() => {
-    if (granularity !== "day") return [];
-    return chartData.map((_, i) => {
-      const window = chartData.slice(Math.max(0, i - 6), i + 1);
-      return window.reduce((sum, d) => sum + d.mean, 0) / window.length;
-    });
-  }, [chartData, granularity]);
+  // 7-day average behind each visible day (only meaningful at day granularity).
+  // Read from the full series, not the visible points, so the left edge of the
+  // chart is a real 7-day average too.
+  const movingAverage = useMemo(
+    () =>
+      granularity === "day"
+        ? trailingAverage(dailyScores, chartData.map((d) => d.date), selectedSource, todayUtc)
+        : [],
+    [dailyScores, chartData, granularity, selectedSource, todayUtc]
+  );
 
   // Bucket currently selected
   const selectedBucket = useMemo(() => {
@@ -277,12 +311,11 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUt
   const totalHeadlines = dailyScores.reduce((sum, d) => sum + d.count, 0);
   const daysTracked = dailyScores.length;
 
-  // The index's headline value: the most recent *complete* UTC day with data
-  // for the selected source, from all-time scores (not the visible window).
-  // The day in progress starts each morning with a handful of headlines, so
-  // it is shown separately as "so far" rather than as the index value.
-  // Plain computation — the React Compiler memoizes it, and wrapping the
-  // early-return loop in useMemo defeats its analysis.
+  // The latest reading: the most recent *complete* UTC day with data for the
+  // selected source, from all-time scores (not the visible window). The day in
+  // progress starts each morning with a handful of headlines, so it is shown
+  // separately as "so far". Plain computation: the React Compiler memoizes it,
+  // and wrapping the early-return loop in useMemo defeats its analysis.
   let latestStat: { date: string; mean: number; count: number } | null = null;
   let partialStat: { date: string; mean: number; count: number } | null = null;
   for (let i = dailyScores.length - 1; i >= 0; i--) {
@@ -297,209 +330,43 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUt
     latestStat = stat;
     break;
   }
-  // Only the day in progress has data so far: show it as the value rather
-  // than nothing, still labeled as partial.
-  const heroIsPartial = latestStat === null && partialStat !== null;
-  const heroStat = latestStat ?? partialStat;
-
-  // Range-aware trend headline. Adapts comparison window + framing to the selected range.
-  const trendData = useMemo(() => {
-    // Complete days only: a partial day would make the comparison move with
-    // the time of day rather than with the coverage.
-    const data = filteredDailyScores.filter((d) => d.date < todayUtc);
-    if (data.length < 2) return null;
-
-    let recentWindow: DailyScore[];
-    let priorWindow: DailyScore[];
-    let framing: string;
-    let magnitudeFmt: (delta: number) => string;
-    let flatThreshold: number;
-    let moverThreshold: number;
-
-    if (selectedRange === 7) {
-      // Day-over-day
-      recentWindow = [data[data.length - 1]];
-      priorWindow = [data[data.length - 2]];
-      framing = "day-over-day";
-      magnitudeFmt = (d) => Math.abs(d).toFixed(2);
-      flatThreshold = 0.02;
-      moverThreshold = 0.1; // single day per-source is noisy
-    } else if (selectedRange === 30) {
-      // Week-over-week. Delta in index points, like every other range — a
-      // "%" here would misread as percent change, which is undefined for a
-      // signed index that crosses zero.
-      if (data.length < 8) return null;
-      recentWindow = data.slice(-7);
-      priorWindow = data.slice(-14, -7);
-      framing = "week-over-week";
-      magnitudeFmt = (d) => Math.abs(d).toFixed(2);
-      flatThreshold = 0.01;
-      moverThreshold = 0.03;
-    } else if (selectedRange === 90 || selectedRange === 180) {
-      // Month-over-month
-      if (data.length < 31) return null;
-      recentWindow = data.slice(-30);
-      priorWindow = data.slice(-60, -30);
-      if (priorWindow.length < 15) return null;
-      framing = "month-over-month";
-      magnitudeFmt = (d) => Math.abs(d).toFixed(2);
-      flatThreshold = 0.02;
-      moverThreshold = 0.05;
-    } else {
-      // 1Y / All: first 30d vs last 30d of the visible window
-      if (data.length < 60) return null;
-      recentWindow = data.slice(-30);
-      priorWindow = data.slice(0, 30);
-      const months = Math.max(1, Math.round(data.length / 30));
-      framing = selectedRange === 365 ? "over 12 months" : `over ${months} months`;
-      magnitudeFmt = (d) => Math.abs(d).toFixed(2);
-      flatThreshold = 0.02;
-      moverThreshold = 0.08;
-    }
-
-    const getMean = (d: DailyScore): number | undefined =>
-      selectedSource === "All" ? d.mean : d.by_source[selectedSource]?.mean;
-
-    const recentVals = recentWindow
-      .map(getMean)
-      .filter((v): v is number => v !== undefined);
-    const priorVals = priorWindow
-      .map(getMean)
-      .filter((v): v is number => v !== undefined);
-    if (recentVals.length === 0 || priorVals.length === 0) return null;
-
-    const recentMean = recentVals.reduce((s, v) => s + v, 0) / recentVals.length;
-    const priorMean = priorVals.reduce((s, v) => s + v, 0) / priorVals.length;
-    const delta = recentMean - priorMean;
-
-    const direction =
-      delta > flatThreshold ? "up" : delta < -flatThreshold ? "down" : "flat";
-
-    // Biggest source mover — only meaningful for the overall view, and only
-    // when there is a move to lead. Each outlet is averaged over the days it
-    // actually published in each window (a missing day is no data, not a
-    // score of 0), and it must have moved the same way as the index.
-    let biggestMover: string | null = null;
-    if (selectedSource === "All" && direction !== "flat") {
-      const avgFor = (window: DailyScore[], src: string): number | null => {
-        let sum = 0;
-        let n = 0;
-        for (const d of window) {
-          const m = d.by_source[src]?.mean;
-          if (m !== undefined) {
-            sum += m;
-            n++;
-          }
-        }
-        // An outlet seen on only a few days of a window is noise, not a
-        // leader: require it on at least a third of that window's days.
-        return n > 0 && n >= Math.ceil(window.length / 3) ? sum / n : null;
-      };
-      let biggestShift = 0;
-      const allSources = new Set<string>();
-      recentWindow.forEach((d) =>
-        Object.keys(d.by_source).forEach((s) => allSources.add(s))
-      );
-      for (const src of allSources) {
-        const rAvg = avgFor(recentWindow, src);
-        const pAvg = avgFor(priorWindow, src);
-        if (rAvg === null || pAvg === null) continue;
-        const shift = rAvg - pAvg;
-        if (Math.sign(shift) !== Math.sign(delta)) continue;
-        if (Math.abs(shift) > biggestShift) {
-          biggestShift = Math.abs(shift);
-          biggestMover = src;
-        }
-      }
-      if (biggestShift < moverThreshold) biggestMover = null;
-    }
-
-    return {
-      direction,
-      magnitude: magnitudeFmt(delta),
-      framing,
-      biggestMover,
-      source: selectedSource === "All" ? null : selectedSource,
-    };
-  }, [filteredDailyScores, selectedRange, selectedSource, todayUtc]);
-
   return (
     <div className="space-y-4">
-      <div className="animate-in delay-1 relative z-20">
-        <FilterBar
-          sources={[...SOURCES]}
-          selectedSource={selectedSource}
-          onSourceChange={handleSourceChange}
-          ranges={[...TIME_RANGES]}
-          selectedRange={selectedRange}
-          onRangeChange={handleRangeChange}
-        />
-      </div>
-
-      {heroStat && (
-        <div className="animate-in delay-1 space-y-1 border-l-2 border-accent/30 pl-3 -mt-1">
-          {/* Number + label share a baseline so they read as one phrase */}
-          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-            <span
-              className={`font-serif text-3xl sm:text-4xl tracking-tight ${
-                heroStat.mean > 0.05
-                  ? "text-positive"
-                  : heroStat.mean < -0.05
-                    ? "text-negative"
-                    : "text-neutral"
-              }`}
-            >
-              {heroStat.mean < 0 ? "−" : "+"}
-              {Math.abs(heroStat.mean).toFixed(2)}
-            </span>
-            <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary">
-              {heroIsPartial ? "So far" : "Last full day"}
-              {selectedSource === "All" ? "" : ` · ${selectedSource}`}
-              {" "}&middot;{" "}
-              {shortDate(heroStat.date)}
-              {" "}&middot;{" "}
-              {heroStat.count.toLocaleString("en-US")} headline{heroStat.count === 1 ? "" : "s"}
-            </span>
+      <section ref={chartRef} aria-labelledby="over-time" className="space-y-4 scroll-mt-6">
+        <div>
+          <h2 id="over-time" className="font-serif text-2xl tracking-tight">
+            Over time
+          </h2>
+          {/* Dated rather than called "today": the page is ISR-cached, so the
+              viewer's today may already be later. */}
+          <p className="mt-1 text-sm text-text-secondary">
+            {selectedSource !== "All" && <>{selectedSource}. </>}
+            {latestStat && <Reading stat={latestStat} />}
+            {latestStat && partialStat && ". "}
+            {partialStat && <Reading stat={partialStat} soFar />}
+            {(latestStat || partialStat) && "."}
           </p>
-          {/* The day in progress, dated rather than called "today": the page
-              is ISR-cached, so the viewer's today may already be later. */}
-          {partialStat && !heroIsPartial && (
-            <p className="text-xs font-mono text-text-secondary">
-              {shortDate(partialStat.date)} so far:{" "}
-              <span className={`font-medium ${toneClass(partialStat.mean)}`}>
-                {formatScore(partialStat.mean)}
-              </span>{" "}
-              ({partialStat.count.toLocaleString("en-US")} headline
-              {partialStat.count === 1 ? "" : "s"}, still being collected)
-            </p>
-          )}
-          {trendData && (
-            <p className="text-xs font-mono text-text-secondary">
-              {trendData.source ? `${trendData.source} sentiment` : "Sentiment"}{" "}
-              {trendData.direction === "up" ? (
-                <span className="text-positive font-medium">up {trendData.magnitude}</span>
-              ) : trendData.direction === "down" ? (
-                <span className="text-negative font-medium">down {trendData.magnitude}</span>
-              ) : (
-                <span className="text-neutral font-medium">unchanged</span>
-              )}
-              {" "}{trendData.framing}
-              {trendData.biggestMover && <>, led by {trendData.biggestMover}</>}
-            </p>
-          )}
         </div>
-      )}
-
-      <div className="animate-in delay-2">
+        <div className="relative z-20">
+          <FilterBar
+            sources={[...SOURCES]}
+            selectedSource={selectedSource}
+            onSourceChange={handleSourceChange}
+            ranges={[...TIME_RANGES]}
+            selectedRange={selectedRange}
+            onRangeChange={handleRangeChange}
+          />
+        </div>
         <SentimentChart
           data={chartData}
           movingAverage={movingAverage}
           granularity={granularity}
           selectedDate={selectedDate}
           onDateSelect={handleDateSelect}
+          oneOutlet={selectedSource !== "All"}
           latestInProgress={(dailyScores[dailyScores.length - 1]?.date ?? "") >= todayUtc}
         />
-      </div>
+      </section>
 
       {selectedBucket && (
         <DayDetail
@@ -512,7 +379,7 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUt
 
       {summary}
 
-      <div className="animate-in delay-4">
+      <div>
         <HeadlinesTable
           headlines={filteredHeadlines}
           selectedDate={selectedDate}

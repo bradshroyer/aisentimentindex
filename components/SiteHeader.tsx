@@ -26,17 +26,16 @@ export function SiteHeader({ tagline, pageTitle, ownHeading = false, children, c
   const brandClass = "text-3xl sm:text-4xl font-serif tracking-tight";
   return (
     <header
-      className={`${className} flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between animate-in`}
+      className={`${className} flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between`}
     >
       <div>
         {pageTitle && <h1 className="sr-only">{pageTitle}</h1>}
-        <Link href="/" className="group inline-block" aria-label="AI Sentiment Index — home">
+        <Link href="/" className="inline-block" aria-label="AI Sentiment Index — home">
           {pageTitle || ownHeading ? (
             <p className={brandClass}>AI Sentiment Index</p>
           ) : (
             <h1 className={brandClass}>AI Sentiment Index</h1>
           )}
-          <div className="w-12 h-0.5 bg-accent mt-2 rounded-full transition-all duration-300 ease-out group-hover:w-full" />
         </Link>
         <p className="text-xs text-text-secondary mt-2 leading-relaxed">{tagline}</p>
         {children}

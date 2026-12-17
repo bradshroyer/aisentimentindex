@@ -128,7 +128,7 @@ export default async function DayPage({ params }: Props) {
       />
 
       <article className="max-w-3xl mx-auto space-y-12">
-        <header className="animate-in space-y-5">
+        <header className="space-y-5">
           <Breadcrumbs items={crumbs} />
           <h1 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">
             AI news sentiment on {longDate(date)}
@@ -137,9 +137,9 @@ export default async function DayPage({ params }: Props) {
         </header>
 
         {/* Hero: the day's reading, how it compares, how it splits */}
-        <section className="animate-in delay-1 rounded-xl border border-border bg-card card-glow px-5 py-5 sm:px-6 sm:py-6">
+        <section className="rounded-xl border border-border bg-card px-5 py-5 sm:px-6 sm:py-6">
           <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-text-tertiary">
-            {weekday(date)} &middot; daily mean
+            {weekday(date)}{" "}&middot; daily mean
             {isLatest && <span className="text-accent"> &middot; in progress</span>}
           </p>
           <div className="mt-2 flex items-baseline gap-x-5 gap-y-2 flex-wrap">
@@ -171,7 +171,7 @@ export default async function DayPage({ params }: Props) {
         </section>
 
         {/* Plain-language reading of the same numbers */}
-        <section className="animate-in delay-2 space-y-4 text-sm text-text-secondary leading-relaxed">
+        <section className="space-y-4 text-sm text-text-secondary leading-relaxed">
           {spikes.map((s) => (
             <div
               key={s.label}
@@ -211,7 +211,7 @@ export default async function DayPage({ params }: Props) {
         </section>
 
         {sources.length > 1 && (
-          <section className="animate-in delay-3">
+          <section>
             <SectionLabel>By outlet</SectionLabel>
             <SectionHeading>Who covered AI, and how</SectionHeading>
             <SourceTable rows={sources} />
@@ -222,7 +222,7 @@ export default async function DayPage({ params }: Props) {
           </section>
         )}
 
-        <section className="animate-in delay-4">
+        <section>
           <SectionLabel>Headlines</SectionLabel>
           <SectionHeading>
             {headlines.length > 0
@@ -238,7 +238,7 @@ export default async function DayPage({ params }: Props) {
           )}
         </section>
 
-        <div className="animate-in delay-5 space-y-6">
+        <div className="space-y-6">
           <PrevNext
             prev={prev ? { href: `/day/${prev.date}`, label: shortDate(prev.date, true) } : null}
             next={next ? { href: `/day/${next.date}`, label: shortDate(next.date, true) } : null}

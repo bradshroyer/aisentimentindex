@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
-import { SCORER_MODEL_ID, SCORER_NAME, vdUrl } from "@/lib/site";
+import { SCORER_NAME, vdUrl } from "@/lib/site";
+import { shortDate } from "@/lib/format";
 import { useSiteFlags } from "./SiteFlags";
 
 interface MethodologyFooterProps {
   /**
    * The dataset's size and span. Pages built without the daily series (the
    * weekly notes, which read only local files) leave all four out, and the
-   * footer drops the two figures that need them.
+   * footer drops the sentence that needs them.
    */
   totalHeadlines?: number;
   daysTracked?: number;
@@ -20,14 +21,6 @@ interface MethodologyFooterProps {
 
 const FOOT_LINK = "text-text-secondary hover:text-accent transition-colors";
 
-function formatShortDate(dateStr: string, withYear = false): string {
-  if (!dateStr) return "";
-  const [year, month, day] = dateStr.split("-");
-  const months = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const base = `${months[parseInt(month, 10)]} ${parseInt(day, 10)}`;
-  return withYear ? `${base}, ${year}` : base;
-}
-
 export function MethodologyFooter({
   totalHeadlines,
   daysTracked,
@@ -36,68 +29,29 @@ export function MethodologyFooter({
 }: MethodologyFooterProps) {
   const onMethodology = usePathname() === "/methodology";
   const { weeklyNotes } = useSiteFlags();
-  const META = [
-    { label: "Model", value: SCORER_MODEL_ID },
-    { label: "Scale", value: "−1.0 to +1.0" },
-    { label: "Updates", value: "several times a day" },
-    { label: "Fallback", value: "lexical scorer" },
-  ];
-  if (totalHeadlines !== undefined && daysTracked !== undefined && firstDate && lastDate) {
-    const spansYears = firstDate.slice(0, 4) !== lastDate.slice(0, 4);
-    META.push(
-      { label: "Headlines", value: totalHeadlines.toLocaleString() },
-      {
-        label: "Coverage",
-        // Once the dataset spans a year boundary, a bare "Jan 1" on the start
-        // reads as the end date's year and understates the range.
-        value: `${daysTracked} days · ${formatShortDate(firstDate, spansYears)} – ${formatShortDate(lastDate, true)}`,
-      }
-    );
-  }
   return (
-    <footer className="animate-in delay-5 pt-20 pb-12">
-      <div
-        className="flex items-center justify-center gap-5 mb-12"
-        aria-hidden="true"
-      >
-        <span className="h-px flex-1 bg-border" />
-        <span className="font-serif text-accent/70 text-lg leading-none select-none">
-          ✦
-        </span>
-        <span className="h-px flex-1 bg-border" />
-      </div>
-
-      <p className="text-[10px] font-mono uppercase tracking-[0.28em] text-text-tertiary text-center mb-5">
-        Methodology
-      </p>
-
-      <p className="font-serif italic text-lg sm:text-xl md:text-2xl text-text-secondary text-center leading-snug mb-10">
-        Each headline is scored by {SCORER_NAME} for its{" "}
-        <span className="text-text-primary">stance toward AI</span>&mdash;not
-        word sentiment.
-      </p>
-
-      <div className="flex flex-wrap justify-center gap-x-7 gap-y-3 mb-6">
-        {META.map((m) => (
-          <span
-            key={m.label}
-            className="text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary"
-          >
-            {m.label}
-            <span className="text-text-secondary normal-case tracking-normal ml-1.5">
-              {m.value}
-            </span>
-          </span>
-        ))}
-      </div>
-
-      <p className={`text-center mb-14 ${onMethodology ? "hidden" : ""}`}>
-        <Link
-          href="/methodology"
-          className="text-[11px] font-mono text-text-secondary hover:text-accent transition-colors"
-        >
-          Read the full methodology &rarr;
-        </Link>
+    <footer className="pt-20 pb-12">
+      <p className="mb-8 max-w-3xl text-sm text-text-secondary leading-relaxed">
+        {SCORER_NAME}{" "}
+        scores each headline for its stance toward AI, from &minus;1 to +1, several times a day.
+        {totalHeadlines !== undefined && daysTracked !== undefined && firstDate && lastDate && (
+          <>
+            {" "}
+            {totalHeadlines.toLocaleString("en-US")} headlines over {daysTracked.toLocaleString("en-US")} days,{" "}
+            {shortDate(firstDate, firstDate.slice(0, 4) !== lastDate.slice(0, 4))} &ndash; {shortDate(lastDate, true)}.
+          </>
+        )}
+        {!onMethodology && (
+          <>
+            {" "}
+            <Link
+              href="/methodology"
+              className="text-text-primary hover:text-accent transition-colors underline decoration-border underline-offset-2"
+            >
+              How it works
+            </Link>
+          </>
+        )}
       </p>
 
       <div className="flex flex-wrap items-center justify-between gap-y-5 gap-x-6 pt-5 border-t border-border/70">

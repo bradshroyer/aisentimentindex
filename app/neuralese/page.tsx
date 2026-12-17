@@ -74,7 +74,7 @@ const n = (value: number) => value.toLocaleString("en-US");
 const TH = "px-2 py-3 font-normal text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary";
 // `relative` keeps the tables' sr-only text (absolutely positioned) inside the
 // scroll box: without it, a table wider than a phone screen widens the page.
-const TABLE_WRAP = "relative rounded-xl border border-border bg-card card-glow overflow-x-auto";
+const TABLE_WRAP = "relative rounded-xl border border-border bg-card overflow-x-auto";
 const NOTE = "text-[11px] font-mono text-text-tertiary leading-relaxed";
 const CAVEAT = "text-xs text-text-secondary leading-relaxed border-l-2 border-accent/60 pl-3";
 const SUBHEAD = "font-serif text-xl sm:text-2xl tracking-tight text-text-primary";
@@ -110,17 +110,15 @@ function Section({
   id,
   label,
   heading,
-  delay,
   children,
 }: {
   id: string;
   label: string;
   heading: React.ReactNode;
-  delay: string;
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className={`animate-in ${delay} scroll-mt-10`}>
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-10">
       <SectionLabel>{label}</SectionLabel>
       <SectionHeading>
         <span id={`${id}-h`}>{heading}</span>
@@ -336,7 +334,7 @@ function OutletTable({ rows }: { rows: { source: string; count: number }[] }) {
  */
 function StoryList({ stories, branchLabel }: { stories: TrackedStory[]; branchLabel: Map<string, string> }) {
   return (
-    <ul role="list" className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+    <ul role="list" className="rounded-xl border border-border bg-card overflow-hidden">
       {stories.map((s) => {
         const title = decodeEntities(s.title);
         const reason = typeof s.rationale === "string" ? s.rationale.trim() : "";
@@ -418,7 +416,7 @@ export default function NeuralesePage() {
       />
 
       <article className="max-w-3xl mx-auto space-y-14">
-        <header className="animate-in space-y-5">
+        <header className="space-y-5">
           <Breadcrumbs items={CRUMBS} />
           <h1 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">{H1}</h1>
           <p className="font-serif text-lg sm:text-xl text-text-secondary leading-snug">{CURATED.definition}</p>
@@ -434,7 +432,7 @@ export default function NeuralesePage() {
             </p>
           )}
           <dl className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl border border-border bg-card card-glow px-4 py-4 sm:px-5 flex flex-col-reverse justify-end gap-2">
+            <div className="rounded-xl border border-border bg-card px-4 py-4 sm:px-5 flex flex-col-reverse justify-end gap-2">
               <dt className="text-xs text-text-secondary leading-snug">
                 {word.matches === 1 ? "headline in the index that uses" : "headlines in the index that use"}{" "}the
                 word &ldquo;neuralese&rdquo;
@@ -443,7 +441,7 @@ export default function NeuralesePage() {
                 {n(word.matches)}
               </dd>
             </div>
-            <div className="rounded-xl border border-border bg-card card-glow px-4 py-4 sm:px-5 flex flex-col-reverse justify-end gap-2">
+            <div className="rounded-xl border border-border bg-card px-4 py-4 sm:px-5 flex flex-col-reverse justify-end gap-2">
               <dt className="text-xs text-text-secondary leading-snug">
                 tracked {coverage.count === 1 ? "story" : "stories"}{" "}on reasoning transparency since {longDate(firstDate)}
               </dt>
@@ -461,7 +459,7 @@ export default function NeuralesePage() {
         </header>
 
         {lead && (
-          <Section id="explainer" label="01 · Explainer" heading={lead.heading} delay="delay-1">
+          <Section id="explainer" label="01 · Explainer" heading={lead.heading}>
             <div className="space-y-9">
               {[lead, ...rest].map((s, i) => (
                 <div key={s.id} id={s.id} className="scroll-mt-10">
@@ -478,7 +476,7 @@ export default function NeuralesePage() {
           </Section>
         )}
 
-        <Section id="not" label="02 · Often confused" heading="What gets confused with neuralese" delay="delay-2">
+        <Section id="not" label="02 · Often confused" heading="What gets confused with neuralese">
           <p className="text-sm text-text-secondary leading-relaxed mb-5">
             Several nearby ideas are easy to mix up with neuralese. Each row says what the thing is and how it differs
             from the definition this page uses.
@@ -533,7 +531,6 @@ export default function NeuralesePage() {
           id="snapshot"
           label="03 · Snapshot"
           heading={<>Where things stood on {reviewed}</>}
-          delay="delay-3"
         >
           <p className={`${CAVEAT} mb-5`}>
             <span className="text-text-primary">A dated snapshot:</span> what was found on {reviewed}, written in the
@@ -541,7 +538,7 @@ export default function NeuralesePage() {
           </p>
           <ul role="list" className="space-y-3">
             {CURATED.snapshot.map((b, i) => (
-              <li key={i} className="rounded-xl border border-border bg-card card-glow px-5 py-4 text-sm text-text-primary leading-relaxed">
+              <li key={i} className="rounded-xl border border-border bg-card px-5 py-4 text-sm text-text-primary leading-relaxed">
                 {b.text}
                 <Cites ids={b.sources} />
               </li>
@@ -549,7 +546,7 @@ export default function NeuralesePage() {
           </ul>
 
           <h3 id="key-dates" className={`${SUBHEAD} mt-10 mb-3 scroll-mt-10`}>Key dates</h3>
-          <ol role="list" className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+          <ol role="list" className="rounded-xl border border-border bg-card overflow-hidden">
             {CURATED.key_dates.map((k) => {
               const [source] = citations([k.source]);
               const days = coveredDays(k);
@@ -612,7 +609,7 @@ export default function NeuralesePage() {
             For the current state of the question itself, these sites follow it. They are independent of this site,
             and this site has not checked their ratings.
           </p>
-          <ul role="list" className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+          <ul role="list" className="rounded-xl border border-border bg-card overflow-hidden">
             {CURATED.elsewhere.map((e) => (
               <li key={e.url} className="px-4 py-3 border-b border-border/60 last:border-b-0">
                 <ExternalLink href={e.url} className="text-sm text-text-primary hover:text-accent hover:underline leading-snug">
@@ -624,7 +621,7 @@ export default function NeuralesePage() {
           </ul>
         </Section>
 
-        <Section id="word" label="04 · The word" heading="The word in tracked headlines" delay="delay-4">
+        <Section id="word" label="04 · The word" heading="The word in tracked headlines">
           <p className="text-sm text-text-primary leading-relaxed mb-5">{wordSentence()}</p>
           <TermTable terms={terms} through={through} />
           <p className={`${NOTE} mt-3`}>
@@ -648,7 +645,7 @@ export default function NeuralesePage() {
           )}
         </Section>
 
-        <Section id="coverage" label="05 · Coverage" heading="Coverage of reasoning transparency" delay="delay-4">
+        <Section id="coverage" label="05 · Coverage" heading="Coverage of reasoning transparency">
           <div className="space-y-10">
             <div className="space-y-4">
               <p className="text-sm text-text-secondary leading-relaxed">
@@ -757,7 +754,7 @@ export default function NeuralesePage() {
           </div>
         </Section>
 
-        <Section id="tone" label="06 · Tone" heading="How it reads" delay="delay-5">
+        <Section id="tone" label="06 · Tone" heading="How it reads">
           {mean !== null ? (
             <div className="space-y-4">
               <p className="text-sm text-text-primary leading-relaxed">
@@ -838,7 +835,7 @@ export default function NeuralesePage() {
           )}
         </Section>
 
-        <Section id="method" label="07 · Method" heading="How this page is made" delay="delay-5">
+        <Section id="method" label="07 · Method" heading="How this page is made">
           <p className="text-sm text-text-secondary leading-relaxed">
             A headline is a candidate when the index&rsquo;s topic tags file it under safety or science, or when it
             matches a keyword rule such as &ldquo;chain of thought&rdquo; or &ldquo;interpretability&rdquo;: through{" "}
@@ -939,7 +936,7 @@ export default function NeuralesePage() {
           <h3 id="sources" className={`${SUBHEAD} mt-10 mb-3 scroll-mt-10`}>
             The {n(NUMBERED_SOURCES.length)}{" "}sources this page cites
           </h3>
-          <ol role="list" className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+          <ol role="list" className="rounded-xl border border-border bg-card overflow-hidden">
             {NUMBERED_SOURCES.map((s) => (
               <li
                 key={s.id}

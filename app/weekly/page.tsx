@@ -72,7 +72,7 @@ export default function WeeklyIndexPage() {
       />
 
       <div className="max-w-3xl mx-auto space-y-12">
-        <header className="animate-in space-y-5">
+        <header className="space-y-5">
           <Breadcrumbs items={CRUMBS} />
           <h1 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">{TITLE}</h1>
           <p className="text-sm text-text-secondary leading-relaxed">
@@ -94,12 +94,12 @@ export default function WeeklyIndexPage() {
           </p>
         </header>
 
-        <section className="animate-in delay-1">
+        <section>
           <SectionLabel>Every week</SectionLabel>
           <WeekBars notes={notes} />
         </section>
 
-        <section className="animate-in delay-2">
+        <section>
           <SectionLabel>Notes</SectionLabel>
           <SectionHeading>Week by week, newest first</SectionHeading>
           <WeeklyNoteList notes={notes} />

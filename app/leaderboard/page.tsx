@@ -103,7 +103,7 @@ function ComparisonTable({ comparison }: { comparison: WindowComparison }) {
       : "—";
 
   return (
-    <div className="rounded-xl border border-border bg-card card-glow overflow-x-auto">
+    <div className="rounded-xl border border-border bg-card overflow-x-auto">
       <table className="w-full text-xs font-mono tabular-nums">
         <caption className="sr-only">
           Average sentiment toward AI per outlet in the last {COMPARE_DAYS} days and the {COMPARE_DAYS} days
@@ -190,7 +190,7 @@ export default async function LeaderboardPage() {
       />
 
       <div className="max-w-4xl mx-auto space-y-12">
-        <header className="animate-in space-y-5">
+        <header className="space-y-5">
           <Breadcrumbs items={CRUMBS} />
           <h1 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">{H1}</h1>
           {summary ? (
@@ -204,7 +204,8 @@ export default async function LeaderboardPage() {
             </p>
           )}
           <p className="text-xs text-text-secondary leading-relaxed border-l-2 border-accent/60 pl-3">
-            <span className="text-text-primary">What this measures:</span> the stance toward AI in each
+            <span className="text-text-primary">What this measures:</span>{" "}
+            the stance toward AI in each
             outlet&rsquo;s AI headlines, not the quality, accuracy or fairness of its journalism. Headlines
             come from each outlet&rsquo;s public RSS feed, which is a sample of what it publishes rather than
             all of it. Headlines dated before {longDate(RSS_SINCE)} came from a one-time news-search

@@ -3,7 +3,10 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import type { Headline } from "@/lib/types";
+import { formatScore } from "@/lib/format";
 
+/** The list opens short on the homepage and grows by a longer page each time. */
+const FIRST_PAGE = 10;
 const PAGE_SIZE = 25;
 
 interface HeadlinesTableProps {
@@ -45,7 +48,7 @@ export function HeadlinesTable({
   }
 
   const visible = useMemo(
-    () => headlines.slice(0, (page + 1) * PAGE_SIZE),
+    () => headlines.slice(0, FIRST_PAGE + page * PAGE_SIZE),
     [headlines, page]
   );
 
@@ -59,12 +62,14 @@ export function HeadlinesTable({
             <>
               Headlines for{" "}
               <span className="text-accent">{selectedLabel ?? selectedDate}</span>
-              <span className="text-sm font-normal text-text-secondary ml-2">
-                ({headlines.length} article{headlines.length !== 1 ? "s" : ""})
-              </span>
+              {!(loading && headlines.length === 0) && (
+                <span className="text-sm font-normal text-text-secondary ml-2">
+                  ({headlines.length.toLocaleString("en-US")} headline{headlines.length !== 1 ? "s" : ""})
+                </span>
+              )}
             </>
           ) : (
-            "Recent Headlines"
+            "Latest headlines"
           )}
         </h2>
         {selectedDate && (
@@ -138,8 +143,7 @@ export function HeadlinesTable({
                   <td
                     className={`px-4 py-3 text-sm text-right font-mono tabular-nums ${scoreColor(h.score)}`}
                   >
-                    {h.score >= 0 ? "+" : ""}
-                    {h.score.toFixed(3)}
+                    {formatScore(h.score)}
                   </td>
                 </tr>
               ))}
@@ -162,7 +166,7 @@ export function HeadlinesTable({
           onClick={() => setPage((p) => p + 1)}
           type="button"
           className="block mx-auto mt-4 px-6 py-2 bg-accent text-on-accent rounded-lg
-                     text-sm font-medium hover:bg-accent-hover transition-colors cursor-pointer btn-glow"
+                     text-sm font-medium hover:bg-accent-hover transition-colors cursor-pointer"
         >
           Show more
           <span className="ml-1.5 font-normal">

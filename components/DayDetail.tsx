@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Headline } from "@/lib/types";
 import type { Bucket } from "@/lib/bucketing";
 import { SPIKE_ANNOTATIONS } from "@/lib/annotations";
+import { formatMagnitude, formatScore } from "@/lib/format";
 
 interface DayDetailProps {
   bucket: Bucket;
@@ -50,6 +51,9 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
   const negPct = (neg / total) * 100;
   const neuPct = (neu / total) * 100;
 
+  // One outlet's split is counted from loaded headlines, which lag on long ranges.
+  const splitKnown = pos + neg + neu === count;
+
   const spread = max - min;
   const showSpread = granularity !== "day" && spread > 0.0005;
 
@@ -66,7 +70,7 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
   );
 
   return (
-    <div className="bg-card border border-border rounded-lg overflow-hidden transition-all duration-300 card-glow">
+    <div className="bg-card border border-border rounded-lg overflow-hidden transition-all duration-300">
       {/* Hero block: date → big score → distribution as one unit */}
       <div className="px-5 py-5 sm:px-6 sm:py-6 border-b border-border">
         <div className="flex items-start justify-between gap-4">
@@ -86,12 +90,12 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
               <span
                 className={`text-5xl sm:text-6xl font-mono font-medium tabular-nums tracking-tight leading-none ${scoreColor(mean)}`}
               >
-                {mean >= 0 ? "+" : ""}{mean.toFixed(3)}
+                {formatScore(mean)}
               </span>
               <div className="flex flex-col gap-0.5">
                 {delta !== null && (
                   <span className={`text-sm font-mono tabular-nums ${scoreColor(delta)}`}>
-                    {delta >= 0 ? "\u25B2" : "\u25BC"} {Math.abs(delta).toFixed(3)}
+                    {delta >= 0 ? "\u25B2" : "\u25BC"} {formatMagnitude(delta)}
                     <span className="text-text-tertiary"> vs {nouns.prev}</span>
                   </span>
                 )}
@@ -104,6 +108,7 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
             </div>
 
             <div className="mt-5">
+              {splitKnown && (
               <div className="flex h-1.5 rounded-sm overflow-hidden bg-surface-alt">
                 {posPct > 0 && (
                   <div
@@ -124,13 +129,18 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
                   />
                 )}
               </div>
-              <div className="mt-2 flex items-center gap-4 text-[11px] font-mono tabular-nums">
+              )}
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono tabular-nums">
                 <span className="text-text-secondary">
                   {count} headlines{granularity !== "day" ? ` this ${nouns.unit}` : ""}
                 </span>
-                <span className="text-positive">{pos} pos</span>
-                <span className="text-neutral">{neu} neu</span>
-                <span className="text-negative">{neg} neg</span>
+                {splitKnown && (
+                  <>
+                <span className="text-positive">{pos} positive</span>
+                <span className="text-neutral">{neu} neutral</span>
+                <span className="text-negative">{neg} critical</span>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -208,7 +218,7 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
                       )}
                     </div>
                     <span className={`font-mono tabular-nums text-right ${scoreColor(stats.mean)}`}>
-                      {stats.mean >= 0 ? "+" : ""}{stats.mean.toFixed(3)}
+                      {formatScore(stats.mean)}
                     </span>
                   </div>
                 );
@@ -248,7 +258,7 @@ export function DayDetail({ bucket, prevBucket, headlines, onClose }: DayDetailP
           )}
           {topNegative.length > 0 && (
             <div>
-              <h2 className="text-xs font-medium text-text-secondary uppercase tracking-wider mb-2 font-mono">Most negative</h2>
+              <h2 className="text-xs font-medium text-text-secondary uppercase tracking-wider mb-2 font-mono">Most critical</h2>
               <div className="space-y-2">
                 {topNegative.map((h) => (
                   <div key={h.id} className="flex items-start gap-2">

@@ -153,7 +153,7 @@ export default function McpDocsPage() {
       <SiteHeader className="mb-10" ownHeading tagline={<>MCP server &mdash; the index inside Claude.</>} />
 
       <div className="max-w-2xl mx-auto space-y-14">
-        <header className="animate-in space-y-5">
+        <header className="space-y-5">
           <Breadcrumbs items={CRUMBS} />
           <h1 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">MCP server</h1>
           <p className="font-serif italic text-xl sm:text-2xl text-text-secondary leading-snug">
@@ -170,7 +170,7 @@ export default function McpDocsPage() {
           </p>
         </header>
 
-        <section id="connect" className="animate-in delay-1 scroll-mt-10">
+        <section id="connect" className="scroll-mt-10">
           <SectionLabel>01 &middot; Connect</SectionLabel>
           <SectionHeading>Setup</SectionHeading>
           <p className="text-sm text-text-secondary leading-relaxed mb-4">
@@ -205,12 +205,12 @@ export default function McpDocsPage() {
   --transport http --method tools/list`}</Code>
         </section>
 
-        <section id="tools" className="animate-in delay-2 scroll-mt-10">
+        <section id="tools" className="scroll-mt-10">
           <SectionLabel>02 &middot; Tools</SectionLabel>
           <SectionHeading>Six read-only tools</SectionHeading>
           <ul className="space-y-3">
             {TOOLS.map((t) => (
-              <li key={t.name} className="rounded-xl border border-border bg-card card-glow p-4 sm:p-5">
+              <li key={t.name} className="rounded-xl border border-border bg-card p-4 sm:p-5">
                 <p className="font-mono text-sm text-text-primary">{t.name}</p>
                 <p className="text-[11px] font-mono text-text-tertiary mt-1">Arguments: {t.args}</p>
                 <p className="text-xs text-text-secondary leading-relaxed mt-2">{t.body}</p>
@@ -239,12 +239,12 @@ export default function McpDocsPage() {
           </div>
         </section>
 
-        <section id="examples" className="animate-in delay-3 scroll-mt-10">
+        <section id="examples" className="scroll-mt-10">
           <SectionLabel>03 &middot; Examples</SectionLabel>
           <SectionHeading>Three things to ask</SectionHeading>
           <ol className="space-y-4">
             {EXAMPLES.map((e, i) => (
-              <li key={e.prompt} className="rounded-xl border border-border bg-card card-glow p-4 sm:p-5">
+              <li key={e.prompt} className="rounded-xl border border-border bg-card p-4 sm:p-5">
                 <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary mb-2">
                   Example {i + 1}
                 </p>
@@ -258,7 +258,7 @@ export default function McpDocsPage() {
           </ol>
         </section>
 
-        <section id="limits" className="animate-in delay-4 scroll-mt-10">
+        <section id="limits" className="scroll-mt-10">
           <SectionLabel>04 &middot; Limits</SectionLabel>
           <SectionHeading>Limits and freshness</SectionHeading>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-text-secondary leading-relaxed">
@@ -284,10 +284,10 @@ export default function McpDocsPage() {
           </ul>
         </section>
 
-        <section id="troubleshooting" className="animate-in delay-4 scroll-mt-10">
+        <section id="troubleshooting" className="scroll-mt-10">
           <SectionLabel>05 &middot; Troubleshooting</SectionLabel>
           <SectionHeading>If something goes wrong</SectionHeading>
-          <dl className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+          <dl className="rounded-xl border border-border bg-card overflow-hidden">
             {TROUBLE.map((t) => (
               <div key={t.problem} className="px-4 py-3 border-b border-border last:border-b-0">
                 <dt className="text-xs text-text-primary font-medium">{t.problem}</dt>
@@ -297,7 +297,7 @@ export default function McpDocsPage() {
           </dl>
         </section>
 
-        <section id="privacy" className="animate-in delay-5 scroll-mt-10">
+        <section id="privacy" className="scroll-mt-10">
           <SectionLabel>06 &middot; Privacy and support</SectionLabel>
           <SectionHeading>What the server keeps</SectionHeading>
           <p className="text-sm text-text-secondary leading-relaxed">

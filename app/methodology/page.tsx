@@ -238,7 +238,7 @@ function WeightingTable({ rows }: { rows: { year: number; partial: boolean; stat
   const th = "px-2 py-3 font-normal text-[10px] font-mono uppercase tracking-[0.18em] text-text-tertiary";
   const v = (x: number | null) => (x === null ? "—" : formatScore(x, 3));
   return (
-    <div className="rounded-xl border border-border bg-card card-glow overflow-x-auto my-5">
+    <div className="rounded-xl border border-border bg-card overflow-x-auto my-5">
       <table className="w-full text-xs font-mono tabular-nums">
         <caption className="sr-only">The yearly mean under three weightings.</caption>
         <thead className="border-b border-border">
@@ -291,12 +291,12 @@ export default async function MethodologyPage() {
       />
 
       <div className="relative max-w-2xl mx-auto">
-        <aside className="hidden xl:block absolute right-full top-0 bottom-0 mr-16 animate-in delay-2">
+        <aside className="hidden xl:block absolute right-full top-0 bottom-0 mr-16">
           <MethodologyToc sections={TOC_SECTIONS} />
         </aside>
 
         <div className="space-y-14">
-        <p className="animate-in delay-1 font-serif italic text-xl sm:text-2xl text-text-secondary leading-snug">
+        <p className="font-serif italic text-xl sm:text-2xl text-text-secondary leading-snug">
           Every headline is scored for its{" "}
           <span className="text-text-primary">stance toward AI</span>&mdash;not
           the sentiment of its words. This page explains how, and where it
@@ -304,7 +304,7 @@ export default async function MethodologyPage() {
         </p>
 
         {/* 01 — How scoring works */}
-        <section id="scoring" className="animate-in delay-2 scroll-mt-10">
+        <section id="scoring" className="scroll-mt-10">
           <SectionLabel>01 &middot; Scoring</SectionLabel>
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
             How scoring works
@@ -337,7 +337,7 @@ export default async function MethodologyPage() {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-3 mt-5">
-            <div className="rounded-xl border border-border bg-card card-glow p-4 sm:p-5">
+            <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
               <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-positive mb-2">
                 Scores positive
               </p>
@@ -349,7 +349,7 @@ export default async function MethodologyPage() {
                 and &ldquo;court&rdquo; sound negative.
               </p>
             </div>
-            <div className="rounded-xl border border-border bg-card card-glow p-4 sm:p-5">
+            <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
               <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-negative mb-2">
                 Scores negative
               </p>
@@ -385,7 +385,7 @@ export default async function MethodologyPage() {
         </section>
 
         {/* 02 — Why an LLM instead of a lexicon */}
-        <section id="model-choice" className="animate-in delay-3 scroll-mt-10">
+        <section id="model-choice" className="scroll-mt-10">
           <SectionLabel>02 &middot; Model choice</SectionLabel>
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
             Why an LLM instead of a lexicon
@@ -520,7 +520,7 @@ export default async function MethodologyPage() {
         </section>
 
         {/* 03 — The pipeline */}
-        <section id="pipeline" className="animate-in delay-4 scroll-mt-10">
+        <section id="pipeline" className="scroll-mt-10">
           <SectionLabel>03 &middot; Pipeline</SectionLabel>
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
             From feed to chart
@@ -537,7 +537,7 @@ export default async function MethodologyPage() {
             pages also expire on their own every six hours.
           </p>
 
-          <div className="rounded-xl border border-border bg-card card-glow p-5 my-5">
+          <div className="rounded-xl border border-border bg-card p-5 my-5">
             <ol className="flex flex-col sm:flex-row sm:items-stretch gap-3 sm:gap-2">
               {PIPELINE.map((p, i) => (
                 <li
@@ -573,7 +573,7 @@ export default async function MethodologyPage() {
         </section>
 
         {/* 04 — Sources */}
-        <section id="sources" className="animate-in delay-5 scroll-mt-10">
+        <section id="sources" className="scroll-mt-10">
           <SectionLabel>04 &middot; Sources</SectionLabel>
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
             What gets read
@@ -604,7 +604,7 @@ export default async function MethodologyPage() {
         </section>
 
         {/* 05 — Collection eras */}
-        <section id="collection-eras" className="animate-in delay-5 scroll-mt-10">
+        <section id="collection-eras" className="scroll-mt-10">
           <SectionLabel>05 &middot; Collection eras</SectionLabel>
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
             Two ways the headlines were collected
@@ -628,7 +628,7 @@ export default async function MethodologyPage() {
             {COLLECTION_ERAS.map((e) => (
               <li
                 key={e.label}
-                className="rounded-xl border border-border bg-card card-glow p-4"
+                className="rounded-xl border border-border bg-card p-4"
               >
                 <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-text-primary mb-1.5">
                   {e.label}
@@ -708,7 +708,7 @@ export default async function MethodologyPage() {
         </section>
 
         {/* 06 — Weighting */}
-        <section id="weighting" className="animate-in delay-5 scroll-mt-10">
+        <section id="weighting" className="scroll-mt-10">
           <SectionLabel>06 &middot; Weighting</SectionLabel>
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
             Every headline counts once
@@ -743,7 +743,7 @@ export default async function MethodologyPage() {
         </section>
 
         {/* 07 — Data */}
-        <section id="data" className="animate-in delay-5 scroll-mt-10">
+        <section id="data" className="scroll-mt-10">
           <SectionLabel>07 &middot; Data</SectionLabel>
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
             Take the data
@@ -776,7 +776,7 @@ export default async function MethodologyPage() {
         </section>
 
         {/* 08 — Limitations */}
-        <section id="limitations" className="animate-in delay-5 scroll-mt-10">
+        <section id="limitations" className="scroll-mt-10">
           <SectionLabel>08 &middot; Limitations</SectionLabel>
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
             Honest limitations
@@ -795,7 +795,7 @@ export default async function MethodologyPage() {
           </ul>
         </section>
 
-        <p className="animate-in delay-5 text-xs text-text-tertiary leading-relaxed">
+        <p className="text-xs text-text-tertiary leading-relaxed">
           The AI Sentiment Index is not affiliated with other indexes, surveys
           or products that use a similar name.
         </p>

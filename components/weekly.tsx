@@ -19,7 +19,7 @@ function shortChange(facts: WeeklyFacts): string | null {
  */
 export function WeeklyNoteList({ notes, compact = false }: { notes: WeeklyNote[]; compact?: boolean }) {
   return (
-    <ul role="list" className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+    <ul role="list" className="rounded-xl border border-border bg-card overflow-hidden">
       {notes.map((n) => {
         const change = shortChange(n.facts);
         return (
@@ -79,7 +79,7 @@ export function WeekBars({ notes }: { notes: WeeklyNote[] }) {
     `Highest ${high.facts.index.mean_display} (${high.label}); lowest ${low.facts.index.mean_display} (${low.label}).`;
 
   return (
-    <div className="rounded-xl border border-border bg-card card-glow px-3 pt-4 pb-3 sm:px-5">
+    <div className="rounded-xl border border-border bg-card px-3 pt-4 pb-3 sm:px-5">
       <div className="relative flex items-stretch gap-[2px] sm:gap-1 h-28" role="img" aria-label={summary}>
         <span className="absolute left-0 right-0 top-1/2 h-px bg-chart-zero" />
         {weeks.map((w) => {

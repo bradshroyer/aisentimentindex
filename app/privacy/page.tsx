@@ -56,7 +56,7 @@ export default function PrivacyPage() {
       <SiteHeader className="mb-10" ownHeading tagline={<>Privacy &mdash; what is collected and why.</>} />
 
       <div className="max-w-2xl mx-auto space-y-14">
-        <header className="animate-in space-y-5">
+        <header className="space-y-5">
           <Breadcrumbs items={CRUMBS} />
           <h1 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">Privacy</h1>
           <p className="font-serif italic text-xl sm:text-2xl text-text-secondary leading-snug">
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
           </p>
         </header>
 
-        <section id="website" className="animate-in delay-1 scroll-mt-10 space-y-8">
+        <section id="website" className="scroll-mt-10 space-y-8">
           <div>
             <SectionLabel>01 &middot; Website and API</SectionLabel>
             <SectionHeading>Visiting the site</SectionHeading>
@@ -87,7 +87,7 @@ export default function PrivacyPage() {
           </Block>
         </section>
 
-        <section id="mcp" className="animate-in delay-2 scroll-mt-10 space-y-8">
+        <section id="mcp" className="scroll-mt-10 space-y-8">
           <div>
             <SectionLabel>02 &middot; MCP server</SectionLabel>
             <SectionHeading>Using the index from Claude or another AI app</SectionHeading>
@@ -124,7 +124,7 @@ export default function PrivacyPage() {
           </Block>
         </section>
 
-        <section id="sharing" className="animate-in delay-3 scroll-mt-10 space-y-8">
+        <section id="sharing" className="scroll-mt-10 space-y-8">
           <div>
             <SectionLabel>03 &middot; Sharing</SectionLabel>
             <SectionHeading>Who else processes data</SectionHeading>
@@ -159,7 +159,7 @@ export default function PrivacyPage() {
           </Block>
         </section>
 
-        <section id="contact" className="animate-in delay-4 scroll-mt-10 space-y-8">
+        <section id="contact" className="scroll-mt-10 space-y-8">
           <div>
             <SectionLabel>04 &middot; Contact</SectionLabel>
             <SectionHeading>Questions and changes</SectionHeading>
