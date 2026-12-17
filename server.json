@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bradshroyer/ai-sentiment-index",
+  "title": "AI Sentiment Index",
+  "description": "Daily media sentiment toward AI across 13 news outlets: index, outlet rankings, scored headlines.",
+  "version": "1.0.0",
+  "websiteUrl": "https://sentimentindex.ai/mcp-docs",
+  "repository": {
+    "url": "https://github.com/bradshroyer/aisentimentindex",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sentimentindex.ai/mcp"
+    }
+  ]
+}
