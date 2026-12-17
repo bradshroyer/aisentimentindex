@@ -13,6 +13,8 @@ import {
   LINK_CLASS,
   SectionHeading,
   SectionLabel,
+  Code,
+  Mono,
   breadcrumbJsonLd,
   type Crumb,
 } from "@/components/content";
@@ -70,27 +72,6 @@ const FIELDS = [
   ["previous", "On /latest: the previous day with data, with its mean and count. While in_progress is true, this is the last complete day."],
   ["mean_7d / mean_30d", "On /latest: simple average of the last 7 / 30 daily means — the chart's moving-average line."],
 ] as const;
-
-function Code({ label, children }: { label: string; children: React.ReactNode }) {
-  // Focusable so keyboard users can scroll a sample that overflows.
-  return (
-    <pre
-      tabIndex={0}
-      role="region"
-      aria-label={label}
-      className="rounded-lg border border-border bg-surface-alt px-4 py-3 overflow-x-auto text-[12px] leading-relaxed font-mono text-text-primary">
-      <code>{children}</code>
-    </pre>
-  );
-}
-
-function Mono({ children }: { children: React.ReactNode }) {
-  return (
-    <code className="font-mono text-[0.85em] text-text-primary bg-surface-alt rounded px-1.5 py-0.5 whitespace-nowrap">
-      {children}
-    </code>
-  );
-}
 
 export default async function DataPage() {
   const dailyScores = await getDailyScores();
@@ -170,6 +151,13 @@ df.set_index("date")["mean"].rolling(7).mean().plot()`}</Code>
             <Code label="Example in JavaScript">{`// JavaScript
 const { date, mean } = await fetch("${SITE_URL}/api/v1/latest").then((r) => r.json());`}</Code>
           </div>
+          <p className="text-sm text-text-secondary leading-relaxed mt-5">
+            Using Claude or another AI app? The same data is available as an{" "}
+            <Link href="/mcp-docs" className={LINK_CLASS}>
+              MCP server
+            </Link>{" "}
+            at <Mono>{SITE_HOST}/mcp</Mono>, including every scored headline with its reason.
+          </p>
         </section>
 
         <section id="fields" className="animate-in delay-2 scroll-mt-10">
