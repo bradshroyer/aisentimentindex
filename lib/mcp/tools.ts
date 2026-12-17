@@ -24,7 +24,7 @@ import type { McpDataSource } from "./source";
 export const ATTRIBUTION =
   "AI Sentiment Index (https://sentimentindex.ai), by Veteran Design. Scores and aggregates: MIT license.";
 export const HEADLINE_ATTRIBUTION = `${ATTRIBUTION} Headline titles belong to their publishers; each links to the original article.`;
-export const SCALE = `-1.0 (anti-AI) to +1.0 (pro-AI); scores within ±${NEUTRAL_BAND} count as neutral`;
+export const SCALE = `-1.0 (anti-AI) to +1.0 (pro-AI); a single headline scoring within ±${NEUTRAL_BAND} counts as neutral; the band sorts headlines, not means`;
 
 const DIGITS = 3;
 const r = (n: number) => round(n, DIGITS);
@@ -467,6 +467,7 @@ export const searchHeadlinesOutput = z.object({
   start: z.string(),
   end: z.string(),
   outlet: z.string().nullable(),
+  matching: z.number().describe("Headlines matching the query in the date range, in all (pages stop after the result cap)."),
   results: z.array(headlineOut).describe("Matching headlines, newest first."),
   next_cursor: z.string().nullable(),
   note: z.string().nullable(),
@@ -500,9 +501,10 @@ export async function searchHeadlinesTool(
   }
   const take = Math.min(limit, SEARCH_MAX_RESULTS - offset);
 
-  const found = await ds.search({ terms, since: start, until: end, source: input.outlet ?? null, offset, limit: take });
+  const { rows: found, total } = await ds.search({ terms, since: start, until: end, source: input.outlet ?? null, offset, limit: take });
   const more = found.length > take;
   const atCap = offset + take >= SEARCH_MAX_RESULTS;
+  const capped = total > SEARCH_MAX_RESULTS;
 
   return {
     as_of: last.date,
@@ -513,10 +515,11 @@ export async function searchHeadlinesTool(
     start,
     end,
     outlet: input.outlet ?? null,
+    matching: total,
     results: found.slice(0, take).map(toHeadline),
     next_cursor: more && !atCap ? encodeCursor("search", offset + take) : null,
-    note: more && atCap
-      ? `More than ${SEARCH_MAX_RESULTS} headlines match. Narrow the dates, add a word, or pick an outlet.`
+    note: capped
+      ? `${total} headlines match, but pages stop after the newest ${SEARCH_MAX_RESULTS}, so the results won't reach back to ${start}. To cover the whole range, search shorter date ranges, add a word, or pick an outlet.`
       : found.length === 0
         ? "No headline titles match every word. Titles only are searched, not article text."
         : null,
@@ -543,11 +546,11 @@ export async function getMethodology(ds: McpDataSource): Promise<z.infer<typeof 
     sections: [
       {
         topic: "What is measured",
-        text: `Each AI-related headline from ${SOURCES.length} outlets is scored for its stance toward AI on a scale from -1.0 (anti-AI) to +1.0 (pro-AI). Stance is not word tone: "Anthropic Wins Court Order Pausing Ban" scores positive because it is a win for an AI company. A day's index value is the mean of that day's headline scores. Scores within ±${NEUTRAL_BAND} count as neutral.`,
+        text: `Each AI-related headline from ${SOURCES.length} outlets is scored for its stance toward AI on a scale from -1.0 (anti-AI) to +1.0 (pro-AI). Stance is not word tone: "Anthropic Wins Court Order Pausing Ban" scores positive because it is a win for an AI company. A day's index value is the mean of that day's headline scores. A single headline scoring within ±${NEUTRAL_BAND} counts as neutral in the positive / neutral / negative counts; that band sorts headlines and is not a threshold for daily, monthly or yearly means.`,
       },
       {
         topic: "Scoring model",
-        text: `${SCORER_NAME} (${SCORER_MODEL_ID}) reads each headline's title and summary and returns a score, a one-line reason, and whether AI is actually the subject. Stories where AI is incidental (phone reviews, market wraps) are kept on record but left out of the index. A lexicon fallback (VADER) scores the rare headline the model can't; those have no reason.`,
+        text: `${SCORER_NAME} (${SCORER_MODEL_ID}) reads each headline's title and summary and returns a score, a one-line reason, and whether AI is actually the subject. Stories where AI is incidental (phone reviews, market wraps) are kept on record but left out of the index. A lexicon fallback (VADER) scores the rare headline the model can't; those have no reason. The whole history, back to ${first}, was rescored with this model when it was adopted in December 2026, so the series has no seam from a model change.`,
       },
       {
         topic: "Weighting",
