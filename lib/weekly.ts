@@ -96,10 +96,12 @@ export interface WeeklyRecord {
   retrospective_note?: string;
   post: WeeklyPost | null;
   review?: { complete?: boolean; open?: unknown[]; text_sha?: string } | null;
+  /** Only the fetch time is read; the rest is for the editor. */
+  provenance?: { data_fetched_at?: string } | null;
   facts: WeeklyFacts;
 }
 
-/** A note the pages may show. `record.post` is never null here. */
+/** A note the pages may show. The gate has checked `post` and the fetch time. */
 export interface WeeklyNote {
   week: string;
   /** 40 for "2026-W40". */
@@ -113,6 +115,11 @@ export interface WeeklyNote {
   /** False only in local preview (WEEKLY_PREVIEW=1): rendered noindex, with a banner. */
   published: boolean;
   publishedOn: string | null;
+  /**
+   * YYYY-MM-DD (UTC): the day the note's facts were fetched. Headlines that
+   * arrived later are not in its figures, and the audit leaves them out too.
+   */
+  asOf: string;
   post: WeeklyPost;
   facts: WeeklyFacts;
   retrospectiveNote: string | null;
@@ -172,6 +179,12 @@ export function textSha(post: WeeklyPost): string {
   return createHash("sha256").update(pyJson(post), "utf8").digest("hex").slice(0, 16);
 }
 
+/** The UTC day a record's facts were fetched, or null if it doesn't say (record_as_of() in weekly_post.py). */
+function asOfDay(r: WeeklyRecord): string | null {
+  const at = r.provenance?.data_fetched_at;
+  return typeof at === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00$/.test(at) ? at.slice(0, 10) : null;
+}
+
 /**
  * Why a record may not be shown, whatever its `published` flag says: the
  * parts of `weekly_post.py --check` that need no database. Empty means the
@@ -181,6 +194,7 @@ export function gateProblems(r: WeeklyRecord): string[] {
   const problems: string[] = [];
   if (r.status !== "DRAFT") problems.push(`status is ${r.status}`);
   if (!r.post) return [...problems, "no text"];
+  if (!asOfDay(r)) problems.push("no record of when its facts were fetched");
   const rev = r.review;
   if (!rev) problems.push("not reviewed");
   else if (!rev.complete || (rev.open ?? []).length > 0) problems.push("the review did not pass");
@@ -210,6 +224,7 @@ function toNote(r: WeeklyRecord): WeeklyNote {
     dek: post.dek,
     published: r.published === true,
     publishedOn: r.published === true ? r.published_on ?? null : null,
+    asOf: asOfDay(r)!,
     post,
     facts: r.facts,
     retrospectiveNote: r.retrospective ? r.retrospective_note ?? null : null,

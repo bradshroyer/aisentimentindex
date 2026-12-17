@@ -1139,7 +1139,7 @@ class Review(unittest.TestCase):
         self.assertEqual(r["status"], "DRAFT")
         self.assertEqual(len(c.requests), 2)
         self.assertEqual(r["review"]["notes"], [human])
-        md = wp.render_markdown(wp.make_record("2026-W48", r, self.f, 2.0, "t", dt.datetime(2026, 12, 2)))
+        md = wp.render_markdown(wp.make_record("2026-W48", r, self.f, 2.0, AS_OF, dt.datetime(2026, 12, 2)))
         self.assertIn("## For the editor", md)
         self.assertIn("sensitive, your call", md)
         self.assertIn("1 note(s) for the editor", md)
@@ -1243,6 +1243,174 @@ class Review(unittest.TestCase):
         self.assertEqual(record["published_on"], "2026-12-02")
 
 
+AS_OF = "2026-12-02T17:00:00+00:00"
+
+
+class FakeQuery:
+    """As much of the Supabase query builder as weekly_post.py uses."""
+
+    def __init__(self, rows):
+        self.rows = rows
+
+    def select(self, _cols):
+        return self
+
+    def _keep(self, test):
+        return FakeQuery([r for r in self.rows if test(r)])
+
+    def gte(self, k, v):
+        return self._keep(lambda r: r[k] >= v)
+
+    def lte(self, k, v):
+        return self._keep(lambda r: r[k] <= v)
+
+    def gt(self, k, v):
+        return self._keep(lambda r: r[k] > v)
+
+    def in_(self, k, vs):
+        return self._keep(lambda r: r[k] in vs)
+
+    def order(self, k):
+        return FakeQuery(sorted(self.rows, key=lambda r: r[k]))
+
+    def range(self, a, b):
+        return FakeQuery(self.rows[a:b + 1])
+
+    def execute(self):
+        return SimpleNamespace(data=copy.deepcopy(self.rows))
+
+
+class FakeDb:
+    """headlines rows, with daily_scores rebuilt from them as reaggregate.py does."""
+
+    def __init__(self):
+        self.rows, n = [], 1000
+        d = dt.date(2026, 11, 16)
+        while d <= dt.date(2026, 12, 1):
+            for source, score in (("TechCrunch", 0.3), ("The Guardian", -0.2), ("Bloomberg", 0.1), ("Wired", 0.0)):
+                for k in range(3):
+                    self.add(n, d.isoformat(), source, score, f"{source} {d} {k}")
+                    n += 1
+            d += dt.timedelta(days=1)
+        for h in fixture_headlines():
+            self.rows.append({**h, "timestamp": f"{h['date']}T12:00:00.5+00:00"})
+        self.reaggregate()
+
+    def add(self, id_, date, source, score, title, timestamp=None, **extra):
+        self.rows.append({**hl(id_, date, source, score, title),
+                          "timestamp": timestamp or f"{date}T12:00:00.123456+00:00", **extra})
+
+    def row(self, id_):
+        return next(r for r in self.rows if r["id"] == id_)
+
+    def delete(self, id_):
+        self.rows = [r for r in self.rows if r["id"] != id_]
+
+    def reaggregate(self):
+        from fetch_and_build import aggregate_daily
+        self.daily = [{"date": d, **v} for d, v in aggregate_daily(self.rows).items()]
+
+    def table(self, name):
+        assert name == "headlines"
+        return FakeQuery(self.rows)
+
+
+class LateHeadlines(unittest.TestCase):
+    """A note is checked against the data as of its own fetch: a headline
+    ingested later is not drift, and every other change still is."""
+
+    LATE = "2026-12-06T10:24:20.361066+00:00"
+
+    def setUp(self):
+        self.db = FakeDb()
+        facts = wp.build_facts("2026-W48", self.db.daily,
+                               wp.fetch_week_headlines(self.db, *wp.week_bounds("2026-W48"), SOURCES),
+                               SOURCES, [], TODAY)
+        post = {"sections": [{"cites": [1, 2]}], "picks": [{"id": 5, "why": ""}]}
+        self.record = {"week": "2026-W48", "facts": facts, "post": post, "provenance": {"data_fetched_at": AS_OF}}
+
+    def check(self):
+        facts, headlines, late = wp.facts_for_check(self.db, self.record, self.db.daily, SOURCES, [], TODAY)
+        return wp.drift(self.record, facts, headlines), late
+
+    def add_late(self):
+        self.db.add(9001, "2026-11-25", "The Guardian", -0.9, "A late story", self.LATE)      # in the week
+        self.db.add(9002, "2026-11-18", "TechCrunch", -0.9, "A late prior-week story", self.LATE)
+        self.db.reaggregate()
+
+    def test_nothing_changed(self):
+        self.assertEqual(self.check(), ([], 0))
+
+    def test_late_rows_are_not_drift(self):
+        self.add_late()
+        live = wp.build_facts("2026-W48", self.db.daily, self.db.rows, SOURCES, [], TODAY)
+        self.assertTrue(wp.drift(self.record, live, self.db.rows))  # they do move the live figures
+        self.assertEqual(self.check(), ([], 2))
+
+    def test_late_row_on_a_day_that_had_none(self):
+        self.db.rows = [r for r in self.db.rows if r["date"] != "2026-11-29"]
+        self.db.reaggregate()
+        self.record["facts"] = wp.build_facts("2026-W48", self.db.daily, self.db.rows, SOURCES, [], TODAY)
+        self.record["post"]["picks"] = []
+        self.db.add(9003, "2026-11-29", "Wired", -0.9, "The only Sunday story", self.LATE)
+        self.db.reaggregate()
+        self.assertEqual(self.check(), ([], 1))
+
+    def test_off_topic_late_row_changes_nothing(self):
+        self.db.add(9004, "2026-11-25", "Wired", -0.9, "A phone review", self.LATE, about_ai=False)
+        self.db.reaggregate()
+        self.assertEqual(self.check(), ([], 0))
+
+    def test_deleted_cited_headline_fails_beside_late_rows(self):
+        self.add_late()
+        self.db.delete(1)
+        self.assertTrue(any("headline 1 " in x and "no longer on the site" in x for x in self.check()[0]))
+
+    def test_deleted_cited_headline_reingested_late_fails(self):
+        was = self.db.row(1)
+        self.db.delete(1)
+        self.db.add(9005, was["date"], was["source"], was["score"], was["title"], self.LATE)
+        self.db.reaggregate()
+        self.assertTrue(any("headline 1 " in x and "no longer on the site" in x for x in self.check()[0]))
+
+    def test_rescored_cited_headline_fails_beside_late_rows(self):
+        self.add_late()
+        self.db.row(2)["score"] = -0.3
+        self.assertIn(f"headline 2 score: {M}0.70 -> {M}0.30", self.check()[0])
+
+    def test_dedupe_on_the_day_of_a_late_row_fails(self):
+        self.add_late()
+        self.db.delete(next(r["id"] for r in self.db.rows if r["date"] == "2026-11-25" and r["id"] >= 1000))
+        self.db.reaggregate()
+        out, _ = self.check()
+        self.assertTrue(any(x.startswith("Wed Nov 25 count: ") for x in out), out)
+
+    def test_older_row_brought_back_on_topic_fails(self):
+        self.db.add(8000, "2026-11-25", "Wired", -0.9, "Judged on-topic by a rescore")  # ingested that day
+        self.db.reaggregate()
+        self.assertTrue(any(x.startswith("Wed Nov 25 count: ") for x in self.check()[0]))
+
+    def test_wrong_daily_scores_row_is_not_hidden_by_a_late_row(self):
+        self.add_late()
+        next(d for d in self.db.daily if d["date"] == "2026-11-25")["mean"] = 0.9
+        self.assertTrue(any(x.startswith("Wed Nov 25 mean_display: ") for x in self.check()[0]))
+
+    def test_is_late_compares_seconds(self):
+        for ts, late in (("2026-12-02T17:00:00.9+00:00", False), ("2026-12-02T17:00:01+00:00", True),
+                         ("2026-12-02T16:59:59.999999+00:00", False), ("2026-04-22T15:01:50+00:00", False)):
+            self.assertIs(wp.is_late({"timestamp": ts}, AS_OF), late, ts)
+
+
+class SavedNotes(unittest.TestCase):
+    def test_every_committed_note_says_when_its_facts_were_fetched(self):
+        for path in sorted(wp.OUT_DIR.glob("*-W*.json")):
+            r = json.loads(path.read_text())
+            as_of = wp.record_as_of(r)
+            self.assertIsNotNone(as_of, path.name)
+            self.assertGreater(as_of[:10], r["facts"]["last_complete_day"], path.name)
+            self.assertLessEqual(as_of, r["provenance"]["generated_at"], path.name)
+
+
 class Check(unittest.TestCase):
     """--check: what stops a saved draft from being merged."""
 
@@ -1250,7 +1418,7 @@ class Check(unittest.TestCase):
         self.f = fixture_facts()
         self.hs = [h for h in fixture_headlines()]
         r = wp.generate(self.f, FakeClient([response(good_post(self.f)), reviewed()]), log=lambda *_: None)
-        self.record = wp.make_record("2026-W48", r, self.f, 2.0, "t", dt.datetime(2026, 12, 2))
+        self.record = wp.make_record("2026-W48", r, self.f, 2.0, AS_OF, dt.datetime(2026, 12, 2))
 
     def test_reviewed_draft_passes(self):
         self.assertEqual(wp.check_problems(self.record, self.f, self.hs), [])
@@ -1258,6 +1426,11 @@ class Check(unittest.TestCase):
     def test_unreviewed_draft_does_not(self):
         self.record["review"] = None
         self.assertIn("not reviewed", wp.check_problems(self.record, self.f, self.hs)[0])
+
+    def test_record_without_a_fetch_time_does_not(self):
+        for at in (None, "t", "2026-12-02"):
+            self.record["provenance"]["data_fetched_at"] = at
+            self.assertIn("when its facts were fetched", wp.check_problems(self.record, self.f, self.hs)[0])
 
     def test_open_finding_does_not(self):
         self.record["review"]["open"] = [issue()]
@@ -1282,7 +1455,7 @@ class Check(unittest.TestCase):
         bad = good_post(self.f)
         bad["direction"] = "down"
         r = wp.generate(self.f, FakeClient([response(bad), response(bad)]), log=lambda *_: None)
-        md = wp.render_markdown(wp.make_record("2026-W48", r, self.f, 2.0, "t", dt.datetime(2026, 12, 2)))
+        md = wp.render_markdown(wp.make_record("2026-W48", r, self.f, 2.0, AS_OF, dt.datetime(2026, 12, 2)))
         self.assertIn("Review: not run (the validator rejected the draft", md)
 
     def test_older_prompt_is_fine_once_validated_and_reviewed(self):

@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "crypto";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { MCP_CACHE_TAG } from "@/lib/mcp/source";
 
 // Called by the ingest workflow right after it writes new data, so pages
 // pick it up within a minute instead of waiting out the 6h ISR window (the
@@ -39,6 +40,8 @@ export async function POST(request: Request) {
   // Every page under the root layout: dashboard, leaderboard, monthly, days.
   revalidatePath("/", "layout");
   for (const path of ROUTE_HANDLERS) revalidatePath(path);
+  // The MCP server's data cache (lib/mcp/source.ts).
+  revalidateTag(MCP_CACHE_TAG, "max");
 
   return Response.json({ revalidated: true, at: new Date().toISOString() });
 }

@@ -3,9 +3,10 @@ name: Audit published weekly notes
 # A weekly note at /weekly/<week> shows figures frozen when it was drafted.
 # The site can't compare them with the database at render time, so this does
 # it once a day: scripts/publish_weekly.py with no arguments rebuilds each
-# published note's facts from the live data and exits 1 when one no longer
-# matches (a dedupe, rescore or reaggregate, a headline ingested late) or no
-# longer passes the validator or its review. Read-only: it changes nothing
+# published note's facts from the live data, leaving out headlines ingested
+# after that note's facts were fetched, and exits 1 when one no longer matches
+# (a dedupe, rescore or reaggregate) or no longer passes the validator or its
+# review. Read-only: it changes nothing
 # and takes nothing down. It opens an issue saying which notes and why.
 
 on:
@@ -63,7 +64,7 @@ jobs:
             try { log = fs.readFileSync('audit.log', 'utf8'); } catch (e) {}
             const drifted = log.includes('NO LONGER PASSES');
             // The failing notes and their reasons; the passing ones are noise here.
-            const lines = log.split('\n').filter((l) => !/published, still passes$/.test(l));
+            const lines = log.split('\n').filter((l) => !/published, still passes( \(|$)/.test(l));
             const shown = lines.slice(-80).join('\n').trim() || '(the audit printed nothing)';
             const what = drifted
               ? 'One or more published weekly notes no longer match the live data, so the site is showing figures or headlines that have changed.'

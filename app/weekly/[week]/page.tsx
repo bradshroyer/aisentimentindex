@@ -34,7 +34,8 @@ import {
 // without a published note is a real 404.
 //
 // What is left out on purpose: the record's DRAFT label, the review's notes
-// for the editor, its failures, attempts and provenance.
+// for the editor, its failures, attempts and provenance (except the
+// day its facts were fetched, shown as "Figures as of ...").
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -372,6 +373,9 @@ export default async function WeeklyNotePage({ params }: Props) {
               countLabel={`${facts.index.count.toLocaleString("en-US")} headlines · ${daysWithData} days`}
             />
           </div>
+          <p className="mt-4 text-xs text-text-secondary leading-relaxed">
+            Figures as of {longDate(note.asOf)}; later-arriving headlines are not included.
+          </p>
         </section>
 
         <div className="animate-in delay-2 space-y-9">
@@ -472,7 +476,8 @@ export default async function WeeklyNotePage({ params }: Props) {
           <SectionHeading>Day by day</SectionHeading>
           <DayTable facts={facts} />
           <p className="mt-3 text-[11px] font-mono text-text-tertiary leading-relaxed">
-            Each day&rsquo;s mean and headline count (N). Select a day for its headlines.
+            Each day&rsquo;s mean and headline count (N). Select a day for its headlines; that page also
+            counts any that arrived after {longDate(note.asOf)}.
             {facts.days.some((d) => d.low_volume) &&
               ` A day marked thin had fewer than ${facts.low_volume_threshold} headlines, too few for the note to name it.`}
           </p>
@@ -510,7 +515,9 @@ export default async function WeeklyNotePage({ params }: Props) {
             </p>
             <p>
               The note reports what the outlets published; nobody at the index checked the stories themselves.
-              Its figures are as the index stood on {longDate(facts.data_through)}. Scoring is described in the{" "}
+              Its figures are as the index stood on {longDate(note.asOf)}. Outlets&rsquo; feeds sometimes deliver
+              a story weeks after its date; one that arrives later counts on its day page but not here.
+              Scoring is described in the{" "}
               <Link href="/methodology" className={LINK_CLASS}>
                 methodology
               </Link>

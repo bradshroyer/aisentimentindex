@@ -26,6 +26,27 @@ export function SectionHeading({ children }: { children: React.ReactNode }) {
   );
 }
 
+export function Code({ label, children }: { label: string; children: React.ReactNode }) {
+  // Focusable so keyboard users can scroll a sample that overflows.
+  return (
+    <pre
+      tabIndex={0}
+      role="region"
+      aria-label={label}
+      className="rounded-lg border border-border bg-surface-alt px-4 py-3 overflow-x-auto text-[12px] leading-relaxed font-mono text-text-primary">
+      <code>{children}</code>
+    </pre>
+  );
+}
+
+export function Mono({ children }: { children: React.ReactNode }) {
+  return (
+    <code className="font-mono text-[0.85em] text-text-primary bg-surface-alt rounded px-1.5 py-0.5 whitespace-nowrap">
+      {children}
+    </code>
+  );
+}
+
 export interface Crumb {
   label: string;
   href?: string;

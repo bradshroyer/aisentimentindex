@@ -58,6 +58,13 @@ visible difference; regenerate rather than merge a draft that fails it. It also
 runs today's validator on the saved text and requires a passed review of it, so
 a hand edit that breaks a rule, or a draft from before the review step, fails.
 
+A headline that arrives late is not drift. Feeds sometimes deliver a story weeks
+after its date, so a finished week can still gain one. A note is true as of the
+moment its facts were fetched (provenance.data_fetched_at, shown on the page as
+"Figures as of ..."), so --check compares it with the data without the rows
+ingested after that moment (see as_of_daily). Anything else that changed under
+it, such as a deleted or rescored row from before then, still fails.
+
 Backfill: a note drafted more than 14 days after its week ended is labelled
 retrospective ("retrospective": true and "written_on" in the JSON, and a plain
 line under the DRAFT line in the .md), so nobody reads it as written at the
@@ -256,6 +263,90 @@ def fetch_week_headlines(sb, start: dt.date, end: dt.date, sources: list) -> lis
                         .in_("source", sources).order("id"))
     # NULL (VADER fallback, unjudged) counts as relevant, as on the site.
     return [r for r in rows if r.get("about_ai") is not False]
+
+
+# ── The data as of a note's fetch ──
+#
+# A headline's `timestamp` is when the ingest read it from its feed, for every
+# row of the RSS-only period. (NewsAPI.ai backfill rows carry the article's
+# publish time instead, but the last of those is dated 2026-04-22, before
+# COMPARISON_START, so no week here holds one.) The row is written a few
+# minutes later, once scored: a draft whose fetch falls in that gap would miss
+# a row that looks older than it, and --check then reports the difference.
+
+_AS_OF_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00")
+
+
+def record_as_of(record: dict) -> Optional[str]:
+    """When a note's facts were fetched (UTC, whole seconds), or None if the
+    record doesn't say. Set once, by the run that drafted it."""
+    at = (record.get("provenance") or {}).get("data_fetched_at")
+    return at if isinstance(at, str) and _AS_OF_RE.fullmatch(at) else None
+
+
+def is_late(row: dict, as_of: str) -> bool:
+    """Was this row ingested after as_of? Both are UTC ISO strings; compared to
+    the second, and a tie is not late (so it would show up as drift)."""
+    return row["timestamp"][:19] > as_of[:19]
+
+
+def as_of_daily(daily: list, day_rows: list, as_of: str) -> list:
+    """daily_scores as they stood at as_of. `day_rows` holds every on-topic row
+    of each day that has a late one; those days are aggregated again, by the
+    ingest's own function, without the late rows. All other days are returned
+    as stored.
+
+    A stored day that doesn't equal the aggregate of all its rows is also left
+    as stored, so a wrong or outdated daily_scores row is compared as it is and
+    can't be hidden by the recalculation."""
+    from fetch_and_build import aggregate_daily
+
+    keys = ("mean", "count", "pos", "neg", "neu", "by_source")
+    now = aggregate_daily(day_rows)
+    then = aggregate_daily([r for r in day_rows if not is_late(r, as_of)])
+    out = []
+    for d in daily:
+        full = now.get(d["date"])
+        if full is None or any(d.get(k) != full[k] for k in keys):
+            out.append(d)
+        elif d["date"] in then:
+            out.append({**d, **{k: then[d["date"]][k] for k in keys}})
+        # else: every headline of that day came later; it had no row then
+    return out
+
+
+def fetch_late_days(sb, end: dt.date, sources: list, as_of: str) -> list:
+    """Every on-topic row of each day, from COMPARISON_START to `end`, that has
+    one ingested after as_of. Earlier weeks count too: the week before feeds the
+    change, and the "highest since" comparisons read all of them."""
+    late = _fetch_pages(lambda: sb.table("headlines").select("id,date,about_ai")
+                        .gte("date", COMPARISON_START.isoformat()).lte("date", end.isoformat())
+                        .gt("timestamp", as_of).in_("source", sources).order("id"))
+    dates = sorted({r["date"] for r in late if r.get("about_ai") is not False})
+    if not dates:
+        return []
+    rows = _fetch_pages(lambda: sb.table("headlines").select("id,source,date,timestamp,score,about_ai")
+                        .in_("date", dates).in_("source", sources).order("id"))
+    return [r for r in rows if r.get("about_ai") is not False]
+
+
+def facts_for_check(sb, record: dict, daily: list, sources: list, annotations: list, today: dt.date) -> tuple:
+    """(facts, headlines, number of late rows set aside) for comparing a saved
+    note with the live data as of the note's own fetch. A record without a
+    fetch time is compared with everything (and check_problems rejects it)."""
+    start, end = week_bounds(record["week"])
+    headlines = fetch_week_headlines(sb, start, end, sources)
+    as_of, late = record_as_of(record), 0
+    if as_of:
+        day_rows = fetch_late_days(sb, end, sources, as_of)
+        late = sum(1 for r in day_rows if is_late(r, as_of))
+        daily = as_of_daily(daily, day_rows, as_of)
+        headlines = [h for h in headlines if not is_late(h, as_of)]
+    return build_facts(record["week"], daily, headlines, sources, annotations, today), headlines, late
+
+
+def late_note(late: int) -> str:
+    return f" ({late} later-arriving headline{'' if late == 1 else 's'} up to this week not counted)" if late else ""
 
 
 # ── Facts ──
@@ -1432,8 +1523,9 @@ def validate(post: dict, facts: dict, sources_file: Path = SOURCES_FILE) -> list
 
 def drift(record: dict, live_facts: dict, live_headlines: list) -> list:
     """Every way a saved draft's facts now differ from the database, as
-    "what: frozen -> live" strings. Empty means the note still matches the
-    site. Compares what a reader sees (display strings, counts, comparisons)
+    "what: frozen -> live" strings. Empty means the note still holds. The live
+    side comes from facts_for_check, so headlines ingested after the note's
+    facts were fetched are already set aside. Compares what a reader sees (display strings, counts, comparisons)
     and every headline the note cites or picks, not the raw floats or the
     pool, so a later rescore that changes nothing visible passes."""
     frozen, out = record["facts"], []
@@ -1720,6 +1812,8 @@ def check_problems(record: dict, live_facts: dict, live_headlines: list) -> list
     problems = drift(record, live_facts, live_headlines)
     if record.get("status") != "DRAFT":
         problems.insert(0, f"status is {record.get('status')}, not DRAFT")
+    if not record_as_of(record):
+        problems.append("the record doesn't say when its facts were fetched (provenance.data_fetched_at)")
     if record.get("post"):
         problems += [f"validator: {f}" for f in validate(record["post"], record["facts"])]
     rev = record.get("review")
@@ -1749,8 +1843,8 @@ def main() -> int:
     parser.add_argument("week", help="ISO week, e.g. 2026-W48")
     parser.add_argument("--dry-run", action="store_true", help="print the facts; no API call, no files")
     parser.add_argument("--check", action="store_true",
-                        help="compare the saved draft with the live data; no API call. Exit 1 on any "
-                             "difference. Run before merging a note.")
+                        help="compare the saved draft with the live data as of the draft's fetch; no API "
+                             "call. Exit 1 on any difference. Run before merging a note.")
     parser.add_argument("--review", action="store_true",
                         help="run the review step on the saved draft (review, revise on what it finds, review "
                              "again) instead of drafting a new one")
@@ -1772,6 +1866,9 @@ def main() -> int:
     today = parse_date(args.today) if args.today else dt.datetime.now(dt.timezone.utc).date()
     start, end = week_bounds(args.week)
     sources = load_sources()
+    saved = None
+    if args.check or args.review:
+        saved = json.loads((Path(args.out) / f"{args.week}.json").read_text())
     sb = supabase_client()
     fetched_at = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     daily = fetch_daily_scores(sb)
@@ -1781,8 +1878,12 @@ def main() -> int:
     except IncompleteWeek as e:
         print(f"Refusing: {e}", file=sys.stderr)
         return 2
-    headlines = fetch_week_headlines(sb, start, end, sources)
-    facts = build_facts(args.week, daily, headlines, sources, load_annotations(), today)
+    late = 0
+    if saved:  # as of the saved draft's own fetch, not now
+        facts, headlines, late = facts_for_check(sb, saved, daily, sources, load_annotations(), today)
+    else:
+        headlines = fetch_week_headlines(sb, start, end, sources)
+        facts = build_facts(args.week, daily, headlines, sources, load_annotations(), today)
     if not facts["consistency"]["per_day_match"]:
         print("warning: headline counts per day differ from daily_scores (aggregation may lag)",
               file=sys.stderr)
@@ -1793,11 +1894,11 @@ def main() -> int:
 
     if args.check:
         path = Path(args.out) / f"{args.week}.json"
-        record = json.loads(path.read_text())
+        record = saved
         problems = check_problems(record, facts, headlines)
         if not problems:
-            print(f"OK: {path} matches the live data ({len(headlines)} headlines, through "
-                  f"{facts['data_through']}), passes the validator and passed the review.")
+            print(f"OK: {path} matches the live data as of {record_as_of(record)}, {len(headlines)} "
+                  f"headlines{late_note(late)}; it passes the validator and passed the review.")
             return 0
         print(f"NOT READY: {path} can't be merged as it stands:")
         for x in problems:
@@ -1806,7 +1907,7 @@ def main() -> int:
 
     if args.review:
         path = Path(args.out) / f"{args.week}.json"
-        record = json.loads(path.read_text())
+        record = saved
         moved = drift(record, facts, headlines)
         if moved or not record.get("post"):
             print(f"Refusing: {path} " + ("no longer matches the live data" if moved else "has no draft text")
