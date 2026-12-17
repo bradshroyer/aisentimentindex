@@ -3,7 +3,7 @@
   "name": "io.github.bradshroyer/ai-sentiment-index",
   "title": "AI Sentiment Index",
   "description": "Daily media sentiment toward AI across 13 news outlets: index, outlet rankings, scored headlines.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://sentimentindex.ai/mcp-docs",
   "repository": {
     "url": "https://github.com/bradshroyer/aisentimentindex",
