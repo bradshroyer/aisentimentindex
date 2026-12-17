@@ -83,6 +83,7 @@ export async function GET() {
     `- [Neuralese](${SITE_URL}/neuralese): what the word means, drafted by Claude with numbered sources, and a dated snapshot of where things stood (last revised ${longDate(CURATED.reviewed)}), plus a weekly tracker of the headlines the index collects from its outlets on whether people can read how AI models reason (through ${longDate(TRACKER.through)})`,
     `- [Methodology](${SITE_URL}/methodology): scoring approach, model choice, pipeline, collection eras, weighting, limitations`,
     `- [Data & API](${SITE_URL}/data): endpoint documentation, fields, license`,
+    `- [MCP server](${SITE_URL}/mcp-docs): connect Claude or any MCP client to ${SITE_URL}/mcp (Streamable HTTP, read-only, no sign-in) for the index, outlet rankings and scored headlines`,
     `- [About](${SITE_URL}/about): who runs it, independence, changelog`,
     "",
     "## Data (free, no key, MIT license)",
