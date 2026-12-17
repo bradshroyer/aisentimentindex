@@ -22,6 +22,8 @@ import {
 // storage, third-party sharing, retention and contact. Keep it true to the
 // code: if logging, analytics, caching or the rate limiter change, change
 // this page in the same commit and bump UPDATED.
+// Log retention: Vercel Pro keeps runtime logs 1 day, 30 with Observability
+// Plus; the team has an observability entitlement, so the page says 30.
 
 const UPDATED = "2026-12-16";
 
@@ -115,7 +117,7 @@ export default function PrivacyPage() {
                 is filed under its words, dates and outlet; the cache holds no IP address or other identifier.
               </li>
               <li>
-                The hosting platform&rsquo;s request logs (path, time, status, user agent) are kept for up to one day and
+                The hosting platform&rsquo;s request logs (path, time, status, user agent) are kept for up to 30 days and
                 used only to find faults. Errors are logged without the tool&rsquo;s arguments.
               </li>
             </ul>
