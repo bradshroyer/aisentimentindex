@@ -8,7 +8,7 @@ export const SITE_HOST = new URL(SITE_URL).host;
 export const SITE_NAME = "AI Sentiment Index";
 
 /** Veteran Design's contact address: privacy, security and MCP support (/privacy, /mcp-docs). */
-export const CONTACT_EMAIL = "brad@veterandesign.com";
+export const CONTACT_EMAIL = "hello@veterandesign.com";
 
 /** og:site_name — the name plus the domain, so a shared card names both. */
 export const OG_SITE_NAME = `${SITE_NAME} (${SITE_HOST})`;
