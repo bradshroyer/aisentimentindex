@@ -5,6 +5,7 @@ import type { Headline, DailyScore } from "@/lib/types";
 import { SOURCES, TIME_RANGES } from "@/lib/types";
 import { fetchHeadlinesRange } from "@/lib/clientData";
 import { trailingAverage } from "@/lib/home";
+import { isHomeClick, takeHomeRequest } from "@/lib/homeLink";
 import { formatScore, shortDate, toneClass } from "@/lib/format";
 import {
   getGranularity,
@@ -74,7 +75,7 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUt
      one. Reading the URL during the first render would either bail out of
      static rendering (useSearchParams) or mismatch the server HTML. */
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(takeHomeRequest() ? "" : window.location.search);
     const src = params.get("source");
     if (src && (SOURCES as readonly string[]).includes(src)) setSelectedSource(src);
     const r = params.get("range");
@@ -111,8 +112,7 @@ export function Dashboard({ dailyScores, initialHeadlines, initialSince, todayUt
   // Next treats it as no navigation, so without this the filters would stay.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (!(e.target instanceof Element) || !e.target.closest('a[href="/"]')) return;
+      if (!isHomeClick(e)) return;
       e.preventDefault();
       setSelectedSource("All");
       setSelectedRange(30);

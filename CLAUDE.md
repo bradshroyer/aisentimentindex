@@ -233,7 +233,7 @@ day, week, month and year pages: the neutral data surfaces.
 The theme follows the visitor's system setting until they use the toggle. No decorative
 effects: the noise overlay, glows, hover lift, entrance animations and the ✦ ornament were
 removed in 2026-12 because they read as AI-generated styling and delayed the text. Don't add
-them back. (`/weekly` files may still carry the dead class names; they do nothing.)
+them back.
 
 ### Accessibility
 Light-mode `--color-positive/negative/accent` are text-strength (AA on white and the
@@ -515,7 +515,7 @@ Three tables:
 IMPORTANT: Don't `json.dumps()` JSONB fields before upserting — supabase-py handles serialization automatically. Double-encoding causes string-instead-of-object bugs.
 
 ### Chart interaction
-Click a data point → filters headlines to that day, highlights the point red. Click again or click empty area to deselect. Source filter + time range interact with the selection.
+Click a data point → filters headlines to that day and highlights the point. Click again or click empty area to deselect. A link to exactly `/` always opens the default view, from any page (`lib/homeLink.ts`: Next can otherwise bring back the query the page was first opened with). Source filter + time range interact with the selection.
 
 Notable days from `data/spike_annotations.json` are marked with small ▲/▼ triangles on a
 rail **above** the plot (diamond when a week/month holds both directions); the label shows

@@ -98,7 +98,7 @@ function DayTable({ facts }: { facts: WeeklyFacts }) {
   const grid = "grid grid-cols-[minmax(0,8.5rem)_1fr_4ch_6ch]";
   const row = `${grid} gap-3 items-center px-4 py-2.5 border-b border-border last:border-b-0 text-xs font-mono`;
   return (
-    <div className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+    <div className="rounded-xl border border-border bg-card overflow-hidden">
       <div className={`${grid} ${TABLE_HEAD}`}>
         <span>Day</span>
         {BAR_LEGEND}
@@ -155,7 +155,7 @@ function OutletTable({ facts }: { facts: WeeklyFacts }) {
     ? "grid grid-cols-[minmax(0,9rem)_1fr_5ch_6ch] sm:grid-cols-[minmax(0,10rem)_1fr_6ch_6ch_6ch]"
     : "grid grid-cols-[minmax(0,9rem)_1fr_6ch]";
   return (
-    <div className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+    <div className="rounded-xl border border-border bg-card overflow-hidden">
       <div className={`${grid} ${TABLE_HEAD}`}>
         <span>Outlet</span>
         {BAR_LEGEND}
@@ -331,7 +331,7 @@ export default async function WeeklyNotePage({ params }: Props) {
       />
 
       <article className="max-w-3xl mx-auto space-y-12">
-        <header className="animate-in space-y-5">
+        <header className="space-y-5">
           <Breadcrumbs items={crumbs} />
           {!note.published && (
             <p className="rounded-lg border border-accent/40 bg-accent/5 px-4 py-3 text-xs font-mono text-text-primary leading-relaxed">
@@ -353,7 +353,7 @@ export default async function WeeklyNotePage({ params }: Props) {
           </p>
         </header>
 
-        <section className="animate-in delay-1 rounded-xl border border-border bg-card card-glow px-5 py-5 sm:px-6 sm:py-6">
+        <section className="rounded-xl border border-border bg-card px-5 py-5 sm:px-6 sm:py-6">
           <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-text-tertiary">
             Weekly mean &middot; {note.label}
           </p>
@@ -378,7 +378,7 @@ export default async function WeeklyNotePage({ params }: Props) {
           </p>
         </section>
 
-        <div className="animate-in delay-2 space-y-9">
+        <div className="space-y-9">
           {post.sections.map((s) => {
             const marks = (s.cites ?? []).flatMap((id) => {
               const h = numberOf.get(id);
@@ -417,10 +417,10 @@ export default async function WeeklyNotePage({ params }: Props) {
         </div>
 
         {picks.length > 0 && (
-          <section className="animate-in delay-3">
+          <section>
             <SectionLabel>Worth reading</SectionLabel>
             <SectionHeading>Picked from the week</SectionHeading>
-            <ul role="list" className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+            <ul role="list" className="rounded-xl border border-border bg-card overflow-hidden">
               {picks.map((h) => (
                 <li key={h.id} className="flex items-start gap-3 px-4 py-3.5 border-b border-border/60 last:border-b-0">
                   <ScoredHeadline
@@ -440,10 +440,10 @@ export default async function WeeklyNotePage({ params }: Props) {
         )}
 
         {cited.length > 0 && (
-          <section className="animate-in delay-3">
+          <section>
             <SectionLabel>Sources</SectionLabel>
             <SectionHeading>The {cited.length} headlines this note cites</SectionHeading>
-            <ol role="list" className="rounded-xl border border-border bg-card card-glow overflow-hidden">
+            <ol role="list" className="rounded-xl border border-border bg-card overflow-hidden">
               {cited.map((h) => (
                 <li
                   key={h.id}
@@ -471,7 +471,7 @@ export default async function WeeklyNotePage({ params }: Props) {
           </section>
         )}
 
-        <section className="animate-in delay-4">
+        <section>
           <SectionLabel>The week&rsquo;s data</SectionLabel>
           <SectionHeading>Day by day</SectionHeading>
           <DayTable facts={facts} />
@@ -484,7 +484,7 @@ export default async function WeeklyNotePage({ params }: Props) {
         </section>
 
         {facts.outlets.length > 1 && (
-          <section className="animate-in delay-4">
+          <section>
             <SectionLabel>By outlet</SectionLabel>
             <SectionHeading>Outlets, most positive to most critical</SectionHeading>
             <OutletTable facts={facts} />
@@ -496,7 +496,7 @@ export default async function WeeklyNotePage({ params }: Props) {
           </section>
         )}
 
-        <section id="method" className="animate-in delay-5 scroll-mt-10">
+        <section id="method" className="scroll-mt-10">
           <SectionLabel>Method</SectionLabel>
           <SectionHeading>How this note was made</SectionHeading>
           <div className="space-y-3 text-sm text-text-secondary leading-relaxed">

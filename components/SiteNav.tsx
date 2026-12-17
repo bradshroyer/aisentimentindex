@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { isHomeClick, requestHome } from "@/lib/homeLink";
 
 // At most six items; About lives in the footer.
 const LINKS = [
@@ -15,6 +17,17 @@ const LINKS = [
 
 export function SiteNav() {
   const pathname = usePathname();
+
+  // Covers every link to "/" on the page (nav, brand, breadcrumbs). On the
+  // homepage itself the Dashboard handles the click.
+  useEffect(() => {
+    if (pathname === "/") return;
+    const onClick = (e: MouseEvent) => {
+      if (isHomeClick(e)) requestHome();
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [pathname]);
 
   return (
     <nav
