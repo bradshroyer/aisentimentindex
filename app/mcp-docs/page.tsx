@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_URL, pageMeta } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_URL, pageMeta } from "@/lib/site";
 import { ACTIVE_SOURCE_COUNT } from "@/lib/types";
 import { PER_IP_LIMITS } from "@/lib/mcp/guard";
 import { SERVER_NAME, SUPPORT_URL } from "@/lib/mcp/server";
@@ -306,9 +306,13 @@ export default function McpDocsPage() {
             <Link href="/privacy" className={LINK_CLASS}>
               privacy policy
             </Link>
-            . Questions, bugs or data problems:{" "}
+            . Questions or support: email{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className={LINK_CLASS}>
+              {CONTACT_EMAIL}
+            </a>
+            . Bugs and data problems can also go to{" "}
             <a href={SUPPORT_URL} className={LINK_CLASS} target="_blank" rel="noopener noreferrer">
-              open an issue
+              GitHub issues
             </a>
             .
           </p>

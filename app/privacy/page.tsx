@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_HOST, SITE_URL, pageMeta } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_HOST, SITE_URL, pageMeta } from "@/lib/site";
 import { longDate } from "@/lib/format";
 import { PER_IP_LIMITS } from "@/lib/mcp/guard";
 import { SUPPORT_URL } from "@/lib/mcp/server";
@@ -164,9 +164,13 @@ export default function PrivacyPage() {
           </div>
           <Block title="Contact">
             <p>
-              For privacy questions, requests or security reports, open an issue on the{" "}
+              For privacy questions, requests or security reports, email Veteran Design at{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className={LINK_CLASS}>
+                {CONTACT_EMAIL}
+              </a>
+              . Bugs and data problems can also go to the{" "}
               <a href={SUPPORT_URL} className={LINK_CLASS} target="_blank" rel="noopener noreferrer">
-                project&rsquo;s GitHub
+                project&rsquo;s GitHub issues
               </a>
               . The index keeps no personal data it could look up, correct or delete, beyond the short-lived logs above.
             </p>
