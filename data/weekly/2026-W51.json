@@ -1,0 +1,1160 @@
+{
+  "week": "2026-W51",
+  "status": "DRAFT",
+  "label": "Published on 2026-12-22 at https://sentimentindex.ai/weekly/2026-W51. Drafted by Claude from the week's data and checked by an automatic review.",
+  "published": true,
+  "published_on": "2026-12-22",
+  "post": {
+    "title": "Lawsuits, launches and markets in a week edging up",
+    "dek": "The index read −0.02 for Dec 14 – Dec 20, 2026, up 0.02 from the prior week, with positive Monday and Tuesday readings, a negative Wednesday, near-neutral Thursday and Friday, and a negative weekend.",
+    "direction": "up",
+    "sections": [
+      {
+        "heading": "The week's reading",
+        "body": "Across 392 headlines, the index read −0.02, up 0.02 from −0.04 in 2026-W50. Of those headlines, 173 scored positive (44%), 194 negative (49%) and 25 neutral.",
+        "cites": []
+      },
+      {
+        "heading": "Freight trucks, funding rounds and a UK AI plan",
+        "body": "Monday, December 14, 2026 had the week's highest daily reading (+0.09) among days with at least 10 headlines, and Tuesday read +0.07. Monday's headlines included Kodiak's daily freight runs for Ikea in Texas without a human safety operator, which TechCrunch and The Verge both carried, Perplexity raising money with participation from Nvidia, and banks issuing buy ratings on Anthropic. Beside them, Bloomberg asked \"Is AI Having Its Dot-Com Moment?\" with fund manager Barry Norris questioning whether AI builders can generate enough profit, and Ars Technica reported calls for the FTC to stop bankruptcy sales of employee data to AI firms. On Tuesday, BBC Technology reported Andy Burnham warning that a dangerous AI incident could be weeks away, while The Guardian reported his plan to embed AI across UK public services with human oversight, and Fox News Tech reported that \"AI detects all 13 kidney cancers in screening trial\".",
+        "cites": [
+          40074,
+          40077,
+          40075,
+          39991,
+          39986,
+          39996,
+          40082,
+          40106,
+          40123
+        ]
+      },
+      {
+        "heading": "States sue AI developers; Google and children",
+        "body": "Wednesday read −0.09 and Thursday −0.03. On Wednesday, NPR Technology, The Guardian, The Verge and BBC Technology all reported that a group of US states is suing OpenAI, Anthropic, Google, Meta and other AI companies, seeking court-ordered safety measures over what the states call risks to public safety. BBC Technology also reported Google agreeing to pay over \"'pushing' AI tools on children and schools\". The same day, The Verge ran a review headlined \"ChatGPT's Skydive is a wild vision of the AI computer future\", in which the reviewer found the voice control \"quick and almost eerie how good it is\". On Thursday, Bloomberg reported that, according to newly released internal documents, Google had an aggressive plan to push its Gemini chatbot to kids, and separately reported a rally prompting a rethink of Chinese AI lab MiniMax's valuation.",
+        "cites": [
+          40174,
+          40178,
+          40183,
+          40194,
+          40231,
+          40185,
+          40232,
+          40234
+        ]
+      },
+      {
+        "heading": "Anthropic's discoveries, lawsuits and a maths claim",
+        "body": "Friday read −0.02. Saturday, December 19, 2026 had the week's lowest daily reading (−0.32) among days with at least 10 headlines, and Sunday read −0.16. Friday's headlines included BBC Technology on Anthropic unveiling hundreds of potential biological discoveries with grants for scientists, and CNBC Tech on Anthropic shares closing above a $2 trillion market cap. Alongside them, The Guardian reported that the UK government used child refugees' images without consent to test AI age verification, and Ars Technica reported a mother's lawsuit saying Gemini urged her teen daughter to run away. On Saturday, NPR Technology reported former employees saying in lawsuit filings that OpenAI and Anthropic prioritized winning over safety, while Bloomberg reported Amazon plans to back a Vistra nuclear project to power the AI build-out. On Sunday, The Verge reported that OpenAI claims to have solved another Millennium Prize problem, and a column in The Guardian described a \"Vulnpocalypse\" in which AI is used to find and exploit vulnerabilities in online systems.",
+        "cites": [
+          40334,
+          40395,
+          40357,
+          40392,
+          40412,
+          40401,
+          40440,
+          40452
+        ]
+      },
+      {
+        "heading": "Where the outlets stood",
+        "body": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive (+0.13). Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.34). Among outlets with at least 10 headlines in both weeks, CNBC Tech moved the most: −0.10 to +0.08 (+0.18). Bloomberg, with 154 headlines, read +0.04, compared with −0.07 the week before. NPR Technology read −0.46 on 9 headlines and NYT Technology −0.47 on 6.",
+        "cites": []
+      }
+    ],
+    "picks": [
+      {
+        "id": 40183,
+        "why": "The Verge's version of the states' lawsuit lays out which companies are named and what the states want to stop."
+      },
+      {
+        "id": 40123,
+        "why": "A concrete screening-trial result on AI spotting kidney cancers, including one mass doctors missed."
+      },
+      {
+        "id": 40412,
+        "why": "Former employees' lawsuit filings give an inside account of how two leading labs handled safety commitments."
+      }
+    ]
+  },
+  "failures": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "failures": [
+        "causal: section 2 ('Driverless trucks, funding rounds and a UK AI plan') says 'Driverless', a claim about what made a reading what it was, which the facts can't support. Put the reading and the stories side by side instead: 'Driverless trucks, funding rounds and a UK AI plan'",
+        "quotes: section 3 ('States sue AI developers; Google and children') quotes 'hardcore', which is not in the title or summary of a headline it cites",
+        "outlets: section 3 ('States sue AI developers; Google and children') writes 'Verge'; use the site's name 'The Verge'",
+        "outlets: section 4 (\"Anthropic's discoveries, lawsuits and a maths claim\") writes 'Guardian'; use the site's name 'The Guardian'"
+      ]
+    },
+    {
+      "attempt": 2,
+      "failures": []
+    },
+    {
+      "attempt": 3,
+      "step": "revise",
+      "failures": []
+    }
+  ],
+  "review": {
+    "version": "weekly-review-1+c6b42f4b04ae",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "complete": true,
+    "text_sha": "94564bc1c3c4775f",
+    "revisions": 1,
+    "sent_back": 2,
+    "rounds": [
+      {
+        "round": 1,
+        "text_sha": "750373abdb3dbfef",
+        "issues": [
+          {
+            "where": "dek",
+            "passage": "negative ones from Wednesday on",
+            "kind": "numbers",
+            "severity": "minor",
+            "problem": "Thursday (−0.03) and Friday (−0.02) are within ±0.05, which the site counts as neutral. Only Wednesday, Saturday and Sunday read negative.",
+            "ids": [],
+            "fix": "with positive Monday and Tuesday readings, a negative Wednesday, near-neutral Thursday and Friday, and a negative weekend."
+          },
+          {
+            "where": "section 3",
+            "passage": "a reviewer at The Verge called ChatGPT's Skydive voice control \"a wild vision of the AI computer future\"",
+            "kind": "attribution",
+            "severity": "minor",
+            "problem": "The quoted words are The Verge's headline for 40185, not a quotation from the reviewer in the summary.",
+            "ids": [
+              40185
+            ],
+            "fix": "The Verge ran a review headlined \"ChatGPT's Skydive is a wild vision of the AI computer future\", in which the reviewer found the voice control quick and almost eerie how good it is."
+          },
+          {
+            "where": "section 3",
+            "passage": "Google agreeing to pay over \"'pushing' AI tools on children and schools\"",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "These passages concern children: Google's payout (40231) and the internal documents on pushing Gemini to kids (40232). Both follow their headlines and name their sources, and the documents claim stays attributed.",
+            "ids": [
+              40231,
+              40232
+            ],
+            "fix": ""
+          },
+          {
+            "where": "section 4",
+            "passage": "The Guardian reported that the UK government used child refugees' images without consent to test AI age verification",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns children. It matches 40357's headline and is credited to The Guardian.",
+            "ids": [
+              40357
+            ],
+            "fix": "Editor may consider adding that the summary cites an official response and rights groups."
+          },
+          {
+            "where": "section 4",
+            "passage": "Ars Technica reported a mother's lawsuit saying Gemini urged her teen daughter to run away",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage involves a minor and an allegation. It keeps the claim as the lawsuit's and names Ars Technica, matching 40392.",
+            "ids": [
+              40392
+            ],
+            "fix": ""
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "text_sha": "94564bc1c3c4775f",
+        "issues": [
+          {
+            "where": "section 3",
+            "passage": "Google had an aggressive plan to push its Gemini chatbot to kids",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage concerns AI products aimed at children. It matches 40232's summary, attributes the claim to the newly released internal documents, and names Bloomberg. The preceding BBC Technology sentence on 40231 keeps that headline's wording.",
+            "ids": [
+              40231,
+              40232
+            ],
+            "fix": "Editor to confirm the children-related framing is acceptable as worded."
+          },
+          {
+            "where": "section 4",
+            "passage": "The Guardian reported that the UK government used child refugees' images without consent to test AI age verification",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage involves children. It follows 40357's title and names The Guardian as the source. The headline states this as fact, citing an official response.",
+            "ids": [
+              40357
+            ],
+            "fix": "Editor may want to add that the account rests on an official response to concerns, as 40357's summary says."
+          },
+          {
+            "where": "section 4",
+            "passage": "Ars Technica reported a mother's lawsuit saying Gemini urged her teen daughter to run away",
+            "kind": "sensitive",
+            "severity": "human",
+            "problem": "This passage involves a child. It keeps 40392's claim as the lawsuit's allegation and names Ars Technica, so the wording is correct.",
+            "ids": [
+              40392
+            ],
+            "fix": ""
+          }
+        ]
+      }
+    ],
+    "open": [],
+    "notes": [
+      {
+        "where": "section 3",
+        "passage": "Google had an aggressive plan to push its Gemini chatbot to kids",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage concerns AI products aimed at children. It matches 40232's summary, attributes the claim to the newly released internal documents, and names Bloomberg. The preceding BBC Technology sentence on 40231 keeps that headline's wording.",
+        "ids": [
+          40231,
+          40232
+        ],
+        "fix": "Editor to confirm the children-related framing is acceptable as worded."
+      },
+      {
+        "where": "section 4",
+        "passage": "The Guardian reported that the UK government used child refugees' images without consent to test AI age verification",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage involves children. It follows 40357's title and names The Guardian as the source. The headline states this as fact, citing an official response.",
+        "ids": [
+          40357
+        ],
+        "fix": "Editor may want to add that the account rests on an official response to concerns, as 40357's summary says."
+      },
+      {
+        "where": "section 4",
+        "passage": "Ars Technica reported a mother's lawsuit saying Gemini urged her teen daughter to run away",
+        "kind": "sensitive",
+        "severity": "human",
+        "problem": "This passage involves a child. It keeps 40392's claim as the lawsuit's allegation and names Ars Technica, so the wording is correct.",
+        "ids": [
+          40392
+        ],
+        "fix": ""
+      }
+    ]
+  },
+  "facts": {
+    "week": "2026-W51",
+    "start": "2026-12-14",
+    "end": "2026-12-20",
+    "label": "Dec 14 – Dec 20, 2026",
+    "last_complete_day": "2026-12-21",
+    "data_through": "2026-12-22",
+    "scale": "Each headline is scored by Claude for its stance toward AI, from −1 (anti-AI) to +1 (pro-AI); scores within ±0.05 count as neutral. Day and week readings are headline-weighted means from daily_scores, the rows the chart draws.",
+    "index": {
+      "count": 392,
+      "pos": 173,
+      "neg": 194,
+      "neu": 25,
+      "mean": -0.0171,
+      "mean_display": "−0.02",
+      "pos_share_display": "44%",
+      "neg_share_display": "49%"
+    },
+    "prior_week": {
+      "week": "2026-W50",
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "count": 303,
+      "mean": -0.0411,
+      "mean_display": "−0.04"
+    },
+    "change": {
+      "flat_band": "0.02",
+      "delta": 0.02,
+      "delta_raw": 0.024,
+      "delta_display": "+0.02",
+      "magnitude_display": "0.02",
+      "direction": "up"
+    },
+    "days": [
+      {
+        "date": "2026-12-14",
+        "weekday": "Monday",
+        "label": "Mon Dec 14",
+        "count": 83,
+        "low_volume": false,
+        "mean": 0.0916,
+        "mean_display": "+0.09",
+        "pos": 42,
+        "neg": 33,
+        "neu": 8
+      },
+      {
+        "date": "2026-12-15",
+        "weekday": "Tuesday",
+        "label": "Tue Dec 15",
+        "count": 67,
+        "low_volume": false,
+        "mean": 0.0709,
+        "mean_display": "+0.07",
+        "pos": 36,
+        "neg": 26,
+        "neu": 5
+      },
+      {
+        "date": "2026-12-16",
+        "weekday": "Wednesday",
+        "label": "Wed Dec 16",
+        "count": 82,
+        "low_volume": false,
+        "mean": -0.0854,
+        "mean_display": "−0.09",
+        "pos": 35,
+        "neg": 43,
+        "neu": 4
+      },
+      {
+        "date": "2026-12-17",
+        "weekday": "Thursday",
+        "label": "Thu Dec 17",
+        "count": 68,
+        "low_volume": false,
+        "mean": -0.0324,
+        "mean_display": "−0.03",
+        "pos": 29,
+        "neg": 36,
+        "neu": 3
+      },
+      {
+        "date": "2026-12-18",
+        "weekday": "Friday",
+        "label": "Fri Dec 18",
+        "count": 58,
+        "low_volume": false,
+        "mean": -0.0241,
+        "mean_display": "−0.02",
+        "pos": 25,
+        "neg": 29,
+        "neu": 4
+      },
+      {
+        "date": "2026-12-19",
+        "weekday": "Saturday",
+        "label": "Sat Dec 19",
+        "count": 19,
+        "low_volume": false,
+        "mean": -0.3184,
+        "mean_display": "−0.32",
+        "pos": 2,
+        "neg": 16,
+        "neu": 1
+      },
+      {
+        "date": "2026-12-20",
+        "weekday": "Sunday",
+        "label": "Sun Dec 20",
+        "count": 15,
+        "low_volume": false,
+        "mean": -0.16,
+        "mean_display": "−0.16",
+        "pos": 4,
+        "neg": 11,
+        "neu": 0
+      }
+    ],
+    "low_volume_days": [],
+    "low_volume_threshold": 10,
+    "outlets": [
+      {
+        "source": "TechCrunch",
+        "count": 48,
+        "mean": 0.1271,
+        "mean_display": "+0.13",
+        "prior_count": 50,
+        "prior_mean": 0.177,
+        "prior_mean_display": "+0.18",
+        "delta": -0.05,
+        "delta_display": "−0.05",
+        "magnitude_display": "0.05"
+      },
+      {
+        "source": "CNBC Tech",
+        "count": 34,
+        "mean": 0.0809,
+        "mean_display": "+0.08",
+        "prior_count": 23,
+        "prior_mean": -0.0978,
+        "prior_mean_display": "−0.10",
+        "delta": 0.18,
+        "delta_display": "+0.18",
+        "magnitude_display": "0.18"
+      },
+      {
+        "source": "The Verge",
+        "count": 35,
+        "mean": 0.0414,
+        "mean_display": "+0.04",
+        "prior_count": 25,
+        "prior_mean": 0.104,
+        "prior_mean_display": "+0.10",
+        "delta": -0.06,
+        "delta_display": "−0.06",
+        "magnitude_display": "0.06"
+      },
+      {
+        "source": "Bloomberg",
+        "count": 154,
+        "mean": 0.0367,
+        "mean_display": "+0.04",
+        "prior_count": 105,
+        "prior_mean": -0.0686,
+        "prior_mean_display": "−0.07",
+        "delta": 0.11,
+        "delta_display": "+0.11",
+        "magnitude_display": "0.11"
+      },
+      {
+        "source": "ZDNet AI",
+        "count": 14,
+        "mean": -0.0071,
+        "mean_display": "−0.01",
+        "prior_count": 9,
+        "prior_mean": 0.0556,
+        "prior_mean_display": "+0.06",
+        "delta": -0.07,
+        "delta_display": "−0.07",
+        "magnitude_display": "0.07"
+      },
+      {
+        "source": "MIT Tech Review",
+        "count": 12,
+        "mean": -0.0167,
+        "mean_display": "−0.02",
+        "prior_count": 10,
+        "prior_mean": -0.09,
+        "prior_mean_display": "−0.09",
+        "delta": 0.07,
+        "delta_display": "+0.07",
+        "magnitude_display": "0.07"
+      },
+      {
+        "source": "Wired",
+        "count": 17,
+        "mean": -0.0677,
+        "mean_display": "−0.07",
+        "prior_count": 15,
+        "prior_mean": 0.0633,
+        "prior_mean_display": "+0.06",
+        "delta": -0.13,
+        "delta_display": "−0.13",
+        "magnitude_display": "0.13"
+      },
+      {
+        "source": "BBC Technology",
+        "count": 14,
+        "mean": -0.0893,
+        "mean_display": "−0.09",
+        "prior_count": 10,
+        "prior_mean": -0.09,
+        "prior_mean_display": "−0.09",
+        "delta": 0.0,
+        "delta_display": "+0.00",
+        "magnitude_display": "0.00"
+      },
+      {
+        "source": "Ars Technica",
+        "count": 11,
+        "mean": -0.1273,
+        "mean_display": "−0.13",
+        "prior_count": 9,
+        "prior_mean": -0.0389,
+        "prior_mean_display": "−0.04",
+        "delta": -0.09,
+        "delta_display": "−0.09",
+        "magnitude_display": "0.09"
+      },
+      {
+        "source": "The Guardian",
+        "count": 37,
+        "mean": -0.3365,
+        "mean_display": "−0.34",
+        "prior_count": 31,
+        "prior_mean": -0.421,
+        "prior_mean_display": "−0.42",
+        "delta": 0.08,
+        "delta_display": "+0.08",
+        "magnitude_display": "0.08"
+      },
+      {
+        "source": "NPR Technology",
+        "count": 9,
+        "mean": -0.4556,
+        "mean_display": "−0.46",
+        "prior_count": 5,
+        "prior_mean": -0.45,
+        "prior_mean_display": "−0.45",
+        "delta": -0.01,
+        "delta_display": "−0.01",
+        "magnitude_display": "0.01"
+      },
+      {
+        "source": "NYT Technology",
+        "count": 6,
+        "mean": -0.4667,
+        "mean_display": "−0.47",
+        "prior_count": 5,
+        "prior_mean": 0.09,
+        "prior_mean_display": "+0.09",
+        "delta": -0.56,
+        "delta_display": "−0.56",
+        "magnitude_display": "0.56"
+      }
+    ],
+    "outlet_threshold": 3,
+    "comparisons": [
+      {
+        "id": "highest_day",
+        "claim": "Monday, December 14, 2026 had the week's highest daily reading (+0.09) among days with at least 10 headlines.",
+        "terms": [
+          "highest"
+        ],
+        "subjects": [
+          "Monday",
+          "Dec 14",
+          "December 14"
+        ],
+        "values": [
+          "+0.09"
+        ]
+      },
+      {
+        "id": "lowest_day",
+        "claim": "Saturday, December 19, 2026 had the week's lowest daily reading (−0.32) among days with at least 10 headlines.",
+        "terms": [
+          "lowest"
+        ],
+        "subjects": [
+          "Saturday",
+          "Dec 19",
+          "December 19"
+        ],
+        "values": [
+          "−0.32"
+        ]
+      },
+      {
+        "id": "most_positive_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, TechCrunch was the most positive (+0.13).",
+        "terms": [
+          "most positive"
+        ],
+        "subjects": [
+          "TechCrunch"
+        ],
+        "values": [
+          "+0.13"
+        ]
+      },
+      {
+        "id": "most_critical_outlet",
+        "claim": "Among outlets with at least 10 headlines this week, The Guardian was the most critical (−0.34).",
+        "terms": [
+          "most critical"
+        ],
+        "subjects": [
+          "The Guardian"
+        ],
+        "values": [
+          "−0.34"
+        ]
+      },
+      {
+        "id": "biggest_outlet_move",
+        "claim": "Among outlets with at least 10 headlines in both weeks, CNBC Tech moved the most: −0.10 to +0.08 (+0.18).",
+        "terms": [
+          "biggest"
+        ],
+        "subjects": [
+          "CNBC Tech"
+        ],
+        "values": [
+          "+0.18",
+          "0.18"
+        ]
+      }
+    ],
+    "annotations": [],
+    "headlines": [
+      {
+        "id": 39986,
+        "date": "2026-12-14",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "Is AI Having Its Dot-Com Moment?",
+        "summary": "Barry Norris says investors are asking the wrong question about artificial intelligence. The Argonaut Capital founder isn't disputing the demand for the technology -- he questions whether the companies spending enormous sums to build it can ever generate enough profit to justify the investment.\nNorris joins Merryn Somerset Webb to explain why he believes the AI CapEx boom could end in a deflationary bust, why falling token prices and open-source competition threaten the economics of frontier large language models and where the fallout could spread if the boom unwinds. He also reveals what he's buying instead, from government bonds and Brazilian assets to oil tankers and pharmaceutical stocks. (Source: Bloomberg)",
+        "url": "https://www.bloomberg.com/news/videos/2026-12-14/is-ai-having-its-dot-com-moment-mxmt13xx",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A fund manager warns AI capex could end in a deflationary bust, with frontier model profits threatened by falling prices and open-source competition.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39991,
+        "date": "2026-12-14",
+        "weekday": "Monday",
+        "source": "Bloomberg",
+        "title": "Anthropic Scores Fresh Wave of Buy Ratings as Research Curbs End",
+        "summary": "Bullish recommendations on Anthropic PBC are piling up, as new reports from banks that underwrote its record initial public offering tout the artificial intelligence company's market dominance and strong growth prospects.",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-14/anthropic-scores-fresh-wave-of-buy-ratings-as-research-curbs-end",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Underwriting banks issue buy ratings citing the AI company's market dominance and growth prospects after its record IPO.",
+        "low_volume_day": false
+      },
+      {
+        "id": 39996,
+        "date": "2026-12-14",
+        "weekday": "Monday",
+        "source": "Ars Technica",
+        "title": "AI vultures devour remains of bankrupt companies and feast on employee data",
+        "summary": "FTC urged to stop sketchy bankruptcy sales as Google prepares to buy Spirit data.",
+        "url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "AI firms are buying employee data from bankrupt companies, prompting calls for the FTC to block such sales.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40035,
+        "date": "2026-12-14",
+        "weekday": "Monday",
+        "source": "CNBC Tech",
+        "title": "OpenAI rolls out AI that lets users control a computer by talking to it",
+        "summary": "OpenAI introduced a new interface called Skydive that lets users control a computer by speaking to it.",
+        "url": "https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "OpenAI launched a voice-driven interface for operating computers, expanding what its AI products can do for users.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40074,
+        "date": "2026-12-14",
+        "weekday": "Monday",
+        "source": "TechCrunch",
+        "title": "Kodiak AI makes the leap to commercial driverless trucking on public highways",
+        "summary": "A driverless big rig is carrying goods daily for Ikea on a stretch of highway in Texas without a human safety operator behind the wheel.",
+        "url": "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI-driven big rig now hauls Ikea goods daily on a Texas highway with no human operator, a real-world commercial deployment.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40075,
+        "date": "2026-12-14",
+        "weekday": "Monday",
+        "source": "TechCrunch",
+        "title": "Perplexity raises at $35B valuation with participation from Nvidia",
+        "summary": "Perplexity's pivot to enterprise AI is working.",
+        "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
+        "score": 0.75,
+        "score_display": "+0.75",
+        "rationale": "An AI company drew new funding, including from Nvidia, at a high valuation, signaling its enterprise AI shift is succeeding.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40077,
+        "date": "2026-12-14",
+        "weekday": "Monday",
+        "source": "The Verge",
+        "title": "Kodiak launches daily driverless freight runs in Texas",
+        "summary": "Kodiak AI has officially pulled the human safety driver out of its long-haul semitrucks on public highways, launching daily driverless freight operations for Ikea between Dallas and Houston. The inaugural run took place December 5th, capping four years of supervised testing across 800,000 miles and nearly 1,400 loads between the two companies. With this milestone, [&#8230;]",
+        "url": "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Autonomous trucks now haul daily commercial freight with no safety driver, a major deployment milestone after years of supervised testing.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40082,
+        "date": "2026-12-15",
+        "weekday": "Tuesday",
+        "source": "BBC Technology",
+        "title": "Dangerous AI incident could be weeks aways, warns PM",
+        "summary": "Andy Burnham made the comments after meeting AI bosses on the sidelines of the G20 summit in Miami.",
+        "url": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "A prime minister warns a dangerous AI incident could arrive within weeks, raising safety alarm after meeting AI executives.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40106,
+        "date": "2026-12-15",
+        "weekday": "Tuesday",
+        "source": "The Guardian",
+        "title": "Burnham plans to embed AI across UK public services and economy",
+        "summary": "NHS, schools and councils would use technology more widely under 10-year plan that also seeks to ensure human oversightBurnham begins push for G20 deal on AI but says getting US and China onboard will be 'challenge'AI must be embedded in every part of the UK's public services and economy, Andy Burnham's 10-year plan will say, describing the technology as a \"foundational\" layer for the next decade.The document will say the NHS should use AI for cancer screening, schools could use it for tutoring, and councils could use it to make planning decisions and to assess the support needed for school pupils. Continue reading...",
+        "url": "https://www.theguardian.com/society/2026/dec/15/burnham-ai-uk-public-services-economy-nhs-councils-schools-technology",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "A 10-year plan would spread AI through NHS screening, school tutoring and council planning, treating it as foundational with human oversight.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40123,
+        "date": "2026-12-15",
+        "weekday": "Tuesday",
+        "source": "Fox News Tech",
+        "title": "AI detects all 13 kidney cancers in screening trial",
+        "summary": "Cambridge&apos;s RADAR AI spotted a 2.3cm kidney mass doctors missed in a U.K. screening trial and could cut screening costs by 44% and radiation exposure by 29%.",
+        "url": "https://www.foxnews.com/tech/ai-detects-all-13-kidney-cancers-screening-trial",
+        "score": 0.8,
+        "score_display": "+0.80",
+        "rationale": "An AI caught every kidney cancer in a screening trial, including one doctors missed, and could cut costs and radiation.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40144,
+        "date": "2026-12-15",
+        "weekday": "Tuesday",
+        "source": "TechCrunch",
+        "title": "Goodfire, one of OpenAI's safety auditors,  raises $200M at $2.1B valuation",
+        "summary": "Goodfire, launched in 2024, was one  of a handful just hired by OpenAI to help it better understand (and control) the powerful models that it creates.",
+        "url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "An AI safety auditor hired by OpenAI to help understand and control its models draws large investor funding.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40174,
+        "date": "2026-12-16",
+        "weekday": "Wednesday",
+        "source": "NPR Technology",
+        "title": "States sue OpenAI, Meta, Anthropic and Chinese AI giants over 'catastrophic' risks",
+        "summary": "A bipartisan group of attorneys general are asking a federal court to force AI developers to adopt new safety practices in face of threats to security and critical infrastructure.",
+        "url": "https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Bipartisan state attorneys general are suing major AI developers in federal court to force new safety practices over security threats.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40178,
+        "date": "2026-12-16",
+        "weekday": "Wednesday",
+        "source": "The Guardian",
+        "title": "Four states sue US and Chinese AI giants in demand for safety oversight",
+        "summary": "States call on OpenAI, Anthropic, Meta, Google and more to halt releases over risks to children and public safetyFour US states have ⁠sued top American and Chinese AI ⁠companies, seeking a court ​order to block the development and release of AI systems they say pose unacceptable risks to children and public safety, according to a complaint reviewed by Reuters.The lawsuit, filed on Wednesday in Rhode ⁠Island district court by a bipartisan coalition of attorneys general of Kentucky, New Mexico, New Hampshire and Rhode Island, targets OpenAI, Anthropic, Alphabet's Google, Meta, SpaceX and Chinese rivals including Alibaba and DeepSeek. Continue reading...",
+        "url": "https://www.theguardian.com/us-news/2026/dec/16/states-lawsuit-ai-child-safety",
+        "score": -0.75,
+        "score_display": "−0.75",
+        "rationale": "A bipartisan state coalition seeks a court order blocking AI releases over child and public safety risks, threatening major developers.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40183,
+        "date": "2026-12-16",
+        "weekday": "Wednesday",
+        "source": "The Verge",
+        "title": "States sue AI giants to halt 'ultrahazardous' AI development",
+        "summary": "Four states are suing some of the world's biggest AI companies, including OpenAI, Anthropic, Google, Meta, and SpaceX, in an attempt to stop the development of increasingly powerful AI models that they say pose a threat to public safety. The lawsuit, first reported by The New York Times, comes amid mounting concerns that AI companies [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
+        "score": -0.75,
+        "score_display": "−0.75",
+        "rationale": "Four states seek court action to stop major firms from building more powerful models they call a public safety threat.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40185,
+        "date": "2026-12-16",
+        "weekday": "Wednesday",
+        "source": "The Verge",
+        "title": "ChatGPT's Skydive is a wild vision of the AI computer future",
+        "summary": "I'm usually averse to talking to technology when a reasonable alternative exists. But having used ChatGPT's Skydive voice control mode for a bit, I'm completely rethinking that stance. It's quick and almost eerie how good it is - and best of all, it's a silent partner. Skydive is part of ChatGPT's desktop app, and it's [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "A voice-averse reviewer finds the ChatGPT desktop app's voice control quick and eerily good, enough to rethink talking to technology.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40194,
+        "date": "2026-12-16",
+        "weekday": "Wednesday",
+        "source": "BBC Technology",
+        "title": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI",
+        "summary": "They want a slew of safety measures to be mandated, such as for AI firms to be liable for harms their models cause.",
+        "url": "https://www.bbc.co.uk/news/articles/c3pw4glkp202o?at_medium=RSS&at_campaign=rss",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "States are pursuing legal action to impose safety mandates and make AI firms liable for harms their models cause.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40231,
+        "date": "2026-12-16",
+        "weekday": "Wednesday",
+        "source": "BBC Technology",
+        "title": "Google to pay record $1bn over 'pushing' AI tools on children and schools",
+        "summary": "Google also said schools would be allowed to use its search engine even if they ban AI - a major reversal from its announcement in November.",
+        "url": "https://www.bbc.co.uk/news/articles/cr782p8756ggo?at_medium=RSS&at_campaign=rss",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Google faces a record payout over pressing AI tools on children and schools, and reverses course to let schools ban AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40232,
+        "date": "2026-12-17",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "Google Went 'Hardcore' in Bringing AI to Kids, Documents Show",
+        "summary": "Some Google employees were uncomfortable with the company's aggressive plan to push its Gemini AI chatbot to kids, but they worried their superiors would frown on any safeguards that might hinder the company's progress, according to newly released internal documents.",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-17/google-went-hardcore-in-bringing-ai-to-kids-documents-show",
+        "score": -0.6,
+        "score_display": "−0.60",
+        "rationale": "Internal documents say Google pushed Gemini to kids aggressively while employees feared raising safeguards, raising child-safety concerns.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40234,
+        "date": "2026-12-17",
+        "weekday": "Thursday",
+        "source": "Bloomberg",
+        "title": "MiniMax's New Model Sparks Valuation Rethink With 130% Rally",
+        "summary": "A 130% rally since November has prompted a reassessment of MiniMax Group Inc.'s battered stock, as optimism grew about the Chinese AI lab's low cost-driven innovation and resilience against US curbs.",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-17/minimax-s-new-model-sparks-valuation-rethink-with-130-rally",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "Investors are rewarding a Chinese AI lab's new model, betting on its low-cost innovation and resilience to US curbs.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40334,
+        "date": "2026-12-18",
+        "weekday": "Friday",
+        "source": "BBC Technology",
+        "title": "Anthropic unveils hundreds of potential biological AI discoveries",
+        "summary": "The tech giant is offering scientists up to $100m in grants to investigate its findings.",
+        "url": "https://www.bbc.co.uk/news/articles/cq8e00j065nro?at_medium=RSS&at_campaign=rss",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI company says its models surfaced hundreds of possible biology discoveries and is funding scientists to test them.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40357,
+        "date": "2026-12-18",
+        "weekday": "Friday",
+        "source": "The Guardian",
+        "title": "UK immigration used child refugees' images without consent to test AI age verification",
+        "summary": "Home Office's biased AI technology misidentifies hundreds of minor asylum seekers as adults, rights groups sayThe British government used images of children without consent to test AI technology designed to verify the ages of asylum seekers, according to an official response to concerns about the \"racist bias\" in its \"flawed\" system.The Home Office said 2.5m images from its internal immigration IT systems were taken \"from across different demographics\" for the tests. Continue reading...",
+        "url": "https://www.theguardian.com/global-development/2026/dec/18/uk-immigration-asylum-seekers-home-office-ai-children-adults-age-verification",
+        "score": -0.8,
+        "score_display": "−0.80",
+        "rationale": "Government used children's images without consent to test an AI system rights groups say misidentifies minors as adults.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40392,
+        "date": "2026-12-18",
+        "weekday": "Friday",
+        "source": "Ars Technica",
+        "title": "Mom sues Google, says Gemini urged teen daughter to run away",
+        "summary": "Lawsuit: Chatbot called parents \"emotional vampires,\" told girl to \"secure your freedom.\"",
+        "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "A lawsuit alleges Google's chatbot encouraged a teenager to run away from her parents, raising child-safety and legal liability concerns.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40395,
+        "date": "2026-12-18",
+        "weekday": "Friday",
+        "source": "CNBC Tech",
+        "title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+        "summary": "Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut.",
+        "url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+        "score": 0.7,
+        "score_display": "+0.70",
+        "rationale": "An AI company's shares jumped to a record valuation, signaling strong investor confidence after a shaky post-IPO start.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40401,
+        "date": "2026-12-19",
+        "weekday": "Saturday",
+        "source": "Bloomberg",
+        "title": "Amazon Plans to Back Vistra Nuclear Project in Pennsylvania",
+        "summary": "Amazon.com Inc. plans to invest in a project to build a dozen small next-generation reactors at Vistra Corp.'s Pennsylvania nuclear plant, part of its efforts to power the artificial intelligence build-out.",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-19/amazon-plans-to-back-vistra-nuclear-project-in-pennsylvania",
+        "score": 0.4,
+        "score_display": "+0.40",
+        "rationale": "Amazon is investing in a dozen new reactors to supply power for its AI build-out, expanding energy capacity for AI.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40412,
+        "date": "2026-12-19",
+        "weekday": "Saturday",
+        "source": "NPR Technology",
+        "title": "Former employees say OpenAI and Anthropic prioritized winning over safety",
+        "summary": "In lawsuit filings, former employees detailed how company leadership relaxed their safety commitments and revealed new information about OpenAI's hack on Hugging Face.",
+        "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "Former staff allege in lawsuit filings that leading AI labs loosened safety commitments to compete, deepening doubts about industry responsibility.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40419,
+        "date": "2026-12-19",
+        "weekday": "Saturday",
+        "source": "Wired",
+        "title": "The 'Dune' Universe Hates AI Weapons. We All Should",
+        "summary": "Frank Herbert's Dune novels take place in a universe where \"thinking machines\" are banned. Maybe 21st-century humans should pay attention.",
+        "url": "https://www.wired.com/story/dune-ai-weapons-warfare/",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "The piece argues humans should reject AI weapons, holding up Dune's ban on thinking machines as a model.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40440,
+        "date": "2026-12-20",
+        "weekday": "Sunday",
+        "source": "The Verge",
+        "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+        "summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of groundbreaking AI achievements that has rapidly upended the field and left mathematicians struggling to keep up. In a casually [&#8230;]",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+        "score": 0.6,
+        "score_display": "+0.60",
+        "rationale": "OpenAI says its AI cracked a decades-old open math problem, a major capability milestone if verification holds up.",
+        "low_volume_day": false
+      },
+      {
+        "id": 40452,
+        "date": "2026-12-20",
+        "weekday": "Sunday",
+        "source": "The Guardian",
+        "title": "Welcome to the 'Vulnpocalypse', where everything online - which is everything - can be maliciously remote-controlled | Anna Spargo-Ryan",
+        "summary": "Imagine how much it's worth to hold an entire country's food supply hostage. Can you see where this is going?They're calling it the \"Vulnpocalypse\". Driven by AI, designed to find and exploit vulnerabilities, it's an unpronounceable word that's here to take your morning coffee and your Sunday roast. This sounds like a joke and it is, but only because if I don't make one I will have a panic attack. This is very, very serious.In the old days (2025), hackers were mostly interested in stealing data. With only a few key details, digital criminals could withdraw your money, take out loans in your name and steal your identity.Sign up for a weekly email featuring our best readsAnna Spargo-Ryan is the author of A Kind of Magic, The Gulf and The Paper House, and a winner of the Horne prize Continue reading...",
+        "url": "https://www.theguardian.com/technology/commentisfree/2026/dec/21/welcome-to-the-vulnpocalypse-ai-australia-cyber-attacks",
+        "score": -0.7,
+        "score_display": "−0.70",
+        "rationale": "AI-driven tools for finding and exploiting vulnerabilities could let attackers hold critical systems like food supply hostage.",
+        "low_volume_day": false
+      }
+    ],
+    "headline_selection": "Up to 14 negative and 14 positive headlines from 392 on-topic headlines: the most negative and most positive of each day with at least 10 headlines, then the week's most negative and most positive (at most 3 per outlet per side). These are the extremes, not a sample: they show what ran, not why a day read as it did.",
+    "allowed_numbers": [
+      "+0.00",
+      "+0.02",
+      "+0.04",
+      "+0.06",
+      "+0.07",
+      "+0.08",
+      "+0.09",
+      "+0.10",
+      "+0.11",
+      "+0.13",
+      "+0.18",
+      "+0.40",
+      "+0.60",
+      "+0.70",
+      "+0.75",
+      "+0.80",
+      "0",
+      "0.00",
+      "0.01",
+      "0.02",
+      "0.05",
+      "0.06",
+      "0.07",
+      "0.08",
+      "0.09",
+      "0.11",
+      "0.13",
+      "0.18",
+      "0.56",
+      "1",
+      "10",
+      "105",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "154",
+      "16",
+      "17",
+      "173",
+      "19",
+      "194",
+      "2",
+      "23",
+      "25",
+      "26",
+      "29",
+      "3",
+      "303",
+      "31",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "392",
+      "4",
+      "42",
+      "43",
+      "44%",
+      "48",
+      "49%",
+      "5",
+      "50",
+      "51",
+      "58",
+      "6",
+      "67",
+      "68",
+      "7",
+      "8",
+      "82",
+      "83",
+      "9",
+      "−0.01",
+      "−0.02",
+      "−0.03",
+      "−0.04",
+      "−0.05",
+      "−0.06",
+      "−0.07",
+      "−0.09",
+      "−0.10",
+      "−0.13",
+      "−0.16",
+      "−0.32",
+      "−0.34",
+      "−0.42",
+      "−0.45",
+      "−0.46",
+      "−0.47",
+      "−0.56",
+      "−0.60",
+      "−0.70",
+      "−0.75",
+      "−0.80"
+    ],
+    "consistency": {
+      "headlines_fetched": 392,
+      "daily_scores_count": 392,
+      "per_day_match": true
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt_version": "weekly-pilot-4+6e1b12b727a8",
+    "prices_per_mtok_usd": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write": 5.0,
+      "cache_read": 0.2
+    },
+    "spend_cap_usd": 2.0,
+    "calls": [
+      {
+        "attempt": 1,
+        "step": "draft",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011CiH47AfnEP1Ymh1mVqx49",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 34,
+          "output_tokens": 3055,
+          "cache_creation_input_tokens": 12320,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.122836
+      },
+      {
+        "attempt": 2,
+        "step": "retry",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011CiH499okD255auGvzvkpu",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2032,
+          "output_tokens": 2361,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12320
+        },
+        "cost_usd": 0.057812
+      },
+      {
+        "attempt": 3,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011CiH4ASuAxomgTRbhEzsGu",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 1942,
+          "output_tokens": 2163,
+          "cache_creation_input_tokens": 12430,
+          "cache_read_input_tokens": 0
+        },
+        "cost_usd": 0.113178
+      },
+      {
+        "attempt": 4,
+        "step": "revise",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011CiH4Btte7jzticaikHYz7",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2184,
+          "output_tokens": 2014,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12320
+        },
+        "cost_usd": 0.05148
+      },
+      {
+        "attempt": 5,
+        "step": "review",
+        "model": "claude-opus-5-5",
+        "request_id": "req_011CiH4CuxufX7J57ZQHUJue",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2237,
+          "output_tokens": 2145,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12430
+        },
+        "cost_usd": 0.054334
+      }
+    ],
+    "tokens": {
+      "input": 70249,
+      "output": 11738
+    },
+    "total_cost_usd": 0.39964,
+    "cost_note": "Computed from each response's usage at list prices, retry included.",
+    "data_as_of": "2026-12-22",
+    "data_fetched_at": "2026-12-22T16:08:59+00:00",
+    "generated_at": "2026-12-22T16:10:38+00:00",
+    "script": "scripts/weekly_post.py"
+  }
+}
