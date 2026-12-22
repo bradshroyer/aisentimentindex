@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDailyScores, fetchDayHeadlines } from "@/lib/data";
+import { getSharedDailyScores, fetchDayHeadlines } from "@/lib/data";
+import { utcToday } from "@/lib/api";
+import { isRecent } from "@/lib/refresh";
 import { SPIKE_ANNOTATIONS } from "@/lib/annotations";
 import {
   formatScore,
@@ -43,8 +45,10 @@ import {
 // the permalink the dashboard's day panel now points at.
 //
 // Rendered on first request and cached (ISR): nothing is prebuilt, so the
-// build doesn't issue one Supabase query per day of history.
-export const revalidate = 21600;
+// build doesn't issue one Supabase query per day of history. A settled day is
+// kept for 7 days (ARCHIVE_REVALIDATE_SECONDS); recent ones expire in 6 hours
+// through getSharedDailyScores, and an ingest refreshes the days it changed.
+export const revalidate = 604800;
 export const dynamicParams = true;
 
 export function generateStaticParams() {
@@ -58,7 +62,7 @@ type Props = { params: Promise<{ date: string }> };
 
 async function loadDay(date: string): Promise<{ ctx: DayContext; isLatest: boolean } | null> {
   if (!isValidDate(date)) return null;
-  const dailyScores = await getDailyScores();
+  const dailyScores = await getSharedDailyScores(isRecent(date, utcToday()));
   const ctx = dayContext(dailyScores, date);
   if (!ctx) return null;
   return { ctx, isLatest: ctx.next === null };
@@ -96,7 +100,7 @@ export default async function DayPage({ params }: Props) {
   const { ctx, isLatest } = loaded;
   const { day, prev, next, trailing } = ctx;
   const [dailyScores, headlines] = await Promise.all([
-    getDailyScores(),
+    getSharedDailyScores(isRecent(date, utcToday())),
     fetchDayHeadlines(date),
   ]);
 
