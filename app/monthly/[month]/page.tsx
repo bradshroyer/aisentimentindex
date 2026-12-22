@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDailyScores, fetchMonthHeadlines } from "@/lib/data";
+import { getSharedDailyScores, fetchMonthHeadlines } from "@/lib/data";
+import { isRecentMonth } from "@/lib/refresh";
 import { SPIKE_ANNOTATIONS } from "@/lib/annotations";
 import {
   formatScore,
@@ -52,8 +53,9 @@ import { WeeklyNoteList } from "@/components/weekly";
 
 // Monthly recap: one indexable page per calendar month, built entirely from
 // data the site already has — the month's daily_scores rows, its headlines,
-// and the curated spike annotations. Rendered on first request, then ISR.
-export const revalidate = 21600;
+// and the curated spike annotations. Rendered on first request, then ISR,
+// on the same terms as the day pages: 7 days once settled, 6 hours while recent.
+export const revalidate = 604800;
 export const dynamicParams = true;
 
 export function generateStaticParams() {
@@ -66,7 +68,7 @@ type Props = { params: Promise<{ month: string }> };
 
 async function loadMonth(month: string) {
   if (!isValidMonth(month)) return null;
-  const dailyScores = await getDailyScores();
+  const dailyScores = await getSharedDailyScores(isRecentMonth(month, utcToday()));
   const months = summarizeMonths(dailyScores);
   const i = months.findIndex((m) => m.month === month);
   if (i === -1) return null;

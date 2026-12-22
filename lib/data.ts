@@ -4,6 +4,9 @@ import { SOURCES } from "./types";
 import { decodeEntities } from "./text";
 import { HEADLINE_COLUMNS, normalizeHeadline } from "./clientData";
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
+import { API_REVALIDATE_SECONDS } from "./api";
+import { ARCHIVE_REVALIDATE_SECONDS } from "./refresh";
 import fs from "fs";
 import path from "path";
 
@@ -56,6 +59,45 @@ export async function fetchDailyScores(): Promise<DailyScore[]> {
  * `generateMetadata` and the page body share one query.
  */
 export const getDailyScores = cache(fetchDailyScores);
+
+// The day and month pages read the series through a shared copy, so rebuilding
+// many of them costs one `daily_scores` read instead of one each. Two copies,
+// because Next caps a page's lifetime at that of the shortest-lived cache it
+// reads: settled pages use the 7-day copy and stay cached for 7 days, recent
+// ones use the 6-hour copy and expire in 6 hours.
+//
+// No `tags` on purpose: a page inherits the tags of the caches it reads, so
+// clearing a shared tag after an ingest would expire the whole archive again.
+// Refreshing a page by path (/api/revalidate) already makes Next skip any copy
+// older than that refresh, for that page. Keyed by deployment because Vercel's
+// data cache outlives a deploy, unlike the pages themselves.
+const DEPLOYMENT = process.env.VERCEL_DEPLOYMENT_ID ?? "local";
+const recentScores = unstable_cache(fetchDailyScores, ["daily_scores", "recent", DEPLOYMENT], {
+  revalidate: API_REVALIDATE_SECONDS,
+});
+const archiveScores = unstable_cache(fetchDailyScores, ["daily_scores", "archive", DEPLOYMENT], {
+  revalidate: ARCHIVE_REVALIDATE_SECONDS,
+});
+
+/** The series for a day or month page; `recent` from lib/refresh.ts. */
+export const getSharedDailyScores = cache((recent: boolean) => (recent ? recentScores() : archiveScores()));
+
+/**
+ * Dates of the headlines stored since `since` (ISO timestamp), for
+ * /api/revalidate. `timestamp` is the ingest time on RSS rows.
+ */
+export async function fetchDatesTouchedSince(since: string): Promise<string[]> {
+  const supabase = getSupabase();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("headlines")
+    .select("date")
+    .gte("timestamp", since)
+    .order("id", { ascending: false })
+    .limit(1000);
+  if (error) throw error;
+  return [...new Set((data ?? []).map((r) => r.date as string))];
+}
 
 // Belt and braces for retired sources: the Python aggregation already leaves
 // them out of daily_scores, but a row written before a source was retired

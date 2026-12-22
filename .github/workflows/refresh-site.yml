@@ -1,0 +1,28 @@
+name: Refresh the whole site
+
+# The ingest refreshes only the pages it can change (lib/refresh.ts); old day
+# and month pages are cached for 7 days. Run this by hand after anything that
+# rewrites history: a rescore, dedupe, reaggregate or retag. It marks every
+# page stale, so each rebuilds from the database on its next visit.
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mark every page stale
+        env:
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+        run: |
+          if [ -z "$REVALIDATE_SECRET" ]; then
+            echo "REVALIDATE_SECRET is not set."
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 30 \
+            -X POST "https://sentimentindex.ai/api/revalidate?scope=all" \
+            -H "Authorization: Bearer $REVALIDATE_SECRET"

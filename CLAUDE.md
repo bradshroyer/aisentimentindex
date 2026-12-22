@@ -63,7 +63,7 @@ GitHub Actions          → ingest + topic tagging several times a day (cron) + 
   collection-era note, three weightings, a robustness table that holds the collection
   method fixed (`yearOverYearChecks()` in `lib/stats.ts`), month bars, an outlet slope
   chart (server SVG), notable days, the strongest headlines with rationale
-  (`fetchExtremeHeadlines()`), methods and "how to cite". Same ISR pattern as day/month.
+  (`fetchExtremeHeadlines()`), methods and "how to cite". ISR every 6h, refreshed after each ingest.
 - `app/weekly/page.tsx`, `app/weekly/[week]/page.tsx` — Weekly notes (`/weekly/2026-W40`),
   rendered from the JSON records in `data/weekly/` (never the `.md`): title, dek, sections
   with numbered citations, picks, the cited headlines, the week's day and outlet tables,
@@ -328,7 +328,24 @@ to the chart. State goes back to the URL with `window.history.replaceState`, not
 
 ### Refresh after ingest (optional)
 `app/api/revalidate/route.ts` — `POST` with `Authorization: Bearer $REVALIDATE_SECRET`
-marks every page and API route stale; the ingest workflow calls it after writing.
+marks stale the pages an ingest can change, plus every API route; the ingest workflow calls it
+after writing. `lib/refresh.ts` holds the rules (tested in `tests/refresh.test.ts`): the
+whole-series pages (`SITE_PATHS`; add a new one there), the newest 3 days, the dates of headlines
+stored in the last 48h (a feed can deliver a story weeks late) with their neighbours, their months
+and the month after, and every year page.
+
+**Don't go back to `revalidatePath("/", "layout")` after each ingest.** It expired all ~750 day
+and month pages four times a day, and crawlers rebuilt them: ~1,700 day-page rebuilds a day, each
+also reading all of `daily_scores`, which led to Supabase's Disk IO warning (2026-12-22). Settled day
+and month pages now keep for 7 days; ones within 14 days of today expire in 6h. Both read the
+series through `getSharedDailyScores()` (`lib/data.ts`), which has **no cache tag on purpose**: a
+page inherits the tags of the caches it reads, so a tag cleared by the ingest would expire the
+whole archive again. The footer totals on an old day page can lag by up to about two weeks.
+
+After a **rescore, dedupe, reaggregate or retag**, run the "Refresh the whole site" workflow
+(`refresh-site.yml`; it calls the route with `?scope=all`), or old pages keep the previous numbers
+for up to two weeks.
+
 Inert until the secret exists in **both** Vercel (env var) and GitHub (repo secret);
 without it pages simply wait out the 6h ISR window. The workflow step never fails
 the run, and it (with the IndexNow ping after it) also runs after an ingest that exits
@@ -542,7 +559,7 @@ pip install -r requirements.txt
 # Dev server (uses Supabase if env vars set, falls back to data.json)
 npm run dev
 
-# TypeScript tests (MCP server)
+# TypeScript tests (MCP server, page refresh rules)
 npm test
 
 # Fetch new headlines

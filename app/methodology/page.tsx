@@ -533,8 +533,9 @@ export default async function MethodologyPage() {
             not really about AI. Headlines and daily aggregates &mdash;
             mean, counts, per-source breakdowns &mdash; are upserted into two
             Supabase tables. The run then tells the Next.js site to refresh,
-            so pages and the API show new data a minute or two later; cached
-            pages also expire on their own every six hours.
+            so the pages an ingest changes and the API show new data a minute
+            or two later. Current pages also expire on their own every six
+            hours, and older day and month pages every seven days.
           </p>
 
           <div className="rounded-xl border border-border bg-card p-5 my-5">
