@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-20T09:46:25Z",
+  "generated_at": "2026-12-27T10:44:46Z",
   "definition_version": 1,
   "definition": {
     "name": "reasoning transparency",
@@ -33,9 +33,9 @@
     "roundups": "A newsletter round-up (e.g. MIT Technology Review's \"The Download: …\") that repeats a story that is in is listed on the page but left out of the counts."
   },
   "first_date": "2025-01-01",
-  "through": "2026-12-19",
+  "through": "2026-12-26",
   "universe": {
-    "headlines": 30708,
+    "headlines": 30948,
     "mean": 0.09
   },
   "terms": [
@@ -101,7 +101,7 @@
     "roundups": 7,
     "pending": 0,
     "reviewed_through": "2026-12-09",
-    "candidates": 2292,
+    "candidates": 2330,
     "mean": 0.09,
     "pos": 24,
     "neu": 4,
@@ -190,8 +190,8 @@
       {
         "quarter": "2026-Q4",
         "count": 10,
-        "universe": 3913,
-        "per_1000": 2.56,
+        "universe": 4153,
+        "per_1000": 2.41,
         "backfill": 0,
         "rss": 10,
         "partial": true
